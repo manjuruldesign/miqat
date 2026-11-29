@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
-import { SuccessToast } from "@/components/ui/toast";
+import { Alert } from "@/components/ui/alert";
 import { MailIcon, LockIcon, EyeIcon, EyeSlashIcon, MiqatLogo } from "@/components/icons";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -119,7 +119,9 @@ function AdminLoginForm() {
 
       {showSignedOutToast && (
         <div className="absolute top-6 right-4 z-20 sm:top-10 sm:right-10">
-          <SuccessToast
+          <Alert
+            status="success"
+            size="large"
             title="You've logged out"
             description="See you soon. Sign in again whenever you're ready."
             onDismiss={() => setShowSignedOutToast(false)}

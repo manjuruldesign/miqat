@@ -117,6 +117,57 @@ export function CheckIcon(props: IconProps) {
   );
 }
 
+/** vuesax/bold/info-circle — Error (lighter/large) + Warning + Information alert icon */
+export function InfoCircleIcon(props: IconProps) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M10 1.667c-4.595 0-8.333 3.738-8.333 8.333 0 4.595 3.738 8.333 8.333 8.333 4.595 0 8.333-3.738 8.333-8.333 0-4.595-3.738-8.333-8.333-8.333Zm.833 12.5a.833.833 0 1 1-1.666 0V9.583a.833.833 0 1 1 1.666 0v4.584Zm-.833-6.459a1.042 1.042 0 1 1 0-2.083 1.042 1.042 0 0 1 0 2.083Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+/** vuesax/bold/danger — Error + Stroke + Small alert icon */
+export function DangerIcon(props: IconProps) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M8.995 2.343 2.102 14.167a1.818 1.818 0 0 0 1.575 2.727h13.786a1.818 1.818 0 0 0 1.575-2.727L12.145 2.343a1.818 1.818 0 0 0-3.15 0ZM10 7.083a.833.833 0 0 1 .833.834v3.333a.833.833 0 1 1-1.666 0V7.917A.833.833 0 0 1 10 7.083Zm.833 6.25a.833.833 0 1 1-1.666 0 .833.833 0 0 1 1.666 0Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+/** vuesax/bold/star — Feature alert icon */
+export function StarIcon(props: IconProps) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="m10 1.667 2.455 4.975 5.49.8-3.973 3.871.938 5.47L10 14.142l-4.91 2.641.938-5.47-3.973-3.87 5.49-.801L10 1.667Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+/** vuesax/linear/export — alert action-link icon ("Upgrade") */
+export function ExportIcon(props: IconProps) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M9.167 11.667 17.5 3.333M17.5 3.333h-5.833M17.5 3.333v5.833M15.833 10.833v3.334c0 1.414 0 2.12-.439 2.56-.438.439-1.145.439-2.56.439H6.667c-1.414 0-2.121 0-2.56-.44-.44-.438-.44-1.145-.44-2.56V7.5c0-1.414 0-2.121.44-2.56.439-.44 1.146-.44 2.56-.44H10"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /** vuesax/bold/tick-circle — success toast icon */
 export function TickCircleIcon(props: IconProps) {
   return (
