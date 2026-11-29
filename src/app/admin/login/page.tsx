@@ -1,102 +1,105 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import { SuccessToast } from "@/components/ui/toast";
+import { MailIcon, LockIcon, EyeIcon, EyeSlashIcon, MiqatLogo } from "@/components/icons";
 
-function MailIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path
-        d="M2.5 5.833c0-.92.746-1.666 1.667-1.666h11.666c.92 0 1.667.746 1.667 1.666v8.334c0 .92-.746 1.666-1.667 1.666H4.167c-.92 0-1.667-.746-1.667-1.666V5.833Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path
-        d="m3.333 5.833 5.721 4.001a1.667 1.667 0 0 0 1.912 0l5.721-4.001"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function LockIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <rect x="3.333" y="8.333" width="13.333" height="8.333" rx="1.667" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M6.25 8.333V6.25a3.75 3.75 0 1 1 7.5 0v2.083" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="10" cy="12.5" r="1.25" fill="currentColor" />
-    </svg>
-  );
-}
+/**
+ * Generic copy for Supabase's "Invalid login credentials" (and similarly
+ * opaque auth) errors — matches the Figma "Incorrect credentials" state
+ * exactly rather than surfacing Supabase's raw error string.
+ */
+const INCORRECT_CREDENTIALS_MESSAGE = "Incorrect email or password. Please try again.";
 
-function EyeIcon({ open }: { open: boolean }) {
-  if (!open) {
-    return (
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path
-          d="M2.5 10s2.917-5.833 7.5-5.833S17.5 10 17.5 10s-2.917 5.833-7.5 5.833S2.5 10 2.5 10Z"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <circle cx="10" cy="10" r="2.083" stroke="currentColor" strokeWidth="1.5" />
-      </svg>
-    );
-  }
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path
-        d="M2.5 10s2.917-5.833 7.5-5.833c1.52 0 2.85.439 3.976 1.063M17.5 10s-1.044 2.093-2.955 3.642M8.182 8.182a2.083 2.083 0 1 0 2.946 2.946"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <path d="M3.333 3.333 16.667 16.667" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function MiqatLogo() {
-  return (
-    <div className="flex flex-col items-center gap-0.5 text-[#dc696e]">
-      <span className="font-serif text-xl leading-none" dir="rtl">
-        ميقات
-      </span>
-      <span className="text-sm font-semibold tracking-[0.3em]">MIQAT</span>
-    </div>
-  );
+interface FieldErrors {
+  email?: string;
+  password?: string;
 }
 
 export default function AdminLoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <AdminLoginForm />
+    </Suspense>
+  );
+}
+
+function AdminLoginForm() {
   const router = useRouter();
-  const supabase = createClient();
+  const searchParams = useSearchParams();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [keepSignedIn, setKeepSignedIn] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [keepSignedIn, setKeepSignedIn] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [loading, setLoading] = useState(false);
+  // "Signed out" toast — shown once after `/admin/login?loggedOut=1` (the
+  // redirect a future sign-out action lands on). Read lazily from the URL
+  // on first render rather than in an effect, since this is deriving
+  // initial state, not reacting to an external change.
+  const [showSignedOutToast, setShowSignedOutToast] = useState(
+    () => searchParams.get("loggedOut") === "1"
+  );
+
+  // Drop the query param from the URL once shown, so a refresh doesn't
+  // re-trigger it. This is a genuine side effect (not state derivation),
+  // so it stays in an effect.
+  useEffect(() => {
+    if (searchParams.get("loggedOut") === "1") {
+      router.replace("/admin/login");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function validate(): FieldErrors {
+    const errors: FieldErrors = {};
+    if (!email.trim()) {
+      errors.email = "Email address is required.";
+    } else if (!EMAIL_RE.test(email.trim())) {
+      errors.email = "Please enter a valid email address.";
+    }
+    if (!password) {
+      errors.password = "Password is required.";
+    }
+    return errors;
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setLoading(true);
-    setError(null);
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    setLoading(false);
-    if (error) {
-      setError(error.message);
+
+    const errors = validate();
+    if (errors.email || errors.password) {
+      setFieldErrors(errors);
       return;
     }
+
+    setFieldErrors({});
+    setLoading(true);
+    const supabase = createClient({ persistSession: keepSignedIn });
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    setLoading(false);
+
+    if (error) {
+      setFieldErrors({ password: INCORRECT_CREDENTIALS_MESSAGE });
+      return;
+    }
+
     router.replace("/admin");
     router.refresh();
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f3e4da] px-6 py-16">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f3e4da] px-4 py-10 sm:px-6 sm:py-16">
       {/* Backdrop: warm sky + soft cloud bands, standing in for the Figma
-          background photo (not fetchable from this environment — see note). */}
+          background photo (figma.com asset downloads are blocked in this
+          sandbox — see the icons.tsx note for the same constraint). */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -114,91 +117,86 @@ export default function AdminLoginPage() {
         }}
       />
 
+      {showSignedOutToast && (
+        <div className="absolute top-6 right-4 z-20 sm:top-10 sm:right-10">
+          <SuccessToast
+            title="You've logged out"
+            description="See you soon. Sign in again whenever you're ready."
+            onDismiss={() => setShowSignedOutToast(false)}
+          />
+        </div>
+      )}
+
       <form
         onSubmit={handleSubmit}
-        className="relative z-10 flex w-full max-w-[440px] flex-col items-center gap-6 rounded-[24px] border border-[#f2f5f8] bg-white px-8 py-10 shadow-xl"
+        noValidate
+        className="relative z-10 flex w-full flex-col items-center gap-5 rounded-[var(--radius-4xl)] border border-[var(--color-border-subtle)] bg-white p-6 shadow-xl sm:max-w-[440px] sm:gap-6 sm:px-8 sm:py-10"
       >
         <MiqatLogo />
 
         <div className="flex w-full flex-col items-center gap-2 text-center">
-          <h1 className="w-full text-[30px] font-medium leading-[38px] tracking-[-0.1px] text-[#181b25]">
+          <h1 className="w-full text-[length:var(--text-display-sm)] leading-[var(--leading-display-sm)] font-medium tracking-[var(--tracking-regular)] text-[var(--color-text-primary)]">
             Admin sign in
           </h1>
-          <p className="w-full text-base leading-6 text-[#525866]">
+          <p className="w-full text-[length:var(--text-md)] leading-[var(--leading-md)] text-[var(--color-text-secondary)]">
             Sign in to manage MIQAT&apos;s catalog, orders, and content.
           </p>
         </div>
 
         <div className="flex w-full flex-col items-start gap-4">
-          <div className="flex w-full flex-col items-start gap-1.5">
-            <label htmlFor="email" className="w-full text-base font-medium leading-6 text-[#181b25]">
-              Email address
-            </label>
-            <div className="flex w-full items-center gap-2 rounded-full border border-[#e1e4ea] px-6 py-4">
-              <span className="text-[#717784]">
-                <MailIcon />
-              </span>
-              <input
-                id="email"
-                type="email"
-                placeholder="admin@miqat.com"
-                required
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full flex-1 bg-transparent text-base leading-6 text-[#181b25] placeholder:text-[#717784] focus:outline-none"
-              />
-            </div>
-          </div>
+          <Input
+            label="Email address"
+            id="email"
+            type="email"
+            placeholder="admin@miqat.com"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (fieldErrors.email) setFieldErrors((f) => ({ ...f, email: undefined }));
+            }}
+            leadingIcon={<MailIcon />}
+            error={fieldErrors.email}
+          />
 
-          <div className="flex w-full flex-col items-start gap-1.5">
-            <label htmlFor="password" className="w-full text-base font-medium leading-6 text-[#181b25]">
-              Password
-            </label>
-            <div className="flex w-full items-center gap-2 rounded-full border border-[#e1e4ea] px-6 py-4">
-              <span className="text-[#717784]">
-                <LockIcon />
-              </span>
-              <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                placeholder="Enter your password"
-                required
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full flex-1 bg-transparent text-base leading-6 text-[#181b25] placeholder:text-[#717784] focus:outline-none"
-              />
+          <Input
+            label="Password"
+            id="password"
+            type={showPassword ? "text" : "password"}
+            placeholder="Enter your password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              if (fieldErrors.password) setFieldErrors((f) => ({ ...f, password: undefined }));
+            }}
+            leadingIcon={<LockIcon />}
+            trailingIcon={
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="text-[#717784]"
                 aria-label={showPassword ? "Hide password" : "Show password"}
+                className="flex"
               >
-                <EyeIcon open={showPassword} />
+                {showPassword ? <EyeIcon /> : <EyeSlashIcon />}
               </button>
-            </div>
-          </div>
+            }
+            error={fieldErrors.password}
+          />
 
-          <label className="flex w-full items-center gap-2 text-base leading-6 text-[#181b25]">
-            <input
-              type="checkbox"
-              checked={keepSignedIn}
-              onChange={(e) => setKeepSignedIn(e.target.checked)}
-              className="size-5 rounded-[6px] border border-[#e1e4ea]"
-            />
-            Keep me signed in
-          </label>
+          <Checkbox
+            checked={keepSignedIn}
+            onChange={(e) => setKeepSignedIn(e.target.checked)}
+            label="Keep me signed in"
+          />
         </div>
-
-        {error && <p className="w-full text-sm text-red-600">{error}</p>}
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-full bg-[#dc696e] px-5 py-4 text-base font-medium text-white transition-opacity disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-[var(--radius-full)] bg-[var(--color-brand-bg-subtle)] px-5 py-4 text-[length:var(--text-md)] leading-[var(--leading-md)] font-medium tracking-[var(--tracking-regular)] text-white transition-opacity hover:opacity-90 disabled:opacity-60"
         >
-          {loading ? "Signing in..." : "Sign in"}
+          {loading ? "Signing in…" : "Sign in"}
         </button>
       </form>
     </main>
