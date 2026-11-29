@@ -24,7 +24,7 @@ export function AdminShell({
       <div className="flex min-h-screen w-full min-w-0 flex-col">
         <TopBar user={user} onLogoutClick={() => setLogoutOpen(true)} onMenuClick={() => setDrawerOpen(true)} />
         <main className="flex-1 px-[var(--spacing-xl)] py-[var(--spacing-2xl)] pb-24 lg:px-[var(--spacing-3xl)] lg:py-[var(--spacing-3xl)] lg:pb-[var(--spacing-3xl)]">
-          <div className="mx-auto w-full max-w-6xl">{children}</div>
+          <div className="mx-auto w-full max-w-6xl border-4 border-blue-500">{children}</div>
         </main>
       </div>
 
