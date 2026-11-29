@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MIQAT
 
-## Getting Started
+Islamic lifestyle ecommerce storefront + admin, for the Bangladesh market.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, TypeScript, Tailwind v4)
+- **Supabase** — Postgres, Auth, Storage (project: `miqat`, region `ap-south-1`)
+- **Vercel** — hosting/CI
+- **Cloudflare** — DNS + R2 (product images) + Turnstile, once a domain is set
+
+## Local setup
 
 ```bash
+npm install
+cp .env.example .env.local   # fill in Supabase URL + publishable key
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/app/` — public storefront (currently a category list from `categories`)
+- `src/app/admin/` — staff-only dashboard, gated by Supabase Auth + `profiles.role`
+  - `/admin/products`, `/admin/orders`, `/admin/inventory` — read-only tables for now
+- `src/lib/supabase/` — browser/server/middleware Supabase clients + generated `database.types.ts`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Database
 
-## Learn More
+Schema (`public` schema, RLS on everywhere):
 
-To learn more about Next.js, take a look at the following resources:
+- `categories`, `products`, `product_images`, `product_variants` — catalog
+- `suppliers`, `inventory_batches` — purchasing + landed-cost tracking per batch
+  (`landed_unit_cost` is a generated column: supplier cost + freight/duties/other
+  allocated per unit — matches the brief's "don't treat supplier price as final cost" rule)
+- `customers`, `orders`, `order_items` — sales
+- `profiles` — links to `auth.users`; `role` is `admin` or `staff`. New signups are
+  **not** staff by default — promote manually:
+  ```sql
+  update public.profiles set role = 'admin' where id = '<user-uuid>';
+  ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Anonymous visitors can only read `status = 'active'` products/categories/variants.
+Everything else requires `profiles.role in ('admin','staff')`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Not done yet (deliberately deferred)
 
-## Deploy on Vercel
+- Payment gateway (bKash/Nagad/SSLCommerz) — no checkout flow yet
+- Product image upload (Cloudflare R2 or Supabase Storage)
+- Order creation flow on the storefront (cart, checkout)
+- Seed data / first admin user
+- Domain + Cloudflare DNS
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Per the MIQAT brief: this scaffold exists so infra is ready, not as a signal
+to skip the "validate demand before building the full storefront" stage.
