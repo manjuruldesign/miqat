@@ -17,7 +17,7 @@ export function PanelErrorState({
       </span>
       <div>
         <p className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">{title}</p>
-        <p className="mt-1 max-w-xs text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-[var(--color-text-secondary)]">
+        <p className="mt-1 max-w-[320px] text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-[var(--color-text-secondary)]">
           {description}
         </p>
       </div>

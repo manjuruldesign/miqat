@@ -61,7 +61,7 @@ export function RecentOrdersPanel({
           </span>
           <div>
             <p className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">No new orders today</p>
-            <p className="mt-1 max-w-xs text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-[var(--color-text-secondary)]">
+            <p className="mt-1 max-w-[320px] text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-[var(--color-text-secondary)]">
               Switch to 7 days to see recent orders, or add a phone order by hand.
             </p>
           </div>

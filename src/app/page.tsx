@@ -8,7 +8,7 @@ export default async function Home() {
     .order("sort_order");
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-16">
+    <main className="mx-auto max-w-[1024px] px-6 py-16">
       <header className="mb-12">
         <h1 className="text-3xl font-semibold tracking-tight">MIQAT</h1>
         <p className="mt-2 text-neutral-600">Islamic Lifestyle, Thoughtfully Curated.</p>

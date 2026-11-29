@@ -90,7 +90,7 @@ export function OverviewContent({
   const kpis = data.kpis.status === "success" ? data.kpis.data : null;
 
   return (
-    <div className="flex flex-col gap-[var(--spacing-3xl)] border-4 border-green-500">
+    <div className="flex flex-col gap-[var(--spacing-3xl)]">
       <div className="flex flex-col gap-[var(--spacing-xl)] sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-[length:var(--text-display-xs)] font-medium leading-[var(--leading-display-xs)] text-[var(--color-text-primary)]">
@@ -119,7 +119,7 @@ export function OverviewContent({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-[var(--spacing-xl)] border-4 border-red-500 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-[var(--spacing-xl)] sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           label="Total sales"
           icon={MoneyIcon}

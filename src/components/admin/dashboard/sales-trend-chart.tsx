@@ -45,7 +45,7 @@ export function SalesTrendChart({
           </span>
           <div>
             <p className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">No sales today yet</p>
-            <p className="mt-1 max-w-xs text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-[var(--color-text-secondary)]">
+            <p className="mt-1 max-w-[320px] text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-[var(--color-text-secondary)]">
               The last order came in yesterday. Today&apos;s hourly sales will show here.
             </p>
           </div>
