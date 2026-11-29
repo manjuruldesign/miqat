@@ -31,9 +31,14 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   // Gate everything under /admin behind a logged-in session, except the
-  // login page itself (would otherwise redirect to itself in a loop).
+  // login page (would otherwise redirect to itself in a loop) and the
+  // reset-password page: a recovery-link visitor lands there with no
+  // session cookie yet — the client JS still has to read the token out
+  // of the URL and establish one — so redirecting it to /login first
+  // would strand the user before that can happen.
   const { pathname } = request.nextUrl;
-  if (!user && pathname.startsWith("/admin") && pathname !== "/admin/login") {
+  const PUBLIC_ADMIN_PATHS = ["/admin/login", "/admin/reset-password"];
+  if (!user && pathname.startsWith("/admin") && !PUBLIC_ADMIN_PATHS.includes(pathname)) {
     const url = request.nextUrl.clone();
     url.pathname = "/admin/login";
     return NextResponse.redirect(url);
