@@ -6,7 +6,8 @@ import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Alert } from "@/components/ui/alert";
-import { MailIcon, LockIcon, EyeIcon, EyeSlashIcon, MiqatLogo } from "@/components/icons";
+import { MiqatLogo } from "@/components/icons";
+import { Sms, Lock, Eye, EyeSlash } from "iconsax-react";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -97,25 +98,68 @@ function AdminLoginForm() {
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f3e4da] px-4 py-10 sm:px-6 sm:py-16">
-      {/* Backdrop: warm sky + soft cloud bands, standing in for the Figma
-          background photo (figma.com asset downloads are blocked in this
-          sandbox — see the icons.tsx note for the same constraint). */}
-      <div
+      {/* Backdrop: warm sky, soft clouds, and a mosque silhouette — an
+          original illustration standing in for the Figma background photo
+          (figma.com raster asset downloads are blocked in this sandbox, so
+          the real asset can't be fetched; this hand-drawn SVG approximates
+          its composition: warm peach→rose sky, layered cloud bands, dome +
+          minaret silhouette lower-right). */}
+      <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(120% 90% at 50% 0%, #f7e3d6 0%, #f1d6cb 45%, #e9c3c2 100%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 opacity-60"
-        style={{
-          background:
-            "repeating-linear-gradient(0deg, rgba(255,255,255,0.35) 0px, rgba(255,255,255,0.35) 2px, transparent 2px, transparent 28px)",
-        }}
-      />
+        className="pointer-events-none absolute inset-0 size-full"
+        viewBox="0 0 1024 724"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0.3" y2="1">
+            <stop offset="0%" stopColor="#f8e6da" />
+            <stop offset="45%" stopColor="#f2d8cd" />
+            <stop offset="100%" stopColor="#ecc3c2" />
+          </linearGradient>
+          <linearGradient id="mosque-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#d9a9a6" />
+            <stop offset="100%" stopColor="#c98f8c" />
+          </linearGradient>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="14" />
+          </filter>
+        </defs>
+
+        <rect width="1024" height="724" fill="url(#sky)" />
+
+        {/* distant cloud bands */}
+        <g filter="url(#soft)" opacity="0.55">
+          <ellipse cx="120" cy="560" rx="260" ry="46" fill="#ffffff" />
+          <ellipse cx="520" cy="610" rx="320" ry="52" fill="#ffffff" />
+          <ellipse cx="880" cy="570" rx="240" ry="44" fill="#ffffff" />
+          <ellipse cx="300" cy="660" rx="300" ry="50" fill="#ffffff" />
+          <ellipse cx="760" cy="670" rx="280" ry="48" fill="#ffffff" />
+        </g>
+        <g filter="url(#soft)" opacity="0.4">
+          <ellipse cx="60" cy="420" rx="180" ry="34" fill="#ffffff" />
+          <ellipse cx="960" cy="400" rx="200" ry="36" fill="#ffffff" />
+        </g>
+
+        {/* mosque silhouette, lower-right */}
+        <g fill="url(#mosque-fade)" opacity="0.85">
+          <rect x="860" y="470" width="18" height="180" rx="3" />
+          <path d="M 869 420 a 14 14 0 0 1 14 14 v 36 h -28 v -36 a 14 14 0 0 1 14 -14 Z" />
+          <path d="M 862 410 l 7 -16 l 7 16 z" />
+          <rect x="760" y="560" width="150" height="90" rx="4" />
+          <path d="M 760 560 q 75 -70 150 0 z" />
+          <rect x="820" y="520" width="12" height="46" rx="4" />
+          <circle cx="826" cy="514" r="7" />
+          <rect x="700" y="610" width="60" height="40" />
+          <rect x="910" y="610" width="55" height="40" />
+        </g>
+
+        {/* soft foreground cloud layer, covers the mosque's base */}
+        <g filter="url(#soft)" opacity="0.7">
+          <ellipse cx="200" cy="700" rx="320" ry="40" fill="#fdf2ea" />
+          <ellipse cx="620" cy="712" rx="360" ry="44" fill="#fdf2ea" />
+          <ellipse cx="980" cy="698" rx="260" ry="40" fill="#fdf2ea" />
+        </g>
+      </svg>
 
       {showSignedOutToast && (
         <div className="absolute top-6 right-4 z-20 sm:top-10 sm:right-10">
@@ -157,7 +201,7 @@ function AdminLoginForm() {
               setEmail(e.target.value);
               if (fieldErrors.email) setFieldErrors((f) => ({ ...f, email: undefined }));
             }}
-            leadingIcon={<MailIcon />}
+            leadingIcon={<Sms variant="Bulk" size={20} color="currentColor" />}
             error={fieldErrors.email}
           />
 
@@ -172,7 +216,7 @@ function AdminLoginForm() {
               setPassword(e.target.value);
               if (fieldErrors.password) setFieldErrors((f) => ({ ...f, password: undefined }));
             }}
-            leadingIcon={<LockIcon />}
+            leadingIcon={<Lock variant="Bulk" size={20} color="currentColor" />}
             trailingIcon={
               <button
                 type="button"
@@ -180,7 +224,11 @@ function AdminLoginForm() {
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 className="flex"
               >
-                {showPassword ? <EyeIcon /> : <EyeSlashIcon />}
+                {showPassword ? (
+                  <Eye variant="Bulk" size={20} color="currentColor" />
+                ) : (
+                  <EyeSlash variant="Bulk" size={20} color="currentColor" />
+                )}
               </button>
             }
             error={fieldErrors.password}

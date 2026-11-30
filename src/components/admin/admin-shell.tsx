@@ -25,7 +25,7 @@ export function AdminShell({
   const [logoutOpen, setLogoutOpen] = React.useState(false);
 
   return (
-    <div className="flex min-h-screen bg-[var(--color-bg-secondary)]">
+    <div className="flex min-h-screen bg-gradient-to-b from-[#fff9fb] to-[#fdf1f4]">
       <Sidebar onLogoutClick={() => setLogoutOpen(true)} navBadges={navBadges} />
 
       <div className="flex min-h-screen w-full min-w-0 flex-col">

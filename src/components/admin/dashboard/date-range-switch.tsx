@@ -20,7 +20,7 @@ export function DateRangeSwitch({
     <div
       role="tablist"
       aria-label="Date range"
-      className="inline-flex items-center gap-0.5 rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] p-1"
+      className="inline-flex items-center gap-[var(--spacing-xxs)] rounded-[var(--radius-full)] bg-[var(--color-bg-primary)] p-[2px]"
     >
       {OPTIONS.map((opt) => (
         <button
@@ -30,10 +30,10 @@ export function DateRangeSwitch({
           aria-selected={value === opt.key}
           onClick={() => onChange(opt.key)}
           className={cn(
-            "rounded-[var(--radius-full)] px-[var(--spacing-xl)] py-[var(--spacing-md)] text-[length:var(--text-sm)] font-medium transition-colors",
+            "rounded-[var(--radius-full)] px-[var(--spacing-xl)] py-[10px] text-[length:var(--text-sm)] tracking-[-0.1px] transition-colors",
             value === opt.key
-              ? "bg-[var(--color-brand-bg)] text-[var(--color-brand-on-brand)]"
-              : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+              ? "font-normal text-[var(--color-text-secondary)] shadow-[var(--shadow-xs)]"
+              : "font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]"
           )}
         >
           {opt.label}
