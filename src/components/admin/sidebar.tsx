@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { MiqatLogo } from "@/components/icons";
 import { Logout } from "iconsax-react";
-import { PRIMARY_NAV, SECONDARY_NAV, type NavItem } from "@/components/admin/nav-items";
+import { PRIMARY_NAV, SECONDARY_NAV, withNavBadges, type NavItem } from "@/components/admin/nav-items";
+import type { NavBadgeCounts } from "@/components/admin/admin-shell";
 
 function NavRow({ item, active }: { item: NavItem; active: boolean }) {
   const Icon = item.icon;
@@ -42,7 +43,7 @@ function NavRow({ item, active }: { item: NavItem; active: boolean }) {
       />
       {item.label}
       {item.badgeCount ? (
-        <span className="ml-auto rounded-[var(--radius-full)] bg-[var(--color-brand-bg)] px-[var(--spacing-md)] text-[length:var(--text-xxs)] font-medium text-[var(--color-brand-on-brand)]">
+        <span className="ml-auto rounded-[var(--radius-full)] bg-[var(--color-bg-tertiary)] px-[6px] py-[var(--spacing-xxs)] text-[length:var(--text-xs)] font-medium leading-[var(--leading-xs)] text-[var(--color-text-secondary)]">
           {item.badgeCount}
         </span>
       ) : null}
@@ -55,8 +56,15 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function Sidebar({ onLogoutClick }: { onLogoutClick: () => void }) {
+export function Sidebar({
+  onLogoutClick,
+  navBadges,
+}: {
+  onLogoutClick: () => void;
+  navBadges?: NavBadgeCounts;
+}) {
   const pathname = usePathname();
+  const primaryNav = withNavBadges(PRIMARY_NAV, navBadges);
 
   return (
     <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] py-[var(--spacing-2xl)] lg:flex">
@@ -66,7 +74,7 @@ export function Sidebar({ onLogoutClick }: { onLogoutClick: () => void }) {
       </Link>
 
       <nav className="flex flex-1 flex-col gap-[var(--spacing-xs)]">
-        {PRIMARY_NAV.map((item) => (
+        {primaryNav.map((item) => (
           <NavRow key={item.href} item={item} active={isActive(pathname, item.href)} />
         ))}
       </nav>

@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { AdminShell } from "@/components/admin/admin-shell";
+import { getNavBadgeCounts } from "@/lib/dashboard/queries";
 
 export default async function AdminLayout({
   children,
@@ -29,5 +30,11 @@ export default async function AdminLayout({
     role: profile?.role ?? "staff",
   };
 
-  return <AdminShell user={adminUser}>{children}</AdminShell>;
+  const navBadges = await getNavBadgeCounts();
+
+  return (
+    <AdminShell user={adminUser} navBadges={navBadges}>
+      {children}
+    </AdminShell>
+  );
 }

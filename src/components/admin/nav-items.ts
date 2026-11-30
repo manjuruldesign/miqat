@@ -38,3 +38,20 @@ export const MOBILE_TABS: NavItem[] = [
   { label: "Products", href: "/admin/products", icon: I3Dcube },
   { label: "Customers", href: "/admin/customers", icon: Profile2User, disabled: true },
 ];
+
+/** Real counts (pending orders, low-stock variants) merged onto nav items by href. */
+export function withNavBadges(
+  items: NavItem[],
+  navBadges?: { orders: number; inventory: number }
+): NavItem[] {
+  if (!navBadges) return items;
+  return items.map((item) => {
+    if (item.href === "/admin/orders" && navBadges.orders > 0) {
+      return { ...item, badgeCount: navBadges.orders };
+    }
+    if (item.href === "/admin/inventory" && navBadges.inventory > 0) {
+      return { ...item, badgeCount: navBadges.inventory };
+    }
+    return item;
+  });
+}

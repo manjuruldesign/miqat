@@ -7,11 +7,18 @@ import { MobileDrawer } from "@/components/admin/mobile-drawer";
 import { BottomNav } from "@/components/admin/bottom-nav";
 import { LogoutConfirmDialog } from "@/components/admin/logout-confirm-dialog";
 
+export interface NavBadgeCounts {
+  orders: number;
+  inventory: number;
+}
+
 export function AdminShell({
   user,
+  navBadges,
   children,
 }: {
   user: AdminUser;
+  navBadges?: NavBadgeCounts;
   children: React.ReactNode;
 }) {
   const [drawerOpen, setDrawerOpen] = React.useState(false);
@@ -19,7 +26,7 @@ export function AdminShell({
 
   return (
     <div className="flex min-h-screen bg-[var(--color-bg-secondary)]">
-      <Sidebar onLogoutClick={() => setLogoutOpen(true)} />
+      <Sidebar onLogoutClick={() => setLogoutOpen(true)} navBadges={navBadges} />
 
       <div className="flex min-h-screen w-full min-w-0 flex-col">
         <TopBar user={user} onLogoutClick={() => setLogoutOpen(true)} onMenuClick={() => setDrawerOpen(true)} />
@@ -28,7 +35,12 @@ export function AdminShell({
         </main>
       </div>
 
-      <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} onLogoutClick={() => setLogoutOpen(true)} />
+      <MobileDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        onLogoutClick={() => setLogoutOpen(true)}
+        navBadges={navBadges}
+      />
       <BottomNav onMoreClick={() => setDrawerOpen(true)} />
       <LogoutConfirmDialog open={logoutOpen} onClose={() => setLogoutOpen(false)} />
     </div>

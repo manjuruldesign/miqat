@@ -6,7 +6,8 @@ import { cn } from "@/lib/cn";
 import { MiqatLogo } from "@/components/icons";
 import { Logout } from "iconsax-react";
 import { X } from "lucide-react";
-import { PRIMARY_NAV, SECONDARY_NAV, type NavItem } from "@/components/admin/nav-items";
+import { PRIMARY_NAV, SECONDARY_NAV, withNavBadges, type NavItem } from "@/components/admin/nav-items";
+import type { NavBadgeCounts } from "@/components/admin/admin-shell";
 
 function isActive(pathname: string, href: string) {
   if (href === "/admin") return pathname === "/admin";
@@ -39,6 +40,11 @@ function Row({ item, active, onNavigate }: { item: NavItem; active: boolean; onN
     >
       <Icon variant="Bulk" size={20} color="currentColor" className="shrink-0" />
       {item.label}
+      {item.badgeCount ? (
+        <span className="ml-auto rounded-[var(--radius-full)] bg-[var(--color-bg-tertiary)] px-[6px] py-[var(--spacing-xxs)] text-[length:var(--text-xs)] font-medium leading-[var(--leading-xs)] text-[var(--color-text-secondary)]">
+          {item.badgeCount}
+        </span>
+      ) : null}
     </Link>
   );
 }
@@ -47,12 +53,15 @@ export function MobileDrawer({
   open,
   onClose,
   onLogoutClick,
+  navBadges,
 }: {
   open: boolean;
   onClose: () => void;
   onLogoutClick: () => void;
+  navBadges?: NavBadgeCounts;
 }) {
   const pathname = usePathname();
+  const primaryNav = withNavBadges(PRIMARY_NAV, navBadges);
   if (!open) return null;
 
   return (
@@ -74,7 +83,7 @@ export function MobileDrawer({
           </button>
         </div>
         <nav className="flex flex-1 flex-col gap-[var(--spacing-xs)]">
-          {PRIMARY_NAV.map((item) => (
+          {primaryNav.map((item) => (
             <Row key={item.href} item={item} active={isActive(pathname, item.href)} onNavigate={onClose} />
           ))}
         </nav>

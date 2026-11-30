@@ -349,6 +349,49 @@ export async function getNotifications(): Promise<QueryResult<NotificationItem[]
 }
 
 // ---------------------------------------------------------------------------
+// Sidebar nav badges (real counts — pending orders needing attention,
+// variants under their reorder threshold)
+// ---------------------------------------------------------------------------
+
+export async function getNavBadgeCounts(): Promise<{ orders: number; inventory: number }> {
+  try {
+    const supabase = await createClient();
+
+    const [pending, lowStock] = await Promise.all([
+      supabase.from("orders").select("id", { count: "exact", head: true }).eq("status", "pending"),
+      supabase
+        .from("inventory_batches")
+        .select(
+          "variant_id, remaining_quantity, product_variants!inner(reorder_threshold, is_active)"
+        ),
+    ]);
+
+    if (pending.error) throw pending.error;
+    if (lowStock.error) throw lowStock.error;
+
+    const remainingByVariant = new Map<string, number>();
+    const thresholdByVariant = new Map<string, number>();
+    for (const row of lowStock.data ?? []) {
+      const variant = row.product_variants as unknown as {
+        reorder_threshold: number;
+        is_active: boolean;
+      } | null;
+      if (!variant?.is_active) continue;
+      remainingByVariant.set(row.variant_id, (remainingByVariant.get(row.variant_id) ?? 0) + (row.remaining_quantity ?? 0));
+      thresholdByVariant.set(row.variant_id, variant.reorder_threshold);
+    }
+    let lowStockCount = 0;
+    for (const [variantId, remaining] of remainingByVariant) {
+      if (remaining <= (thresholdByVariant.get(variantId) ?? 0)) lowStockCount += 1;
+    }
+
+    return { orders: pending.count ?? 0, inventory: lowStockCount };
+  } catch {
+    return { orders: 0, inventory: 0 };
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Global search (Products + Orders only — Customers has no admin page yet)
 // ---------------------------------------------------------------------------
 
