@@ -28,13 +28,14 @@ export type OrderStatus =
 export const LIVE_STATUSES: OrderStatus[] = ["pending", "confirmed", "shipped", "delivered"];
 
 export interface KpiData {
-  totalSales: number;
-  totalSalesDeltaPct: number | null;
   orderCount: number;
   orderCountDeltaPct: number | null;
+  totalSales: number;
+  totalSalesDeltaPct: number | null;
+  revenue: number;
+  revenueDeltaPct: number | null;
   avgOrderValue: number;
   avgOrderValueDeltaPct: number | null;
-  lowStockCount: number;
 }
 
 export interface SalesTrendPoint {

@@ -4,14 +4,15 @@ import * as React from "react";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import {
-  SearchIcon,
-  ChevronUpDownIcon,
-  SettingsIcon,
-  LogoutIcon,
-  ReceiptIcon,
-  CubeIcon,
-  MenuIcon,
-} from "@/components/icons";
+  SearchNormal,
+  Setting2,
+  Logout,
+  ReceiptText,
+  I3Dcube,
+  HambergerMenu,
+  Notification,
+} from "iconsax-react";
+import { ChevronsUpDown } from "lucide-react";
 import type { NotificationItem, SearchResultItem } from "@/lib/dashboard/format";
 
 export interface AdminUser {
@@ -68,7 +69,12 @@ function GlobalSearch() {
 
   return (
     <div ref={wrapperRef} className="relative hidden w-full max-w-[320px] sm:block">
-      <SearchIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--color-icon-secondary)]" />
+      <SearchNormal
+        variant="Linear"
+        size={16}
+        color="currentColor"
+        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-icon-secondary)]"
+      />
       <input
         type="search"
         value={query}
@@ -99,9 +105,9 @@ function GlobalSearch() {
                 className="flex items-center gap-[var(--spacing-md)] rounded-[var(--radius-md)] px-[var(--spacing-lg)] py-[var(--spacing-md)] text-[length:var(--text-sm)] hover:bg-[var(--color-bg-secondary)]"
               >
                 {r.kind === "product" ? (
-                  <CubeIcon className="size-4 shrink-0 text-[var(--color-icon-secondary)]" />
+                  <I3Dcube variant="Bulk" size={16} color="currentColor" className="shrink-0 text-[var(--color-icon-secondary)]" />
                 ) : (
-                  <ReceiptIcon className="size-4 shrink-0 text-[var(--color-icon-secondary)]" />
+                  <ReceiptText variant="Bulk" size={16} color="currentColor" className="shrink-0 text-[var(--color-icon-secondary)]" />
                 )}
                 <span className="flex-1 truncate text-[var(--color-text-primary)]">{r.label}</span>
                 <span className="shrink-0 truncate text-[var(--color-text-tertiary)]">{r.sublabel}</span>
@@ -138,15 +144,7 @@ function NotificationsPopover() {
         className="relative flex size-10 items-center justify-center rounded-[var(--radius-full)] text-[var(--color-icon-secondary)] hover:bg-[var(--color-bg-secondary)]"
         aria-label="Notifications"
       >
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path
-            d="M10 2.5c-2.3 0-4.167 1.866-4.167 4.167v2.166c0 .417-.166.959-.375 1.3l-.766 1.259c-.475.784-.15 1.655.709 1.942 2.858.95 6.166.95 9.024 0 .8-.267 1.15-1.217.709-1.942l-.766-1.259a2.767 2.767 0 0 1-.375-1.3V6.667c0-2.292-1.875-4.167-4.167-4.167ZM11.45 17.092A1.73 1.73 0 0 1 10 17.917a1.73 1.73 0 0 1-1.45-.825"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <Notification variant="Linear" size={20} color="currentColor" />
         {count > 0 ? (
           <span className="absolute right-1.5 top-1.5 size-2 rounded-[var(--radius-full)] bg-[var(--color-error-500)]" />
         ) : null}
@@ -213,7 +211,7 @@ function ProfileMenu({ user, onLogoutClick }: { user: AdminUser; onLogoutClick: 
             {user.fullName}
           </span>
         </span>
-        <ChevronUpDownIcon className="hidden size-4 text-[var(--color-icon-secondary)] sm:block" />
+        <ChevronsUpDown size={16} className="hidden text-[var(--color-icon-secondary)] sm:block" />
       </button>
       {open ? (
         <div className="absolute right-0 top-full z-40 mt-[var(--spacing-xs)] w-56 overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] py-[var(--spacing-xs)] shadow-[var(--shadow-lg)]">
@@ -225,7 +223,7 @@ function ProfileMenu({ user, onLogoutClick }: { user: AdminUser; onLogoutClick: 
             className="flex cursor-not-allowed items-center gap-[var(--spacing-md)] px-[var(--spacing-xl)] py-[var(--spacing-md)] text-[length:var(--text-sm)] text-[var(--color-text-disabled)]"
             title="Coming soon"
           >
-            <SettingsIcon className="size-4" />
+            <Setting2 variant="Bulk" size={16} color="currentColor" />
             Settings
           </span>
           <button
@@ -236,7 +234,7 @@ function ProfileMenu({ user, onLogoutClick }: { user: AdminUser; onLogoutClick: 
             }}
             className="flex w-full items-center gap-[var(--spacing-md)] px-[var(--spacing-xl)] py-[var(--spacing-md)] text-left text-[length:var(--text-sm)] text-[var(--color-text-secondary)] hover:bg-[var(--color-error-50,#fef3f1)] hover:text-[var(--color-error-600)]"
           >
-            <LogoutIcon className="size-4" />
+            <Logout variant="Bulk" size={16} color="currentColor" />
             Log out
           </button>
         </div>
@@ -264,7 +262,7 @@ export function TopBar({
         )}
         aria-label="Open navigation menu"
       >
-        <MenuIcon className="size-5" />
+        <HambergerMenu variant="Linear" size={20} color="currentColor" />
       </button>
       <GlobalSearch />
       <div className="ml-auto flex items-center gap-[var(--spacing-md)]">

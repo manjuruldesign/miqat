@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { DollarCircleIcon } from "@/components/icons";
+import { DollarCircle } from "iconsax-react";
 import { Skeleton } from "@/components/admin/dashboard/skeleton";
 import { PanelErrorState } from "@/components/admin/dashboard/panel-error-state";
 import { formatBDT, type SalesTrendPoint } from "@/lib/dashboard/format";
@@ -41,7 +41,7 @@ export function SalesTrendChart({
       ) : state.status === "empty" ? (
         <div className="flex flex-col items-center justify-center gap-[var(--spacing-lg)] py-[var(--spacing-5xl)] text-center">
           <span className="flex size-12 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-brand-50)] text-[var(--color-brand-text)]">
-            <DollarCircleIcon className="size-6" />
+            <DollarCircle variant="Bold" size={24} color="currentColor" />
           </span>
           <div>
             <p className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">No sales today yet</p>

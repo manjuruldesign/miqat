@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
-import { BagIcon, ChevronDownIcon } from "@/components/icons";
+import { Bag, ArrowDown2 } from "iconsax-react";
 import { Skeleton } from "@/components/admin/dashboard/skeleton";
 import { PanelErrorState } from "@/components/admin/dashboard/panel-error-state";
 import type { PanelState } from "@/components/admin/dashboard/sales-trend-chart";
@@ -57,7 +57,7 @@ export function RecentOrdersPanel({
       ) : state.status === "empty" ? (
         <div className="flex flex-col items-center justify-center gap-[var(--spacing-lg)] py-[var(--spacing-5xl)] text-center">
           <span className="flex size-12 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-brand-50)] text-[var(--color-brand-text)]">
-            <BagIcon className="size-6" />
+            <Bag variant="Bold" size={24} color="currentColor" />
           </span>
           <div>
             <p className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">No new orders today</p>
@@ -117,7 +117,7 @@ export function RecentOrdersPanel({
                 onClick={() => onPageChange(page - 1)}
                 className="flex items-center gap-1 rounded-[var(--radius-md)] px-[var(--spacing-lg)] py-[var(--spacing-md)] text-[length:var(--text-sm)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] disabled:pointer-events-none disabled:opacity-40"
               >
-                <ChevronDownIcon className="size-4 rotate-90" />
+                <ArrowDown2 variant="Linear" size={16} color="currentColor" className="rotate-90" />
                 Previous
               </button>
               <span className="text-[length:var(--text-sm)] text-[var(--color-text-tertiary)]">
@@ -130,7 +130,7 @@ export function RecentOrdersPanel({
                 className="flex items-center gap-1 rounded-[var(--radius-md)] px-[var(--spacing-lg)] py-[var(--spacing-md)] text-[length:var(--text-sm)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] disabled:pointer-events-none disabled:opacity-40"
               >
                 Next
-                <ChevronDownIcon className="size-4 -rotate-90" />
+                <ArrowDown2 variant="Linear" size={16} color="currentColor" className="-rotate-90" />
               </button>
             </div>
           ) : null}

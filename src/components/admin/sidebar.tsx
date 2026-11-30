@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
-import { MiqatLogo, LogoutIcon } from "@/components/icons";
+import { MiqatLogo } from "@/components/icons";
+import { Logout } from "iconsax-react";
 import { PRIMARY_NAV, SECONDARY_NAV, type NavItem } from "@/components/admin/nav-items";
 
 function NavRow({ item, active }: { item: NavItem; active: boolean }) {
@@ -16,7 +17,7 @@ function NavRow({ item, active }: { item: NavItem; active: boolean }) {
         title="Coming soon"
         aria-disabled="true"
       >
-        <Icon className="size-5 shrink-0" />
+        <Icon variant="Bulk" size={20} color="currentColor" className="shrink-0" />
         {item.label}
       </span>
     );
@@ -33,7 +34,12 @@ function NavRow({ item, active }: { item: NavItem; active: boolean }) {
       )}
       aria-current={active ? "page" : undefined}
     >
-      <Icon className={cn("size-5 shrink-0", active ? "text-[var(--color-brand-text)]" : "")} />
+      <Icon
+        variant="Bulk"
+        size={20}
+        color="currentColor"
+        className={cn("shrink-0", active ? "text-[var(--color-brand-text)]" : "")}
+      />
       {item.label}
       {item.badgeCount ? (
         <span className="ml-auto rounded-[var(--radius-full)] bg-[var(--color-brand-bg)] px-[var(--spacing-md)] text-[length:var(--text-xxs)] font-medium text-[var(--color-brand-on-brand)]">
@@ -74,7 +80,7 @@ export function Sidebar({ onLogoutClick }: { onLogoutClick: () => void }) {
           onClick={onLogoutClick}
           className="flex items-center gap-[var(--spacing-lg)] rounded-[var(--radius-lg)] px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-left text-[length:var(--text-md)] leading-[var(--leading-md)] text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-error-50,#fef3f1)] hover:text-[var(--color-error-600)]"
         >
-          <LogoutIcon className="size-5 shrink-0" />
+          <Logout variant="Bulk" size={20} color="currentColor" className="shrink-0" />
           Log out
         </button>
       </div>

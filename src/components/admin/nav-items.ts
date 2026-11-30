@@ -1,40 +1,40 @@
-import type { ComponentType } from "react";
+import type { Icon } from "iconsax-react";
 import {
-  ArchiveIcon,
-  CubeIcon,
-  HomeIcon,
-  MenuBoardIcon,
-  ReceiptIcon,
-  SettingsIcon,
-  UsersIcon,
-} from "@/components/icons";
+  Archive,
+  I3Dcube,
+  Home2,
+  MenuBoard,
+  ReceiptText,
+  Setting2,
+  Profile2User,
+} from "iconsax-react";
 
 export interface NavItem {
   label: string;
   href: string;
-  icon: ComponentType<{ className?: string }>;
+  icon: Icon;
   /** Items that don't have a real page yet — rendered as visually matching but explicitly disabled. */
   disabled?: boolean;
   badgeCount?: number;
 }
 
 export const PRIMARY_NAV: NavItem[] = [
-  { label: "Overview", href: "/admin", icon: HomeIcon },
-  { label: "Orders", href: "/admin/orders", icon: ReceiptIcon },
-  { label: "Products", href: "/admin/products", icon: CubeIcon },
-  { label: "Inventory", href: "/admin/inventory", icon: ArchiveIcon },
-  { label: "Customers", href: "/admin/customers", icon: UsersIcon, disabled: true },
-  { label: "Content", href: "/admin/content", icon: MenuBoardIcon, disabled: true },
+  { label: "Overview", href: "/admin", icon: Home2 },
+  { label: "Orders", href: "/admin/orders", icon: ReceiptText },
+  { label: "Products", href: "/admin/products", icon: I3Dcube },
+  { label: "Inventory", href: "/admin/inventory", icon: Archive },
+  { label: "Customers", href: "/admin/customers", icon: Profile2User, disabled: true },
+  { label: "Content", href: "/admin/content", icon: MenuBoard, disabled: true },
 ];
 
 export const SECONDARY_NAV: NavItem[] = [
-  { label: "Settings", href: "/admin/settings", icon: SettingsIcon, disabled: true },
+  { label: "Settings", href: "/admin/settings", icon: Setting2, disabled: true },
 ];
 
 /** Bottom nav shows a 5-tab subset on mobile; "More" opens the drawer for the rest. */
 export const MOBILE_TABS: NavItem[] = [
-  { label: "Overview", href: "/admin", icon: HomeIcon },
-  { label: "Orders", href: "/admin/orders", icon: ReceiptIcon },
-  { label: "Products", href: "/admin/products", icon: CubeIcon },
-  { label: "Customers", href: "/admin/customers", icon: UsersIcon, disabled: true },
+  { label: "Overview", href: "/admin", icon: Home2 },
+  { label: "Orders", href: "/admin/orders", icon: ReceiptText },
+  { label: "Products", href: "/admin/products", icon: I3Dcube },
+  { label: "Customers", href: "/admin/customers", icon: Profile2User, disabled: true },
 ];

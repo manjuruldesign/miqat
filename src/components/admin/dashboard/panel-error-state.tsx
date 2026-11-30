@@ -1,4 +1,4 @@
-import { DangerOutlineIcon } from "@/components/icons";
+import { Danger } from "iconsax-react";
 import { Button } from "@/components/ui/button";
 
 export function PanelErrorState({
@@ -13,7 +13,7 @@ export function PanelErrorState({
   return (
     <div className="flex flex-col items-center justify-center gap-[var(--spacing-lg)] py-[var(--spacing-5xl)] text-center">
       <span className="flex size-12 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-error-100)] text-[var(--color-error-600)]">
-        <DangerOutlineIcon className="size-6" />
+        <Danger variant="Bold" size={24} color="currentColor" />
       </span>
       <div>
         <p className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">{title}</p>

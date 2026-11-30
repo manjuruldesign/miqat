@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
-import { LogoutIcon } from "@/components/icons";
+import { Logout } from "iconsax-react";
 
 export function LogoutConfirmDialog({
   open,
@@ -48,7 +48,7 @@ export function LogoutConfirmDialog({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex size-11 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-error-100)] text-[var(--color-error-600)]">
-          <LogoutIcon className="size-5" />
+          <Logout variant="Bold" size={20} color="currentColor" />
         </div>
         <h2
           id="logout-confirm-title"

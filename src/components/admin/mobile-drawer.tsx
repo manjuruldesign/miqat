@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
-import { MiqatLogo, LogoutIcon, CloseIcon } from "@/components/icons";
+import { MiqatLogo } from "@/components/icons";
+import { Logout } from "iconsax-react";
+import { X } from "lucide-react";
 import { PRIMARY_NAV, SECONDARY_NAV, type NavItem } from "@/components/admin/nav-items";
 
 function isActive(pathname: string, href: string) {
@@ -19,7 +21,7 @@ function Row({ item, active, onNavigate }: { item: NavItem; active: boolean; onN
         className="flex items-center gap-[var(--spacing-lg)] rounded-[var(--radius-lg)] px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[length:var(--text-md)] text-[var(--color-text-disabled)]"
         title="Coming soon"
       >
-        <Icon className="size-5 shrink-0" />
+        <Icon variant="Bulk" size={20} color="currentColor" className="shrink-0" />
         {item.label}
       </span>
     );
@@ -35,7 +37,7 @@ function Row({ item, active, onNavigate }: { item: NavItem; active: boolean; onN
           : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)]"
       )}
     >
-      <Icon className="size-5 shrink-0" />
+      <Icon variant="Bulk" size={20} color="currentColor" className="shrink-0" />
       {item.label}
     </Link>
   );
@@ -68,7 +70,7 @@ export function MobileDrawer({
             className="flex size-9 items-center justify-center rounded-[var(--radius-full)] text-[var(--color-icon-secondary)] hover:bg-[var(--color-bg-secondary)]"
             aria-label="Close navigation menu"
           >
-            <CloseIcon className="size-4" />
+            <X size={16} />
           </button>
         </div>
         <nav className="flex flex-1 flex-col gap-[var(--spacing-xs)]">
@@ -88,7 +90,7 @@ export function MobileDrawer({
             }}
             className="flex items-center gap-[var(--spacing-lg)] rounded-[var(--radius-lg)] px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-left text-[length:var(--text-md)] text-[var(--color-text-secondary)] hover:bg-[var(--color-error-50,#fef3f1)] hover:text-[var(--color-error-600)]"
           >
-            <LogoutIcon className="size-5 shrink-0" />
+            <Logout variant="Bulk" size={20} color="currentColor" className="shrink-0" />
             Log out
           </button>
         </div>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { MOBILE_TABS } from "@/components/admin/nav-items";
-import { MenuIcon } from "@/components/icons";
+import { HambergerMenu } from "iconsax-react";
 
 function isActive(pathname: string, href: string) {
   if (href === "/admin") return pathname === "/admin";
@@ -26,7 +26,7 @@ export function BottomNav({ onMoreClick }: { onMoreClick: () => void }) {
               className="flex flex-1 flex-col items-center gap-0.5 py-[var(--spacing-md)] text-[length:var(--text-xxs)] text-[var(--color-text-disabled)]"
               title="Coming soon"
             >
-              <Icon className="size-5" />
+              <Icon variant="Bulk" size={20} color="currentColor" />
               {item.label}
             </span>
           );
@@ -40,7 +40,7 @@ export function BottomNav({ onMoreClick }: { onMoreClick: () => void }) {
               active ? "text-[var(--color-brand-text)]" : "text-[var(--color-text-secondary)]"
             )}
           >
-            <Icon className="size-5" />
+            <Icon variant="Bulk" size={20} color="currentColor" />
             {item.label}
           </Link>
         );
@@ -50,7 +50,7 @@ export function BottomNav({ onMoreClick }: { onMoreClick: () => void }) {
         onClick={onMoreClick}
         className="flex flex-1 flex-col items-center gap-0.5 py-[var(--spacing-md)] text-[length:var(--text-xxs)] text-[var(--color-text-secondary)]"
       >
-        <MenuIcon className="size-5" />
+        <HambergerMenu variant="Linear" size={20} color="currentColor" />
         More
       </button>
     </nav>

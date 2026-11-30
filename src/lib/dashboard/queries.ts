@@ -48,34 +48,34 @@ export async function getKpis(range: DateRangeKey): Promise<QueryResult<KpiData>
     const prevTo = new Date(new Date(from).getTime() - 1).toISOString();
     const prevFrom = new Date(new Date(from).getTime() - spanMs).toISOString();
 
-    const [current, previous, lowStock] = await Promise.all([
+    const [current, previous] = await Promise.all([
       supabase
         .from("orders")
-        .select("total, status")
+        .select("total, subtotal, discount, status")
         .gte("placed_at", from)
         .lte("placed_at", to),
       supabase
         .from("orders")
-        .select("total, status")
+        .select("total, subtotal, discount, status")
         .gte("placed_at", prevFrom)
         .lte("placed_at", prevTo),
-      supabase
-        .from("inventory_batches")
-        .select("variant_id, remaining_quantity, product_variants!inner(reorder_threshold, is_active)"),
     ]);
 
     if (current.error) throw current.error;
     if (previous.error) throw previous.error;
-    if (lowStock.error) throw lowStock.error;
 
-    const liveOnly = (rows: { total: number; status: string }[]) =>
-      rows.filter((o) => LIVE_STATUSES.includes(o.status as OrderStatus));
+    type OrderRow = { total: number; subtotal: number; discount: number; status: string };
+    const liveOnly = (rows: OrderRow[]) => rows.filter((o) => LIVE_STATUSES.includes(o.status as OrderStatus));
 
-    const curLive = liveOnly(current.data ?? []);
-    const prevLive = liveOnly(previous.data ?? []);
+    const curLive = liveOnly((current.data ?? []) as OrderRow[]);
+    const prevLive = liveOnly((previous.data ?? []) as OrderRow[]);
 
     const totalSales = curLive.reduce((sum, o) => sum + Number(o.total), 0);
     const prevTotalSales = prevLive.reduce((sum, o) => sum + Number(o.total), 0);
+
+    // Revenue excludes the shipping pass-through: net product revenue after discounts.
+    const revenue = curLive.reduce((sum, o) => sum + (Number(o.subtotal) - Number(o.discount)), 0);
+    const prevRevenue = prevLive.reduce((sum, o) => sum + (Number(o.subtotal) - Number(o.discount)), 0);
 
     const orderCount = curLive.length;
     const prevOrderCount = prevLive.length;
@@ -83,39 +83,19 @@ export async function getKpis(range: DateRangeKey): Promise<QueryResult<KpiData>
     const avgOrderValue = orderCount > 0 ? totalSales / orderCount : 0;
     const prevAvgOrderValue = prevOrderCount > 0 ? prevTotalSales / prevOrderCount : 0;
 
-    // Sum remaining stock per variant, compare against its reorder threshold.
-    const remainingByVariant = new Map<string, number>();
-    const thresholdByVariant = new Map<string, number>();
-    for (const row of lowStock.data ?? []) {
-      const variant = row.product_variants as unknown as {
-        reorder_threshold: number;
-        is_active: boolean;
-      } | null;
-      if (!variant?.is_active) continue;
-      remainingByVariant.set(
-        row.variant_id,
-        (remainingByVariant.get(row.variant_id) ?? 0) + (row.remaining_quantity ?? 0)
-      );
-      thresholdByVariant.set(row.variant_id, variant.reorder_threshold);
-    }
-    let lowStockCount = 0;
-    for (const [variantId, remaining] of remainingByVariant) {
-      if (remaining <= (thresholdByVariant.get(variantId) ?? 5)) lowStockCount += 1;
-    }
-
-    const noDataAtAll = (current.data?.length ?? 0) === 0 && (lowStock.data?.length ?? 0) === 0;
-    if (noDataAtAll) return { status: "empty" };
+    if ((current.data?.length ?? 0) === 0) return { status: "empty" };
 
     return {
       status: "success",
       data: {
-        totalSales,
-        totalSalesDeltaPct: pctDelta(totalSales, prevTotalSales),
         orderCount,
         orderCountDeltaPct: pctDelta(orderCount, prevOrderCount),
+        totalSales,
+        totalSalesDeltaPct: pctDelta(totalSales, prevTotalSales),
+        revenue,
+        revenueDeltaPct: pctDelta(revenue, prevRevenue),
         avgOrderValue,
         avgOrderValueDeltaPct: pctDelta(avgOrderValue, prevAvgOrderValue),
-        lowStockCount,
       },
     };
   } catch (err) {

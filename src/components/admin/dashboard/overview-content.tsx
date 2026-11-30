@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { ArrowUpIcon, PlusIcon, ArchiveIcon, MoneyIcon, ReceiptEditIcon, ReceiptSolidIcon } from "@/components/icons";
+import { ArrowUp, Add, ReceiptText, Chart, Money, ReceiptEdit } from "iconsax-react";
 import { DateRangeSwitch } from "@/components/admin/dashboard/date-range-switch";
 import { KpiCard } from "@/components/admin/dashboard/kpi-card";
 import { SalesTrendChart, type PanelState } from "@/components/admin/dashboard/sales-trend-chart";
@@ -40,6 +40,21 @@ function greeting(now: Date) {
   return "Good evening";
 }
 
+function formattedToday(now: Date) {
+  return now.toLocaleDateString("en-US", {
+    weekday: "long",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function deltaLabelFor(range: DateRangeKey) {
+  if (range === "today") return "vs prev. day";
+  if (range === "30d") return "vs prev. 30 days";
+  return "vs prev. 7 days";
+}
+
 export function OverviewContent({
   firstName,
   initial,
@@ -53,6 +68,7 @@ export function OverviewContent({
   const [data, setData] = React.useState<OverviewApiResponse>(initial);
   const [fetching, setFetching] = React.useState(false);
   const [greetingText] = React.useState(() => greeting(new Date()));
+  const [todayText] = React.useState(() => formattedToday(new Date()));
 
   const load = React.useCallback(async (r: DateRangeKey, p: number) => {
     setFetching(true);
@@ -97,7 +113,7 @@ export function OverviewContent({
             {greetingText}, {firstName}
           </h1>
           <p className="mt-1 text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-            Here&apos;s how MIQAT is doing.
+            {todayText} · here&apos;s what needs you today
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-[var(--spacing-md)]">
@@ -109,11 +125,11 @@ export function OverviewContent({
               window.open(`/admin/api/export?range=${range}`, "_blank");
             }}
           >
-            <ArrowUpIcon className="size-4" />
+            <ArrowUp size={16} color="currentColor" />
             Export
           </Button>
           <Button variant="primary" size="small" onClick={() => router.push("/admin/products")}>
-            <PlusIcon className="size-4" />
+            <Add size={16} color="currentColor" />
             Add product
           </Button>
         </div>
@@ -121,35 +137,36 @@ export function OverviewContent({
 
       <div className="grid grid-cols-1 gap-[var(--spacing-xl)] sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
-          label="Total sales"
-          icon={MoneyIcon}
-          state={fetching ? "loading" : data.kpis.status === "error" ? "error" : "success"}
-          value={kpis ? formatBDT(kpis.totalSales) : formatBDT(0)}
-          deltaPct={kpis?.totalSalesDeltaPct}
-          deltaLabel="vs previous period"
-        />
-        <KpiCard
           label="Orders"
-          icon={ReceiptSolidIcon}
+          icon={ReceiptText}
           state={fetching ? "loading" : data.kpis.status === "error" ? "error" : "success"}
           value={kpis ? String(kpis.orderCount) : "0"}
           deltaPct={kpis?.orderCountDeltaPct}
-          deltaLabel="vs previous period"
+          deltaLabel={deltaLabelFor(range)}
+        />
+        <KpiCard
+          label="Total sales"
+          icon={Chart}
+          state={fetching ? "loading" : data.kpis.status === "error" ? "error" : "success"}
+          value={kpis ? formatBDT(kpis.totalSales) : formatBDT(0)}
+          deltaPct={kpis?.totalSalesDeltaPct}
+          deltaLabel={deltaLabelFor(range)}
+        />
+        <KpiCard
+          label="Revenue"
+          icon={Money}
+          state={fetching ? "loading" : data.kpis.status === "error" ? "error" : "success"}
+          value={kpis ? formatBDT(kpis.revenue) : formatBDT(0)}
+          deltaPct={kpis?.revenueDeltaPct}
+          deltaLabel={deltaLabelFor(range)}
         />
         <KpiCard
           label="Avg. order value"
-          icon={ReceiptEditIcon}
+          icon={ReceiptEdit}
           state={fetching ? "loading" : data.kpis.status === "error" ? "error" : "success"}
           value={kpis ? formatBDT(kpis.avgOrderValue) : formatBDT(0)}
           deltaPct={kpis?.avgOrderValueDeltaPct}
-          deltaLabel="vs previous period"
-        />
-        <KpiCard
-          label="Low stock items"
-          icon={ArchiveIcon}
-          state={fetching ? "loading" : data.kpis.status === "error" ? "error" : "success"}
-          value={kpis ? String(kpis.lowStockCount) : "0"}
-          deltaLabel="need reordering"
+          deltaLabel={deltaLabelFor(range)}
         />
       </div>
 
