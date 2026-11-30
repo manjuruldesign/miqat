@@ -73,7 +73,7 @@ function GlobalSearch() {
         variant="Linear"
         size={16}
         color="currentColor"
-        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-icon-secondary)]"
+        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-icon-secondary)]"
       />
       <input
         type="search"
@@ -83,8 +83,8 @@ function GlobalSearch() {
           setOpen(true);
         }}
         onFocus={() => setOpen(true)}
-        placeholder="Search orders, products…"
-        className="h-10 w-full rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-bg-secondary)] pl-9 pr-[var(--spacing-xl)] text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-[var(--color-text-primary)] outline-none placeholder:text-[var(--color-text-tertiary)] focus:border-[var(--color-brand-border)] focus:bg-[var(--color-bg-primary)] focus:ring-2 focus:ring-[var(--color-focus-ring)]"
+        placeholder="Search orders, customers, products"
+        className="h-10 w-full rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-bg-secondary)] pl-[var(--spacing-xl)] pr-9 text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-[var(--color-text-primary)] outline-none placeholder:text-[var(--color-text-tertiary)] focus:border-[var(--color-brand-border)] focus:bg-[var(--color-bg-primary)] focus:ring-2 focus:ring-[var(--color-focus-ring)]"
       />
       {open && showResults ? (
         <div className="absolute left-0 right-0 top-full z-40 mt-[var(--spacing-xs)] max-h-80 overflow-y-auto rounded-[var(--radius-xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] p-[var(--spacing-xs)] shadow-[var(--shadow-lg)]">
