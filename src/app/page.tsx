@@ -1,40 +1,59 @@
 import { createClient } from "@/lib/supabase/server";
+import { getProductsBySlug } from "@/lib/storefront/products";
+import { Navbar } from "@/components/storefront/navbar";
+import { Hero } from "@/components/storefront/hero";
+import { CategoriesSection } from "@/components/storefront/categories-section";
+import { FlashDealsSection, FLASH_DEALS_SLUGS } from "@/components/storefront/flash-deals-section";
+import { MomentsSection } from "@/components/storefront/moments-section";
+import { RamadanBanner } from "@/components/storefront/ramadan-banner";
+import { CuratedSection, CURATED_SLUGS } from "@/components/storefront/curated-section";
+import { BundlesSection, BUNDLE_SLUGS } from "@/components/storefront/bundles-section";
+import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
+import { Footer } from "@/components/storefront/footer";
+
+// Homepage category tiles, in the order shown in the Figma design
+// (node 4333:14008). Real DB categories are used in place of the design's
+// placeholder labels ("Books" -> Islamic Books, "Fashion" -> Panjabi &
+// Clothing, etc.) per the founder's "it's front end, connect real data"
+// direction.
+const HOMEPAGE_CATEGORY_SLUGS = [
+  "islamic-books",
+  "watches",
+  "foods",
+  "panjabi-clothing",
+  "attar-fragrances",
+  "islamic-gifts",
+];
 
 export default async function Home() {
   const supabase = await createClient();
-  const { data: categories } = await supabase
-    .from("categories")
-    .select("id, name, slug")
-    .order("sort_order");
+
+  const [{ data: allCategories }, flashDeals, curated, bundles] = await Promise.all([
+    supabase.from("categories").select("id, name, slug"),
+    getProductsBySlug(supabase, [...FLASH_DEALS_SLUGS]),
+    getProductsBySlug(supabase, [...CURATED_SLUGS]),
+    getProductsBySlug(supabase, [...BUNDLE_SLUGS]),
+  ]);
+
+  const categoriesBySlug = new Map((allCategories ?? []).map((c) => [c.slug, c]));
+  const homepageCategories = HOMEPAGE_CATEGORY_SLUGS.map((slug) => categoriesBySlug.get(slug)).filter(
+    (c): c is { id: string; name: string; slug: string } => Boolean(c)
+  );
 
   return (
-    <main className="mx-auto max-w-[1024px] px-6 py-16">
-      <header className="mb-12">
-        <h1 className="text-3xl font-semibold tracking-tight">MIQAT</h1>
-        <p className="mt-2 text-neutral-600">Islamic Lifestyle, Thoughtfully Curated.</p>
-      </header>
-
-      <section>
-        <h2 className="mb-4 text-sm font-medium uppercase tracking-wide text-neutral-500">
-          Categories
-        </h2>
-        {categories && categories.length > 0 ? (
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {categories.map((c) => (
-              <li
-                key={c.id}
-                className="rounded-lg border border-neutral-200 px-4 py-6 text-center"
-              >
-                {c.name}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-neutral-500">
-            No categories yet — add some from the admin panel.
-          </p>
-        )}
-      </section>
-    </main>
+    <>
+      <Navbar />
+      <main className="flex w-full flex-col">
+        <Hero />
+        <CategoriesSection categories={homepageCategories} />
+        <FlashDealsSection products={flashDeals} />
+        <MomentsSection />
+        <RamadanBanner />
+        <CuratedSection products={curated} />
+        <BundlesSection products={bundles} />
+        <GiftBoxBanner />
+      </main>
+      <Footer />
+    </>
   );
 }

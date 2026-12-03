@@ -207,6 +207,45 @@
   /* Background app defaults */
   --background: var(--color-bg-primary);
   --foreground: var(--color-text-primary);
+
+  /* ---- Storefront aliases ----
+     The storefront (homepage) frames in Figma reference semantic names
+     that differ slightly from the admin dashboard's existing scale
+     (e.g. "background-primary" vs "bg-primary", "status-success-
+     background-subtle" vs "status-success-bg-subtle"). These are the
+     same colors under different names — aliased here rather than
+     duplicated, so both naming conventions resolve to one source of
+     truth. */
+  --color-background-primary: var(--color-bg-primary);
+  --color-background-secondary: var(--color-bg-secondary);
+  --color-background-tertiary: var(--color-bg-tertiary);
+  --color-background-inverse: var(--color-bg-inverse);
+  --color-status-success-background-subtle: var(--color-status-success-bg-subtle);
+  --color-status-warning-background-subtle: var(--color-status-warning-bg-subtle);
+  --color-status-error-background-subtle: var(--color-status-error-bg-subtle);
+
+  /* ---- Storefront literal scales ----
+     The homepage ("English/Homepage/Hi-Fi", node 4333:13913) binds most
+     of its literal color values to two Figma color STYLES — "Greyscale"
+     and "Primary" — that are close to, but not identical with, the
+     admin's neutral/brand color scale (e.g. Primary/50 is #FFF5F0 vs
+     brand-50's #fdf1f4). Kept as their own scale rather than
+     forced onto the admin tokens, so storefront colors stay pixel-exact
+     to Figma. */
+  --color-greyscale-0: #ffffff;
+  --color-greyscale-10: #f9f9f9;
+  --color-greyscale-15: #f3f3f4;
+  --color-greyscale-25: #e4e3e5;
+  --color-greyscale-200: #9e9da6;
+  --color-greyscale-400: #6d6c79;
+  --color-greyscale-500: #555463;
+  --color-greyscale-900: #0c0a20;
+
+  --color-primary-50: #fff5f0;
+  --color-primary-400: #b84050;
+  --color-primary-500: #89122e;
+  --color-primary-600: #750d2f;
+  --color-primary-900: #1a144f;
 }
 
 @theme inline {
@@ -345,6 +384,7 @@
   --shadow-focus-error: var(--shadow-focus-error);
 
   --font-sans: var(--font-display);
+  --font-display: var(--font-display);
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --text-display-2xl: var(--text-display-2xl);
@@ -359,6 +399,29 @@
   --text-sm: var(--text-sm);
   --text-xs: var(--text-xs);
   --text-xxs: var(--text-xxs);
+
+  --color-background-primary: var(--color-background-primary);
+  --color-background-secondary: var(--color-background-secondary);
+  --color-background-tertiary: var(--color-background-tertiary);
+  --color-background-inverse: var(--color-background-inverse);
+  --color-status-success-background-subtle: var(--color-status-success-background-subtle);
+  --color-status-warning-background-subtle: var(--color-status-warning-background-subtle);
+  --color-status-error-background-subtle: var(--color-status-error-background-subtle);
+
+  --color-greyscale-0: var(--color-greyscale-0);
+  --color-greyscale-10: var(--color-greyscale-10);
+  --color-greyscale-15: var(--color-greyscale-15);
+  --color-greyscale-25: var(--color-greyscale-25);
+  --color-greyscale-200: var(--color-greyscale-200);
+  --color-greyscale-400: var(--color-greyscale-400);
+  --color-greyscale-500: var(--color-greyscale-500);
+  --color-greyscale-900: var(--color-greyscale-900);
+
+  --color-primary-50: var(--color-primary-50);
+  --color-primary-400: var(--color-primary-400);
+  --color-primary-500: var(--color-primary-500);
+  --color-primary-600: var(--color-primary-600);
+  --color-primary-900: var(--color-primary-900);
 }
 
 @media (prefers-color-scheme: dark) {

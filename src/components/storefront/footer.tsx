@@ -1,0 +1,116 @@
+import Link from "next/link";
+import { Call, Location, Sms } from "iconsax-react";
+
+const LINK_COLUMNS = [
+  {
+    title: "Customer care",
+    links: ["Help center", "Track your order", "Returns & refunds", "Shipping information", "Contact support"],
+  },
+  {
+    title: "Shop",
+    links: ["Books", "Watches", "Foods", "Fashion", "Fragrance", "Gift items"],
+  },
+  {
+    title: "About us",
+    links: ["Our story", "Journal", "FAQs", "Terms of service", "Privacy policy"],
+  },
+  {
+    title: "Partner with us",
+    links: [
+      "Join the affiliate program",
+      "Become a MIQAT partner",
+      "Wholesale inquiries",
+      "Press inquiries",
+      "Supplier inquiries",
+    ],
+  },
+];
+
+function SocialIcon({ path }: { path: string }) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d={path} />
+    </svg>
+  );
+}
+
+const SOCIAL_ICONS = [
+  { label: "Facebook", path: "M13.5 21v-8h2.7l.4-3.3h-3.1V7.6c0-1 .3-1.6 1.7-1.6h1.5V3c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.3H7v3.3h2.7V21h3.8z" },
+  { label: "Instagram", path: "M12 2.2c2.7 0 3 0 4 .1 1 .1 1.7.2 2.3.5.6.2 1.1.6 1.6 1.1.5.5.8 1 1.1 1.6.2.6.4 1.3.5 2.3.1 1 .1 1.3.1 4s0 3-.1 4c-.1 1-.2 1.7-.5 2.3-.2.6-.6 1.1-1.1 1.6-.5.5-1 .8-1.6 1.1-.6.2-1.3.4-2.3.5-1 .1-1.3.1-4 .1s-3 0-4-.1c-1-.1-1.7-.2-2.3-.5a4.3 4.3 0 0 1-1.6-1.1 4.3 4.3 0 0 1-1.1-1.6c-.2-.6-.4-1.3-.5-2.3-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-1 .2-1.7.5-2.3.2-.6.6-1.1 1.1-1.6.5-.5 1-.8 1.6-1.1.6-.2 1.3-.4 2.3-.5 1-.1 1.3-.1 4-.1zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-8.4a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z" },
+  { label: "TikTok", path: "M16.6 2h-3.2v13.6a2.7 2.7 0 1 1-2-2.6V9.6a6 6 0 1 0 5.2 5.9V8.4a7.6 7.6 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.4z" },
+  { label: "YouTube", path: "M21.6 7.4a2.8 2.8 0 0 0-2-2C17.9 5 12 5 12 5s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.6 2.8 2.8 0 0 0 2 2C6.1 19 12 19 12 19s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.6zM10 15V9l5.2 3L10 15z" },
+];
+
+export function Footer() {
+  return (
+    <footer className="w-full bg-[var(--color-greyscale-900,#0c0a20)] px-20 pt-16">
+      <div className="flex gap-20 border-b border-white/10 pb-16">
+        <div className="flex w-[340px] flex-col gap-6">
+          <p className="font-display text-xl font-medium tracking-[-0.2px] text-white">MIQAT</p>
+          <p className="text-base text-[var(--color-text-disabled,#99a0ae)]">
+            Islamic lifestyle, thoughtfully curated. Everyday products for a
+            meaningful Muslim life from Bangladesh.
+          </p>
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-[10px] text-sm text-[var(--color-text-disabled,#99a0ae)]">
+              <Call size={18} variant="Linear" />
+              +880 1848-302978
+            </div>
+            <div className="flex items-center gap-[10px] text-sm text-[var(--color-text-disabled,#99a0ae)]">
+              <Sms size={18} variant="Linear" />
+              hellomiqat@gmail.com
+            </div>
+            <div className="flex items-center gap-[10px] text-sm text-[var(--color-text-disabled,#99a0ae)]">
+              <Location size={18} variant="Linear" />
+              Shyamnagar, Satkhira, Bangladesh
+            </div>
+          </div>
+          <div className="flex gap-3">
+            {SOCIAL_ICONS.map((icon) => (
+              <a
+                key={icon.label}
+                href="#"
+                aria-label={icon.label}
+                className="flex size-10 items-center justify-center rounded-full border border-[var(--color-brand-700,#61092f)] bg-[var(--color-brand-800,#50052c)] text-white"
+              >
+                <SocialIcon path={icon.path} />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-1 justify-between gap-8">
+          {LINK_COLUMNS.map((column) => (
+            <div key={column.title} className="flex flex-col gap-4">
+              <p className="text-base font-medium text-white">{column.title}</p>
+              <div className="flex flex-col gap-3">
+                {column.links.map((link) => (
+                  <Link
+                    key={link}
+                    href="#"
+                    className="text-sm text-[var(--color-text-disabled,#99a0ae)] hover:text-white"
+                  >
+                    {link}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between py-6">
+        <p className="text-sm text-[var(--color-text-disabled,#99a0ae)]">
+          © 2026 MIQAT. All rights reserved.
+        </p>
+        <div className="flex items-center gap-3 text-sm text-[var(--color-text-disabled,#99a0ae)]">
+          <span>Privacy policy</span>
+          <span className="size-[6px] rounded-full bg-[var(--color-text-disabled,#99a0ae)]" />
+          <span>Returns &amp; exchanges</span>
+          <span className="size-[6px] rounded-full bg-[var(--color-text-disabled,#99a0ae)]" />
+          <span>Terms &amp; conditions</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
