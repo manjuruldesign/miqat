@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Add, Archive } from "iconsax-react";
 import { listBatches, listSuppliers, listVariantOptions } from "@/lib/inventory/queries";
 import { LinkButton } from "@/components/ui/button";
@@ -117,10 +118,10 @@ export default async function AdminInventoryPage({
                   className="border-b border-[var(--color-border-default)] text-[length:var(--text-sm)] text-[var(--color-text-primary)] last:border-b-0 hover:bg-[var(--color-bg-secondary)]"
                 >
                   <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)]">
-                    <a href={`/admin/inventory/${b.id}`} className="font-medium hover:text-[var(--color-brand-text)]">
+                    <Link href={`/admin/inventory/${b.id}`} className="font-medium hover:text-[var(--color-brand-text)]">
                       {b.productName}
                       {b.variantLabel ? ` — ${b.variantLabel}` : ""}
-                    </a>
+                    </Link>
                     <div className="text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">{b.skuCode}</div>
                   </td>
                   <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">

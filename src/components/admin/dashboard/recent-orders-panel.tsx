@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import { Bag, ArrowDown2 } from "iconsax-react";
@@ -34,12 +35,12 @@ export function RecentOrdersPanel({
     <div className="flex flex-col gap-[var(--spacing-xl)] rounded-[var(--radius-2xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)] shadow-[var(--shadow-xs)]">
       <div className="flex items-center justify-between">
         <h3 className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">Recent orders</h3>
-        <a
+        <Link
           href="/admin/orders"
           className="text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)] hover:underline"
         >
           View all
-        </a>
+        </Link>
       </div>
 
       {state.status === "loading" ? (

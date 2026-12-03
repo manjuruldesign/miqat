@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Add, SearchNormal1, Box1 } from "iconsax-react";
 import { listCategories, listProducts, type ProductStatus } from "@/lib/catalog/queries";
 import { LinkButton } from "@/components/ui/button";
@@ -132,9 +133,9 @@ export default async function AdminProductsPage({
                   className="border-b border-[var(--color-border-default)] text-[length:var(--text-sm)] text-[var(--color-text-primary)] last:border-b-0 hover:bg-[var(--color-bg-secondary)]"
                 >
                   <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)]">
-                    <a href={`/admin/products/${p.id}`} className="font-medium hover:text-[var(--color-brand-text)]">
+                    <Link href={`/admin/products/${p.id}`} className="font-medium hover:text-[var(--color-brand-text)]">
                       {p.name}
-                    </a>
+                    </Link>
                   </td>
                   <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
                     {p.categoryName ?? "—"}
