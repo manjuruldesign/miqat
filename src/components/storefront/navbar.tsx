@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowSwapHorizontal,
+  ArrowDown2,
+  ArrowSwapVertical,
   Bag2,
-  Flash,
   Heart,
+  MagicStar,
   Profile,
 } from "iconsax-react";
 import { SearchBar } from "@/components/storefront/search-bar";
@@ -32,64 +34,60 @@ export function Navbar({ categories = [] }: { categories?: ListingCategory[] }) 
       </div>
 
       {/* Main navbar */}
-      <div className="flex w-full items-center justify-between gap-6 border-b border-[var(--color-border-default,#e1e4ea)] bg-white px-20 py-5">
-        <Link href="/" className="font-display text-xl font-medium tracking-[-0.2px] text-[var(--color-greyscale-900,#0c0a20)]">
-          MIQAT
+      <div className="flex w-full items-center justify-between border-b border-[#f3f3f4] bg-white px-20 py-4">
+        <Link href="/" className="flex h-7 w-[300px] items-center" aria-label="MIQAT home">
+          <Image src="/logo.png" alt="MIQAT" width={58} height={28} priority unoptimized />
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav className="hidden items-center lg:flex">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.slug}
               href={`/category/${item.slug}`}
-              className="flex items-center gap-1 text-xs text-[var(--color-text-secondary,#525866)] transition-colors hover:text-[var(--color-text-primary,#181b25)]"
+              className="flex items-center gap-[2px] rounded-xl py-2.5 pl-3 pr-2.5 text-xs tracking-[-0.12px] text-[#525866] transition-colors hover:bg-[#f9f9f9] hover:text-[#181b25]"
             >
               {item.label}
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <ArrowDown2 size={16} variant="Linear" />
             </Link>
           ))}
         </nav>
 
-        <div className="hidden w-full max-w-[280px] md:block">
+        <div className="flex w-[300px] items-center justify-end gap-2">
           <SearchBar categories={categories} />
-        </div>
 
-        <div className="flex items-center gap-2">
           <button
             type="button"
             aria-label="Wishlist"
-            className="relative flex size-10 items-center justify-center rounded-full bg-[var(--color-greyscale-10,#f9f9f9)] text-[var(--color-greyscale-900,#0c0a20)]"
+            className="relative flex size-10 items-center justify-center rounded-full bg-[#f9f9f9] text-[#0c0a20]"
           >
-            <Heart size={18} variant="Linear" />
-            <span className="absolute -right-1 -top-1 flex size-[18px] items-center justify-center rounded-full bg-[var(--color-primary-400,#b84050)] text-[10px] font-medium text-white">
+            <Heart size={20} variant="Linear" />
+            <span className="absolute -right-1 -top-1 flex size-3 items-center justify-center rounded-full bg-[#b84050] text-[7px] font-semibold text-white">
               9
             </span>
           </button>
           <button
             type="button"
             aria-label="Cart"
-            className="relative flex size-10 items-center justify-center rounded-full bg-[var(--color-greyscale-10,#f9f9f9)] text-[var(--color-greyscale-900,#0c0a20)]"
+            className="relative flex size-10 items-center justify-center rounded-full bg-[#f9f9f9] text-[#0c0a20]"
           >
-            <Bag2 size={18} variant="Linear" />
-            <span className="absolute -right-1 -top-1 flex size-[18px] items-center justify-center rounded-full bg-[var(--color-primary-400,#b84050)] text-[10px] font-medium text-white">
+            <Bag2 size={20} variant="Linear" />
+            <span className="absolute -right-1 -top-1 flex size-3 items-center justify-center rounded-full bg-[#b84050] text-[7px] font-semibold text-white">
               4
             </span>
           </button>
 
-          <div className="ml-1 hidden items-center gap-2 sm:flex">
-            <div className="flex items-center gap-1 rounded-full bg-[var(--color-greyscale-10,#f9f9f9)] px-3 py-2 text-xs font-medium text-[var(--color-greyscale-900,#0c0a20)]">
-              <Flash size={14} variant="Bold" className="text-[var(--color-primary-500,#89122e)]" />
-              340 points
+          <div className="hidden items-center gap-px sm:flex">
+            <div className="flex h-10 items-center gap-2 rounded-l-full bg-[#f9f9f9] px-[13px]">
+              <MagicStar size={20} variant="Bold" className="text-[#89122e]" />
+              <p className="whitespace-nowrap text-xs tracking-[0.24px] text-black">340 points</p>
             </div>
             <button
               type="button"
-              className="flex items-center gap-1 rounded-full bg-[var(--color-greyscale-10,#f9f9f9)] px-3 py-2 text-[var(--color-greyscale-900,#0c0a20)]"
+              className="flex h-10 items-center gap-1 rounded-r-full bg-[#f9f9f9] pl-2.5 pr-3 text-[#0c0a20]"
               aria-label="Account"
             >
-              <Profile size={16} variant="Linear" />
-              <ArrowSwapHorizontal size={14} variant="Linear" />
+              <Profile size={20} variant="Linear" />
+              <ArrowSwapVertical size={14} variant="Linear" />
             </button>
           </div>
         </div>

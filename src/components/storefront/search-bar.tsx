@@ -109,20 +109,18 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
   }
 
   return (
-    <div ref={containerRef} className="relative flex flex-1 items-center">
-      {/* Trigger / default input */}
+    <div ref={containerRef} className="relative">
+      {/* Trigger: round icon button, matching the other navbar icon buttons */}
       <button
         type="button"
+        aria-label="Search"
         onClick={() => {
           setOpen(true);
           requestAnimationFrame(() => inputRef.current?.focus());
         }}
-        className="flex h-10 w-full items-center gap-2 rounded-full bg-[var(--color-greyscale-10,#f9f9f9)] px-4 text-left"
+        className="flex size-10 items-center justify-center rounded-full bg-[#f9f9f9] text-[#0c0a20]"
       >
-        <SearchNormal1 size={18} variant="Linear" className="shrink-0 text-[var(--color-greyscale-900,#0c0a20)]" />
-        <span className="flex-1 truncate text-sm tracking-[-0.1px] text-[var(--color-greyscale-500,#555463)]">
-          Search products....
-        </span>
+        <SearchNormal1 size={20} variant="Linear" />
       </button>
 
       {open && (
@@ -133,7 +131,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
           />
 
           {/* Active search field */}
-          <div className="absolute left-1/2 top-[calc(100%+8px)] z-50 flex h-12 w-full max-w-[620px] -translate-x-1/2 items-center gap-3 rounded-full border-[1.5px] border-[var(--color-brand-background,#89122e)] bg-white py-2 pl-5 pr-2 shadow-[0px_0px_0px_4px_rgba(138,18,46,0.14)]">
+          <div className="fixed left-1/2 top-[132px] z-50 flex h-12 w-full max-w-[620px] -translate-x-1/2 items-center gap-3 rounded-full border-[1.5px] border-[var(--color-brand-background,#89122e)] bg-white py-2 pl-5 pr-2 shadow-[0px_0px_0px_4px_rgba(138,18,46,0.14)]">
             <SearchNormal1 size={20} variant="Linear" className="shrink-0 text-[var(--color-greyscale-900,#0c0a20)]" />
             <input
               ref={inputRef}
@@ -154,7 +152,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
           </div>
 
           {/* Panel */}
-          <div className="absolute left-1/2 top-[calc(100%+64px)] z-50 flex max-h-[70vh] w-full max-w-[1080px] -translate-x-1/2 overflow-hidden rounded-[24px] bg-white shadow-[0px_24px_56px_0px_rgba(26,5,15,0.18)]">
+          <div className="fixed left-1/2 top-[196px] z-50 flex max-h-[calc(100vh-220px)] w-full max-w-[1080px] -translate-x-1/2 overflow-hidden rounded-[24px] bg-white shadow-[0px_24px_56px_0px_rgba(26,5,15,0.18)]">
             {/* Left: suggestions */}
             <div className="flex w-[320px] shrink-0 flex-col gap-6 overflow-y-auto bg-[var(--color-background-secondary,#f5f7fa)] p-6">
               {query.trim() && results.length > 0 && (
