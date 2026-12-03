@@ -5,8 +5,9 @@ import {
   Flash,
   Heart,
   Profile,
-  SearchNormal1,
 } from "iconsax-react";
+import { SearchBar } from "@/components/storefront/search-bar";
+import type { ListingCategory } from "@/lib/storefront/listing";
 
 const NAV_LINKS = [
   { label: "Books", slug: "islamic-books" },
@@ -17,7 +18,7 @@ const NAV_LINKS = [
   { label: "Gift items", slug: "islamic-gifts" },
 ];
 
-export function Navbar() {
+export function Navbar({ categories = [] }: { categories?: ListingCategory[] }) {
   return (
     <header className="sticky top-0 z-50 w-full">
       {/* Top announcement banner */}
@@ -51,14 +52,11 @@ export function Navbar() {
           ))}
         </nav>
 
+        <div className="hidden w-full max-w-[280px] md:block">
+          <SearchBar categories={categories} />
+        </div>
+
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label="Search"
-            className="flex size-10 items-center justify-center rounded-full bg-[var(--color-greyscale-10,#f9f9f9)] text-[var(--color-greyscale-900,#0c0a20)]"
-          >
-            <SearchNormal1 size={18} variant="Linear" />
-          </button>
           <button
             type="button"
             aria-label="Wishlist"

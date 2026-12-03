@@ -433,3 +433,37 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
+
+/* Dual-handle price range slider (two overlapping <input type="range">
+   elements) used on the category/search filter page. */
+.price-range-thumb {
+  pointer-events: none;
+  height: 20px;
+}
+.price-range-thumb::-webkit-slider-thumb {
+  pointer-events: auto;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-background-primary, white);
+  border: 2px solid var(--color-brand-background, #89122e);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+.price-range-thumb::-moz-range-thumb {
+  pointer-events: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-background-primary, white);
+  border: 2px solid var(--color-brand-background, #89122e);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+.price-range-thumb::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.price-range-thumb::-moz-range-track {
+  background: transparent;
+}

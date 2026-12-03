@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { getProductsBySlug } from "@/lib/storefront/products";
+import { getCategoriesWithCounts } from "@/lib/storefront/listing";
 import { Navbar } from "@/components/storefront/navbar";
 import { Hero } from "@/components/storefront/hero";
 import { CategoriesSection } from "@/components/storefront/categories-section";
@@ -28,11 +29,12 @@ const HOMEPAGE_CATEGORY_SLUGS = [
 export default async function Home() {
   const supabase = await createClient();
 
-  const [{ data: allCategories }, flashDeals, curated, bundles] = await Promise.all([
+  const [{ data: allCategories }, flashDeals, curated, bundles, categoriesWithCounts] = await Promise.all([
     supabase.from("categories").select("id, name, slug"),
     getProductsBySlug(supabase, [...FLASH_DEALS_SLUGS]),
     getProductsBySlug(supabase, [...CURATED_SLUGS]),
     getProductsBySlug(supabase, [...BUNDLE_SLUGS]),
+    getCategoriesWithCounts(supabase),
   ]);
 
   const categoriesBySlug = new Map((allCategories ?? []).map((c) => [c.slug, c]));
@@ -42,7 +44,7 @@ export default async function Home() {
 
   return (
     <>
-      <Navbar />
+      <Navbar categories={categoriesWithCounts} />
       <main className="flex w-full flex-col">
         <Hero />
         <CategoriesSection categories={homepageCategories} />
