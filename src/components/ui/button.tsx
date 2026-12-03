@@ -1,4 +1,5 @@
 import * as React from "react";
+import Link from "next/link";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/cn";
 
@@ -56,6 +57,24 @@ export interface ButtonProps
 export function Button({ className, variant, size, iconOnly, ...props }: ButtonProps) {
   return (
     <button
+      className={cn(buttonVariants({ variant, size, iconOnly }), className)}
+      {...props}
+    />
+  );
+}
+
+export interface LinkButtonProps
+  extends React.ComponentPropsWithoutRef<typeof Link>,
+    VariantProps<typeof buttonVariants> {}
+
+/**
+ * Button-styled `next/link`, for a server-renderable page (no "use client"
+ * boundary) that still needs a primary action to look like a Button —
+ * e.g. an "Add product" link on a server-component list page.
+ */
+export function LinkButton({ className, variant, size, iconOnly, ...props }: LinkButtonProps) {
+  return (
+    <Link
       className={cn(buttonVariants({ variant, size, iconOnly }), className)}
       {...props}
     />
