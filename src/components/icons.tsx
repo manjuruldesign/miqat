@@ -445,18 +445,14 @@ export function MenuIcon(props: IconProps) {
 }
 
 /**
- * MIQAT wordmark. The Figma file exports this as a flattened PNG/SVG
- * ("Logo / state=Onboarding") that this sandbox can't download (see note
- * above) — redrawn as a styled text lockup matching the brand color and
- * proportions seen in the design screenshots instead of a raster image.
+ * MIQAT logo — the official brand SVG (public/miqat-logo.svg, 58×28),
+ * served exactly as supplied. Use this component everywhere the logo appears;
+ * pass `height` to scale it (width follows the 58:28 ratio).
  */
-export function MiqatLogo({ className }: { className?: string }) {
+export function MiqatLogo({ className, height = 28 }: { className?: string; height?: number }) {
+  const width = Math.round((height * 58) / 28 * 100) / 100;
   return (
-    <div className={className ?? "flex flex-col items-center gap-0.5 text-[var(--color-brand-500)]"}>
-      <span className="font-serif text-xl leading-none" dir="rtl">
-        ميقات
-      </span>
-      <span className="text-sm font-semibold tracking-[0.3em]">MIQAT</span>
-    </div>
+    // eslint-disable-next-line @next/next/no-img-element -- static vector logo, no optimisation needed
+    <img src="/miqat-logo.svg" alt="MIQAT" width={width} height={height} className={className} style={{ height, width }} />
   );
 }

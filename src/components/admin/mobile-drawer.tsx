@@ -69,7 +69,7 @@ export function MobileDrawer({
       <div className="relative flex h-full w-72 max-w-[80vw] flex-col bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] py-[var(--spacing-2xl)] shadow-[var(--shadow-2xl)]">
         <div className="flex items-center justify-between pb-[var(--spacing-3xl)]">
           <Link href="/admin" onClick={onClose} className="flex items-center gap-[var(--spacing-md)]">
-            <MiqatLogo className="h-7 w-auto text-[var(--color-brand-text)]" />
+            <MiqatLogo height={28} />
             <span className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">Admin</span>
           </Link>
           <button

@@ -69,7 +69,7 @@ export function Sidebar({
   return (
     <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] py-[var(--spacing-2xl)] lg:flex">
       <Link href="/admin" className="flex items-center gap-[var(--spacing-md)] px-[var(--spacing-lg)] pb-[var(--spacing-3xl)]">
-        <MiqatLogo className="h-7 w-auto text-[var(--color-brand-text)]" />
+        <MiqatLogo height={28} />
         <span className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">Admin</span>
       </Link>
 

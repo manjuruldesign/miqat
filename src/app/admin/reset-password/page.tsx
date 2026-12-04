@@ -1,5 +1,6 @@
 "use client";
 
+import { MiqatLogo } from "@/components/icons";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -40,16 +41,6 @@ function EyeIcon({ open }: { open: boolean }) {
   );
 }
 
-function MiqatLogo() {
-  return (
-    <div className="flex flex-col items-center gap-0.5 text-[#dc696e]">
-      <span className="font-serif text-xl leading-none" dir="rtl">
-        ميقات
-      </span>
-      <span className="text-sm font-semibold tracking-[0.3em]">MIQAT</span>
-    </div>
-  );
-}
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -148,7 +139,7 @@ export default function ResetPasswordPage() {
   if (status === "checking") {
     return (
       <Shell>
-        <MiqatLogo />
+        <MiqatLogo height={40} />
         <p className="text-base leading-6 text-[#525866]">Verifying your reset link…</p>
       </Shell>
     );
@@ -157,7 +148,7 @@ export default function ResetPasswordPage() {
   if (status === "no-session") {
     return (
       <Shell>
-        <MiqatLogo />
+        <MiqatLogo height={40} />
         <div className="flex w-full flex-col items-center gap-2 text-center">
           <h1 className="w-full text-[30px] font-medium leading-[38px] tracking-[-0.1px] text-[#181b25]">
             Link expired or invalid
@@ -180,7 +171,7 @@ export default function ResetPasswordPage() {
   if (status === "done") {
     return (
       <Shell>
-        <MiqatLogo />
+        <MiqatLogo height={40} />
         <div className="flex w-full flex-col items-center gap-2 text-center">
           <h1 className="w-full text-[30px] font-medium leading-[38px] tracking-[-0.1px] text-[#181b25]">
             Password updated
@@ -196,7 +187,7 @@ export default function ResetPasswordPage() {
   return (
     <Shell>
       <form onSubmit={handleSubmit} className="contents">
-        <MiqatLogo />
+        <MiqatLogo height={40} />
 
         <div className="flex w-full flex-col items-center gap-2 text-center">
           <h1 className="w-full text-[30px] font-medium leading-[38px] tracking-[-0.1px] text-[#181b25]">

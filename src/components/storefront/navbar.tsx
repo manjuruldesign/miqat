@@ -1,6 +1,6 @@
+import { MiqatLogo } from "@/components/icons";
 import { NavIconButton } from "./nav-icon-button";
 import { BagIcon, HeartIcon } from "./nav-icons";
-import Image from "next/image";
 import Link from "next/link";
 import { AccountMenu } from "@/components/storefront/account-menu";
 import { MobileNav } from "@/components/storefront/mobile-nav";
@@ -18,7 +18,7 @@ export function Navbar({ categories = [] }: { categories?: ListingCategory[] }) 
       {/* Main navbar */}
       <div className="flex w-full items-center justify-between border-b border-[#f3f3f4] bg-white px-5 py-3 md:px-10 lg:px-20 lg:py-4">
         <Link href="/" className="flex h-7 shrink-0 items-center lg:w-[300px]" aria-label="MIQAT home">
-          <Image src="/logo.png" alt="MIQAT" width={58} height={28} priority unoptimized />
+          <MiqatLogo height={28} />
         </Link>
 
         <MegaMenuNav categories={categories} />

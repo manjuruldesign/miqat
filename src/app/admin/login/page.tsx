@@ -178,7 +178,7 @@ function AdminLoginForm() {
         noValidate
         className="relative z-10 flex w-full flex-col items-center gap-5 rounded-[var(--radius-4xl)] border border-[var(--color-border-subtle)] bg-white p-6 shadow-xl sm:max-w-[440px] sm:gap-6 sm:px-8 sm:py-10"
       >
-        <MiqatLogo />
+        <MiqatLogo height={40} />
 
         <div className="flex w-full flex-col items-center gap-2 text-center">
           <h1 className="w-full text-[length:var(--text-display-sm)] leading-[var(--leading-display-sm)] font-medium tracking-[var(--tracking-regular)] text-[var(--color-text-primary)]">

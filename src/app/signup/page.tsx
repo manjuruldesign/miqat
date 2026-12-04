@@ -1,9 +1,9 @@
 "use client";
 
+import { MiqatLogo } from "@/components/icons";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { User, Sms, Lock, Eye, EyeSlash, SmsTracking, Edit2 } from "@/lib/iconsax";
 import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/ui/input";
@@ -199,7 +199,7 @@ export default function SignupPage() {
 
   return (
     <SplitAuthLayout>
-      <Image src="/logo-large.png" alt="MIQAT" width={83} height={40} priority unoptimized />
+      <MiqatLogo height={40} />
 
       <div className="flex w-full flex-col items-center gap-2 text-center tracking-[var(--tracking-regular)]">
         <h1 className="w-full text-[length:var(--text-display-sm)] leading-[var(--leading-display-sm)] font-medium text-[#0c0a20]">

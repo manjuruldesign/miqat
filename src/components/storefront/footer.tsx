@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { MiqatLogo } from "@/components/icons";
 import Link from "next/link";
 import { Call, Location, Sms } from "@/lib/iconsax";
 
@@ -68,7 +68,7 @@ export function Footer() {
       <div className="flex flex-col gap-10 border-b border-white/10 pb-12 md:pb-16 lg:flex-row lg:gap-20">
         <div className="flex w-full flex-col gap-6 lg:w-[340px] lg:shrink-0">
           <Link href="/" aria-label="MIQAT home" className="block w-fit">
-            <Image src="/logo-white.png" alt="MIQAT" width={101} height={49} className="h-[48.5px] w-auto" />
+            <MiqatLogo height={48.5} />
           </Link>
           <p className="text-base text-[var(--color-text-disabled,#99a0ae)]">
             Islamic lifestyle, thoughtfully curated. Everyday products for a

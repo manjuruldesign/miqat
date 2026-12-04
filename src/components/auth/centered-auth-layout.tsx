@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { MiqatLogo } from "@/components/icons";
 import Link from "next/link";
 
 /**
@@ -18,7 +18,7 @@ export function CenteredAuthLayout({
     <main className="flex min-h-screen w-full flex-col items-center bg-white">
       <header className="flex h-20 w-full shrink-0 items-center justify-center bg-white px-6 sm:px-16">
         <Link href="/" aria-label="MIQAT home">
-          <Image src="/logo.png" alt="MIQAT" width={58} height={28} priority unoptimized />
+          <MiqatLogo height={28} />
         </Link>
       </header>
       <div className="flex w-full flex-1 items-center justify-center px-4 py-10 sm:px-6">
