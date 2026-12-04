@@ -1,43 +1,62 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "@/lib/iconsax";
 
 type Category = { id: string; name: string; slug: string };
+
+/** Short labels and artwork from the Figma "Categories Section" (4333:14008). */
+const TILE: Record<string, { label: string; image: string }> = {
+  "islamic-books": { label: "Books", image: "/home/categories/books.png" },
+  watches: { label: "Watches", image: "/home/categories/watches.png" },
+  foods: { label: "Foods", image: "/home/categories/foods.png" },
+  "panjabi-clothing": { label: "Fashion", image: "/home/categories/fashion.png" },
+  "attar-fragrances": { label: "Fragrance", image: "/home/categories/fragrance.png" },
+  "islamic-gifts": { label: "Gift items", image: "/home/categories/gifts.png" },
+};
 
 export function CategoriesSection({ categories }: { categories: Category[] }) {
   if (categories.length === 0) return null;
 
   return (
-    <section className="w-full px-5 py-10 md:px-10 md:py-14 lg:px-20 lg:py-16">
-      <div className="mb-6 flex items-center justify-between md:mb-8">
-        <h2 className="font-display text-[24px] font-medium md:text-[28px] tracking-[-0.28px] text-[var(--color-text-primary,#181b25)]">
+    <section className="flex w-full flex-col gap-6 bg-white px-5 pb-8 pt-12 md:gap-10 md:px-10 md:pb-10 md:pt-16 lg:gap-12 lg:px-20 lg:pb-12 lg:pt-20">
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:text-[28px]">
           Shop by category
         </h2>
-        <Link
-          href="/categories"
-          className="text-sm font-medium text-[var(--color-primary-600,#750d2f)]"
-        >
+        <Link href="/search" className="group flex items-center gap-3 text-base font-medium leading-[1.5] text-[#750d2f] md:text-lg">
           View all
+          <span className="flex size-6 items-center justify-center rounded-full bg-[#fff5f0] transition-transform group-hover:translate-x-0.5">
+            <ArrowRight size={16} variant="Linear" />
+          </span>
         </Link>
       </div>
 
-      <div className="grid grid-cols-3 gap-3 sm:gap-4 md:grid-cols-6 lg:flex lg:flex-wrap lg:gap-6">
-        {categories.map((category) => (
-          <Link
-            key={category.id}
-            href={`/category/${category.slug}`}
-            className="group flex aspect-square w-full flex-col lg:h-[176px] lg:w-[176px] items-center justify-center gap-2 rounded-[18px] sm:gap-3 lg:rounded-[24px] bg-[var(--color-background-tertiary,#f2f5f8)] text-center transition-transform hover:-translate-y-0.5"
-          >
-            <span
-              aria-hidden
-              className="flex size-10 items-center sm:size-14 justify-center rounded-full bg-white text-xl text-[var(--color-greyscale-400,#6d6c79)]"
-            >
-              {category.name.charAt(0)}
-            </span>
-            <span className="px-2 text-xs font-medium sm:text-sm lg:px-3 lg:text-base text-[var(--color-greyscale-400,#6d6c79)] group-hover:text-[var(--color-text-primary,#181b25)]">
-              {category.name}
-            </span>
-          </Link>
-        ))}
-      </div>
+      <ul className="grid grid-cols-3 gap-x-3 gap-y-5 sm:gap-x-4 md:grid-cols-6 lg:flex lg:justify-between lg:gap-4">
+        {categories.map((category) => {
+          const tile = TILE[category.slug];
+          const label = tile?.label ?? category.name;
+          return (
+            <li key={category.id} className="min-w-0">
+              <Link href={`/category/${category.slug}`} className="group flex flex-col items-center gap-3">
+                <span className="relative block aspect-square w-full overflow-hidden rounded-[18px] bg-[#f2f5f8] lg:size-[176px] lg:rounded-[24px]">
+                  {tile && (
+                    <Image
+                      src={tile.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 176px, (min-width: 768px) 16vw, 33vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                    />
+                  )}
+                </span>
+                <span className="text-sm font-medium leading-[1.5] text-[#6d6c79] transition-colors group-hover:text-[#0c0a20] md:text-base">
+                  {label}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

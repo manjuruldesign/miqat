@@ -1,5 +1,9 @@
-import { ArrowRight2 } from "@/lib/iconsax";
-import { ProductCard } from "./product-card";
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Add, ArrowRight2, Heart, Bag } from "@/lib/iconsax";
 import type { StorefrontProduct } from "@/lib/storefront/products";
 
 export const FLASH_DEALS_SLUGS = [
@@ -10,7 +14,6 @@ export const FLASH_DEALS_SLUGS = [
   "medjool-dates-1kg",
 ] as const;
 
-// The homepage design shows a struck-through "original" price for each deal;
 // product_variants has no compare_at_price column, so the original prices
 // from the Figma copy are kept here rather than modeled in the database.
 const COMPARE_AT: Record<string, number> = {
@@ -21,42 +24,160 @@ const COMPARE_AT: Record<string, number> = {
   "medjool-dates-1kg": 2000,
 };
 
-export function FlashDealsSection({ products }: { products: StorefrontProduct[] }) {
-  if (products.length === 0) return null;
+// Product shots exported from Figma 4333:14007. Add more here as they arrive.
+const IMAGES: Record<string, string> = {
+  "the-seekers-journal": "/home/picks/the-seekers-journal.png",
+  "raw-sundarbans-honey-500g": "/home/picks/raw-sundarbans-honey-500g.png",
+  "velvet-prayer-mat-maroon": "/home/picks/velvet-prayer-mat-maroon.png",
+};
+
+const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
+
+function PickCard({ product, liked, onLike }: { product: StorefrontProduct; liked: boolean; onLike: () => void }) {
+  const compare = COMPARE_AT[product.slug];
+  const onSale = product.price !== null && compare > product.price;
+  const save = onSale ? Math.round((1 - product.price! / compare) * 100) : 0;
+  const href = `/product/${product.slug}`;
+  const image = IMAGES[product.slug];
 
   return (
-    <section className="w-full px-5 py-10 md:px-10 md:py-14 lg:px-20 lg:py-16">
-      <div className="mb-6 flex items-center justify-between">
-        <h2 className="font-display text-[24px] font-medium tracking-[-0.28px] md:text-[28px] text-[var(--color-text-primary,#181b25)]">
-          This week&rsquo;s picks
-        </h2>
-        <div className="flex items-center gap-2">
+    <li className="flex w-[72vw] max-w-[316px] shrink-0 snap-start flex-col gap-4 sm:w-[300px] lg:w-[316px]">
+      <div className="relative aspect-square w-full overflow-hidden rounded-[24px] bg-[#f3f3f4]">
+        <Link href={href} aria-label={product.name} className="group absolute inset-0">
+          {image ? (
+            <Image
+              src={image}
+              alt={product.name}
+              fill
+              sizes="316px"
+              className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+          ) : (
+            <span className="flex size-full items-center justify-center text-[#cacfd8]">
+              <Bag size={56} variant="Linear" />
+            </span>
+          )}
+        </Link>
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3">
+          {onSale ? (
+            <span className="flex h-7 items-center rounded-full bg-[#89122e] px-3 text-sm font-medium text-white">Save {save}%</span>
+          ) : (
+            <span />
+          )}
           <button
             type="button"
-            aria-label="Previous"
-            className="flex size-10 items-center justify-center rounded-full bg-[var(--color-background-tertiary,#f2f5f8)] text-[var(--color-greyscale-400,#6d6c79)]"
+            onClick={onLike}
+            aria-pressed={liked}
+            aria-label={liked ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+            className="pointer-events-auto flex size-10 items-center justify-center rounded-full border border-[#e4e3e5] bg-white text-[#0c0a20] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1)] transition-colors hover:text-[#89122e]"
           >
-            <ArrowRight2 size={16} variant="Linear" className="rotate-180" />
-          </button>
-          <button
-            type="button"
-            aria-label="Next"
-            className="flex size-10 items-center justify-center rounded-full bg-[var(--color-primary-600,#750d2f)] text-white"
-          >
-            <ArrowRight2 size={16} variant="Linear" />
+            <Heart size={20} variant={liked ? "Bold" : "Linear"} className={liked ? "text-[#89122e]" : ""} />
           </button>
         </div>
       </div>
 
-      <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:gap-6 md:rounded-[32px] md:bg-white md:p-6 md:shadow-[var(--shadow-sm)] lg:p-8 [&>*]:w-[46%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-[30%] md:[&>*]:w-[28%] lg:[&>*]:w-auto lg:[&>*]:shrink">
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            name={product.name}
-            price={product.price}
-            compareAtPrice={COMPARE_AT[product.slug]}
-          />
-        ))}
+      <div className="flex flex-col gap-3 px-[3px]">
+        <Link href={href} className="truncate text-lg font-medium leading-[1.6] text-[#0c0a20] hover:text-[#750d2e] md:text-xl">
+          {product.name}
+        </Link>
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className={`text-[22px] font-medium leading-8 tracking-[-0.1px] md:text-2xl ${onSale ? "text-[#d54033]" : "text-[#0c0a20]"}`}>
+              {product.price !== null ? bdt(product.price) : "—"}
+            </span>
+            {onSale && <s className="text-base leading-[1.2] text-[#99a0ae] md:text-lg">{bdt(compare)}</s>}
+          </div>
+          <Link
+            href={href}
+            aria-label={`Choose options for ${product.name}`}
+            className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#e4e3e5] bg-white text-[#0c0a20] transition-colors hover:border-[#89122e] hover:text-[#89122e]"
+          >
+            <Add size={20} variant="Linear" />
+          </Link>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+export function FlashDealsSection({ products }: { products: StorefrontProduct[] }) {
+  const track = useRef<HTMLUListElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const [liked, setLiked] = useState<Set<string>>(new Set());
+
+  const update = useCallback(() => {
+    const el = track.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+  }, []);
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [update]);
+
+  const scroll = (dir: 1 | -1) => {
+    const el = track.current;
+    if (!el) return;
+    const card = el.querySelector("li");
+    const step = card ? card.getBoundingClientRect().width + 24 : el.clientWidth;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
+
+  if (products.length === 0) return null;
+
+  const arrow = (active: boolean) =>
+    `flex size-10 items-center justify-center rounded-full transition-colors md:size-12 disabled:cursor-default ${
+      active ? "bg-[#750d2f] text-white hover:bg-[#89122e]" : "bg-[#f3f3f4] text-[#0c0a20]"
+    }`;
+
+  return (
+    <section
+      aria-labelledby="picks-title"
+      className="flex w-full flex-col gap-6 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] px-5 pb-14 pt-8 md:gap-10 md:px-10 md:pb-16 md:pt-10 lg:gap-12 lg:px-20 lg:pb-20 lg:pt-12"
+    >
+      <div className="flex items-center justify-between gap-4">
+        <h2 id="picks-title" className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:text-[28px]">
+          This week&rsquo;s picks
+        </h2>
+        <div className="flex items-center gap-3">
+          <button type="button" aria-label="Previous picks" disabled={edge.start} onClick={() => scroll(-1)} className={arrow(!edge.start)}>
+            <ArrowRight2 size={22} variant="Linear" className="rotate-180" />
+          </button>
+          <button type="button" aria-label="Next picks" disabled={edge.end} onClick={() => scroll(1)} className={arrow(!edge.end)}>
+            <ArrowRight2 size={22} variant="Linear" />
+          </button>
+        </div>
+      </div>
+
+      <div className="relative -mx-5 overflow-hidden md:mx-0 md:rounded-[32px] md:bg-white md:p-6 lg:p-8">
+        <ul
+          ref={track}
+          onScroll={update}
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-1 [scrollbar-width:none] md:gap-6 md:px-0 [&::-webkit-scrollbar]:hidden"
+        >
+          {products.map((p) => (
+            <PickCard
+              key={p.id}
+              product={p}
+              liked={liked.has(p.id)}
+              onLike={() =>
+                setLiked((s) => {
+                  const n = new Set(s);
+                  if (n.has(p.id)) n.delete(p.id);
+                  else n.add(p.id);
+                  return n;
+                })
+              }
+            />
+          ))}
+        </ul>
+        {!edge.end && (
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-12 bg-gradient-to-l from-white to-transparent md:block" />
+        )}
       </div>
     </section>
   );
