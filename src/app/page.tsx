@@ -10,6 +10,8 @@ import { MomentsSection } from "@/components/storefront/moments-section";
 import { RamadanBanner } from "@/components/storefront/ramadan-banner";
 import { CuratedSection, CURATED_SLUGS } from "@/components/storefront/curated-section";
 import { BundlesSection, BUNDLE_SLUGS } from "@/components/storefront/bundles-section";
+import { CustomerExperiences } from "@/components/storefront/customer-experiences";
+import { CUSTOMER_STORIES } from "@/lib/storefront/customer-stories";
 import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
 import { Footer } from "@/components/storefront/footer";
 
@@ -54,6 +56,7 @@ export default async function Home() {
         <RamadanBanner />
         <CuratedSection products={curated} />
         <BundlesSection products={bundles} />
+        <CustomerExperiences stories={CUSTOMER_STORIES} />
         <GiftBoxBanner />
       </main>
       <Footer />
