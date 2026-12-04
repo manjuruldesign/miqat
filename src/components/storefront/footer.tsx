@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Call, Location, Sms } from "@/lib/iconsax";
 
@@ -14,7 +15,9 @@ const FOOTER_HREFS: Record<string, string> = {
   Fashion: "/category/panjabi-clothing",
   Fragrance: "/category/attar-fragrances",
   "Gift items": "/category/islamic-gifts",
-  FAQs: "/account/help",
+  FAQs: "/faqs",
+  "Our story": "/our-story",
+  Journal: "/journal",
   "Terms of service": "/terms",
   "Privacy policy": "/privacy-policy",
 };
@@ -30,7 +33,7 @@ const LINK_COLUMNS = [
   },
   {
     title: "About us",
-    links: ["Our story", "Journal", "FAQs", "Terms of service", "Privacy policy"],
+    links: ["Our story", "Journal", "FAQs"],
   },
   {
     title: "Partner with us",
@@ -64,7 +67,9 @@ export function Footer() {
     <footer className="w-full bg-[var(--color-greyscale-900,#0c0a20)] px-5 pt-12 md:px-10 md:pt-16 lg:px-20">
       <div className="flex flex-col gap-10 border-b border-white/10 pb-12 md:pb-16 lg:flex-row lg:gap-20">
         <div className="flex w-full flex-col gap-6 lg:w-[340px] lg:shrink-0">
-          <p className="font-display text-xl font-medium tracking-[-0.2px] text-white">MIQAT</p>
+          <Link href="/" aria-label="MIQAT home" className="block w-fit">
+            <Image src="/logo-white.png" alt="MIQAT" width={101} height={49} className="h-[48.5px] w-auto" />
+          </Link>
           <p className="text-base text-[var(--color-text-disabled,#99a0ae)]">
             Islamic lifestyle, thoughtfully curated. Everyday products for a
             meaningful Muslim life from Bangladesh.

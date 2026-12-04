@@ -113,6 +113,11 @@ export function MobileNav({ categories = [] }: { categories?: ListingCategory[] 
 
               <div className="mt-auto flex flex-col gap-2 border-t border-[#f3f3f4] p-5 text-sm text-[#717784]">
                 <div className="flex flex-wrap gap-x-4 gap-y-1">
+                  <Link href="/our-story" className="hover:text-[#181b25]">Our story</Link>
+                  <Link href="/journal" className="hover:text-[#181b25]">Journal</Link>
+                  <Link href="/faqs" className="hover:text-[#181b25]">FAQs</Link>
+                </div>
+                <div className="flex flex-wrap gap-x-4 gap-y-1">
                   <Link href="/privacy-policy" className="hover:text-[#181b25]">Privacy</Link>
                   <Link href="/returns-exchanges" className="hover:text-[#181b25]">Returns</Link>
                   <Link href="/terms" className="hover:text-[#181b25]">Terms</Link>

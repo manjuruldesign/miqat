@@ -105,3 +105,6 @@ export const Building = withDefaultColor(Iconsax.Building, "Building");
 export const Briefcase = withDefaultColor(Iconsax.Briefcase, "Briefcase");
 export const MessageText = withDefaultColor(Iconsax.MessageText, "MessageText");
 export const ShieldTick = withDefaultColor(Iconsax.ShieldTick, "ShieldTick");
+export const HappyEmoji = withDefaultColor(Iconsax.Happyemoji, "Happyemoji");
+export const Star = withDefaultColor(Iconsax.Star, "Star");
+export const ShoppingCart = withDefaultColor(Iconsax.ShoppingCart, "ShoppingCart");

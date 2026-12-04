@@ -1,7 +1,7 @@
 import { NavIconButton } from "./nav-icon-button";
+import { BagIcon, HeartIcon } from "./nav-icons";
 import Image from "next/image";
 import Link from "next/link";
-import { Bag2, Heart } from "@/lib/iconsax";
 import { AccountMenu } from "@/components/storefront/account-menu";
 import { MobileNav } from "@/components/storefront/mobile-nav";
 import { SearchBar } from "@/components/storefront/search-bar";
@@ -26,8 +26,8 @@ export function Navbar({ categories = [] }: { categories?: ListingCategory[] }) 
         <div className="flex items-center justify-end gap-1.5 sm:gap-2 lg:w-[300px]">
           <SearchBar categories={categories} />
 
-          <NavIconButton href="/account/wishlist" label="Wishlist" icon={<Heart size={20} variant="Linear" />} count={9} />
-          <NavIconButton href="/checkout" label="Cart" icon={<Bag2 size={20} variant="Linear" />} count={4} />
+          <NavIconButton href="/account/wishlist" label="Wishlist" icon={<HeartIcon />} count={9} />
+          <NavIconButton href="/checkout" label="Cart" icon={<BagIcon />} count={4} />
 
           <AccountMenu />
           <MobileNav categories={categories} />

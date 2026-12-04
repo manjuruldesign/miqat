@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { SearchIcon } from "./nav-icons";
 import { Add, ArrowRight2, CloseCircle, Clock, Flash, SearchNormal1 } from "@/lib/iconsax";
 import type { ListingCategory } from "@/lib/storefront/listing";
 
@@ -114,7 +115,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
         }}
         className="flex size-10 items-center justify-center rounded-full bg-[#f9f9f9] text-[#0c0a20]"
       >
-        <SearchNormal1 size={20} variant="Linear" />
+        <SearchIcon />
       </button>
 
       {open && (

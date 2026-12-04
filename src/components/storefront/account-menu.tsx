@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowSwapVertical, Card, Headphone, Logout, MagicStar, Profile, Truck, User } from "@/lib/iconsax";
+import { Card, Headphone, Logout, Truck, User } from "@/lib/iconsax";
+import { ChevronsIcon, SparkleIcon, UserIcon } from "./nav-icons";
 import { createClient } from "@/lib/supabase/client";
 import { DEMO_PROFILE, PENDING_ORDER_COUNT, formatNumber, initialsOf } from "@/lib/storefront/account";
 import { usePoints } from "@/components/storefront/account/points-store";
@@ -67,9 +68,9 @@ export function AccountMenu() {
     <div ref={wrapRef} className="relative hidden items-center gap-px sm:flex">
       <Link
         href="/account/points"
-        className="flex h-10 items-center gap-2 rounded-l-full bg-[#f9f9f9] px-[13px] transition-colors hover:bg-[#f3f3f4]"
+        className="flex h-10 items-center gap-0.5 rounded-l-full bg-[#f9f9f9] px-[13px] transition-colors hover:bg-[#f3f3f4]"
       >
-        <MagicStar size={20} variant="Bold" className="text-[#89122e]" />
+        <SparkleIcon className="shrink-0 text-[var(--color-primary-400,#b84050)]" />
         <span className="whitespace-nowrap text-xs tracking-[0.24px] text-black">{formatNumber(balance)} points</span>
       </Link>
       <button
@@ -78,10 +79,10 @@ export function AccountMenu() {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className={`flex h-10 items-center gap-1 rounded-r-full pl-2.5 pr-3 text-[#0c0a20] transition-colors ${open ? "bg-[#f3f3f4]" : "bg-[#f9f9f9] hover:bg-[#f3f3f4]"}`}
+        className={`flex h-10 items-center rounded-r-full pl-2.5 pr-3 text-[#0c0a20] transition-colors ${open ? "bg-[#f3f3f4]" : "bg-[#f9f9f9] hover:bg-[#f3f3f4]"}`}
       >
-        <Profile size={20} variant="Linear" />
-        <ArrowSwapVertical size={14} variant="Linear" />
+        <UserIcon />
+        <ChevronsIcon />
       </button>
 
       {open && (
