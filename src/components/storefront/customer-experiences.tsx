@@ -81,7 +81,7 @@ function ReelCard({ story }: { story: Extract<CustomerStory, { kind: "reel" }> }
   const [playing, setPlaying] = useState(false);
   return (
     <li className={`${card} bg-[#50052c] p-4`}>
-      {playing ? (
+      {playing && story.video ? (
         <video
           src={story.video}
           poster={story.poster}
@@ -93,7 +93,14 @@ function ReelCard({ story }: { story: Extract<CustomerStory, { kind: "reel" }> }
         />
       ) : (
         <>
-          <Image src={story.poster} alt={`${story.name} talking about ${story.product.name}`} fill sizes="300px" className="object-cover" />
+          <Image
+            src={story.poster}
+            alt={`${story.name} talking about ${story.product.name}`}
+            fill
+            sizes="300px"
+            className="object-cover"
+            style={{ objectPosition: story.posterPosition ?? "50% 50%" }}
+          />
           <div
             aria-hidden
             className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,8,13,0.35)_0%,rgba(15,8,13,0)_25%,rgba(15,8,13,0)_55%,rgba(15,8,13,0.8)_100%)]"
@@ -113,6 +120,11 @@ function ReelCard({ story }: { story: Extract<CustomerStory, { kind: "reel" }> }
           >
             <Play size={22} variant="Bold" />
           </button>
+          {playing && !story.video && (
+            <p role="status" className="absolute inset-x-4 top-[calc(50%+28px)] text-center text-sm font-medium text-white">
+              Video coming soon
+            </p>
+          )}
           <div className="relative flex flex-col gap-3">
             <ProductChip story={story} dark />
             <Customer story={story} dark />
@@ -123,7 +135,7 @@ function ReelCard({ story }: { story: Extract<CustomerStory, { kind: "reel" }> }
   );
 }
 
-export function CustomerExperiences({ stories }: { stories: CustomerStory[] }) {
+export function CustomerExperiences({ stories, samples = false }: { stories: CustomerStory[]; samples?: boolean }) {
   const track = useRef<HTMLUListElement>(null);
   const [page, setPage] = useState({ index: 0, count: 1 });
 
@@ -158,10 +170,21 @@ export function CustomerExperiences({ stories }: { stories: CustomerStory[] }) {
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <h2 id="experiences-title" className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#181b25] md:text-[28px]">
-            Customer experiences
-          </h2>
-          <p className="text-base leading-6 tracking-[-0.1px] text-[#525866]">Real words and reels from people who ordered from MIQAT.</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 id="experiences-title" className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#181b25] md:text-[28px]">
+              Customer experiences
+            </h2>
+            {samples && (
+              <span className="rounded-full border border-[#f2a39e] bg-white px-2.5 py-1 text-xs font-medium leading-4 text-[#750d2e]">
+                Sample reviews
+              </span>
+            )}
+          </div>
+          <p className="text-base leading-6 tracking-[-0.1px] text-[#525866]">
+            {samples
+              ? "A preview of how customer reviews and reels will appear. Real stories are on their way."
+              : "Real words and reels from people who ordered from MIQAT."}
+          </p>
         </div>
         {page.count > 1 && (
           <div className="hidden shrink-0 items-center gap-3 sm:flex">
