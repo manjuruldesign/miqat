@@ -90,15 +90,20 @@ export async function searchProducts(
   supabase: SupabaseClient,
   query: string
 ): Promise<ListingProduct[]> {
-  if (!query.trim()) return [];
+  const safe = query.trim().slice(0, 80).replace(/[,()*%\\]/g, " ").trim();
+  if (!safe) return [];
 
   const { data } = await supabase
     .from("products")
-    .select("id, name, slug, category_id, categories(name), product_variants(selling_price, is_active)")
-    .ilike("name", `%${query.trim()}%`)
+    .select("id, name, slug, description, category_id, categories(name), product_variants(selling_price, is_active)")
+    .or(`name.ilike.%${safe}%,description.ilike.%${safe}%`)
     .eq("status", "active");
 
-  return (data ?? []).map(mapRow);
+  // Name matches first, matching the search panel's ordering.
+  const lower = safe.toLowerCase();
+  return (data ?? [])
+    .sort((a, b) => Number(!a.name.toLowerCase().includes(lower)) - Number(!b.name.toLowerCase().includes(lower)))
+    .map(mapRow);
 }
 
 export type ProductVariantOption = {

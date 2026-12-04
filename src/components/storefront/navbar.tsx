@@ -4,10 +4,11 @@ import { BagIcon, HeartIcon } from "./nav-icons";
 import Link from "next/link";
 import { AccountMenu } from "@/components/storefront/account-menu";
 import { MobileNav } from "@/components/storefront/mobile-nav";
-import { SearchBar } from "@/components/storefront/search-bar";
+import { SearchBar, SearchTrigger } from "@/components/storefront/search-bar";
 import { AnnouncementBanner } from "@/components/storefront/announcement-banner";
 import { MegaMenuNav } from "@/components/storefront/mega-menu";
 import type { ListingCategory } from "@/lib/storefront/listing";
+import { HideWhileSearching, NavbarRow } from "@/components/storefront/navbar-search-context";
 
 export function Navbar({ categories = [] }: { categories?: ListingCategory[] }) {
   return (
@@ -16,23 +17,30 @@ export function Navbar({ categories = [] }: { categories?: ListingCategory[] }) 
       <AnnouncementBanner />
 
       {/* Main navbar */}
-      <div className="flex w-full items-center justify-between border-b border-[#f3f3f4] bg-white px-5 py-3 md:px-10 lg:px-20 lg:py-4">
-        <Link href="/" className="flex h-7 shrink-0 items-center lg:w-[300px]" aria-label="MIQAT home">
+      <NavbarRow>
+        <Link
+          href="/"
+          className="flex h-7 shrink-0 items-center lg:w-[300px] lg:group-data-[search-open]/nav:w-[276px]"
+          aria-label="MIQAT home"
+        >
           <MiqatLogo height={28} />
         </Link>
 
-        <MegaMenuNav categories={categories} />
+        <HideWhileSearching>
+          <MegaMenuNav categories={categories} />
+        </HideWhileSearching>
 
-        <div className="flex items-center justify-end gap-1.5 sm:gap-2 lg:w-[300px]">
-          <SearchBar categories={categories} />
+        <SearchBar categories={categories} />
 
+        <div className="flex items-center justify-end gap-1.5 sm:gap-2 lg:w-[300px] lg:group-data-[search-open]/nav:w-auto">
+          <SearchTrigger />
           <NavIconButton href="/account/wishlist" label="Wishlist" icon={<HeartIcon />} count={9} />
           <NavIconButton href="/checkout" label="Cart" icon={<BagIcon />} count={4} />
 
           <AccountMenu />
           <MobileNav categories={categories} />
         </div>
-      </div>
+      </NavbarRow>
     </header>
   );
 }
