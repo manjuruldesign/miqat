@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight2, Play, QuoteUp, Star } from "@/lib/iconsax";
+import { ArrowRight2, Play, QuoteUp } from "@/lib/iconsax";
 import type { CustomerStory } from "@/lib/storefront/customer-stories";
 
 const initials = (name: string) =>
@@ -64,7 +64,12 @@ function TextCard({ story }: { story: Extract<CustomerStory, { kind: "text" }> }
       <figure className="relative flex flex-col gap-5">
         <div className="flex gap-1 text-[#89122e]" role="img" aria-label={`Rated ${story.rating} out of 5`}>
           {Array.from({ length: 5 }, (_, i) => (
-            <Star key={i} size={18} variant={i < story.rating ? "Bold" : "Linear"} />
+            <svg key={i} width="18" height="18" viewBox="0 0 24 24" aria-hidden className={i < story.rating ? "" : "opacity-25"}>
+              <path
+                fill="currentColor"
+                d="M12 2.5l2.95 5.98 6.6.96-4.78 4.65 1.13 6.57L12 17.56l-5.9 3.1 1.13-6.57L2.45 9.44l6.6-.96L12 2.5z"
+              />
+            </svg>
           ))}
         </div>
         <blockquote className="text-base leading-6 tracking-[-0.1px] text-[#525866]">{story.quote}</blockquote>
