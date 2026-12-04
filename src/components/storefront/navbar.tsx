@@ -7,7 +7,10 @@ import { createClient } from "@/lib/supabase/server";
 import { MobileNav } from "@/components/storefront/mobile-nav";
 import { SearchBar, SearchTrigger } from "@/components/storefront/search-bar";
 import { AnnouncementBanner } from "@/components/storefront/announcement-banner";
-import { MegaMenuNav } from "@/components/storefront/mega-menu";
+import { MEGA_FEATURED_SLUGS, MegaMenuNav, type MegaFeatured } from "@/components/storefront/mega-menu";
+import { getProductsBySlug } from "@/lib/storefront/products";
+import { COMPARE_AT } from "@/lib/storefront/compare-at";
+import { productImages } from "@/lib/storefront/product-content";
 import type { ListingCategory } from "@/lib/storefront/listing";
 import { HideWhileSearching, NavbarRow } from "@/components/storefront/navbar-search-context";
 
@@ -29,8 +32,31 @@ async function getViewer(): Promise<Viewer> {
   }
 }
 
+async function getMegaFeatured(): Promise<Record<string, MegaFeatured>> {
+  try {
+    const supabase = await createClient();
+    const products = await getProductsBySlug(supabase, Object.values(MEGA_FEATURED_SLUGS));
+    const bySlug = new Map(products.map((p) => [p.slug, p]));
+    const out: Record<string, MegaFeatured> = {};
+    for (const [menu, slug] of Object.entries(MEGA_FEATURED_SLUGS)) {
+      const p = bySlug.get(slug);
+      if (!p) continue;
+      out[menu] = {
+        name: p.name,
+        slug: p.slug,
+        price: p.price,
+        compareAtPrice: COMPARE_AT[p.slug] ?? null,
+        image: productImages(p.slug, [])[0] ?? null,
+      };
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
 export async function Navbar({ categories = [] }: { categories?: ListingCategory[] }) {
-  const viewer = await getViewer();
+  const [viewer, featured] = await Promise.all([getViewer(), getMegaFeatured()]);
   return (
     <header className="sticky top-0 z-50 w-full">
       {/* Top announcement banner */}
@@ -47,7 +73,7 @@ export async function Navbar({ categories = [] }: { categories?: ListingCategory
         </Link>
 
         <HideWhileSearching>
-          <MegaMenuNav categories={categories} />
+          <MegaMenuNav featured={featured} />
         </HideWhileSearching>
 
         <SearchBar categories={categories} />
