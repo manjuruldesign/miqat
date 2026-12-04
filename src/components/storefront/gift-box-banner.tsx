@@ -31,7 +31,7 @@ export function GiftBoxBanner() {
               Give something <br className="hidden sm:block" />
               that means something.
             </h2>
-            <p className="text-base leading-7 text-[#525866] md:text-lg">
+            <p className="max-w-[540px] text-base leading-7 text-[#525866] md:text-lg">
               Curated sets of books, attar, honey and prayer essentials — packed by hand in our signature box, ready to give.
             </p>
           </div>
