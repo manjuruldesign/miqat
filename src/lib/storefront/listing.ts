@@ -118,6 +118,8 @@ export type ProductDetail = {
   categorySlug: string | null;
   compareAtPrice: number | null;
   variants: ProductVariantOption[];
+  /** Image URLs from product_images, in sort order (may be empty). */
+  images: string[];
 };
 
 /** Single product with its variants, for /product/[slug]. */
@@ -128,7 +130,7 @@ export async function getProductBySlug(
   const { data } = await supabase
     .from("products")
     .select(
-      "id, name, slug, description, category_id, categories(name, slug), product_variants(id, variant_label, selling_price, is_active)"
+      "id, name, slug, description, category_id, categories(name, slug), product_variants(id, variant_label, selling_price, is_active), product_images(url, sort_order)"
     )
     .eq("slug", slug)
     .eq("status", "active")
@@ -163,6 +165,9 @@ export async function getProductBySlug(
     categorySlug: categoryObj?.slug ?? null,
     compareAtPrice: COMPARE_AT[data.slug] ?? null,
     variants,
+    images: ((data.product_images ?? []) as { url: string; sort_order: number | null }[])
+      .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+      .map((i) => i.url),
   };
 }
 
@@ -170,19 +175,35 @@ export async function getProductBySlug(
  * "Pairs well with" rail. Excludes the product itself. */
 export async function getRelatedProducts(
   supabase: SupabaseClient,
-  categoryId: string,
+  categoryId: string | null,
   excludeProductId: string,
   limit = 4
 ): Promise<ListingProduct[]> {
-  const { data } = await supabase
+  const select = "id, name, slug, category_id, categories(name), product_variants(selling_price, is_active)";
+  const same = categoryId
+    ? (
+        await supabase
+          .from("products")
+          .select(select)
+          .eq("category_id", categoryId)
+          .eq("status", "active")
+          .neq("id", excludeProductId)
+          .limit(limit)
+      ).data ?? []
+    : [];
+  if (same.length >= limit) return same.map(mapRow);
+
+  // Top up with other active products so the rail is never half-empty.
+  const { data: others } = await supabase
     .from("products")
-    .select("id, name, slug, category_id, categories(name), product_variants(selling_price, is_active)")
-    .eq("category_id", categoryId)
+    .select(select)
     .eq("status", "active")
     .neq("id", excludeProductId)
-    .limit(limit);
-
-  return (data ?? []).map(mapRow);
+    .order("created_at", { ascending: true })
+    .limit(limit * 3);
+  const seen = new Set(same.map((p) => p.id));
+  const fill = (others ?? []).filter((p) => !seen.has(p.id) && !p.slug.endsWith("-bundle")).slice(0, limit - same.length);
+  return [...same, ...fill].map(mapRow);
 }
 
 /** A slice of the active catalog (used for the account wishlist). */
