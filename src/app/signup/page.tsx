@@ -291,9 +291,9 @@ export default function SignupPage() {
 
         <p className="flex items-center justify-center gap-3 text-[16px]">
           <span className="text-[#6d6c79]">Already have an account?</span>
-          <Suspense fallback={<span className="font-medium text-[#0c0a20]">Signin</span>}>
+          <Suspense fallback={<span className="font-medium text-[#0c0a20]">Log in</span>}>
             <SwitchAuthLink to="/login" className="font-medium text-[#0c0a20]">
-              Signin
+              Log in
             </SwitchAuthLink>
           </Suspense>
         </p>
