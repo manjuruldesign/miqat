@@ -13,7 +13,8 @@ import {
   Wallet,
 } from "@/lib/iconsax";
 import { ABOUT_IMAGES } from "@/lib/storefront/about";
-import { CONTACT, contactHref, type ContactTopic } from "@/lib/storefront/contact";
+import { CONTACT, type ContactTopic } from "@/lib/storefront/contact";
+import { partnerHref } from "@/lib/storefront/partners";
 import { PageHero, btnPrimary } from "./page-hero";
 import { ContactForm } from "./contact-form";
 
@@ -166,7 +167,7 @@ export function ContactView({ topic }: { topic: ContactTopic }) {
             </p>
           </div>
         </div>
-        <Link href={contactHref("partnership")} scroll className={`${btnPrimary} shrink-0`}>
+        <Link href={partnerHref("partnership")} className={`${btnPrimary} shrink-0`}>
           Become a partner
           <ArrowRight2 size={20} variant="Linear" />
         </Link>
