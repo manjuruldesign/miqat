@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { addToCart, isViewerSignedIn, openCartPreview, toggleWishlist, useBag } from "@/components/storefront/bag-store";
 import { Add, Award, Heart, Minus, Money, Refresh2, Truck } from "@/lib/iconsax";
 import type { ProductDetail } from "@/lib/storefront/listing";
 
@@ -20,21 +22,41 @@ export function ProductPurchasePanel({
   product,
   subtitle,
   returnsNote,
+  image,
 }: {
   product: ProductDetail;
   subtitle: string | null;
   returnsNote: string;
+  image: string | null;
 }) {
+  const router = useRouter();
+  const { wishlist } = useBag();
   const firstInStock = product.variants.find((v) => v.inStock) ?? product.variants[0] ?? null;
   const [activeVariant, setActiveVariant] = useState(firstInStock?.id ?? null);
   const [quantity, setQuantity] = useState(1);
-  const [liked, setLiked] = useState(false);
 
   const variant = product.variants.find((v) => v.id === activeVariant) ?? firstInStock;
   const price = variant?.price ?? null;
   const onSale = product.compareAtPrice !== null && price !== null && product.compareAtPrice > price;
   const inStock = Boolean(variant?.inStock);
   const points = price !== null ? Math.floor((price * quantity) / 100) : 0;
+  const liked = wishlist.some((w) => w.slug === product.slug);
+  const here = `/product/${product.slug}`;
+
+  function onLike() {
+    if (!isViewerSignedIn()) return router.push(`/login?next=${encodeURIComponent(here)}`);
+    toggleWishlist({ slug: product.slug, name: product.name, price, compareAt: product.compareAtPrice, image });
+  }
+
+  function onAdd() {
+    if (!isViewerSignedIn()) return router.push(`/signup?next=${encodeURIComponent(here)}`);
+    if (!variant || price === null) return;
+    const [base] = product.name.split(" · ");
+    const label = variant.label && variant.label !== "Default" ? variant.label : "";
+    addToCart({ slug: product.slug, name: base, variant: label, price, image }, quantity);
+    openCartPreview();
+  }
+
   const showSizes = product.variants.length > 1 || (product.variants[0] && product.variants[0].label !== "Default");
 
   const trust = [
@@ -56,7 +78,7 @@ export function ProductPurchasePanel({
             </div>
             <button
               type="button"
-              onClick={() => setLiked((v) => !v)}
+              onClick={onLike}
               aria-pressed={liked}
               aria-label={liked ? "Remove from wishlist" : "Save to wishlist"}
               className="flex size-12 shrink-0 items-center justify-center rounded-full border border-[#e1e4ea] bg-white text-[#181b25] transition-colors hover:text-[#89122e] md:size-14"
@@ -143,6 +165,7 @@ export function ProductPurchasePanel({
             <button
               type="button"
               disabled={!inStock}
+              onClick={onAdd}
               className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#dc696e] bg-white px-5 py-4 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#fff5f0] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Add size={20} variant="Linear" />

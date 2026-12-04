@@ -88,6 +88,7 @@ export default async function ProductPage({ params }: Props) {
               product={product}
               subtitle={content.subtitle ?? product.description}
               returnsNote={content.returnsNote ?? "Unused items in original packaging"}
+              image={images[0] ?? null}
             />
           </div>
         </div>

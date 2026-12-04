@@ -1,6 +1,6 @@
 import { MiqatLogo } from "@/components/icons";
-import { NavIconButton } from "./nav-icon-button";
-import { BagIcon, HeartIcon } from "./nav-icons";
+import { NavBag } from "./nav-bag-popovers";
+import { getBagSeed, type BagSeed } from "@/lib/storefront/bag";
 import Link from "next/link";
 import { AccountMenu, type Viewer } from "@/components/storefront/account-menu";
 import { createClient } from "@/lib/supabase/server";
@@ -56,8 +56,16 @@ async function getMegaFeatured(): Promise<Record<string, MegaFeatured>> {
   }
 }
 
+async function getSeed(): Promise<BagSeed> {
+  try {
+    return await getBagSeed(await createClient());
+  } catch {
+    return { cart: [], wishlist: [] };
+  }
+}
+
 export async function Navbar({ categories = [] }: { categories?: ListingCategory[] }) {
-  const [viewer, featured] = await Promise.all([getViewer(), getMegaFeatured()]);
+  const [viewer, featured, seed] = await Promise.all([getViewer(), getMegaFeatured(), getSeed()]);
   return (
     <header className="sticky top-0 z-50 w-full">
       {/* Top announcement banner */}
@@ -81,8 +89,7 @@ export async function Navbar({ categories = [] }: { categories?: ListingCategory
 
         <div className="flex items-center justify-end gap-1.5 sm:gap-2 lg:w-[300px] lg:group-data-[search-open]/nav:w-auto">
           <SearchTrigger />
-          <NavIconButton href="/account/wishlist" label="Wishlist" icon={<HeartIcon />} count={viewer.signedIn ? 9 : 0} showZero />
-          <NavIconButton href="/checkout" label="Cart" icon={<BagIcon />} count={viewer.signedIn ? 4 : 0} showZero />
+          <NavBag signedIn={viewer.signedIn} seed={seed} />
 
           <AccountMenu viewer={viewer} />
           <MobileNav categories={categories} />

@@ -1,0 +1,326 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowRight2, Minus, Truck } from "@/lib/iconsax";
+import { BagIcon, HeartIcon } from "./nav-icons";
+import { useNavPopover } from "./nav-popover";
+import {
+  cartCount,
+  cartSubtotal,
+  moveWishlistToCart,
+  removeFromCart,
+  removeFromWishlist,
+  syncBag,
+  useBag,
+} from "./bag-store";
+import { FREE_DELIVERY_MIN, type BagSeed } from "@/lib/storefront/bag";
+import { formatBDT } from "@/lib/storefront/account";
+
+/**
+ * Navbar wishlist + cart previews (Figma 4476:136455 → 4433:10635, 4433:10888).
+ * Clicking the heart or bag opens a 380px preview under the icon; one navbar
+ * popover is open at a time.
+ */
+export function NavBag({ signedIn, seed }: { signedIn: boolean; seed: BagSeed }) {
+  useEffect(() => syncBag(signedIn, seed), [signedIn, seed]);
+  return (
+    <>
+      <WishlistPreview signedIn={signedIn} />
+      <CartPreview signedIn={signedIn} />
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ shell */
+
+function usePopover(id: string) {
+  const [open, setOpen] = useState(false);
+  const [top, setTop] = useState<number | null>(null);
+  const ref = useRef<HTMLDivElement>(null);
+  const close = useCallback(() => setOpen(false), []);
+  useNavPopover(id, open, close, ref);
+  const toggle = () => {
+    const r = ref.current?.getBoundingClientRect();
+    setTop(r ? r.bottom + 8 : null);
+    setOpen((o) => !o);
+  };
+  return { open, close, toggle, ref, top };
+}
+
+function Trigger({
+  label,
+  count,
+  open,
+  onClick,
+  children,
+}: {
+  label: string;
+  count: number;
+  open: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  const text = count > 9 ? "9+" : String(count);
+  return (
+    <button
+      type="button"
+      aria-label={`${label} (${count})`}
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      onClick={onClick}
+      className={`flex size-10 shrink-0 items-center justify-center rounded-full text-[#0c0a20] transition-colors ${
+        open ? "bg-[#f2f2f3]" : "bg-[#f9f9f9] hover:bg-[#f2f2f3]"
+      }`}
+    >
+      <span className="relative flex size-5 items-center justify-center">
+        {children}
+        <span
+          aria-hidden
+          className={`absolute -right-1 -top-1 flex h-3 items-center justify-center rounded-full bg-[#b84050] text-[7px] font-semibold leading-none text-white ${
+            text.length > 1 ? "min-w-3 px-[2px]" : "w-3"
+          }`}
+        >
+          {text}
+        </span>
+      </span>
+    </button>
+  );
+}
+
+function Panel({ label, top, children }: { label: string; top: number | null; children: ReactNode }) {
+  return (
+    <div
+      role="dialog"
+      aria-label={label}
+      style={{ ["--pop-top" as string]: top !== null ? `${top}px` : "120px" }}
+      className="fixed inset-x-3 top-[var(--pop-top)] z-[60] flex animate-[modalIn_150ms_ease-out] flex-col gap-1 overflow-hidden rounded-[20px] border border-[#f3f3f4] bg-[#f9f9f9] shadow-[0px_40px_96px_-8px_rgba(88,92,95,0.2)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+4px)] sm:w-[380px]"
+    >
+      {children}
+    </div>
+  );
+}
+
+const card = "bg-white shadow-[0px_3px_8px_0px_rgba(0,0,0,0.05)]";
+
+function Header({ title, sub, action }: { title: string; sub: string; action?: ReactNode }) {
+  return (
+    <div className={`${card} flex items-center gap-2 p-5`}>
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5 tracking-[-0.1px]">
+        <p className="text-lg font-medium leading-7 text-[#181b25]">{title}</p>
+        <p className="text-sm leading-5 text-[#717784]">{sub}</p>
+      </div>
+      {action}
+    </div>
+  );
+}
+
+function Thumb({ src, alt }: { src: string | null; alt: string }) {
+  return (
+    <div className="relative size-[60px] shrink-0 overflow-hidden rounded-xl bg-[#f2f5f8]">
+      {src && <Image src={src} alt={alt} fill sizes="60px" className="object-cover" />}
+    </div>
+  );
+}
+
+const secondaryBtn =
+  "flex h-11 flex-1 items-center justify-center rounded-full border border-[#e1e4ea] bg-white px-4 text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]";
+const primaryBtn =
+  "flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-[#89122e] px-4 text-sm font-medium leading-5 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e] disabled:opacity-40";
+const linkCls = "shrink-0 text-sm font-medium leading-5 tracking-[-0.1px] text-[#750d2e] underline underline-offset-2 hover:text-[#89122e]";
+
+function Empty({ title, text, children }: { title: string; text: string; children: ReactNode }) {
+  return (
+    <>
+      <div className={`${card} flex flex-col items-center gap-1 px-5 py-8 text-center tracking-[-0.1px]`}>
+        <p className="text-base font-medium leading-6 text-[#181b25]">{title}</p>
+        <p className="max-w-[280px] text-sm leading-5 text-[#717784]">{text}</p>
+      </div>
+      <div className={`${card} flex gap-2.5 px-5 py-4`}>{children}</div>
+    </>
+  );
+}
+
+/* --------------------------------------------------------------- wishlist */
+
+function WishlistPreview({ signedIn }: { signedIn: boolean }) {
+  const { wishlist } = useBag();
+  const { open, close, toggle, ref, top } = usePopover("wishlist");
+  const shown = wishlist.slice(0, 3);
+  const n = wishlist.length;
+
+  return (
+    <div ref={ref} className="sm:relative">
+      <Trigger label="Wishlist" count={n} open={open} onClick={toggle}>
+        <HeartIcon />
+      </Trigger>
+      {open && (
+        <Panel label="Wishlist preview" top={top}>
+          {!signedIn ? (
+            <Empty title="Save what you love" text="Log in to keep a wishlist and get told when saved pieces go on sale.">
+              <Link href="/login?next=/account/wishlist" onClick={close} className={secondaryBtn}>Log in</Link>
+              <Link href="/signup?next=/account/wishlist" onClick={close} className={primaryBtn}>Create account</Link>
+            </Empty>
+          ) : n === 0 ? (
+            <Empty title="Your wishlist is empty" text="Tap the heart on any product to save it here for later.">
+              <Link href="/search" onClick={close} className={primaryBtn}>Browse the shop</Link>
+            </Empty>
+          ) : (
+            <>
+              <Header
+                title="Wishlist"
+                sub={`${n} saved ${n === 1 ? "item" : "items"}`}
+                action={<Link href="/account/wishlist" onClick={close} className={linkCls}>View all</Link>}
+              />
+              <ul className={`${card} flex flex-col px-5 py-2`}>
+                {shown.map((w, i) => (
+                  <li key={w.slug} className={`flex items-center gap-3.5 py-3 ${i > 0 ? "border-t border-[#f2f5f8]" : ""}`}>
+                    <Link href={`/product/${w.slug}`} onClick={close} className="flex min-w-0 flex-1 items-center gap-3.5">
+                      <Thumb src={w.image} alt={w.name} />
+                      <div className="flex min-w-0 flex-1 flex-col gap-1 tracking-[-0.1px]">
+                        <p className="truncate text-base font-medium leading-6 text-[#181b25]">{w.name}</p>
+                        {w.price !== null && (
+                          <p className="flex items-center gap-1.5 whitespace-nowrap">
+                            {w.compareAt !== null && w.compareAt > w.price ? (
+                              <>
+                                <span className="text-sm font-medium leading-5 text-[#750d2e]">{formatBDT(w.price)}</span>
+                                <span className="text-xs leading-4 text-[#717784] line-through">{formatBDT(w.compareAt)}</span>
+                              </>
+                            ) : (
+                              <span className="text-sm font-medium leading-5 text-[#181b25]">{formatBDT(w.price)}</span>
+                            )}
+                          </p>
+                        )}
+                      </div>
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label={`Remove ${w.name} from wishlist`}
+                      onClick={() => removeFromWishlist(w.slug)}
+                      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#89122e] text-white transition-colors hover:bg-[#750d2e]"
+                    >
+                      <Minus size={18} variant="Linear" color="currentColor" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <div className={`${card} flex gap-2.5 px-5 py-4`}>
+                <Link href="/account/wishlist" onClick={close} className={secondaryBtn}>View wishlist</Link>
+                <button type="button" onClick={moveWishlistToCart} className={primaryBtn}>Add all to cart</button>
+              </div>
+            </>
+          )}
+        </Panel>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------- cart */
+
+function CartPreview({ signedIn }: { signedIn: boolean }) {
+  const { cart } = useBag();
+  const { open, close, toggle, ref, top } = usePopover("cart");
+  useEffect(() => {
+    const onOpen = () => {
+      if (!open) toggle();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    window.addEventListener("miqat:open-cart", onOpen);
+    return () => window.removeEventListener("miqat:open-cart", onOpen);
+  }, [open, toggle]);
+  const count = cartCount(cart);
+  const subtotal = cartSubtotal(cart);
+  const remaining = Math.max(0, FREE_DELIVERY_MIN - subtotal);
+  const progress = Math.min(1, subtotal / FREE_DELIVERY_MIN);
+
+  return (
+    <div ref={ref} className="sm:relative">
+      <Trigger label="Cart" count={count} open={open} onClick={toggle}>
+        <BagIcon />
+      </Trigger>
+      {open && (
+        <Panel label="Cart preview" top={top}>
+          {cart.length === 0 ? (
+            signedIn ? (
+              <Empty title="Your cart is empty" text="Add something you love and it will wait for you here.">
+                <Link href="/search" onClick={close} className={primaryBtn}>Browse the shop</Link>
+              </Empty>
+            ) : (
+              <Empty title="Your cart is empty" text="Create an account to place orders, track deliveries and earn points.">
+                <Link href="/login?next=/checkout" onClick={close} className={secondaryBtn}>Log in</Link>
+                <Link href="/signup?next=/checkout" onClick={close} className={primaryBtn}>Create account</Link>
+              </Empty>
+            )
+          ) : (
+            <>
+              <Header
+                title="Your cart"
+                sub={`${count} ${count === 1 ? "item" : "items"}`}
+                action={<Link href="/checkout" onClick={close} className={linkCls}>Edit cart</Link>}
+              />
+              <ul className={`${card} flex max-h-[270px] flex-col overflow-y-auto px-5 py-2`}>
+                {cart.map((l, i) => (
+                  <li key={l.slug} className={`flex items-center gap-3.5 py-3 ${i > 0 ? "border-t border-[#f2f5f8]" : ""}`}>
+                    <Link href={`/product/${l.slug}`} onClick={close} className="flex min-w-0 flex-1 items-center gap-3.5">
+                      <Thumb src={l.image} alt={l.name} />
+                      <div className="flex min-w-0 flex-1 flex-col gap-1 tracking-[-0.1px]">
+                        <p className="truncate text-base font-medium leading-6 text-[#181b25]">{l.name}</p>
+                        <p className="truncate text-sm leading-5 text-[#717784]">
+                          {[l.variant, `Qty ${l.qty}`].filter(Boolean).join("  ·  ")}
+                        </p>
+                      </div>
+                    </Link>
+                    <div className="flex shrink-0 flex-col items-end gap-1.5 whitespace-nowrap font-medium">
+                      <span className="text-base leading-6 tracking-[-0.1px] text-[#181b25]">{formatBDT(l.price * l.qty)}</span>
+                      <button
+                        type="button"
+                        onClick={() => removeFromCart(l.slug)}
+                        aria-label={`Remove ${l.name} from cart`}
+                        className="text-xs leading-4 tracking-[-0.1px] text-[#717784] underline underline-offset-2 hover:text-[#d54033]"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className={`${card} flex flex-col gap-3.5 px-5 py-4`}>
+                <div className="flex flex-col gap-2 rounded-xl bg-[#fdf1f4] px-3 py-2.5">
+                  <p className="flex items-center gap-2 text-xs leading-4 tracking-[-0.1px] text-[#181b25]">
+                    <Truck size={16} variant="Linear" color="#750d2e" className="shrink-0" />
+                    {remaining > 0 ? (
+                      <span>
+                        Add <span className="font-medium text-[#750d2e]">{formatBDT(remaining)}</span> more for free delivery inside Dhaka
+                      </span>
+                    ) : (
+                      <span>You’ve unlocked free delivery inside Dhaka</span>
+                    )}
+                  </p>
+                  <div className="h-1 w-full overflow-hidden rounded-[2px] bg-white">
+                    <div className="h-1 rounded-[2px] bg-[#89122e] transition-[width] duration-300" style={{ width: `${progress * 100}%` }} />
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-3 tracking-[-0.1px]">
+                  <div className="flex flex-col gap-0.5">
+                    <p className="text-base font-medium leading-6 text-[#181b25]">Subtotal</p>
+                    <p className="text-xs leading-4 text-[#717784]">Delivery calculated at checkout</p>
+                  </div>
+                  <p className="text-lg font-medium leading-7 text-[#181b25]">{formatBDT(subtotal)}</p>
+                </div>
+                <div className="flex gap-2.5">
+                  <Link href="/checkout" onClick={close} className={secondaryBtn}>View cart</Link>
+                  <Link href="/checkout" onClick={close} className={primaryBtn}>
+                    Checkout
+                    <ArrowRight2 size={20} variant="Linear" color="currentColor" />
+                  </Link>
+                </div>
+              </div>
+            </>
+          )}
+        </Panel>
+      )}
+    </div>
+  );
+}
