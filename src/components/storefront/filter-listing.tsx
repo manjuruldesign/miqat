@@ -349,7 +349,7 @@ export function FilterListing({
         </aside>
 
         {/* Results */}
-        <div className="flex min-w-0 flex-1 flex-col gap-6">
+        <div className="flex w-full min-w-0 flex-1 flex-col gap-6">
           <div className="flex w-full flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 md:gap-3">
               <span className="text-sm text-[var(--color-text-secondary,#525866)]">
