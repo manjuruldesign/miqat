@@ -30,9 +30,20 @@ function writeRecent(list: string[]) {
   }
 }
 
-/** Short descriptor under a result name: "Attar & Fragrances · A deep, woody oud attar". */
+/** Short category names, as used in the navbar menus. */
+const SHORT: Record<string, string> = {
+  "Islamic Books": "Books",
+  "Attar & Fragrances": "Fragrance",
+  "Panjabi & Clothing": "Fashion",
+  "Islamic Gifts": "Gift items",
+};
+const short = (name: string | null) => (name ? SHORT[name] ?? name : null);
+
+/** Short descriptor under a result name, e.g. "Fragrance · 6ml" or "Bundle · Gift items". */
 function descriptor(r: SearchResultProduct) {
-  return [r.categoryName, r.description?.replace(/\.$/, "")].filter(Boolean).join(" · ");
+  const size = r.name.includes("·") ? r.name.split("·").pop()!.trim() : null;
+  if (r.slug.endsWith("-bundle")) return ["Bundle", short(r.categoryName)].filter(Boolean).join(" · ");
+  return [short(r.categoryName), size].filter(Boolean).join(" · ");
 }
 
 /** Query-completion suggestions built from matching product names. */
@@ -41,7 +52,7 @@ function buildSuggestions(q: string, results: SearchResultProduct[]): string[] {
   const out: string[] = [];
   for (const r of results) {
     const s = r.name.toLowerCase().replace(/\s*·\s*/g, " ");
-    if (s !== query && !out.includes(s)) out.push(s);
+    if (s.includes(query) && s !== query && !out.includes(s)) out.push(s);
   }
   return out.slice(0, 5);
 }
@@ -284,7 +295,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                       onClick={close}
                       className="flex items-center gap-1.5 rounded-full border border-[#e1e4ea] bg-white px-3 py-1.5 font-medium tracking-[-0.1px] transition-colors hover:border-[#cacfd8]"
                     >
-                      <span className="text-sm leading-5 text-[#181b25]">{c.name}</span>
+                      <span className="text-sm leading-5 text-[#181b25]">{short(c.name)}</span>
                       <span className="text-xs leading-4 text-[#717784]">{c.count}</span>
                     </Link>
                   ))}
