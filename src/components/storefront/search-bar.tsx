@@ -213,7 +213,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
   return (
     <div
       ref={wrapRef}
-      className="absolute inset-x-3 top-1/2 z-[60] -translate-y-1/2 md:inset-x-8 lg:relative lg:inset-x-auto lg:top-auto lg:z-auto lg:mr-2 lg:min-w-0 lg:flex-1 lg:translate-y-0"
+      className="absolute inset-x-3 top-1/2 z-[60] -translate-y-1/2 md:inset-x-8 lg:relative lg:inset-x-auto lg:top-auto lg:z-auto lg:-my-1 lg:mr-2 lg:min-w-0 lg:flex-1 lg:translate-y-0"
     >
       {/* Field */}
       <div
