@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { ChevronDownIcon, AlertCircleIcon } from "@/components/icons";
+import { ArrowDown2, InfoCircle } from "iconsax-react";
 
 /**
  * MIQAT select — same pill shell as Input (border-default, focus → brand
@@ -85,7 +85,11 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
               </option>
             ))}
           </select>
-          <ChevronDownIcon className="size-4 shrink-0 text-[var(--color-neutral-500)]" />
+          <ArrowDown2
+            variant="Linear"
+            size={16}
+            className="shrink-0 text-[var(--color-neutral-500)]"
+          />
         </div>
         {message && (
           <div
@@ -94,7 +98,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
               error ? "text-[var(--color-error-500)]" : "text-[var(--color-neutral-500)]"
             )}
           >
-            {error && <AlertCircleIcon className="size-4 shrink-0" />}
+            {error && <InfoCircle variant="Linear" size={16} className="shrink-0" />}
             <span className="flex-1">{message}</span>
           </div>
         )}

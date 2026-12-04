@@ -4,8 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { MiqatLogo } from "@/components/icons";
-import { Logout } from "iconsax-react";
-import { X } from "lucide-react";
+import { Add, Logout } from "iconsax-react";
 import { PRIMARY_NAV, SECONDARY_NAV, withNavBadges, type NavItem } from "@/components/admin/nav-items";
 import type { NavBadgeCounts } from "@/components/admin/admin-shell";
 
@@ -79,7 +78,7 @@ export function MobileDrawer({
             className="flex size-9 items-center justify-center rounded-[var(--radius-full)] text-[var(--color-icon-secondary)] hover:bg-[var(--color-bg-secondary)]"
             aria-label="Close navigation menu"
           >
-            <X size={16} />
+            <Add size={16} variant="Linear" className="rotate-45" />
           </button>
         </div>
         <nav className="flex flex-1 flex-col gap-[var(--spacing-xs)]">

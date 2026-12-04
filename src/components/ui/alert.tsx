@@ -2,14 +2,28 @@
 
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import {
-  InfoCircleIcon,
-  DangerIcon,
-  TickCircleIcon,
-  StarIcon,
-  ExportIcon,
-  CloseIcon,
-} from "@/components/icons";
+import { InfoCircle, Danger, TickCircle, Star1, Export, Add } from "iconsax-react";
+
+type SvgIconProps = React.SVGProps<SVGSVGElement>;
+
+const InfoCircleIcon = (props: SvgIconProps) => (
+  <InfoCircle variant="Bold" {...(props as Record<string, unknown>)} />
+);
+const DangerIcon = (props: SvgIconProps) => (
+  <Danger variant="Bold" {...(props as Record<string, unknown>)} />
+);
+const TickCircleIcon = (props: SvgIconProps) => (
+  <TickCircle variant="Bold" {...(props as Record<string, unknown>)} />
+);
+const StarIcon = (props: SvgIconProps) => (
+  <Star1 variant="Bold" {...(props as Record<string, unknown>)} />
+);
+const ExportIcon = (props: SvgIconProps) => (
+  <Export variant="Linear" {...(props as Record<string, unknown>)} />
+);
+const CloseIcon = ({ className, ...props }: SvgIconProps) => (
+  <Add variant="Linear" className={cn("rotate-45", className)} {...(props as Record<string, unknown>)} />
+);
 
 /**
  * Alert / Notification / Toast — Figma component "AlertNotificationToast"

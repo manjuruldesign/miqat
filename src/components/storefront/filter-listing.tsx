@@ -19,7 +19,7 @@ function ListingCard({ product }: { product: ListingProduct }) {
     product.compareAtPrice !== null && product.price !== null && product.compareAtPrice > product.price;
 
   return (
-    <div className="flex flex-1 flex-col gap-3">
+    <Link href={`/product/${product.slug}`} className="flex flex-1 flex-col gap-3">
       <div className="relative flex h-[384px] w-full flex-col items-start overflow-hidden rounded-[20px] bg-[var(--color-background-tertiary,#f2f5f8)] p-3">
         {onSale && (
           <span className="rounded-sm bg-[var(--color-brand-background,#89122e)] px-[6px] py-[2px] text-[10px] font-medium text-white">
@@ -42,7 +42,7 @@ function ListingCard({ product }: { product: ListingProduct }) {
           )}
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 

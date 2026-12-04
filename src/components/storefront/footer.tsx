@@ -71,7 +71,7 @@ export function Footer() {
                 key={icon.label}
                 href="#"
                 aria-label={icon.label}
-                className="flex size-10 items-center justify-center rounded-full border border-[var(--color-brand-700,#61092f)] bg-[var(--color-brand-800,#50052c)] text-white"
+                className="flex size-10 items-center justify-center rounded-full bg-[#201e35] text-white transition-colors hover:bg-[#2c2947]"
               >
                 <SocialIcon path={icon.path} />
               </a>

@@ -100,3 +100,87 @@ export async function searchProducts(
 
   return (data ?? []).map(mapRow);
 }
+
+export type ProductVariantOption = {
+  id: string;
+  label: string;
+  price: number;
+  inStock: boolean;
+};
+
+export type ProductDetail = {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  categoryId: string | null;
+  categoryName: string | null;
+  categorySlug: string | null;
+  compareAtPrice: number | null;
+  variants: ProductVariantOption[];
+};
+
+/** Single product with its variants, for /product/[slug]. */
+export async function getProductBySlug(
+  supabase: SupabaseClient,
+  slug: string
+): Promise<ProductDetail | null> {
+  const { data } = await supabase
+    .from("products")
+    .select(
+      "id, name, slug, description, category_id, categories(name, slug), product_variants(id, variant_label, selling_price, is_active)"
+    )
+    .eq("slug", slug)
+    .eq("status", "active")
+    .maybeSingle();
+
+  if (!data) return null;
+
+  const category = data.categories as { name: string; slug: string } | { name: string; slug: string }[] | null;
+  const categoryObj = Array.isArray(category) ? category[0] ?? null : category;
+
+  const variants = ((data.product_variants ?? []) as {
+    id: string;
+    variant_label: string | null;
+    selling_price: number;
+    is_active: boolean;
+  }[])
+    .map((v) => ({
+      id: v.id,
+      label: v.variant_label ?? "Default",
+      price: Number(v.selling_price),
+      inStock: v.is_active,
+    }))
+    .sort((a, b) => a.price - b.price);
+
+  return {
+    id: data.id,
+    name: data.name,
+    slug: data.slug,
+    description: data.description,
+    categoryId: data.category_id,
+    categoryName: categoryObj?.name ?? null,
+    categorySlug: categoryObj?.slug ?? null,
+    compareAtPrice: COMPARE_AT[data.slug] ?? null,
+    variants,
+  };
+}
+
+/** A handful of other active products in the same category, for the
+ * "Pairs well with" rail. Excludes the product itself. */
+export async function getRelatedProducts(
+  supabase: SupabaseClient,
+  categoryId: string,
+  excludeProductId: string,
+  limit = 4
+): Promise<ListingProduct[]> {
+  const { data } = await supabase
+    .from("products")
+    .select("id, name, slug, category_id, categories(name), product_variants(selling_price, is_active)")
+    .eq("category_id", categoryId)
+    .eq("status", "active")
+    .neq("id", excludeProductId)
+    .limit(limit);
+
+  return (data ?? []).map(mapRow);
+}

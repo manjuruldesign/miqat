@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowDown2,
   ArrowSwapVertical,
   Bag2,
   Heart,
@@ -9,29 +8,15 @@ import {
   Profile,
 } from "iconsax-react";
 import { SearchBar } from "@/components/storefront/search-bar";
+import { AnnouncementBanner } from "@/components/storefront/announcement-banner";
+import { MegaMenuNav } from "@/components/storefront/mega-menu";
 import type { ListingCategory } from "@/lib/storefront/listing";
-
-const NAV_LINKS = [
-  { label: "Books", slug: "islamic-books" },
-  { label: "Watches", slug: "watches" },
-  { label: "Foods", slug: "foods" },
-  { label: "Fashion", slug: "panjabi-clothing" },
-  { label: "Fragrance", slug: "attar-fragrances" },
-  { label: "Gift items", slug: "islamic-gifts" },
-];
 
 export function Navbar({ categories = [] }: { categories?: ListingCategory[] }) {
   return (
     <header className="sticky top-0 z-50 w-full">
       {/* Top announcement banner */}
-      <div className="flex w-full items-center justify-center gap-3 bg-[var(--color-greyscale-900,#0c0a20)] px-4 py-[10px] text-center">
-        <span className="rounded-full bg-gradient-to-r from-[#f9d65c] to-[#e8a93a] px-2 py-[2px] text-[10px] font-medium tracking-[-0.1px] text-[#3a2a06]">
-          NEW
-        </span>
-        <p className="text-sm tracking-[-0.1px] text-white">
-          The Ramadan edit is here · Cash on delivery across Bangladesh
-        </p>
-      </div>
+      <AnnouncementBanner />
 
       {/* Main navbar */}
       <div className="flex w-full items-center justify-between border-b border-[#f3f3f4] bg-white px-20 py-4">
@@ -39,18 +24,7 @@ export function Navbar({ categories = [] }: { categories?: ListingCategory[] }) 
           <Image src="/logo.png" alt="MIQAT" width={58} height={28} priority unoptimized />
         </Link>
 
-        <nav className="hidden items-center lg:flex">
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/category/${item.slug}`}
-              className="flex items-center gap-[2px] rounded-xl py-2.5 pl-3 pr-2.5 text-xs tracking-[-0.12px] text-[#525866] transition-colors hover:bg-[#f9f9f9] hover:text-[#181b25]"
-            >
-              {item.label}
-              <ArrowDown2 size={16} variant="Linear" />
-            </Link>
-          ))}
-        </nav>
+        <MegaMenuNav categories={categories} />
 
         <div className="flex w-[300px] items-center justify-end gap-2">
           <SearchBar categories={categories} />

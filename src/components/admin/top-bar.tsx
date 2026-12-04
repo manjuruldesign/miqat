@@ -11,8 +11,8 @@ import {
   I3Dcube,
   HambergerMenu,
   Notification,
+  ArrowSwapVertical,
 } from "iconsax-react";
-import { ChevronsUpDown } from "lucide-react";
 import type { NotificationItem, SearchResultItem } from "@/lib/dashboard/format";
 
 export interface AdminUser {
@@ -211,7 +211,11 @@ function ProfileMenu({ user, onLogoutClick }: { user: AdminUser; onLogoutClick: 
             {user.fullName}
           </span>
         </span>
-        <ChevronsUpDown size={16} className="hidden text-[var(--color-icon-secondary)] sm:block" />
+        <ArrowSwapVertical
+          size={16}
+          variant="Linear"
+          className="hidden text-[var(--color-icon-secondary)] sm:block"
+        />
       </button>
       {open ? (
         <div className="absolute right-0 top-full z-40 mt-[var(--spacing-xs)] w-56 overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] py-[var(--spacing-xs)] shadow-[var(--shadow-lg)]">

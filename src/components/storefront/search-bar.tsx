@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
+  Add,
   ArrowRight2,
   CloseCircle,
   Clock,
@@ -154,7 +155,13 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
           {/* Panel */}
           <div className="fixed left-1/2 top-[196px] z-50 flex max-h-[calc(100vh-220px)] w-full max-w-[1080px] -translate-x-1/2 overflow-hidden rounded-[24px] bg-white shadow-[0px_24px_56px_0px_rgba(26,5,15,0.18)]">
             {/* Left: suggestions */}
-            <div className="flex w-[320px] shrink-0 flex-col gap-6 overflow-y-auto bg-[var(--color-background-secondary,#f5f7fa)] p-6">
+            <div
+              className="flex w-[320px] shrink-0 flex-col gap-6 overflow-y-auto p-6"
+              style={{
+                backgroundImage:
+                  "linear-gradient(180deg, rgba(255,255,255,0) 0%, #fff5f0 58%), linear-gradient(90deg, #fff 0%, #fff 100%)",
+              }}
+            >
               {query.trim() && results.length > 0 && (
                 <div className="flex flex-col gap-1">
                   <p className="text-sm text-[var(--color-text-tertiary,#717784)]">Suggestions</p>
@@ -261,34 +268,45 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                       {results.map((r) => {
                         const onSale = r.compareAtPrice !== null && r.price !== null && r.compareAtPrice > r.price;
                         return (
-                          <Link
+                          <div
                             key={r.id}
-                            href={`/search?q=${encodeURIComponent(r.name)}`}
-                            onClick={() => saveRecent(r.name)}
-                            className="flex items-center gap-3 rounded-2xl p-2 hover:bg-[var(--color-background-secondary,#f5f7fa)]"
+                            className="flex items-start gap-3.5 rounded-2xl p-2.5 hover:bg-[var(--color-background-secondary,#f5f7fa)]"
                           >
-                            <div className="size-[76px] shrink-0 rounded-xl bg-[var(--color-background-tertiary,#f2f5f8)]" />
-                            <div className="flex min-w-0 flex-1 flex-col gap-1">
-                              <p className="truncate text-base font-medium text-[var(--color-text-primary,#181b25)]">
-                                {r.name}
-                              </p>
-                              {r.categoryName && (
-                                <p className="truncate text-xs text-[var(--color-text-tertiary,#717784)]">
-                                  {r.categoryName}
+                            <Link
+                              href={`/product/${r.slug}`}
+                              onClick={() => saveRecent(r.name)}
+                              className="flex min-w-0 flex-1 items-start gap-3.5"
+                            >
+                              <div className="size-[76px] shrink-0 rounded-xl bg-[var(--color-background-tertiary,#f2f5f8)]" />
+                              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                                <p className="truncate text-base font-medium text-[var(--color-text-primary,#181b25)]">
+                                  {r.name}
                                 </p>
-                              )}
-                              <div className="flex items-center gap-2">
-                                <span className="text-base font-medium text-[var(--color-brand-text,#750d2e)]">
-                                  {r.price !== null ? formatBDT(r.price) : "—"}
-                                </span>
-                                {onSale && (
-                                  <span className="text-xs text-[var(--color-text-tertiary,#717784)] line-through">
-                                    {formatBDT(r.compareAtPrice!)}
-                                  </span>
+                                {r.categoryName && (
+                                  <p className="truncate text-xs text-[var(--color-text-tertiary,#717784)]">
+                                    {r.categoryName}
+                                  </p>
                                 )}
+                                <div className="flex items-center gap-2">
+                                  <span className="text-base font-medium text-[var(--color-brand-text,#750d2e)]">
+                                    {r.price !== null ? formatBDT(r.price) : "—"}
+                                  </span>
+                                  {onSale && (
+                                    <span className="text-xs text-[var(--color-text-tertiary,#717784)] line-through">
+                                      {formatBDT(r.compareAtPrice!)}
+                                    </span>
+                                  )}
+                                </div>
                               </div>
-                            </div>
-                          </Link>
+                            </Link>
+                            <button
+                              type="button"
+                              aria-label={`Add ${r.name} to bag`}
+                              className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[var(--color-border-default,#e1e4ea)] bg-white"
+                            >
+                              <Add size={16} variant="Linear" className="text-[var(--color-text-primary,#181b25)]" />
+                            </button>
+                          </div>
                         );
                       })}
                     </div>
@@ -301,7 +319,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
               )}
 
               <div className="mt-auto flex w-full items-center justify-between border-t border-[var(--color-border-subtle,#f2f5f8)] pt-4 text-xs text-[var(--color-text-tertiary,#717784)]">
-                <p>Press Enter to see all results</p>
+                <p>Press Enter to see all results · ↑ ↓ to navigate</p>
                 <p>Cash on delivery across Bangladesh</p>
               </div>
             </div>

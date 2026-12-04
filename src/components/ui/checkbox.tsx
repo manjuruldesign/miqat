@@ -2,7 +2,21 @@
 
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { CheckIcon } from "@/components/icons";
+
+/** Minimal checkmark glyph for the checked state (UI chrome, not a content icon). */
+function CheckGlyph(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M3 7.25 5.75 10 11 4"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 /**
  * MIQAT Checkbox — Figma "Checkbox" component (Medium size).
@@ -30,7 +44,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           className
         )}
       >
-        {checked && <CheckIcon className="size-3.5 text-white" />}
+        {checked && <CheckGlyph className="size-3.5 text-white" />}
       </span>
     );
 

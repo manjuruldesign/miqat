@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { AlertCircleIcon } from "@/components/icons";
+import { InfoCircle } from "iconsax-react";
 
 /**
  * MIQAT text input — Figma "Text Input" component (Normal/Large).
@@ -93,7 +93,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               error ? "text-[var(--color-error-500)]" : "text-[var(--color-neutral-500)]"
             )}
           >
-            {error && <AlertCircleIcon className="size-4 shrink-0" />}
+            {error && <InfoCircle variant="Linear" size={16} className="shrink-0" />}
             <span className="flex-1">{message}</span>
           </div>
         )}
