@@ -66,6 +66,11 @@ export function syncBag(signedIn: boolean, seed: BagSeed) {
   if (!state.seeded) set({ cart: seed.cart, wishlist: seed.wishlist, seeded: true });
 }
 
+export function clearCart() {
+  hydrate();
+  set({ ...state, cart: [] });
+}
+
 export function removeFromCart(slug: string) {
   hydrate();
   set({ ...state, cart: state.cart.filter((l) => l.slug !== slug) });
@@ -99,7 +104,7 @@ export function moveWishlistToCart() {
     const existing = cart.find((l) => l.slug === w.slug);
     cart = existing
       ? cart.map((l) => (l.slug === w.slug ? { ...l, qty: Math.min(20, l.qty + 1) } : l))
-      : [...cart, { slug: w.slug, name: w.name, variant: "", price: w.price, image: w.image, qty: 1 }];
+      : [...cart, { slug: w.slug, name: w.name, variant: "", price: w.price, compareAt: w.compareAt, image: w.image, qty: 1 }];
   }
   set({ ...state, cart, wishlist: state.wishlist.filter((w) => w.price === null) });
 }

@@ -1,7 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useTransition } from "react";
+import { useBag, clearCart } from "@/components/storefront/bag-store";
+import { spendAtCheckout } from "@/components/storefront/account/points-store";
+import { addPlacedOrder, type PlacedOrder } from "@/components/storefront/account/orders-store";
+import { placeOrder as placeOrderAction } from "@/lib/storefront/place-order";
+import { OrderPlacedModal } from "./order-placed-modal";
 import { Award, Card, Money, Wallet, Wallet2 } from "@/lib/iconsax";
 import type { Icon } from "iconsax-react";
 import { DEMO_PROFILE, formatBDT, formatNumber } from "@/lib/storefront/account";
@@ -38,6 +44,21 @@ const VOUCHER_RULES: Record<string, { amount: number; min: number }> = {
   "1500-off": { amount: 1500, min: 6000 },
 };
 
+/** "Sun 6 – Mon 7 Dec" — working-day window from today. */
+function etaRange(zone: "inside" | "outside") {
+  const [a, b] = zone === "inside" ? [2, 3] : [3, 5];
+  const d = (n: number) => {
+    const x = new Date();
+    x.setDate(x.getDate() + n);
+    return x;
+  };
+  const fmt = (x: Date, month: boolean) =>
+    x.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", ...(month ? { month: "short" } : {}) }).replace(",", "");
+  const from = d(a);
+  const to = d(b);
+  return `${fmt(from, from.getMonth() !== to.getMonth())} – ${fmt(to, true)}`;
+}
+
 function Radio({ checked }: { checked: boolean }) {
   return (
     <span
@@ -66,8 +87,20 @@ function CardTitle({ n, children }: { n: number; children: string }) {
   );
 }
 
-export function CheckoutView({ items }: { items: CheckoutItem[] }) {
+export function CheckoutView() {
   const toast = useToast();
+  const { cart, seeded } = useBag();
+  const items: (CheckoutItem & { image: string | null })[] = cart.map((l) => ({
+    slug: l.slug,
+    name: l.name,
+    variant: l.variant,
+    price: l.price,
+    compareAt: l.compareAt ?? null,
+    qty: l.qty,
+    image: l.image,
+  }));
+  const [pending, startTransition] = useTransition();
+  const [placed, setPlaced] = useState<PlacedOrder | null>(null);
   const { balance, vouchers } = usePoints();
 
   const [form, setForm] = useState({
@@ -124,7 +157,69 @@ export function CheckoutView({ items }: { items: CheckoutItem[] }) {
       toast("Please add your name, a valid phone number and address");
       return;
     }
-    toast("Online ordering opens soon — call +880 1848-302978 to place this order");
+    const address = [form.address.trim(), form.area, form.district, form.postcode].filter(Boolean).join(", ");
+    const snapshot = items;
+    startTransition(async () => {
+      const res = await placeOrderAction({
+        items: snapshot.map((i) => ({ slug: i.slug, qty: i.qty })),
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        email: form.email.trim(),
+        address,
+        zone: delivery,
+        payment,
+        points: pointsUsed,
+        voucherCode: voucher?.code ?? null,
+        voucherAmount: voucherOff,
+        note: form.note,
+      });
+      if (!res.ok) {
+        toast(res.error);
+        return;
+      }
+      const order: PlacedOrder = {
+        id: res.number,
+        placedOn: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
+        status: "to-confirm",
+        itemCount: snapshot.reduce((n, i) => n + i.qty, 0),
+        total: res.total,
+        thumbs: snapshot.map((i) => i.name),
+        images: snapshot.map((i) => i.image),
+        detail: `${etaRange(delivery)} · ${form.area}`,
+        secondaryAction: "Track order",
+        payment: paymentLabel,
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        address,
+        eta: etaRange(delivery),
+        zone: `${DELIVERY[delivery].label}  ·  ${delivery === "inside" ? "2–3" : "3–5"} working days`,
+        pointsToEarn: Math.floor(res.total / 100),
+      };
+      addPlacedOrder(order);
+      spendAtCheckout(Math.min(pointsUsed, res.discount), res.number, voucher?.code);
+      clearCart();
+      setPlaced(order);
+    });
+  }
+
+  if (placed) {
+    return <OrderPlacedModal order={placed} />;
+  }
+
+  if (!seeded) {
+    return <div className="h-[640px] w-full animate-pulse rounded-[20px] bg-[#f5f7fa]" aria-label="Loading your bag" />;
+  }
+
+  if (items.length === 0) {
+    return (
+      <div className="flex w-full flex-col items-center gap-3 rounded-[20px] border border-dashed border-[#e1e4ea] px-6 py-20 text-center">
+        <p className="text-xl font-medium leading-[30px] text-[#181b25]">Your bag is empty</p>
+        <p className="max-w-[360px] text-sm leading-5 text-[#717784]">Add something you love, then come back here to check out.</p>
+        <Link href="/search" className="mt-2 rounded-full bg-[#89122e] px-6 py-3 text-sm font-medium text-white hover:bg-[#750d2e]">
+          Browse the shop
+        </Link>
+      </div>
+    );
   }
 
   return (
@@ -250,8 +345,8 @@ export function CheckoutView({ items }: { items: CheckoutItem[] }) {
         <aside className="flex w-full flex-col gap-5 rounded-[20px] bg-[#f5f7fa] p-6 lg:sticky lg:top-28 lg:w-[400px] lg:shrink-0">
           <div className="flex items-center justify-between font-medium tracking-[-0.1px]">
             <h2 className="text-xl leading-[30px] text-[#181b25]">Your order</h2>
-            <Link href="/" className="text-sm leading-5 text-[#750d2e] hover:underline">
-              Edit bag
+            <Link href="/search" className="text-sm leading-5 text-[#750d2e] hover:underline">
+              Add more
             </Link>
           </div>
 
@@ -259,7 +354,13 @@ export function CheckoutView({ items }: { items: CheckoutItem[] }) {
             {items.map((i) => (
               <li key={i.slug} className="flex items-center gap-3">
                 <div className="relative">
-                  <ProductThumb name={i.name} size={56} />
+                  {i.image ? (
+                    <span className="relative block size-14 overflow-hidden rounded-[10px] bg-[#f2f5f8]">
+                      <Image src={i.image} alt="" fill sizes="56px" className="object-cover" />
+                    </span>
+                  ) : (
+                    <ProductThumb name={i.name} size={56} />
+                  )}
                   <span className="absolute -top-1.5 left-11 flex size-5 items-center justify-center rounded-full bg-[#181b25] text-xs font-medium text-white">
                     {i.qty}
                   </span>
@@ -393,9 +494,10 @@ export function CheckoutView({ items }: { items: CheckoutItem[] }) {
           <button
             type="button"
             onClick={placeOrder}
-            className="w-full rounded-full bg-[#89122e] px-5 py-4 text-base font-medium leading-6 text-white transition-colors hover:bg-[#750d2e]"
+            disabled={pending}
+            className="w-full rounded-full bg-[#89122e] px-5 py-4 text-base font-medium leading-6 text-white transition-colors hover:bg-[#750d2e] disabled:opacity-60"
           >
-            Place order · {formatBDT(total)}
+            {pending ? "Placing your order…" : `Place order · ${formatBDT(total)}`}
           </button>
           <p className="text-center text-xs font-medium leading-4 text-[#717784]">
             By placing this order you agree to our terms and returns policy. We’ll call to confirm before dispatch.

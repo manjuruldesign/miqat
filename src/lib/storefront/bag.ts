@@ -8,6 +8,7 @@ export type CartLine = {
   /** e.g. "6ml", "Hardcover · Maroon" — empty when the product has one option. */
   variant: string;
   price: number;
+  compareAt?: number | null;
   image: string | null;
   qty: number;
 };
@@ -56,7 +57,7 @@ export async function getBagSeed(supabase: SupabaseClient): Promise<BagSeed> {
     if (!r || !v) return [];
     const [base, ...rest] = r.name.split(" · ");
     const variant = (v.variant_label ?? "").trim() || rest.join(" · ");
-    return [{ slug, name: base, variant, price: Number(v.selling_price), image: productImages(slug, [])[0] ?? null, qty }];
+    return [{ slug, name: base, variant, price: Number(v.selling_price), compareAt: COMPARE_AT[slug] ?? null, image: productImages(slug, [])[0] ?? null, qty }];
   });
 
   const wishlist: WishItem[] = DEMO_WISHLIST.flatMap((slug) => {

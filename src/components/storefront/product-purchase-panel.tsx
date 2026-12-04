@@ -53,7 +53,7 @@ export function ProductPurchasePanel({
     if (!variant || price === null) return;
     const [base] = product.name.split(" · ");
     const label = variant.label && variant.label !== "Default" ? variant.label : "";
-    addToCart({ slug: product.slug, name: base, variant: label, price, image }, quantity);
+    addToCart({ slug: product.slug, name: base, variant: label, price, compareAt: product.compareAtPrice, image }, quantity);
     openCartPreview();
   }
 

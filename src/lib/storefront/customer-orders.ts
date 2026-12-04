@@ -1,0 +1,49 @@
+import { createClient } from "@/lib/supabase/server";
+import type { AccountOrder, OrderStatus } from "@/lib/storefront/account";
+
+const STATUS: Record<string, OrderStatus> = {
+  pending: "to-confirm",
+  confirmed: "packed",
+  shipped: "on-the-way",
+  delivered: "delivered",
+  returned: "returned",
+  cancelled: "returned",
+};
+
+/** The signed-in customer's real orders from the database (RLS: own rows only). */
+export async function getCustomerOrders(): Promise<AccountOrder[]> {
+  try {
+    const supabase = await createClient();
+    const { data: auth } = await supabase.auth.getUser();
+    if (!auth.user) return [];
+    const { data } = await supabase
+      .from("orders")
+      .select("id, status, total, placed_at, order_items(quantity, product_variants(products(name)))")
+      .eq("customer_id", auth.user.id)
+      .order("placed_at", { ascending: false });
+    type Row = {
+      id: string;
+      status: string;
+      total: number;
+      placed_at: string;
+      order_items: { quantity: number; product_variants: { products: { name: string } | null } | null }[];
+    };
+    return ((data ?? []) as unknown as Row[]).map((o) => {
+      const status = STATUS[o.status] ?? "to-confirm";
+      const names = o.order_items.map((i) => i.product_variants?.products?.name ?? "MIQAT item");
+      return {
+        id: `MQ-${o.id.slice(0, 8).toUpperCase()}`,
+        placedOn: new Date(o.placed_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
+        status,
+        itemCount: o.order_items.reduce((n, i) => n + i.quantity, 0),
+        total: Number(o.total),
+        thumbs: names,
+        detail: o.status === "cancelled" ? "Cancelled" : status === "to-confirm" ? "We’ll call to confirm" : "In progress",
+        progress: status === "packed" ? 0.35 : status === "on-the-way" ? 0.65 : undefined,
+        secondaryAction: status === "delivered" ? "Write a review" : status === "returned" ? "Reorder" : "Track order",
+      };
+    });
+  } catch {
+    return [];
+  }
+}

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Bag } from "@/lib/iconsax";
 import { ACCOUNT_ORDERS, ORDER_STATUS_LABEL, formatBDT, type AccountOrder, type OrderStatus } from "@/lib/storefront/account";
 import { Button, ProductThumb, useToast } from "./ui";
+import { usePlacedOrders } from "./orders-store";
 
 type Tab = "all" | OrderStatus;
 const TABS: Tab[] = ["all", "to-confirm", "packed", "on-the-way", "delivered", "returned"];
@@ -15,13 +16,17 @@ function statusPill(status: OrderStatus) {
   return "bg-[#fdf1f4] text-[#750d2e]";
 }
 
-export function OrdersList() {
+export function OrdersList({ realOrders = [] }: { realOrders?: AccountOrder[] }) {
   const toast = useToast();
   const [tab, setTab] = useState<Tab>("all");
   const [open, setOpen] = useState<string | null>(null);
+  const placed = usePlacedOrders();
+  // Database orders win; orders placed in this browser fill in until the page refreshes.
+  const known = new Set(realOrders.map((o) => o.id));
+  const all: AccountOrder[] = [...placed.filter((o) => !known.has(o.id)), ...realOrders, ...ACCOUNT_ORDERS];
 
-  const count = (t: Tab) => (t === "all" ? ACCOUNT_ORDERS.length : ACCOUNT_ORDERS.filter((o) => o.status === t).length);
-  const orders = tab === "all" ? ACCOUNT_ORDERS : ACCOUNT_ORDERS.filter((o) => o.status === tab);
+  const count = (t: Tab) => (t === "all" ? all.length : all.filter((o) => o.status === t).length);
+  const orders = tab === "all" ? all : all.filter((o) => o.status === tab);
 
   function secondary(o: AccountOrder) {
     if (o.secondaryAction === "Track order") toast(`#${o.id} is with the courier · ${o.detail.split(" · ")[0]}`);

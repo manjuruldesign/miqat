@@ -65,3 +65,17 @@ export function redeemVoucher(v: RedeemedVoucher) {
   };
   emit();
 }
+
+/** Points spent at checkout; also marks a redeemed voucher as used. */
+export function spendAtCheckout(points: number, orderId: string, voucherCode?: string) {
+  hydrate();
+  const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const balance = state.balance - points;
+  state = {
+    balance,
+    vouchers: voucherCode ? state.vouchers.filter((v) => v.code !== voucherCode) : state.vouchers,
+    history:
+      points > 0 ? [{ date, label: `Used on order #${orderId}`, delta: -points, balance }, ...state.history] : state.history,
+  };
+  emit();
+}

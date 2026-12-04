@@ -7,6 +7,7 @@ import { Footer } from "@/components/storefront/footer";
 import { AccountSidebar } from "@/components/storefront/account/account-sidebar";
 import { AccountBreadcrumb } from "@/components/storefront/account/account-breadcrumb";
 import { ToastProvider } from "@/components/storefront/account/ui";
+import { AccountBanner } from "@/components/storefront/account/account-banner";
 
 export const metadata: Metadata = {
   title: "My account — MIQAT",
@@ -20,6 +21,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
     <ToastProvider>
       <Navbar categories={categories} />
       <main className="flex w-full flex-col gap-6 px-5 pb-24 pt-8 md:px-10 lg:px-20">
+        <AccountBanner fullName={viewer.fullName} />
         <AccountBreadcrumb />
         <div className="flex w-full flex-col items-start gap-8 lg:flex-row lg:gap-10">
           <AccountSidebar fullName={viewer.fullName} />
