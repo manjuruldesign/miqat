@@ -4,10 +4,7 @@ import Image from "next/image";
  * Split-screen auth layout — Figma "English/Signup/Default" and
  * "English/Signin/Default" (nodes 4010:15235 / 4035:6347).
  *
- * Left: full-bleed hero photo (rounded 24px) with title + description baked
- * into the exported image (the photo and its overlaid copy are a single
- * flattened Figma layer, so one shared screenshot serves both Signup and
- * Signin — their hero copy is identical in the design).
+ * Left: full-bleed product still life (rounded 24px), shared by sign-up and sign-in.
  * Right: centered 480px form card.
  */
 export function SplitAuthLayout({ children }: { children: React.ReactNode }) {
@@ -16,11 +13,11 @@ export function SplitAuthLayout({ children }: { children: React.ReactNode }) {
       <div className="hidden h-screen flex-1 items-center justify-center p-6 lg:flex">
         <div className="relative h-full w-full overflow-hidden rounded-[var(--radius-3xl,24px)]">
           <Image
-            src="/auth-hero.jpg"
-            alt="A thoughtful way to embrace your Islamic lifestyle."
+            src="/auth-hero.webp"
+            alt="A maroon MIQAT panjabi with books, honey, a watch, a gift box and a lantern"
             fill
             sizes="50vw"
-            className="object-cover"
+            className="object-cover object-[50%_60%]"
             priority
           />
         </div>
