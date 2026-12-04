@@ -1,6 +1,24 @@
 import Link from "next/link";
 import { Call, Location, Sms } from "@/lib/iconsax";
 
+/** Footer link targets for pages that exist; the rest stay as placeholders. */
+const FOOTER_HREFS: Record<string, string> = {
+  "Help center": "/account/help",
+  "Track your order": "/account/orders",
+  "Returns & refunds": "/returns-exchanges",
+  "Shipping information": "/terms#delivery",
+  "Contact support": "/account/help",
+  Books: "/category/islamic-books",
+  Watches: "/category/watches",
+  Foods: "/category/foods",
+  Fashion: "/category/panjabi-clothing",
+  Fragrance: "/category/attar-fragrances",
+  "Gift items": "/category/islamic-gifts",
+  FAQs: "/account/help",
+  "Terms of service": "/terms",
+  "Privacy policy": "/privacy-policy",
+};
+
 const LINK_COLUMNS = [
   {
     title: "Customer care",
@@ -89,7 +107,7 @@ export function Footer() {
                 {column.links.map((link) => (
                   <Link
                     key={link}
-                    href="#"
+                    href={FOOTER_HREFS[link] ?? "#"}
                     className="text-sm text-[var(--color-text-disabled,#99a0ae)] hover:text-white"
                   >
                     {link}
@@ -106,11 +124,11 @@ export function Footer() {
           © 2026 MIQAT. All rights reserved.
         </p>
         <div className="flex items-center gap-3 text-sm text-[var(--color-text-disabled,#99a0ae)]">
-          <span>Privacy policy</span>
+          <Link href="/privacy-policy" className="hover:text-white">Privacy policy</Link>
           <span className="size-[6px] rounded-full bg-[var(--color-text-disabled,#99a0ae)]" />
-          <span>Returns &amp; exchanges</span>
+          <Link href="/returns-exchanges" className="hover:text-white">Returns &amp; exchanges</Link>
           <span className="size-[6px] rounded-full bg-[var(--color-text-disabled,#99a0ae)]" />
-          <span>Terms &amp; conditions</span>
+          <Link href="/terms" className="hover:text-white">Terms &amp; conditions</Link>
         </div>
       </div>
     </footer>
