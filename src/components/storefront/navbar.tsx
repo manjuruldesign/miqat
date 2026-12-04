@@ -1,3 +1,4 @@
+import { NavIconButton } from "./nav-icon-button";
 import Image from "next/image";
 import Link from "next/link";
 import { Bag2, Heart } from "@/lib/iconsax";
@@ -25,26 +26,8 @@ export function Navbar({ categories = [] }: { categories?: ListingCategory[] }) 
         <div className="flex items-center justify-end gap-1.5 sm:gap-2 lg:w-[300px]">
           <SearchBar categories={categories} />
 
-          <Link
-            href="/account/wishlist"
-            aria-label="Wishlist"
-            className="relative flex size-10 items-center justify-center rounded-full bg-[#f9f9f9] text-[#0c0a20]"
-          >
-            <Heart size={20} variant="Linear" />
-            <span className="absolute -right-1 -top-1 flex size-3 items-center justify-center rounded-full bg-[#b84050] text-[7px] font-semibold text-white">
-              9
-            </span>
-          </Link>
-          <Link
-            href="/checkout"
-            aria-label="Cart"
-            className="relative flex size-10 items-center justify-center rounded-full bg-[#f9f9f9] text-[#0c0a20]"
-          >
-            <Bag2 size={20} variant="Linear" />
-            <span className="absolute -right-1 -top-1 flex size-3 items-center justify-center rounded-full bg-[#b84050] text-[7px] font-semibold text-white">
-              4
-            </span>
-          </Link>
+          <NavIconButton href="/account/wishlist" label="Wishlist" icon={<Heart size={20} variant="Linear" />} count={9} />
+          <NavIconButton href="/checkout" label="Cart" icon={<Bag2 size={20} variant="Linear" />} count={4} />
 
           <AccountMenu />
           <MobileNav categories={categories} />
