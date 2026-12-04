@@ -58,7 +58,7 @@ export function BundlesSection({ products }: { products: StorefrontProduct[] }) 
   const featured = bySlug.get("the-ramadan-reset-bundle");
 
   return (
-    <section className="w-full px-5 py-10 md:px-10 md:py-14 lg:px-20 lg:py-16">
+    <section id="bundles" className="scroll-mt-28 w-full px-5 py-10 md:px-10 md:py-14 lg:px-20 lg:py-16">
       <div className="mb-6 flex flex-col items-start gap-4 md:mb-9 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-2">
           <h2 className="font-display text-[24px] font-medium tracking-[-0.28px] md:text-[28px] text-[var(--color-text-primary,#181b25)]">
