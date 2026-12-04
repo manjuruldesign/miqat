@@ -82,7 +82,7 @@ export default async function ProductPage({ params }: Props) {
             </span>
           </nav>
 
-          <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-start">
+          <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-stretch">
             <ProductGallery name={product.name} images={images} savePct={savePct} />
             <ProductPurchasePanel
               product={product}

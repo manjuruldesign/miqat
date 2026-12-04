@@ -10,8 +10,8 @@ export function ProductGallery({ name, images, savePct }: { name: string; images
   const current = images[index];
 
   return (
-    <div className="flex w-full flex-col gap-3 lg:w-[600px] lg:shrink-0">
-      <div className="relative aspect-[600/715] w-full overflow-hidden rounded-[24px] bg-[#f2f5f8]">
+    <div className="flex w-full flex-col gap-3 lg:w-[600px] lg:shrink-0 lg:self-stretch">
+      <div className="relative aspect-[600/715] w-full overflow-hidden rounded-[24px] bg-[#f2f5f8] lg:aspect-auto lg:min-h-[600px] lg:flex-1">
         {current ? (
           <Image
             key={current}

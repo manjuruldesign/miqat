@@ -99,7 +99,7 @@ export function ProductPurchasePanel({
                     aria-checked={on}
                     disabled={!v.inStock}
                     onClick={() => setActiveVariant(v.id)}
-                    className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-[20px] bg-white px-3 py-2.5 font-medium tracking-[-0.1px] transition-colors disabled:cursor-not-allowed disabled:opacity-40 md:px-5 ${
+                    className={`flex min-w-0 max-w-[184px] flex-1 flex-col items-center gap-0.5 rounded-[20px] bg-white px-3 py-2.5 font-medium tracking-[-0.1px] transition-colors disabled:cursor-not-allowed disabled:opacity-40 md:px-5 ${
                       on ? "border-[1.5px] border-[#89122e]" : "border border-[#e1e4ea] hover:border-[#cacfd8]"
                     }`}
                   >
