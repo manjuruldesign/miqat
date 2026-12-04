@@ -1,9 +1,8 @@
 "use client";
 
 import { MiqatLogo } from "@/components/icons";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { User, Sms, Lock, Eye, EyeSlash, SmsTracking, Edit2 } from "@/lib/iconsax";
 import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/ui/input";
@@ -11,6 +10,9 @@ import { SplitAuthLayout } from "@/components/auth/split-auth-layout";
 import { CenteredAuthLayout, FeaturedIcon } from "@/components/auth/centered-auth-layout";
 import { OtpInput } from "@/components/auth/otp-input";
 import { GoogleGlyph } from "@/components/auth/google-glyph";
+import { AuthNotice, SwitchAuthLink } from "@/components/auth/auth-notice";
+import { nextFromLocation } from "@/lib/auth/next-path";
+import { startGoogleSignIn } from "@/lib/auth/google";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -32,6 +34,8 @@ export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [googleError, setGoogleError] = useState<string | null>(null);
 
   const [otp, setOtp] = useState("");
   const [otpError, setOtpError] = useState(false);
@@ -110,7 +114,7 @@ export default function SignupPage() {
       email: email.trim(),
     });
 
-    router.replace("/");
+    router.replace(nextFromLocation());
     router.refresh();
   }
 
@@ -121,10 +125,13 @@ export default function SignupPage() {
   }
 
   async function handleGoogle() {
-    await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/` },
-    });
+    setGoogleError(null);
+    setGoogleLoading(true);
+    const err = await startGoogleSignIn(nextFromLocation());
+    if (err) {
+      setGoogleError(err);
+      setGoogleLoading(false);
+    }
   }
 
   if (step === "verify") {
@@ -210,6 +217,10 @@ export default function SignupPage() {
         </p>
       </div>
 
+      <Suspense fallback={null}>
+        <AuthNotice mode="signup" />
+      </Suspense>
+
       <form onSubmit={handleSubmit} noValidate className="flex w-full flex-col items-center gap-6">
         <div className="flex w-full flex-col items-start gap-3">
           <Input
@@ -280,9 +291,11 @@ export default function SignupPage() {
 
         <p className="flex items-center justify-center gap-3 text-[16px]">
           <span className="text-[#6d6c79]">Already have an account?</span>
-          <Link href="/login" className="font-medium text-[#0c0a20]">
-            Signin
-          </Link>
+          <Suspense fallback={<span className="font-medium text-[#0c0a20]">Signin</span>}>
+            <SwitchAuthLink to="/login" className="font-medium text-[#0c0a20]">
+              Signin
+            </SwitchAuthLink>
+          </Suspense>
         </p>
 
         <div className="flex w-full items-center justify-center gap-3">
@@ -297,8 +310,13 @@ export default function SignupPage() {
           className="flex w-full items-center justify-center gap-2 rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-white px-5 py-4 text-[length:var(--text-md)] leading-[var(--leading-md)] font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-opacity hover:opacity-90"
         >
           <GoogleGlyph />
-          Continue with Google
+          {googleLoading ? "Opening Google…" : "Continue with Google"}
         </button>
+        {googleError && (
+          <p role="alert" className="-mt-3 w-full text-center text-sm text-[#c0392b]">
+            {googleError}
+          </p>
+        )}
       </form>
     </SplitAuthLayout>
   );

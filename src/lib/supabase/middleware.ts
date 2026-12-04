@@ -44,6 +44,25 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Shoppers must have an account before placing an order or opening their
+  // account pages. First-time visitors are sent to sign up (checkout) or log
+  // in (account), and come back here afterwards via ?next=.
+  if (!user && (pathname === "/checkout" || pathname.startsWith("/checkout/") || pathname === "/account" || pathname.startsWith("/account/"))) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.startsWith("/checkout") ? "/signup" : "/login";
+    url.search = `?next=${encodeURIComponent(pathname + request.nextUrl.search)}`;
+    return NextResponse.redirect(url);
+  }
+
+  // Signed-in shoppers don't need the login/sign-up pages.
+  if (user && (pathname === "/login" || pathname === "/signup")) {
+    const raw = request.nextUrl.searchParams.get("next");
+    const url = request.nextUrl.clone();
+    url.pathname = raw && raw.startsWith("/") && !raw.startsWith("//") ? raw.split("?")[0] : "/";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+
   // Already signed in and hitting the login page: send straight to the dashboard.
   if (user && pathname === "/admin/login") {
     const url = request.nextUrl.clone();
