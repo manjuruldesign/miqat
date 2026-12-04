@@ -140,7 +140,7 @@ export function SettingsPanel() {
               Cancel
             </Button>
             <Link
-              href="/account/help"
+              href="/contact"
               className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] px-4 py-3 text-base font-medium text-white hover:bg-[#750d2e]"
             >
               Contact support

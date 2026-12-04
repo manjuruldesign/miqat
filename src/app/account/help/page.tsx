@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Call, Location, Sms } from "@/lib/iconsax";
+import { Call, MessageText, Sms } from "@/lib/iconsax";
 import { PageHeader } from "@/components/storefront/account/ui";
 
 const FAQ = [
@@ -13,11 +13,12 @@ export default function HelpPage() {
   return (
     <>
       <PageHeader title="Help & support" subtitle="Real people, quick replies — usually within the hour, 10am to 8pm." />
-      <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           { icon: Call, title: "Call us", body: "+880 1848-302978", href: "tel:+8801848302978" },
           { icon: Sms, title: "Email", body: "hellomiqat@gmail.com", href: "mailto:hellomiqat@gmail.com" },
-          { icon: Location, title: "Visit", body: "Shyamnagar, Satkhira", href: undefined },
+          { icon: MessageText, title: "WhatsApp", body: "The fastest way to reach us", href: "https://wa.me/8801848302978" },
+          { icon: Sms, title: "Send a message", body: "Use our contact form — we reply within 24 hours", href: "/contact" },
         ].map((c) => {
           const IconC = c.icon;
           const inner = (
@@ -30,7 +31,7 @@ export default function HelpPage() {
             </>
           );
           return c.href ? (
-            <a key={c.title} href={c.href} className="flex flex-col gap-2 rounded-[20px] border border-[#e1e4ea] p-6 transition-colors hover:border-[#f2a39e]">
+            <a key={c.title} href={c.href} {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="flex flex-col gap-2 rounded-[20px] border border-[#e1e4ea] p-6 transition-colors hover:border-[#f2a39e]">
               {inner}
             </a>
           ) : (
@@ -54,6 +55,7 @@ export default function HelpPage() {
       </section>
       <p className="text-sm text-[#525866]">
         Looking for an order? <Link href="/account/orders" className="font-medium text-[#750d2e] hover:underline">Go to My orders</Link>
+        {" · "}More answers in our <Link href="/faqs" className="font-medium text-[#750d2e] hover:underline">FAQs</Link>
       </p>
     </>
   );

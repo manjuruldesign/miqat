@@ -75,7 +75,7 @@ export function FaqView() {
   return (
     <div className="flex w-full flex-col gap-10 px-5 pb-16 pt-6 md:gap-14 md:px-10 md:pb-20 md:pt-8 lg:px-20 lg:pb-[104px] lg:pt-10">
       <PageHero
-        crumbs={[{ label: "Home", href: "/" }, { label: "Help", href: "/account/help" }, { label: "FAQs" }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Help", href: "/contact" }, { label: "FAQs" }]}
         title="Frequently asked questions"
         description="Quick answers about orders, delivery, payment, returns and MIQAT points."
         image={ABOUT_IMAGES.faqHero}
@@ -231,7 +231,12 @@ export function FaqView() {
           <h2 className="font-display text-[26px] font-medium leading-[34px] text-[#181b25] md:text-[30px] md:leading-[38px]">
             Still need help?
           </h2>
-          <p className="text-base leading-7 text-[#525866] md:text-lg">Can’t find your answer? Our team is happy to help.</p>
+          <p className="text-base leading-7 text-[#525866] md:text-lg">
+            Can’t find your answer? Our team is happy to help.{" "}
+            <Link href="/contact" className="font-medium text-[#750d2e] underline underline-offset-2">
+              Send us a message
+            </Link>
+          </p>
         </div>
         <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
           {[

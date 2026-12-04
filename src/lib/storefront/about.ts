@@ -20,6 +20,7 @@ export const ABOUT_IMAGES: Record<string, string | null> = {
   carryGifts: null,
   journalHero: null,
   faqHero: null,
+  contactHero: null,
 };
 
 /* ------------------------------ Our story ------------------------------ */

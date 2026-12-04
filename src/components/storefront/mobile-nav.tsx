@@ -116,6 +116,7 @@ export function MobileNav({ categories = [] }: { categories?: ListingCategory[] 
                   <Link href="/our-story" className="hover:text-[#181b25]">Our story</Link>
                   <Link href="/journal" className="hover:text-[#181b25]">Journal</Link>
                   <Link href="/faqs" className="hover:text-[#181b25]">FAQs</Link>
+                  <Link href="/contact" className="hover:text-[#181b25]">Contact us</Link>
                 </div>
                 <div className="flex flex-wrap gap-x-4 gap-y-1">
                   <Link href="/privacy-policy" className="hover:text-[#181b25]">Privacy</Link>

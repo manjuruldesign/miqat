@@ -242,7 +242,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
               {EMAIL}
             </a>
             <Link
-              href="/account/help"
+              href="/contact"
               className="flex w-full items-center justify-center rounded-full border border-[#e1e4ea] bg-white px-4 py-3 text-sm font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f9f9f9]"
             >
               Contact us
@@ -357,7 +357,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
               <p className="text-sm leading-5 text-[#525866]">{withLinks(doc.stillQuestions)}</p>
             </div>
             <Link
-              href="/account/help"
+              href="/contact"
               className="flex h-10 shrink-0 items-center justify-center rounded-full bg-[#89122e] px-4 text-sm font-medium text-white transition-colors hover:bg-[#750d2e]"
             >
               Contact us

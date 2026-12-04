@@ -4,11 +4,16 @@ import { Call, Location, Sms } from "@/lib/iconsax";
 
 /** Footer link targets for pages that exist; the rest stay as placeholders. */
 const FOOTER_HREFS: Record<string, string> = {
-  "Help center": "/account/help",
+  "Help center": "/faqs",
   "Track your order": "/account/orders",
   "Returns & refunds": "/returns-exchanges",
   "Shipping information": "/terms#delivery",
-  "Contact support": "/account/help",
+  "Contact support": "/contact",
+  "Join the affiliate program": "/contact?topic=affiliate#message",
+  "Become a MIQAT partner": "/contact?topic=partnership#message",
+  "Wholesale inquiries": "/contact?topic=wholesale#message",
+  "Press inquiries": "/contact?topic=press#message",
+  "Supplier inquiries": "/contact?topic=supplier#message",
   Books: "/category/islamic-books",
   Watches: "/category/watches",
   Foods: "/category/foods",
