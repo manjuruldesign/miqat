@@ -184,3 +184,14 @@ export async function getRelatedProducts(
 
   return (data ?? []).map(mapRow);
 }
+
+/** A slice of the active catalog (used for the account wishlist). */
+export async function getActiveProducts(supabase: SupabaseClient, limit = 9): Promise<ListingProduct[]> {
+  const { data } = await supabase
+    .from("products")
+    .select("id, name, slug, category_id, categories(name), product_variants(selling_price, is_active)")
+    .eq("status", "active")
+    .order("created_at", { ascending: true })
+    .limit(limit);
+  return (data ?? []).map(mapRow);
+}

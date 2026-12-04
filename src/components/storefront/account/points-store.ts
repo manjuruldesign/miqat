@@ -1,0 +1,67 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { POINTS, POINTS_HISTORY, type PointsHistoryRow } from "@/lib/storefront/account";
+
+export type RedeemedVoucher = { voucherId: string; code: string; title: string; validTill: string; cost: number };
+
+type PointsState = {
+  balance: number;
+  history: PointsHistoryRow[];
+  vouchers: RedeemedVoucher[];
+};
+
+const KEY = "miqat.points.v1";
+const DEFAULT: PointsState = { balance: POINTS.balance, history: POINTS_HISTORY, vouchers: [] };
+
+let state: PointsState = DEFAULT;
+let hydrated = false;
+const listeners = new Set<() => void>();
+
+function hydrate() {
+  if (hydrated || typeof window === "undefined") return;
+  hydrated = true;
+  try {
+    const raw = window.localStorage.getItem(KEY);
+    if (raw) state = { ...DEFAULT, ...(JSON.parse(raw) as PointsState) };
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+function emit() {
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(state));
+  } catch {
+    /* storage unavailable */
+  }
+  listeners.forEach((l) => l());
+}
+
+function subscribe(listener: () => void) {
+  hydrate();
+  listeners.add(listener);
+  // Pull in a hydrated value on first subscribe.
+  queueMicrotask(listener);
+  return () => listeners.delete(listener);
+}
+
+export function usePoints() {
+  return useSyncExternalStore(
+    subscribe,
+    () => state,
+    () => DEFAULT
+  );
+}
+
+export function redeemVoucher(v: RedeemedVoucher) {
+  hydrate();
+  const balance = state.balance - v.cost;
+  const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  state = {
+    balance,
+    vouchers: [v, ...state.vouchers],
+    history: [{ date, label: `${v.title} voucher redeemed`, delta: -v.cost, balance }, ...state.history],
+  };
+  emit();
+}
