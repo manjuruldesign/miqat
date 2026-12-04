@@ -25,7 +25,7 @@ export function ProductPurchasePanel({ product }: { product: ProductDetail }) {
   const { rating, reviewCount, soldCount } = getRatingSignal(product.slug);
 
   return (
-    <div className="flex w-full max-w-[520px] flex-col gap-6">
+    <div className="flex w-full flex-col gap-6 lg:max-w-[520px]">
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-2">
           {onSale && (

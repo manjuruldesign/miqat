@@ -32,8 +32,8 @@ export default async function ProductPage({
   return (
     <>
       <Navbar categories={categories} />
-      <main className="flex w-full flex-col px-20 py-8">
-        <nav className="flex items-center gap-2 pb-6 text-sm text-[var(--color-text-tertiary,#717784)]">
+      <main className="flex w-full flex-col px-5 py-6 md:px-10 md:py-8 lg:px-20">
+        <nav className="flex flex-wrap items-center gap-2 pb-6 text-sm text-[var(--color-text-tertiary,#717784)]">
           <Link href="/" className="hover:text-[#181b25]">
             Home
           </Link>
@@ -49,7 +49,7 @@ export default async function ProductPage({
           <span className="text-[#181b25]">{product.name}</span>
         </nav>
 
-        <div className="flex w-full flex-col gap-12 lg:flex-row">
+        <div className="flex w-full flex-col gap-8 md:gap-10 lg:flex-row lg:gap-12">
           <div className="flex w-full flex-col gap-3 lg:w-[480px] lg:shrink-0">
             <div className="flex aspect-square w-full items-end justify-end rounded-[32px] bg-[var(--color-background-tertiary,#f2f5f8)] p-4">
               {product.compareAtPrice && (

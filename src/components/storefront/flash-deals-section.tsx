@@ -25,9 +25,9 @@ export function FlashDealsSection({ products }: { products: StorefrontProduct[] 
   if (products.length === 0) return null;
 
   return (
-    <section className="w-full px-20 py-16">
+    <section className="w-full px-5 py-10 md:px-10 md:py-14 lg:px-20 lg:py-16">
       <div className="mb-6 flex items-center justify-between">
-        <h2 className="font-display text-[28px] font-medium tracking-[-0.28px] text-[var(--color-text-primary,#181b25)]">
+        <h2 className="font-display text-[24px] font-medium tracking-[-0.28px] md:text-[28px] text-[var(--color-text-primary,#181b25)]">
           This week&rsquo;s picks
         </h2>
         <div className="flex items-center gap-2">
@@ -48,7 +48,7 @@ export function FlashDealsSection({ products }: { products: StorefrontProduct[] 
         </div>
       </div>
 
-      <div className="flex gap-6 rounded-[32px] bg-white p-8 shadow-[var(--shadow-sm)]">
+      <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:gap-6 md:rounded-[32px] md:bg-white md:p-6 md:shadow-[var(--shadow-sm)] lg:p-8 [&>*]:w-[46%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-[30%] md:[&>*]:w-[28%] lg:[&>*]:w-auto lg:[&>*]:shrink">
         {products.map((product) => (
           <ProductCard
             key={product.id}

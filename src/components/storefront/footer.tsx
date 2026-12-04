@@ -61,9 +61,9 @@ const SOCIAL_ICONS = [
 
 export function Footer() {
   return (
-    <footer className="w-full bg-[var(--color-greyscale-900,#0c0a20)] px-20 pt-16">
-      <div className="flex gap-20 border-b border-white/10 pb-16">
-        <div className="flex w-[340px] flex-col gap-6">
+    <footer className="w-full bg-[var(--color-greyscale-900,#0c0a20)] px-5 pt-12 md:px-10 md:pt-16 lg:px-20">
+      <div className="flex flex-col gap-10 border-b border-white/10 pb-12 md:pb-16 lg:flex-row lg:gap-20">
+        <div className="flex w-full flex-col gap-6 lg:w-[340px] lg:shrink-0">
           <p className="font-display text-xl font-medium tracking-[-0.2px] text-white">MIQAT</p>
           <p className="text-base text-[var(--color-text-disabled,#99a0ae)]">
             Islamic lifestyle, thoughtfully curated. Everyday products for a
@@ -99,7 +99,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-1 justify-between gap-8">
+        <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:flex lg:justify-between lg:gap-8">
           {LINK_COLUMNS.map((column) => (
             <div key={column.title} className="flex flex-col gap-4">
               <p className="text-base font-medium text-white">{column.title}</p>
@@ -119,11 +119,11 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between py-6">
+      <div className="flex flex-col-reverse items-start gap-4 py-6 md:flex-row md:items-center md:justify-between">
         <p className="text-sm text-[var(--color-text-disabled,#99a0ae)]">
           © 2026 MIQAT. All rights reserved.
         </p>
-        <div className="flex items-center gap-3 text-sm text-[var(--color-text-disabled,#99a0ae)]">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[var(--color-text-disabled,#99a0ae)]">
           <Link href="/privacy-policy" className="hover:text-white">Privacy policy</Link>
           <span className="size-[6px] rounded-full bg-[var(--color-text-disabled,#99a0ae)]" />
           <Link href="/returns-exchanges" className="hover:text-white">Returns &amp; exchanges</Link>

@@ -19,8 +19,8 @@ function ListingCard({ product }: { product: ListingProduct }) {
     product.compareAtPrice !== null && product.price !== null && product.compareAtPrice > product.price;
 
   return (
-    <Link href={`/product/${product.slug}`} className="flex flex-1 flex-col gap-3">
-      <div className="relative flex h-[384px] w-full flex-col items-start overflow-hidden rounded-[20px] bg-[var(--color-background-tertiary,#f2f5f8)] p-3">
+    <Link href={`/product/${product.slug}`} className="flex min-w-0 flex-1 flex-col gap-3">
+      <div className="relative flex aspect-[4/5] w-full lg:aspect-auto lg:h-[384px] flex-col items-start overflow-hidden rounded-[20px] bg-[var(--color-background-tertiary,#f2f5f8)] p-3">
         {onSale && (
           <span className="rounded-sm bg-[var(--color-brand-background,#89122e)] px-[6px] py-[2px] text-[10px] font-medium text-white">
             Sale
@@ -108,6 +108,7 @@ export function FilterListing({
   const [headerQuery, setHeaderQuery] = useState(searchQuery ?? "");
   const [sort, setSort] = useState<SortKey>("featured");
   const [sortOpen, setSortOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [inStockOnly, setInStockOnly] = useState(false);
   const [selectedMoments, setSelectedMoments] = useState<string[]>([]);
 
@@ -182,7 +183,7 @@ export function FilterListing({
   };
 
   return (
-    <div className="flex w-full flex-col gap-10 px-20 py-10">
+    <div className="flex w-full flex-col gap-6 px-5 py-6 md:gap-8 md:px-10 md:py-8 lg:gap-10 lg:px-20 lg:py-10">
       {/* Search header */}
       <div className="flex w-full flex-col gap-6">
         <div className="flex items-center gap-2 text-sm">
@@ -193,15 +194,15 @@ export function FilterListing({
           <span className="font-medium text-[var(--color-text-primary,#181b25)]">{breadcrumb}</span>
         </div>
 
-        <div className="flex w-full items-center justify-between gap-6">
+        <div className="flex w-full flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
           <div className="flex flex-col gap-[6px]">
-            <h1 className="font-display text-[28px] font-medium tracking-[-0.28px] text-[var(--color-greyscale-900,#0c0a20)]">
+            <h1 className="font-display text-[24px] font-medium md:text-[28px] tracking-[-0.28px] text-[var(--color-greyscale-900,#0c0a20)]">
               {title}
             </h1>
-            <p className="text-base text-[var(--color-text-secondary,#525866)]">{description}</p>
+            <p className="text-sm text-[var(--color-text-secondary,#525866)] md:text-base">{description}</p>
           </div>
 
-          <div className="flex w-[520px] shrink-0 items-center gap-3 rounded-full border border-[var(--color-border-default,#e1e4ea)] bg-[var(--color-background-secondary,#f5f7fa)] py-[6px] pl-5 pr-[6px]">
+          <div className="flex w-full items-center gap-3 rounded-full lg:w-[520px] lg:shrink-0 border border-[var(--color-border-default,#e1e4ea)] bg-[var(--color-background-secondary,#f5f7fa)] py-[6px] pl-5 pr-[6px]">
             <SearchNormal1 size={20} variant="Linear" className="shrink-0 text-[var(--color-greyscale-900,#0c0a20)]" />
             <input
               value={headerQuery}
@@ -213,7 +214,7 @@ export function FilterListing({
             <button
               type="button"
               onClick={submitHeaderSearch}
-              className="shrink-0 rounded-full bg-[var(--color-brand-background,#89122e)] px-4 py-3 text-base font-medium text-white"
+              className="shrink-0 rounded-full bg-[var(--color-brand-background,#89122e)] px-4 py-2.5 text-sm md:py-3 md:text-base font-medium text-white"
             >
               Search
             </button>
@@ -222,9 +223,20 @@ export function FilterListing({
       </div>
 
       {/* Body */}
-      <div className="flex w-full items-start gap-10">
+      <div className="flex w-full flex-col items-start gap-4 lg:flex-row lg:gap-10">
+        <button
+          type="button"
+          onClick={() => setFiltersOpen((o) => !o)}
+          aria-expanded={filtersOpen}
+          className="flex w-full items-center justify-between rounded-full border border-[var(--color-border-default,#e1e4ea)] bg-[var(--color-background-secondary,#f5f7fa)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary,#181b25)] lg:hidden"
+        >
+          <span>
+            Filters{activeFilters.length > 0 ? ` (${activeFilters.length})` : ""}
+          </span>
+          <span aria-hidden>{filtersOpen ? "−" : "+"}</span>
+        </button>
         {/* Filters */}
-        <aside className="w-[280px] shrink-0 overflow-hidden rounded-[20px] border border-[var(--color-border-default,#e1e4ea)] shadow-[0px_2px_4px_0px_rgba(27,28,29,0.04)]">
+        <aside className={`${filtersOpen ? "block" : "hidden"} w-full lg:block lg:w-[280px] lg:shrink-0 overflow-hidden rounded-[20px] border border-[var(--color-border-default,#e1e4ea)] shadow-[0px_2px_4px_0px_rgba(27,28,29,0.04)]`}>
           <div className="flex items-center justify-between border-b border-[var(--color-border-default,#e1e4ea)] bg-[var(--color-background-secondary,#f5f7fa)] px-5 py-3">
             <span className="text-[18px] font-medium text-[var(--color-text-primary,#181b25)]">Filters</span>
             <button
@@ -338,8 +350,8 @@ export function FilterListing({
 
         {/* Results */}
         <div className="flex min-w-0 flex-1 flex-col gap-6">
-          <div className="flex w-full items-center justify-between">
-            <div className="flex items-center gap-3">
+          <div className="flex w-full flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2 md:gap-3">
               <span className="text-sm text-[var(--color-text-secondary,#525866)]">
                 Showing {filtered.length} of {products.length}
                 {inStockOnly ? " in stock" : ""}
@@ -399,7 +411,7 @@ export function FilterListing({
               </button>
             </div>
           ) : (
-            <div className="grid w-full grid-cols-3 gap-6">
+            <div className="grid w-full grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-6">
               {filtered.map((product) => (
                 <ListingCard key={product.id} product={product} />
               ))}

@@ -34,21 +34,21 @@ export function MomentsSection() {
   const [feature, ...rest] = MOMENTS;
 
   return (
-    <section className="w-full px-20 py-16">
-      <h2 className="mb-9 font-display text-[28px] font-medium tracking-[-0.28px] text-[var(--color-text-primary,#181b25)]">
+    <section className="w-full px-5 py-10 md:px-10 md:py-14 lg:px-20 lg:py-16">
+      <h2 className="mb-6 font-display text-[24px] md:mb-9 md:text-[28px] font-medium tracking-[-0.28px] text-[var(--color-text-primary,#181b25)]">
         Shop by moment
       </h2>
 
-      <div className="flex gap-6">
+      <div className="flex flex-col gap-4 md:gap-6 lg:flex-row">
         <div
-          className={`relative flex h-[600px] flex-1 flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-8 ${feature.gradient}`}
+          className={`relative flex h-[360px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-6 md:h-[420px] md:p-8 lg:h-[600px] lg:flex-1 ${feature.gradient}`}
         >
           <div className="relative flex w-full items-end justify-between">
             <div className="flex flex-col gap-[10px]">
               <span className="w-fit rounded-full border border-white/24 bg-white/16 px-[10px] py-1 text-xs font-medium text-white">
                 {feature.tag}
               </span>
-              <p className="font-display text-[30px] font-medium leading-[38px] text-white">{feature.title}</p>
+              <p className="font-display text-[26px] font-medium leading-[34px] md:text-[30px] md:leading-[38px] text-white">{feature.title}</p>
               <p className="max-w-[280px] text-sm text-[var(--color-neutral-200,#e1e4ea)]">{feature.copy}</p>
             </div>
             <span className="flex size-12 items-center justify-center rounded-full bg-white text-[var(--color-greyscale-900,#0c0a20)]">
@@ -57,15 +57,15 @@ export function MomentsSection() {
           </div>
         </div>
 
-        <div className="grid flex-1 grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:flex-1">
           {rest.map((moment) => (
             <div
               key={moment.title}
-              className={`relative flex h-full flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-6 ${moment.gradient}`}
+              className={`relative flex min-h-[180px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-5 md:min-h-[220px] md:p-6 lg:h-full ${moment.gradient}`}
             >
               <div className="relative flex w-full items-end justify-between gap-2">
                 <div className="flex flex-col gap-1">
-                  <p className="text-xl font-medium leading-[30px] text-white">{moment.title}</p>
+                  <p className="text-lg font-medium leading-7 text-white md:text-xl md:leading-[30px]">{moment.title}</p>
                   <p className="text-sm text-[var(--color-neutral-200,#e1e4ea)]">{moment.copy}</p>
                 </div>
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[var(--color-greyscale-900,#0c0a20)]">

@@ -120,12 +120,12 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
       {open && (
         <>
           <div
-            className="fixed inset-x-0 bottom-0 top-[116px] z-40 bg-[rgba(14,9,15,0.45)]"
+            className="fixed inset-x-0 bottom-0 top-0 z-[55] md:top-[116px] md:z-40 bg-[rgba(14,9,15,0.45)]"
             onClick={() => setOpen(false)}
           />
 
           {/* Active search field */}
-          <div className="fixed left-1/2 top-[132px] z-50 flex h-12 w-full max-w-[620px] -translate-x-1/2 items-center gap-3 rounded-full border-[1.5px] border-[var(--color-brand-background,#89122e)] bg-white py-2 pl-5 pr-2 shadow-[0px_0px_0px_4px_rgba(138,18,46,0.14)]">
+          <div className="fixed left-1/2 top-4 z-[60] flex h-12 md:top-[132px] md:z-50 w-[calc(100%-32px)] max-w-[620px] -translate-x-1/2 items-center gap-3 rounded-full border-[1.5px] border-[var(--color-brand-background,#89122e)] bg-white py-2 pl-5 pr-2 shadow-[0px_0px_0px_4px_rgba(138,18,46,0.14)]">
             <SearchNormal1 size={20} variant="Linear" className="shrink-0 text-[var(--color-greyscale-900,#0c0a20)]" />
             <input
               ref={inputRef}
@@ -140,16 +140,23 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                 <CloseCircle size={20} variant="Linear" className="text-[var(--color-text-tertiary,#717784)]" />
               </button>
             )}
-            <span className="rounded-[8px] bg-[var(--color-background-secondary,#f5f7fa)] px-[10px] py-[6px] text-xs font-medium text-[var(--color-text-tertiary,#717784)]">
+            <span className="hidden rounded-[8px] bg-[var(--color-background-secondary,#f5f7fa)] px-[10px] py-[6px] text-xs font-medium text-[var(--color-text-tertiary,#717784)] md:inline">
               Esc
             </span>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--color-brand-text,#750d2e)] md:hidden"
+            >
+              Cancel
+            </button>
           </div>
 
           {/* Panel */}
-          <div className="fixed left-1/2 top-[196px] z-50 flex max-h-[calc(100vh-220px)] w-full max-w-[1080px] -translate-x-1/2 overflow-hidden rounded-[24px] bg-white shadow-[0px_24px_56px_0px_rgba(26,5,15,0.18)]">
+          <div className="fixed left-1/2 top-[76px] z-[60] flex max-h-[calc(100dvh-92px)] md:top-[196px] md:z-50 md:max-h-[calc(100dvh-220px)] w-[calc(100%-32px)] max-w-[1080px] -translate-x-1/2 flex-col-reverse overflow-y-auto md:flex-row md:overflow-hidden rounded-[24px] bg-white shadow-[0px_24px_56px_0px_rgba(26,5,15,0.18)]">
             {/* Left: suggestions */}
             <div
-              className="flex w-[320px] shrink-0 flex-col gap-6 overflow-y-auto p-6"
+              className="flex w-full shrink-0 flex-col gap-6 p-5 md:w-[320px] md:overflow-y-auto md:p-6"
               style={{
                 backgroundImage:
                   "linear-gradient(180deg, rgba(255,255,255,0) 0%, #fff5f0 58%), linear-gradient(90deg, #fff 0%, #fff 100%)",
@@ -230,10 +237,10 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
             </div>
 
             {/* Right: results */}
-            <div className="flex min-w-0 flex-1 flex-col gap-5 overflow-y-auto px-7 py-6">
+            <div className="flex min-w-0 flex-1 flex-col gap-5 px-5 py-5 md:overflow-y-auto md:px-7 md:py-6">
               {query.trim() ? (
                 <>
-                  <div className="flex w-full items-center justify-between">
+                  <div className="flex w-full flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <Flash size={18} variant="Linear" className="text-[var(--color-text-primary,#181b25)]" />
                       <p className="text-lg font-medium text-[var(--color-text-primary,#181b25)]">
@@ -257,7 +264,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                       No products match &ldquo;{query}&rdquo; yet.
                     </p>
                   ) : (
-                    <div className="grid grid-cols-2 gap-1">
+                    <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                       {results.map((r) => {
                         const onSale = r.compareAtPrice !== null && r.price !== null && r.compareAtPrice > r.price;
                         return (

@@ -2,20 +2,20 @@ import { Moon } from "@/lib/iconsax";
 
 export function RamadanBanner() {
   return (
-    <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#1a0b12] via-[#2e0f1a] to-[#4a1424] px-20 py-24">
+    <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#1a0b12] via-[#2e0f1a] to-[#4a1424] px-5 py-14 md:px-10 md:py-20 lg:px-20 lg:py-24">
       <div
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(circle_at_80%_30%,rgba(137,18,46,0.5),transparent_60%)]"
       />
-      <div className="relative z-10 flex max-w-[720px] flex-col gap-6">
+      <div className="relative z-10 flex max-w-[720px] flex-col gap-5 md:gap-6">
         <span className="flex w-fit items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white">
           <Moon size={14} variant="Linear" />
           Ramadan early access · 1448 AH
         </span>
-        <h2 className="font-display text-[44px] font-medium leading-[1.2] text-white sm:text-[60px] sm:leading-[72px]">
+        <h2 className="font-display text-[34px] font-medium leading-[1.2] text-white md:text-[48px] lg:text-[60px] lg:leading-[72px]">
           Prepare your heart before the month arrives.
         </h2>
-        <p className="max-w-[560px] text-lg text-[#cacfd8]">
+        <p className="max-w-[560px] text-base text-[#cacfd8] md:text-lg">
           Reflection reads, journals, attars and dates — gathered early. MIQAT members shop the edit first.
         </p>
 
