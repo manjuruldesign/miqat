@@ -122,7 +122,7 @@ export function JournalView() {
       </PageHero>
 
       {/* Filters */}
-      <div className="flex w-full flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div className="flex w-full flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 md:pb-0" role="tablist" aria-label="Journal topics">
           {JOURNAL_TOPICS.map((t) => {
             const active = t === topic;
@@ -147,13 +147,13 @@ export function JournalView() {
             );
           })}
         </div>
-        <div className="relative self-start md:self-auto">
+        <div className="relative shrink-0 self-start lg:self-auto">
           <button
             type="button"
             aria-haspopup="listbox"
             aria-expanded={sortOpen}
             onClick={() => setSortOpen((o) => !o)}
-            className="flex items-center gap-1.5 rounded-full border border-[#e1e4ea] px-[14px] py-[9px] text-sm tracking-[-0.1px]"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#e1e4ea] px-[14px] py-[9px] text-sm tracking-[-0.1px]"
           >
             <span className="text-[#717784]">Sort by:</span>
             <span className="font-medium text-[#181b25]">{SORT_LABEL[sort]}</span>
@@ -162,7 +162,7 @@ export function JournalView() {
           {sortOpen && (
             <ul
               role="listbox"
-              className="absolute left-0 top-full z-20 mt-2 w-44 overflow-hidden rounded-[14px] border border-[#e1e4ea] bg-white py-1 shadow-[0px_12px_24px_0px_rgba(26,5,15,0.1)] md:left-auto md:right-0"
+              className="absolute left-0 top-full z-20 mt-2 w-44 overflow-hidden rounded-[14px] border border-[#e1e4ea] bg-white py-1 shadow-[0px_12px_24px_0px_rgba(26,5,15,0.1)] lg:left-auto lg:right-0"
             >
               {(Object.keys(SORT_LABEL) as Sort[]).map((k) => (
                 <li key={k}>
