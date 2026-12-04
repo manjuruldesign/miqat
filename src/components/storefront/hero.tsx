@@ -1,46 +1,89 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "@/lib/iconsax";
 
+/**
+ * Home hero — Figma "Section" 4333:13991 (1440 × 606).
+ * Assets are the Figma exports: /home/hero-wave.svg (Vector 22) and
+ * /home/hero-model.png (image 7, 806 × 606, transparent background).
+ */
 export function Hero() {
   return (
-    <section className="relative w-full overflow-hidden bg-[var(--color-primary-50,#fff5f0)] px-5 pb-10 pt-6 md:px-10 md:pb-16 md:pt-8 lg:px-20 lg:pb-20 lg:pt-10">
-      <div className="relative mx-auto flex min-h-[420px] w-full max-w-[1280px] items-center overflow-hidden rounded-[32px] md:min-h-[480px] md:rounded-[40px] lg:min-h-[560px] lg:rounded-[50px] bg-white">
-        {/* Decorative gradient stand-in for the hero photography (undownloadable
-            in this environment — see README). Mirrors the warm maroon/cream
-            palette used in the Figma composition. */}
-        <div
-          aria-hidden
-          className="absolute inset-y-0 right-0 hidden w-[46%] bg-gradient-to-br from-[#fdeee7] via-[#f3c9c1] to-[var(--color-primary-500,#89122e)] opacity-90 md:block"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-y-0 right-0 hidden w-[46%] bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_55%)] md:block"
-        />
+    <section className="relative isolate w-full overflow-hidden bg-[var(--color-primary-50,#fff5f0)] px-5 pt-8 md:px-10 md:pt-12 lg:flex lg:min-h-[606px] lg:items-center lg:px-20 lg:py-[100px]">
+      {/* Background wave (Vector 22) */}
+      <Image
+        src="/home/hero-wave.svg"
+        alt=""
+        aria-hidden
+        width={1440}
+        height={558}
+        priority
+        unoptimized
+        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-auto w-[1440px] max-w-none -translate-x-1/2 lg:w-full"
+      />
 
-        <div className="relative z-10 max-w-[620px] px-6 py-10 sm:px-10 md:max-w-[54%] md:py-[60px] lg:max-w-[620px] lg:px-[60px]">
-          <h1 className="font-display text-[34px] font-medium leading-[1.2] tracking-[-0.68px] text-[var(--color-greyscale-900,#0c0a20)] sm:text-[44px] lg:text-[56px] lg:tracking-[-1.12px]">
-            Islamic lifestyle,
-            <br />
-            thoughtfully curated.
-          </h1>
-          <p className="mt-4 max-w-[460px] text-base md:mt-5 md:text-lg text-[var(--color-greyscale-500,#555463)]">
-            Books, attar, panjabi, watches and gifts — chosen for everyday
-            Muslim life and checked by hand.
-          </p>
+      {/* Model photo (image 7) — absolutely placed on desktop, stacked under the card below lg */}
+      <div className="pointer-events-none absolute inset-y-0 left-[44%] hidden w-[56%] max-w-[806px] lg:block xl:left-[634px] xl:w-[806px]">
+        <Image
+          src="/home/hero-model.png"
+          alt="A man in a maroon MIQAT panjabi sitting on a leather chair"
+          fill
+          priority
+          sizes="806px"
+          className="object-contain object-bottom"
+        />
+      </div>
+      {/* Bottom fade into the next section (Rectangle 10041) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[178px] bg-gradient-to-b from-[rgba(255,245,240,0)] to-[#fff5f0] lg:block"
+      />
+
+      <div className="relative z-10 flex w-full items-center">
+        <div className="flex w-full flex-col items-start gap-[26px] overflow-hidden rounded-[32px] bg-white p-7 sm:p-10 md:rounded-[40px] lg:w-1/2 lg:rounded-[50px] lg:p-[60px]">
+          <div className="flex w-full flex-col items-start gap-4">
+            <h1 className="font-display text-[36px] font-medium leading-[1.2] tracking-[-0.72px] text-[#0c0a20] sm:text-[44px] sm:tracking-[-0.88px] lg:text-[56px] lg:tracking-[-1.12px]">
+              Islamic lifestyle,
+              <br />
+              thoughtfully curated.
+            </h1>
+            <p className="text-lg leading-[28px] text-[#555463] lg:text-xl lg:leading-[30px]">
+              Books, attar, panjabi, watches and gifts — chosen for everyday Muslim life and checked by hand.
+            </p>
+          </div>
           <Link
-            href="/shop"
-            className="mt-8 inline-flex h-[50px] items-center gap-2 rounded-full bg-[var(--color-primary-500,#89122e)] px-6 text-sm font-medium text-white transition-opacity hover:opacity-90"
+            href="/search"
+            className="inline-flex h-[50px] items-center justify-center gap-2 rounded-full bg-[#89122e] px-6 text-base font-medium text-white transition-colors hover:bg-[#750d2f]"
           >
             Explore the collection
-            <ArrowRight size={18} variant="Linear" />
+            <ArrowRight size={20} variant="Linear" />
           </Link>
-
-          <div className="mt-12 flex items-center gap-2" aria-hidden>
-            <span className="h-[3px] w-8 rounded-full bg-[var(--color-primary-600,#750d2f)]" />
-            <span className="h-[3px] w-8 rounded-full bg-[var(--color-primary-600,#750d2f)] opacity-20" />
-            <span className="h-[3px] w-8 rounded-full bg-[var(--color-primary-600,#750d2f)] opacity-20" />
-          </div>
         </div>
+      </div>
+
+      {/* Mobile / tablet photo */}
+      <div className="relative -mx-5 mt-2 flex justify-center md:-mx-10 lg:hidden">
+        <div className="relative aspect-[806/606] w-full max-w-[560px]">
+          <Image
+            src="/home/hero-model.png"
+            alt=""
+            aria-hidden
+            fill
+            sizes="(min-width: 768px) 560px, 100vw"
+            className="object-contain object-bottom"
+          />
+        </div>
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-[rgba(255,245,240,0)] to-[#fff5f0]" />
+      </div>
+
+      {/* Slider indicator */}
+      <div
+        aria-hidden
+        className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 lg:bottom-9"
+      >
+        <span className="h-[2px] w-16 bg-[#750d2f] sm:w-28 lg:w-[190px]" />
+        <span className="h-[2px] w-16 bg-[#750d2f] opacity-20 sm:w-28 lg:w-[190px]" />
+        <span className="h-[2px] w-16 bg-[#750d2f] opacity-20 sm:w-28 lg:w-[190px]" />
       </div>
     </section>
   );
