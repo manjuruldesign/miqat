@@ -1,4 +1,4 @@
-import { Add, Heart } from "iconsax-react";
+import { Add, Heart } from "@/lib/iconsax";
 
 function formatBDT(value: number) {
   return `৳${value.toLocaleString("en-US")}`;

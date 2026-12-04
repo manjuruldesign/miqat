@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { MOBILE_TABS } from "@/components/admin/nav-items";
-import { HambergerMenu } from "iconsax-react";
+import { HambergerMenu } from "@/lib/iconsax";
 
 function isActive(pathname: string, href: string) {
   if (href === "/admin") return pathname === "/admin";

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { ArrowUp, Add, ReceiptText, Chart, Money, ReceiptEdit } from "iconsax-react";
+import { ArrowUp, Add, ReceiptText, Chart, Money, ReceiptEdit } from "@/lib/iconsax";
 import { DateRangeSwitch } from "@/components/admin/dashboard/date-range-switch";
 import { KpiCard } from "@/components/admin/dashboard/kpi-card";
 import { SalesTrendChart, type PanelState } from "@/components/admin/dashboard/sales-trend-chart";

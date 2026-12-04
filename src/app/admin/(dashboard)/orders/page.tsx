@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ReceiptText } from "iconsax-react";
+import { ReceiptText } from "@/lib/iconsax";
 import { listOrders } from "@/lib/orders/queries";
 import type { OrderStatus } from "@/lib/dashboard/format";
 import { formatBDT } from "@/lib/dashboard/format";

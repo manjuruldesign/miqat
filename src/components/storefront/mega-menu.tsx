@@ -2,29 +2,8 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import {
-  Award,
-  Bag2,
-  BagHappy,
-  Book,
-  BookSaved,
-  Cake,
-  Candle,
-  ColorSwatch,
-  Coffee,
-  Crown1,
-  Cup,
-  Diamonds,
-  Drop,
-  Gift,
-  Heart,
-  Moon,
-  ShoppingBag,
-  Star1,
-  Watch,
-  ArrowDown2,
-  type Icon,
-} from "iconsax-react";
+import { Award, Bag2, BagHappy, Book, BookSaved, Cake, Candle, ColorSwatch, Coffee, Crown1, Cup, Diamonds, Drop, Gift, Heart, Moon, ShoppingBag, Star1, Watch, ArrowDown2 } from "@/lib/iconsax";
+import type { Icon } from "iconsax-react";
 import type { ListingCategory } from "@/lib/storefront/listing";
 
 type SubItem = { label: string; icon: Icon };

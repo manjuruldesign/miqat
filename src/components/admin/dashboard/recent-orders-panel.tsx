@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
-import { Bag, ArrowDown2 } from "iconsax-react";
+import { Bag, ArrowDown2 } from "@/lib/iconsax";
 import { Skeleton } from "@/components/admin/dashboard/skeleton";
 import { PanelErrorState } from "@/components/admin/dashboard/panel-error-state";
 import type { PanelState } from "@/components/admin/dashboard/sales-trend-chart";

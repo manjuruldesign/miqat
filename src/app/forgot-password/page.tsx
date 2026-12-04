@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Sms, Lock, Eye, EyeSlash, ArrowLeft, ArrowRight, TickCircle } from "iconsax-react";
+import { Sms, Lock, Eye, EyeSlash, ArrowLeft, ArrowRight, TickCircle } from "@/lib/iconsax";
 import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/ui/input";
 import { CenteredAuthLayout, FeaturedIcon } from "@/components/auth/centered-auth-layout";

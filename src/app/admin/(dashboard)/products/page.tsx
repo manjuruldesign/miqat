@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Add, SearchNormal1, Box1 } from "iconsax-react";
+import { Add, SearchNormal1, Box1 } from "@/lib/iconsax";
 import { listCategories, listProducts, type ProductStatus } from "@/lib/catalog/queries";
 import { LinkButton } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

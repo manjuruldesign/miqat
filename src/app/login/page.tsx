@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Sms, Lock, Eye, EyeSlash } from "iconsax-react";
+import { Sms, Lock, Eye, EyeSlash } from "@/lib/iconsax";
 import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";

@@ -3,14 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import {
-  Add,
-  ArrowRight2,
-  CloseCircle,
-  Clock,
-  Flash,
-  SearchNormal1,
-} from "iconsax-react";
+import { Add, ArrowRight2, CloseCircle, Clock, Flash, SearchNormal1 } from "@/lib/iconsax";
 import type { ListingCategory } from "@/lib/storefront/listing";
 
 type SearchResultProduct = {

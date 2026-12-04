@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { ArrowDown2, InfoCircle } from "iconsax-react";
+import { ArrowDown2, InfoCircle } from "@/lib/iconsax";
 
 /**
  * MIQAT select — same pill shell as Input (border-default, focus → brand

@@ -1,4 +1,4 @@
-import { Moon } from "iconsax-react";
+import { Moon } from "@/lib/iconsax";
 
 export function RamadanBanner() {
   return (

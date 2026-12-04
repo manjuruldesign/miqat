@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { DollarCircle } from "iconsax-react";
+import { DollarCircle } from "@/lib/iconsax";
 import { Skeleton } from "@/components/admin/dashboard/skeleton";
 import { PanelErrorState } from "@/components/admin/dashboard/panel-error-state";
 import { formatBDT, type SalesTrendPoint } from "@/lib/dashboard/format";

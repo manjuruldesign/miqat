@@ -1,4 +1,4 @@
-import { ArrowRight, Box } from "iconsax-react";
+import { ArrowRight, Box } from "@/lib/iconsax";
 
 export function GiftBoxBanner() {
   return (

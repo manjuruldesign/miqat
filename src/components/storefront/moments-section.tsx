@@ -1,4 +1,4 @@
-import { ArrowRight } from "iconsax-react";
+import { ArrowRight } from "@/lib/iconsax";
 
 const MOMENTS = [
   {

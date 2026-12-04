@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Call, Location, Sms } from "iconsax-react";
+import { Call, Location, Sms } from "@/lib/iconsax";
 
 const LINK_COLUMNS = [
   {

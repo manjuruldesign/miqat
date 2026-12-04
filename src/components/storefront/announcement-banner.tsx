@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Add } from "iconsax-react";
+import { Add } from "@/lib/iconsax";
 
 const DISMISS_KEY = "miqat_announcement_dismissed";
 

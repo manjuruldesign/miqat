@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { MiqatLogo } from "@/components/icons";
-import { Logout } from "iconsax-react";
+import { Logout } from "@/lib/iconsax";
 import { PRIMARY_NAV, SECONDARY_NAV, withNavBadges, type NavItem } from "@/components/admin/nav-items";
 import type { NavBadgeCounts } from "@/components/admin/admin-shell";
 

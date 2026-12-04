@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Logout } from "iconsax-react";
+import { Logout } from "@/lib/iconsax";
 
 export function LogoutConfirmDialog({
   open,

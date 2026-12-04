@@ -1,5 +1,6 @@
 import { cn } from "@/lib/cn";
-import { ArrowUp, type Icon } from "iconsax-react";
+import { ArrowUp } from "@/lib/iconsax";
+import type { Icon } from "iconsax-react";
 import { Skeleton } from "@/components/admin/dashboard/skeleton";
 
 export interface KpiCardProps {

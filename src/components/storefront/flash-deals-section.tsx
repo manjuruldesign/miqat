@@ -1,4 +1,4 @@
-import { ArrowRight2 } from "iconsax-react";
+import { ArrowRight2 } from "@/lib/iconsax";
 import { ProductCard } from "./product-card";
 import type { StorefrontProduct } from "@/lib/storefront/products";
 

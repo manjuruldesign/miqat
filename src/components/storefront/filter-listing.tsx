@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowDown2, SearchNormal1 } from "iconsax-react";
+import { ArrowDown2, SearchNormal1 } from "@/lib/iconsax";
 import type { ListingCategory, ListingProduct } from "@/lib/storefront/listing";
 
 function formatBDT(value: number) {

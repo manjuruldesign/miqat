@@ -1,4 +1,4 @@
-import { Danger } from "iconsax-react";
+import { Danger } from "@/lib/iconsax";
 import { Button } from "@/components/ui/button";
 
 export function PanelErrorState({

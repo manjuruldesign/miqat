@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { InfoCircle, Danger, TickCircle, Star1, Export, Add } from "iconsax-react";
+import { InfoCircle, Danger, TickCircle, Star1, Export, Add } from "@/lib/iconsax";
 
 type SvgIconProps = React.SVGProps<SVGSVGElement>;
 

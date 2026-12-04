@@ -1,13 +1,5 @@
 import type { Icon } from "iconsax-react";
-import {
-  Archive,
-  I3Dcube,
-  Home2,
-  MenuBoard,
-  ReceiptText,
-  Setting2,
-  Profile2User,
-} from "iconsax-react";
+import { Archive, I3Dcube, Home2, MenuBoard, ReceiptText, Setting2, Profile2User } from "@/lib/iconsax";
 
 export interface NavItem {
   label: string;

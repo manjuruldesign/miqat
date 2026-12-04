@@ -1,17 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Add,
-  Award,
-  BagHappy,
-  Heart,
-  Minus,
-  Moneys,
-  Refresh2,
-  Star1,
-  Truck,
-} from "iconsax-react";
+import { Add, Award, BagHappy, Heart, Minus, Moneys, Refresh2, Star1, Truck } from "@/lib/iconsax";
 import type { ProductDetail } from "@/lib/storefront/listing";
 import { getRatingSignal } from "@/lib/storefront/merchandising";
 

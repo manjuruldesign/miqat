@@ -167,13 +167,12 @@
   --shadow-focus-error: 0px 0px 0px 3px #fef2f3, inset 0px 0px 0px 1px #ec778d;
 
   /* ---- Typography ---- */
-  /* "Google Sans Flex" is Google's internal product font: it has no public
-     @font-face / Google Fonts entry, so it can't be self-hosted or fetched
-     here (this environment also can't reach fonts.googleapis.com — see
-     README). Falling back to the system sans stack everywhere; swap in a
-     licensed font file under /public/fonts if MIQAT acquires one. */
-  --font-display: "Google Sans Flex", ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, sans-serif;
+  /* Google Sans Flex, self-hosted via next/font/local (see src/app/layout.tsx)
+     from the licensed variable-font file under src/fonts. --font-google-sans-flex
+     is the CSS variable next/font generates; the system stack stays as a
+     fallback for the brief moment before the font file loads. */
+  --font-display: var(--font-google-sans-flex), ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --text-display-2xl: 72px;
   --leading-display-2xl: 90px;

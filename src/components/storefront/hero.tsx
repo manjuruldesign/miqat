@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "iconsax-react";
+import { ArrowRight } from "@/lib/iconsax";
 
 export function Hero() {
   return (

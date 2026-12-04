@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { InfoCircle } from "iconsax-react";
+import { InfoCircle } from "@/lib/iconsax";
 
 /** Multi-line counterpart to Input — same pill-on-focus / error treatment. */
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {

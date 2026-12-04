@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Add, Archive } from "iconsax-react";
+import { Add, Archive } from "@/lib/iconsax";
 import { listBatches, listSuppliers, listVariantOptions } from "@/lib/inventory/queries";
 import { LinkButton } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";

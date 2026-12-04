@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { User, Sms, Lock, Eye, EyeSlash, SmsTracking, Edit2 } from "iconsax-react";
+import { User, Sms, Lock, Eye, EyeSlash, SmsTracking, Edit2 } from "@/lib/iconsax";
 import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/ui/input";
 import { SplitAuthLayout } from "@/components/auth/split-auth-layout";

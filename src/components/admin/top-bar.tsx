@@ -3,16 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
-import {
-  SearchNormal,
-  Setting2,
-  Logout,
-  ReceiptText,
-  I3Dcube,
-  HambergerMenu,
-  Notification,
-  ArrowSwapVertical,
-} from "iconsax-react";
+import { SearchNormal, Setting2, Logout, ReceiptText, I3Dcube, HambergerMenu, Notification, ArrowSwapVertical } from "@/lib/iconsax";
 import type { NotificationItem, SearchResultItem } from "@/lib/dashboard/format";
 
 export interface AdminUser {

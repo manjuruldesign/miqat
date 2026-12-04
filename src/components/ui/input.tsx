@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { InfoCircle } from "iconsax-react";
+import { InfoCircle } from "@/lib/iconsax";
 
 /**
  * MIQAT text input — Figma "Text Input" component (Normal/Large).

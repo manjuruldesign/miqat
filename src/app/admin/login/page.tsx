@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Alert } from "@/components/ui/alert";
 import { MiqatLogo } from "@/components/icons";
-import { Sms, Lock, Eye, EyeSlash } from "iconsax-react";
+import { Sms, Lock, Eye, EyeSlash } from "@/lib/iconsax";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

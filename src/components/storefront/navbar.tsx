@@ -1,12 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowSwapVertical,
-  Bag2,
-  Heart,
-  MagicStar,
-  Profile,
-} from "iconsax-react";
+import { ArrowSwapVertical, Bag2, Heart, MagicStar, Profile } from "@/lib/iconsax";
 import { SearchBar } from "@/components/storefront/search-bar";
 import { AnnouncementBanner } from "@/components/storefront/announcement-banner";
 import { MegaMenuNav } from "@/components/storefront/mega-menu";

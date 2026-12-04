@@ -1,4 +1,4 @@
-import { ArrowRight, BagHappy } from "iconsax-react";
+import { ArrowRight, BagHappy } from "@/lib/iconsax";
 import type { StorefrontProduct } from "@/lib/storefront/products";
 
 export const BUNDLE_SLUGS = [
