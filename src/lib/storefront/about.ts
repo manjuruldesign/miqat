@@ -64,7 +64,20 @@ export type Article = {
   date: string;
   image: string | null;
   tone: string;
+  /** Full article; cards without a body aren't linked yet. */
+  body?: ArticleBlock[];
+  /** Standfirst under the title on the detail page (falls back to excerpt). */
+  dek?: string;
+  tags?: string[];
+  /** Hand-picked "Keep reading" slugs; otherwise chosen automatically. */
+  related?: string[];
 };
+
+export type ArticleBlock =
+  | { type: "p"; text: string }
+  | { type: "h"; id: string; text: string; toc: string }
+  | { type: "quote"; text: string }
+  | { type: "products"; title: string; slugs: string[] };
 
 export const FEATURED_ARTICLE: Article = {
   slug: "ramadan-reading-habit",
@@ -77,6 +90,59 @@ export const FEATURED_ARTICLE: Article = {
   date: "2026-11-24",
   image: null,
   tone: "#e9e4df",
+  dek: "Most of us start Ramadan with a reading plan and drop it by the second week. Here’s a simpler approach that fits around suhoor and taraweeh.",
+  tags: ["Ramadan", "Reading", "Habits"],
+  related: ["islamic-books-for-beginners", "sunnah-foods-for-suhoor", "beginners-guide-to-attar"],
+  body: [
+    {
+      type: "p",
+      text: "Every Ramadan starts with good intentions. We plan to finish a book, read more Qur’an, maybe start a journal. By the second week, the late nights and long days catch up with us, and the plan quietly slips.",
+    },
+    {
+      type: "p",
+      text: "The problem usually isn’t motivation. It’s that the plan was built for a perfect month, not a real one. Here are five small changes that make reading stick, during Ramadan and after it.",
+    },
+    { type: "h", id: "start-smaller", toc: "Start smaller than you think", text: "1. Start smaller than you think" },
+    {
+      type: "p",
+      text: "Instead of a chapter a day, aim for ten pages. Ten pages takes about fifteen minutes, which fits even on the busiest days. On good days you’ll read more. On hard days, you’ll still keep the habit alive.",
+    },
+    { type: "h", id: "one-book", toc: "Choose one book, not five", text: "2. Choose one book, not five" },
+    {
+      type: "p",
+      text: "A pile of unread books feels like a to-do list. Pick one book for the month and keep it somewhere you’ll see it, like beside your prayer mat or on the iftar table. When you finish it, choose the next one.",
+    },
+    {
+      type: "h",
+      id: "attach-reading",
+      toc: "Attach reading to something you already do",
+      text: "3. Attach reading to something you already do",
+    },
+    {
+      type: "p",
+      text: "Habits stick when they follow an existing routine. Read for ten minutes after suhoor, before you sleep again. Or read while waiting for iftar, when the house is quiet and the dates are already on the table.",
+    },
+    { type: "quote", text: "“Small, steady habits beat big plans that don’t survive the second week.”" },
+    { type: "h", id: "read-with-someone", toc: "Read with someone", text: "4. Read with someone" },
+    {
+      type: "p",
+      text: "Share a book with a sibling, a friend or your spouse, and talk about one idea from it each evening. Reading together turns a private goal into a shared one, and you’re far less likely to skip a day when someone is waiting to talk about it.",
+    },
+    { type: "h", id: "after-eid", toc: "Plan for the week after Eid", text: "5. Plan for the week after Eid" },
+    {
+      type: "p",
+      text: "The week after Eid is when most habits disappear. Before Ramadan ends, decide what you’ll read next and when. Even three days a week keeps the momentum going into Shawwal.",
+    },
+    {
+      type: "products",
+      title: "Books to start with",
+      slugs: ["classic-reading-set-3-books", "the-seekers-journal", "wooden-tasbih-33-beads"],
+    },
+    {
+      type: "p",
+      text: "You don’t need a perfect plan. You need a small one you can keep. Start with ten pages tonight.",
+    },
+  ],
 };
 
 export const ARTICLES: Article[] = [
@@ -142,6 +208,28 @@ export const ARTICLES: Article[] = [
     tone: "#f0e6d2",
   },
 ];
+
+export const ALL_ARTICLES: Article[] = [FEATURED_ARTICLE, ...ARTICLES];
+
+export function getArticle(slug: string) {
+  return ALL_ARTICLES.find((a) => a.slug === slug) ?? null;
+}
+
+/** Articles that have a full body and therefore a detail page. */
+export function hasDetail(a: Article) {
+  return Boolean(a.body?.length);
+}
+
+/** Related reads: same topic first, then newest, excluding the current one. */
+export function getRelatedArticles(current: Article, count = 3) {
+  if (current.related?.length) {
+    return current.related.map(getArticle).filter((a): a is Article => a !== null).slice(0, count);
+  }
+  const others = ALL_ARTICLES.filter((a) => a.slug !== current.slug);
+  const score = (a: Article) =>
+    (a.topic === current.topic ? 2 : 0) + ((a.alsoIn ?? []).includes(current.topic) || (current.alsoIn ?? []).includes(a.topic) ? 1 : 0);
+  return [...others].sort((x, y) => score(y) - score(x) || y.date.localeCompare(x.date)).slice(0, count);
+}
 
 export function formatArticleDate(iso: string) {
   return new Date(`${iso}T00:00:00`).toLocaleDateString("en-GB", {

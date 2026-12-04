@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import { ArrowDown2, Book, Clock, HappyEmoji, Sms } from "@/lib/iconsax";
@@ -10,6 +11,7 @@ import {
   FEATURED_ARTICLE,
   JOURNAL_TOPICS,
   formatArticleDate,
+  hasDetail,
   type Article,
   type JournalTopic,
 } from "@/lib/storefront/about";
@@ -38,6 +40,17 @@ function TopicTag({ children, solid }: { children: string; solid?: boolean }) {
 }
 
 function ArticleCard({ a }: { a: Article }) {
+  const inner = <ArticleCardBody a={a} />;
+  return hasDetail(a) ? (
+    <Link href={`/journal/${a.slug}`} className="group flex min-w-0 flex-col">
+      {inner}
+    </Link>
+  ) : (
+    inner
+  );
+}
+
+function ArticleCardBody({ a }: { a: Article }) {
   return (
     <article className="flex min-w-0 flex-col items-start gap-[14px]">
       <ImageSlot
@@ -51,7 +64,7 @@ function ArticleCard({ a }: { a: Article }) {
         <TopicTag>{a.topic}</TopicTag>
         <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">{a.minutes} min read</span>
       </div>
-      <h3 className="text-lg font-medium leading-7 tracking-[-0.1px] text-[#181b25] md:text-xl md:leading-[30px]">
+      <h3 className="text-lg font-medium leading-7 tracking-[-0.1px] text-[#181b25] group-hover:underline md:text-xl md:leading-[30px]">
         {a.title}
       </h3>
       <p className="text-base leading-6 tracking-[-0.1px] text-[#525866]">{a.excerpt}</p>
@@ -216,10 +229,10 @@ export function JournalView() {
                 MIQAT editorial team · {formatArticleDate(FEATURED_ARTICLE.date)}
               </span>
             </div>
-            <span className={`${btnPrimary} cursor-default`} aria-disabled="true" title="Full articles are coming soon">
+            <Link href={`/journal/${FEATURED_ARTICLE.slug}`} className={btnPrimary}>
               Read article
               <HappyEmoji size={20} variant="Linear" />
-            </span>
+            </Link>
           </div>
         </article>
       )}
