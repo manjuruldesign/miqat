@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowRight2, Award, BagHappy, Money, Moon, Profile2User, Star1, TickCircle, Truck } from "@/lib/iconsax";
@@ -60,7 +59,12 @@ function MembershipCard({ name, balance }: { name: string; balance: number }) {
       <StarPattern />
       <div className="relative flex h-full flex-col justify-between p-[27px]">
         <div className="flex items-center justify-between">
-          <Image src="/logo-large.png" alt="MIQAT" width={63} height={30} className="brightness-0 invert" unoptimized />
+          <div aria-label="MIQAT" className="flex flex-col items-center leading-none text-white">
+            <span dir="rtl" className="font-serif text-[17px] leading-[17px]">
+              ميقات
+            </span>
+            <span className="text-[9px] font-semibold tracking-[0.3em]">MIQAT</span>
+          </div>
           <span className="rounded-full bg-[#f9d4cc] px-2.5 py-[3px] text-[10px] font-medium leading-[13px] text-[#61092f]">
             {POINTS.tier}
           </span>
@@ -207,11 +211,11 @@ export function PointsDashboard({ name }: { name: string }) {
                   <p className="text-sm leading-5 text-[#717784]">{v.subtitle}</p>
                 </div>
                 {locked ? (
-                  <Button disabled className="h-8 px-2.5 py-2 text-xs leading-4 disabled:opacity-100" block>
+                  <Button disabled className="h-8 w-full px-2.5 py-2 text-xs leading-4 disabled:opacity-100">
                     {formatNumber(short)} more points needed
                   </Button>
                 ) : (
-                  <Button block onClick={() => setConfirming(v)}>
+                  <Button className="w-full" onClick={() => setConfirming(v)}>
                     Redeem
                   </Button>
                 )}
