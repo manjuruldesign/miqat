@@ -129,7 +129,7 @@ export function BundlesSection({ products }: { products: StorefrontProduct[] }) 
                       ? formatBDT(featured.price)
                       : "৳2,400"}
                   </span>
-                  <span className="text-base text-[#d54033] line-through opacity-60">
+                  <span className="text-base text-[#99a0ae] line-through">
                     ৳2,900
                   </span>
                   <span className="rounded-full bg-[var(--color-status-success-background-subtle,#fdf1f4)] px-2 py-[2px] text-xs font-medium text-[var(--color-brand-text,#750d2e)]">
@@ -177,7 +177,7 @@ export function BundlesSection({ products }: { products: StorefrontProduct[] }) 
                           ? formatBDT(product.price)
                           : "—"}
                       </span>
-                      <span className="text-sm text-[#d54033] line-through opacity-60">
+                      <span className="text-sm text-[#99a0ae] line-through">
                         {formatBDT(compareAt)}
                       </span>
                       <span className="rounded-full bg-[var(--color-status-success-background-subtle,#fdf1f4)] px-2 py-[2px] text-xs font-medium text-[var(--color-brand-text,#750d2e)]">

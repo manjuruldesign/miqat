@@ -41,7 +41,7 @@ export function AddedToCartModal({ item, onClose }: { item: AddedItem; onClose: 
           </div>
           <div className="flex shrink-0 flex-col items-end gap-0.5 whitespace-nowrap tracking-[-0.1px]">
             <span className="text-base font-medium leading-6 text-[#d54033]">{bdt(item.price * item.qty)}</span>
-            {item.compareAt !== null && item.compareAt > item.price && <s className="text-xs leading-4 text-[#d54033] opacity-60">{bdt(item.compareAt * item.qty)}</s>}
+            {item.compareAt !== null && item.compareAt > item.price && <s className="text-xs leading-4 text-[#99a0ae]">{bdt(item.compareAt * item.qty)}</s>}
           </div>
         </div>
 
@@ -207,7 +207,7 @@ export function ShareModal({ product, onClose }: { product: ShareProduct; onClos
             {product.price !== null && (
               <p className="flex items-center gap-2">
                 <span className={`text-sm font-medium leading-5 text-[#d54033]`}>{bdt(product.price)}</span>
-                {onSale && <s className="text-xs leading-4 text-[#d54033] opacity-60">{bdt(product.compareAt!)}</s>}
+                {onSale && <s className="text-xs leading-4 text-[#99a0ae]">{bdt(product.compareAt!)}</s>}
               </p>
             )}
             {product.reviews > 0 && (

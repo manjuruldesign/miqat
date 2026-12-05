@@ -69,7 +69,7 @@ function PickCard({ product, liked, onLike }: { product: StorefrontProduct; like
             <span className={`text-[22px] font-medium leading-8 tracking-[-0.1px] md:text-2xl text-[#d54033]`}>
               {product.price !== null ? bdt(product.price) : "—"}
             </span>
-            {onSale && <s className="text-base leading-[1.2] text-[#d54033] opacity-60 md:text-lg">{bdt(compare)}</s>}
+            {onSale && <s className="text-base leading-[1.2] text-[#99a0ae] md:text-lg">{bdt(compare)}</s>}
           </div>
           <Link
             href={href}

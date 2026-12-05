@@ -187,7 +187,7 @@ function ProductTile({ p }: { p: ShopProduct }) {
         </Link>
         <p className="flex items-center gap-2 whitespace-nowrap">
           <span className="text-sm leading-5 text-[#d54033]">{p.price !== null ? bdt(p.price) : "—"}</span>
-          {onSale && <s className="text-xs leading-4 text-[#d54033] opacity-60">{bdt(p.compareAt!)}</s>}
+          {onSale && <s className="text-xs leading-4 text-[#99a0ae]">{bdt(p.compareAt!)}</s>}
         </p>
       </div>
     </li>

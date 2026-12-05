@@ -25,7 +25,7 @@ export default async function WishlistPage() {
               <p className="flex items-center gap-2 text-sm">
                 {p.price !== null && <span className="font-medium text-[#d54033]">{formatBDT(p.price)}</span>}
                 {p.compareAtPrice !== null && p.price !== null && p.compareAtPrice > p.price && (
-                  <span className="text-xs text-[#d54033] line-through opacity-60">{formatBDT(p.compareAtPrice)}</span>
+                  <span className="text-xs text-[#99a0ae] line-through">{formatBDT(p.compareAtPrice)}</span>
                 )}
               </p>
               <p className={`text-xs ${p.inStock ? "text-[#1d4b03]" : "text-[#717784]"}`}>

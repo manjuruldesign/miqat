@@ -406,7 +406,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                           <span className="truncate text-xs leading-4 text-[#717784]">{descriptor(r)}</span>
                           <span className="flex items-center gap-2">
                             <span className="text-base leading-6 text-[#d54033]">{r.price !== null ? bdt(r.price) : "—"}</span>
-                            {onSale && <s className="text-xs leading-4 text-[#d54033] opacity-60">{bdt(r.compareAtPrice!)}</s>}
+                            {onSale && <s className="text-xs leading-4 text-[#99a0ae]">{bdt(r.compareAtPrice!)}</s>}
                           </span>
                         </span>
                       </button>

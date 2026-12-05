@@ -185,7 +185,7 @@ function WishlistPreview({ signedIn }: { signedIn: boolean }) {
                             {w.compareAt !== null && w.compareAt > w.price ? (
                               <>
                                 <span className="text-sm font-medium leading-5 text-[#d54033]">{formatBDT(w.price)}</span>
-                                <span className="text-xs leading-4 text-[#d54033] line-through opacity-60">{formatBDT(w.compareAt)}</span>
+                                <span className="text-xs leading-4 text-[#99a0ae] line-through">{formatBDT(w.compareAt)}</span>
                               </>
                             ) : (
                               <span className="text-sm font-medium leading-5 text-[#d54033]">{formatBDT(w.price)}</span>

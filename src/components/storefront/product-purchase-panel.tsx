@@ -138,7 +138,7 @@ export function ProductPurchasePanel({
           <span className="text-[30px] font-medium leading-[38px] text-[#d54033]">
             {price !== null ? bdt(price) : "—"}
           </span>
-          {onSale && <s className="text-lg leading-7 text-[#d54033] opacity-60">{bdt(product.compareAtPrice!)}</s>}
+          {onSale && <s className="text-lg leading-7 text-[#99a0ae]">{bdt(product.compareAtPrice!)}</s>}
         </div>
 
         <div className="h-px w-full bg-[#f2f5f8]" />

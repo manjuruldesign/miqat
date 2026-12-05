@@ -226,7 +226,7 @@ function FeaturedCard({ product, onNavigate }: { product: MegaFeatured; onNaviga
             <span className="text-lg font-medium leading-7 text-[#d54033]">
               {product.price !== null ? formatBDT(product.price) : "—"}
             </span>
-            {onSale && <s className="text-sm leading-5 text-[#d54033] opacity-60">{formatBDT(product.compareAtPrice!)}</s>}
+            {onSale && <s className="text-sm leading-5 text-[#99a0ae]">{formatBDT(product.compareAtPrice!)}</s>}
           </div>
           <Link
             href={href}

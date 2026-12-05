@@ -157,7 +157,7 @@ export function CartView({
                 {l.qty > 1 ? (
                   <span className={`text-xs leading-4 ${PRICE}`}>{bdt(l.price)} each</span>
                 ) : (
-                  l.compareAt && l.compareAt > l.price ? <s className={`text-sm leading-5 opacity-60 ${PRICE}`}>{bdt(l.compareAt)}</s> : <span />
+                  l.compareAt && l.compareAt > l.price ? <s className="text-sm leading-5 text-[#99a0ae]">{bdt(l.compareAt)}</s> : <span />
                 )}
               </div>
             </li>

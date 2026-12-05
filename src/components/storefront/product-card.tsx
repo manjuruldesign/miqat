@@ -42,7 +42,7 @@ export function ProductCard({
               {price !== null ? formatBDT(price) : "—"}
             </span>
             {onSale && (
-              <span className="text-xs text-[#d54033] line-through opacity-60">
+              <span className="text-xs text-[#99a0ae] line-through">
                 {formatBDT(compareAtPrice!)}
               </span>
             )}

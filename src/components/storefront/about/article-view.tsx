@@ -36,7 +36,7 @@ function ProductsBox({ title, products }: { title: string; products: ArticleProd
               </Link>
               <div className="flex items-center gap-2 text-sm leading-5">
                 <span className="font-medium text-[#d54033]">{p.price !== null ? bdt(p.price) : "—"}</span>
-                {onSale && <span className="text-[#d54033] line-through opacity-60">{bdt(p.compareAtPrice!)}</span>}
+                {onSale && <span className="text-[#99a0ae] line-through">{bdt(p.compareAtPrice!)}</span>}
               </div>
             </div>
             <Link
