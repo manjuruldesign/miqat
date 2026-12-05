@@ -7,7 +7,8 @@ import { useNavPopover } from "./nav-popover";
 import { Card, Headphone, Logout, Truck, User } from "@/lib/iconsax";
 import { ChevronsIcon, SparkleIcon, UserIcon } from "./nav-icons";
 import { createClient } from "@/lib/supabase/client";
-import { PENDING_ORDER_COUNT, formatNumber, initialsOf } from "@/lib/storefront/account";
+import { UserAvatar } from "./user-avatar";
+import { PENDING_ORDER_COUNT, formatNumber } from "@/lib/storefront/account";
 import { usePoints } from "@/components/storefront/account/points-store";
 
 export type Viewer = { name: string; email: string; signedIn: boolean };
@@ -47,7 +48,7 @@ export function AccountMenu({ viewer }: { viewer: Viewer }) {
   ];
 
   return (
-    <div ref={wrapRef} className="relative hidden items-center gap-px sm:flex">
+    <div ref={wrapRef} className="relative hidden shrink-0 items-center gap-px sm:flex">
       <Link
         href="/account/points"
         className="flex h-10 items-center gap-0.5 rounded-l-full bg-[#f9f9f9] px-[13px] transition-colors hover:bg-[#f3f3f4]"
@@ -74,12 +75,10 @@ export function AccountMenu({ viewer }: { viewer: Viewer }) {
         >
           <div className="flex flex-col items-center gap-3 bg-white px-4 py-6 shadow-[0px_3px_8px_0px_rgba(0,0,0,0.05)]">
             <div className="rounded-full border border-dashed border-[#750d2f] p-1.5">
-              <div className="flex size-16 items-center justify-center rounded-full bg-[#fff5f0] text-xl font-semibold text-[#750d2f]">
-                {initialsOf(viewer.name)}
-              </div>
+              <UserAvatar size={64} />
             </div>
             <div className="flex w-full flex-col items-center gap-1 text-center leading-[1.5]">
-              <p className="w-full truncate text-lg font-semibold text-[#141414]">{viewer.name}</p>
+              <p className="w-full truncate text-lg font-medium text-[#141414]">{viewer.name}</p>
               <p className="w-full truncate text-xs text-[#727272]">{viewer.email}</p>
             </div>
           </div>
@@ -130,7 +129,7 @@ function GuestMenu({
   wrapRef: React.RefObject<HTMLDivElement | null>;
 }) {
   return (
-    <div ref={wrapRef} className="relative hidden items-center sm:flex">
+    <div ref={wrapRef} className="relative hidden shrink-0 items-center sm:flex">
       <button
         type="button"
         aria-label="Account"

@@ -9,6 +9,7 @@ import { ACCOUNT_ORDERS, formatNumber, POINTS } from "@/lib/storefront/account";
 import { useBag } from "@/components/storefront/bag-store";
 import { usePoints } from "./points-store";
 import { usePlacedOrders } from "./orders-store";
+import { UserAvatar } from "../user-avatar";
 
 type Item = { href: string; label: string; icon: Icon; count?: string };
 
@@ -50,8 +51,7 @@ export function AccountSidebar({ fullName }: { fullName: string }) {
   return (
     <aside className="flex w-full flex-col gap-5 rounded-3xl border border-[#e1e4ea] bg-white p-4 shadow-[0px_2px_4px_0px_rgba(27,28,29,0.04)] md:p-6 lg:w-[300px] lg:shrink-0">
       <div className="flex items-center gap-3 rounded-2xl border border-[#f2a39e] bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] p-4">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/avatar-default.svg" alt="" width={40} height={40} className="size-10 shrink-0 rounded-full" />
+        <UserAvatar size={40} />
         <div className="flex min-w-0 flex-col gap-0.5 tracking-[-0.1px]">
           <p className="truncate text-base font-medium leading-6 text-[#181b25]">{fullName}</p>
           <div className="flex items-center gap-1 text-[#750d2e]">

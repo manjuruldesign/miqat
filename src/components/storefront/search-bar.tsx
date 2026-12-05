@@ -80,7 +80,7 @@ export function SearchTrigger() {
       aria-label="Search"
       aria-keyshortcuts="/"
       onClick={() => setOpen(true)}
-      className="flex size-10 items-center justify-center rounded-full bg-[#f9f9f9] text-[#0c0a20] transition-colors hover:bg-[#f2f2f3]"
+      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#f9f9f9] text-[#0c0a20] transition-colors hover:bg-[#f2f2f3]"
     >
       <SearchIcon />
     </button>
@@ -121,7 +121,15 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
   useEffect(() => {
     if (!open) return;
     setRecent(readRecent()); // eslint-disable-line react-hooks/set-state-in-effect -- sync from localStorage when opened
-    requestAnimationFrame(() => inputRef.current?.focus());
+    // On the results page, reopen with the current search so it can be refined.
+    if (window.location.pathname === "/search") {
+      const current = new URLSearchParams(window.location.search).get("q") ?? "";
+      if (current) setQuery(current);
+    }
+    requestAnimationFrame(() => {
+      inputRef.current?.focus();
+      inputRef.current?.select();
+    });
     function onDown(e: MouseEvent) {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
         setOpen(false);

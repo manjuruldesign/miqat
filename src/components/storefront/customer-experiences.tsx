@@ -4,16 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight2, Play, QuoteUp } from "@/lib/iconsax";
+import { UserAvatar } from "./user-avatar";
 import type { CustomerStory } from "@/lib/storefront/customer-stories";
 
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((p) => p[0])
-    .join("")
-    .replace(/[^A-Za-z]/g, "")
-    .slice(0, 2)
-    .toUpperCase();
 
 function ProductChip({ story, dark }: { story: CustomerStory; dark?: boolean }) {
   const body = (
@@ -42,9 +35,7 @@ function ProductChip({ story, dark }: { story: CustomerStory; dark?: boolean }) 
 function Customer({ story, dark }: { story: CustomerStory; dark?: boolean }) {
   return (
     <div className="relative flex items-center gap-3">
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#89122e] text-sm font-medium text-white">
-        {initials(story.name)}
-      </span>
+      <UserAvatar size={40} />
       <span className="flex flex-col font-medium tracking-[-0.1px]">
         <span className={`text-sm leading-5 ${dark ? "text-white" : "text-[#181b25]"}`}>{story.name}</span>
         <span className={`text-xs leading-4 ${dark ? "text-[#e1e4ea]" : "text-[#717784]"}`}>{story.city}</span>

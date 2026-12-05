@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { UserAvatar } from "../user-avatar";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
@@ -116,17 +117,11 @@ type Sort = "recent" | "highest" | "lowest" | "helpful";
 
 function ReviewItem({ r }: { r: Review }) {
   const [voted, setVoted] = useState<"yes" | "no" | null>(null);
-  const initials = r.name
-    .split(/\s+/)
-    .map((s) => s[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
   return (
     <li className="flex flex-col gap-3.5 border-t border-[#f2f5f8] py-6">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#89122e] text-sm font-medium text-white">{initials}</span>
+          <UserAvatar size={40} />
           <div className="flex min-w-0 flex-col gap-0.5 font-medium tracking-[-0.1px]">
             <p className="flex flex-wrap items-center gap-2">
               <span className="text-sm leading-5 text-[#181b25]">{r.name}</span>

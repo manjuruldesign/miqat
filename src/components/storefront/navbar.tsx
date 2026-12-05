@@ -75,7 +75,7 @@ export async function Navbar({ categories = [] }: { categories?: ListingCategory
       <NavbarRow>
         <Link
           href="/"
-          className="flex h-7 shrink-0 items-center lg:w-[300px] lg:group-data-[search-open]/nav:w-[276px]"
+          className="flex h-7 shrink-0 items-center lg:min-w-[160px] lg:flex-1 lg:basis-0 lg:group-data-[search-open]/nav:flex-none lg:group-data-[search-open]/nav:basis-auto lg:group-data-[search-open]/nav:pr-6"
           aria-label="MIQAT home"
         >
           <MiqatLogo height={28} />
@@ -87,7 +87,7 @@ export async function Navbar({ categories = [] }: { categories?: ListingCategory
 
         <SearchBar categories={categories} />
 
-        <div className="flex items-center justify-end gap-1.5 sm:gap-2 lg:w-[300px] lg:group-data-[search-open]/nav:w-auto">
+        <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2 lg:flex-1 lg:basis-0 lg:group-data-[search-open]/nav:flex-none lg:group-data-[search-open]/nav:basis-auto">
           <SearchTrigger />
           <NavBag signedIn={viewer.signedIn} seed={seed} />
 

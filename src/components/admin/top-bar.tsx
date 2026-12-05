@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { UserAvatar } from "@/components/storefront/user-avatar";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { SearchNormal, Setting2, Logout, ReceiptText, I3Dcube, HambergerMenu, Notification, ArrowSwapVertical } from "@/lib/iconsax";
@@ -180,12 +181,6 @@ function ProfileMenu({ user, onLogoutClick }: { user: AdminUser; onLogoutClick: 
   const [open, setOpen] = React.useState(false);
   const wrapperRef = React.useRef<HTMLDivElement>(null);
   useOutsideClick(wrapperRef, () => setOpen(false));
-  const initials = user.fullName
-    .split(" ")
-    .map((p) => p[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
 
   return (
     <div ref={wrapperRef} className="relative">
@@ -194,9 +189,7 @@ function ProfileMenu({ user, onLogoutClick }: { user: AdminUser; onLogoutClick: 
         onClick={() => setOpen((v) => !v)}
         className="flex items-center gap-[var(--spacing-md)] rounded-[var(--radius-full)] py-1 pl-1 pr-[var(--spacing-md)] hover:bg-[var(--color-bg-secondary)]"
       >
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-brand-bg)] text-[length:var(--text-xs)] font-medium text-[var(--color-brand-on-brand)]">
-          {initials || "A"}
-        </span>
+        <UserAvatar size={32} />
         <span className="hidden text-left sm:block">
           <span className="block text-[length:var(--text-sm)] font-medium leading-[var(--leading-sm)] text-[var(--color-text-primary)]">
             {user.fullName}
