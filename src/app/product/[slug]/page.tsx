@@ -15,6 +15,8 @@ import { ProductPurchasePanel } from "@/components/storefront/product-purchase-p
 import { ProductGallery } from "@/components/storefront/product/product-gallery";
 import { ProductDetailsTabs } from "@/components/storefront/product/product-details-tabs";
 import { PairsWellWith } from "@/components/storefront/product/pairs-well-with";
+import { detailKeysFor, getProductReviews } from "@/lib/storefront/reviews";
+import { CATEGORY_LABEL } from "@/lib/storefront/shop-catalog";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -36,9 +38,10 @@ export default async function ProductPage({ params }: Props) {
   const product = await getProductBySlug(supabase, slug);
   if (!product) notFound();
 
-  const [categories, related] = await Promise.all([
+  const [categories, related, { reviews, summary }] = await Promise.all([
     getCategoriesWithCounts(supabase),
     getRelatedProducts(supabase, product.categoryId, product.id),
+    getProductReviews(supabase, product.id),
   ]);
 
   const content = PRODUCT_CONTENT[slug] ?? {};
@@ -89,16 +92,28 @@ export default async function ProductPage({ params }: Props) {
               subtitle={content.subtitle ?? product.description}
               returnsNote={content.returnsNote ?? "Unused items in original packaging"}
               image={images[0] ?? null}
+              rating={{ average: summary.average, count: summary.count }}
             />
           </div>
         </div>
 
-        <div id="product-info" className="scroll-mt-28">
+        <div id="product-info" className="relative scroll-mt-28">
+          <span id="reviews" aria-hidden className="absolute -top-28" />
           <ProductDetailsTabs
             headline={content.headline ?? product.name}
             paragraphs={content.paragraphs ?? [product.description ?? "Chosen for everyday Muslim life and checked by hand before it ships."]}
             specs={specs}
             howToUse={content.howToUse ?? HOW_TO_USE_BY_CATEGORY[product.categorySlug ?? ""] ?? DEFAULT_HOW_TO_USE}
+            reviews={reviews}
+            summary={summary}
+            reviewProduct={{
+              slug: product.slug,
+              name: product.name,
+              image: images[0] ?? null,
+              categoryLabel: CATEGORY_LABEL[product.categorySlug ?? ""] ?? product.categoryName ?? "pieces",
+              detailKeys: detailKeysFor(product.categorySlug),
+              variants: product.variants.map((v) => v.label).filter((l) => l && l !== "Default"),
+            }}
           />
         </div>
 

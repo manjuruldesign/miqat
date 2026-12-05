@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { addToCart, isViewerSignedIn, openCartPreview, toggleWishlist, useBag } from "@/components/storefront/bag-store";
-import { Add, Award, Heart, Minus, Money, Refresh2, Truck } from "@/lib/iconsax";
+import { addToCart, isViewerSignedIn, toggleWishlist, useBag } from "@/components/storefront/bag-store";
+import { Add, Award, Heart, Minus, Money, Refresh2, Share, Truck } from "@/lib/iconsax";
+import { AddedToCartModal, ShareModal, type AddedItem } from "@/components/storefront/product/bag-modals";
 import type { ProductDetail } from "@/lib/storefront/listing";
 
 const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
@@ -23,12 +24,16 @@ export function ProductPurchasePanel({
   subtitle,
   returnsNote,
   image,
+  rating,
 }: {
   product: ProductDetail;
   subtitle: string | null;
   returnsNote: string;
   image: string | null;
+  rating: { average: number; count: number };
 }) {
+  const [added, setAdded] = useState<AddedItem | null>(null);
+  const [sharing, setSharing] = useState(false);
   const router = useRouter();
   const { wishlist } = useBag();
   const firstInStock = product.variants.find((v) => v.inStock) ?? product.variants[0] ?? null;
@@ -48,13 +53,30 @@ export function ProductPurchasePanel({
     toggleWishlist({ slug: product.slug, name: product.name, price, compareAt: product.compareAtPrice, image });
   }
 
+  function add(): boolean {
+    if (!isViewerSignedIn()) {
+      router.push(`/signup?next=${encodeURIComponent(here)}`);
+      return false;
+    }
+    if (!variant || price === null) return false;
+    const [base] = product.name.split(" · ");
+    const label = variant.label && variant.label !== "Default" ? variant.label : "";
+    addToCart({ slug: product.slug, name: base, variant: label, price, compareAt: product.compareAtPrice, image }, quantity);
+    setAdded({ name: base, meta: label, qty: quantity, price, compareAt: product.compareAtPrice, image });
+    return true;
+  }
+
   function onAdd() {
+    add();
+  }
+
+  function onBuyNow() {
     if (!isViewerSignedIn()) return router.push(`/signup?next=${encodeURIComponent(here)}`);
     if (!variant || price === null) return;
     const [base] = product.name.split(" · ");
     const label = variant.label && variant.label !== "Default" ? variant.label : "";
     addToCart({ slug: product.slug, name: base, variant: label, price, compareAt: product.compareAtPrice, image }, quantity);
-    openCartPreview();
+    router.push("/checkout");
   }
 
   const showSizes = product.variants.length > 1 || (product.variants[0] && product.variants[0].label !== "Default");
@@ -78,6 +100,14 @@ export function ProductPurchasePanel({
             </div>
             <button
               type="button"
+              onClick={() => setSharing(true)}
+              aria-label="Share this product"
+              className="flex size-12 shrink-0 items-center justify-center rounded-full border border-[#e1e4ea] bg-white text-[#181b25] transition-colors hover:text-[#89122e] md:size-14"
+            >
+              <Share size={22} variant="Linear" />
+            </button>
+            <button
+              type="button"
               onClick={onLike}
               aria-pressed={liked}
               aria-label={liked ? "Remove from wishlist" : "Save to wishlist"}
@@ -86,13 +116,20 @@ export function ProductPurchasePanel({
               <Heart size={22} variant={liked ? "Bold" : "Linear"} className={liked ? "text-[#89122e]" : ""} />
             </button>
           </div>
-          <a href="#product-info" className="flex items-center gap-2 text-sm tracking-[-0.1px]">
+          <a href="#reviews" className="flex items-center gap-2 text-sm tracking-[-0.1px]">
             <span className="flex gap-0.5">
               {Array.from({ length: 5 }, (_, i) => (
-                <Star key={i} filled={false} />
+                <Star key={i} filled={i < Math.round(rating.average)} />
               ))}
             </span>
-            <span className="leading-5 text-[#717784]">No reviews yet</span>
+            {rating.count > 0 ? (
+              <span className="leading-5 text-[#525866]">
+                <span className="font-medium text-[#181b25]">{rating.average.toFixed(1)}</span> · {rating.count}{" "}
+                {rating.count === 1 ? "review" : "reviews"}
+              </span>
+            ) : (
+              <span className="leading-5 text-[#717784] underline-offset-2 hover:underline">No reviews yet · be the first</span>
+            )}
           </a>
         </div>
 
@@ -172,12 +209,13 @@ export function ProductPurchasePanel({
               Add to cart
             </button>
             {inStock ? (
-              <Link
-                href="/checkout"
+              <button
+                type="button"
+                onClick={onBuyNow}
                 className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] px-5 py-4 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
               >
                 Buy now
-              </Link>
+              </button>
             ) : (
               <span className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] px-5 py-4 text-base font-medium leading-6 text-white opacity-40">
                 Sold out
@@ -200,6 +238,13 @@ export function ProductPurchasePanel({
           ))}
         </ul>
       </div>
+      {added && <AddedToCartModal item={added} onClose={() => setAdded(null)} />}
+      {sharing && (
+        <ShareModal
+          product={{ slug: product.slug, name: product.name, price, compareAt: product.compareAtPrice, image, rating: rating.average, reviews: rating.count }}
+          onClose={() => setSharing(false)}
+        />
+      )}
     </div>
   );
 }

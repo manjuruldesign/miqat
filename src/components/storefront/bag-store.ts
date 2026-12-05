@@ -71,6 +71,23 @@ export function clearCart() {
   set({ ...state, cart: [] });
 }
 
+export function setCartQty(slug: string, qty: number) {
+  hydrate();
+  if (qty < 1) return removeFromCart(slug);
+  set({ ...state, cart: state.cart.map((l) => (l.slug === slug ? { ...l, qty: Math.min(20, qty) } : l)) });
+}
+
+/** Moves a cart line to the wishlist. */
+export function saveForLater(slug: string) {
+  hydrate();
+  const l = state.cart.find((x) => x.slug === slug);
+  if (!l) return;
+  const wishlist = state.wishlist.some((w) => w.slug === slug)
+    ? state.wishlist
+    : [{ slug, name: l.variant ? `${l.name} · ${l.variant}` : l.name, price: l.price, compareAt: l.compareAt ?? null, image: l.image }, ...state.wishlist];
+  set({ ...state, cart: state.cart.filter((x) => x.slug !== slug), wishlist });
+}
+
 export function removeFromCart(slug: string) {
   hydrate();
   set({ ...state, cart: state.cart.filter((l) => l.slug !== slug) });

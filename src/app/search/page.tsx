@@ -7,6 +7,7 @@ import { Footer } from "@/components/storefront/footer";
 import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
 import { ShopPromoBanner } from "@/components/storefront/shop/shop-promo-banner";
 import { ShopExplorer } from "@/components/storefront/shop/shop-explorer";
+import { SearchNoResults } from "@/components/storefront/shop/search-no-results";
 
 type Params = { q?: string; category?: string; moment?: string; sort?: string; page?: string; offer?: string };
 
@@ -21,6 +22,23 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const query = (sp.q ?? "").trim().slice(0, 80);
   const supabase = await createClient();
   const [categories, catalog] = await Promise.all([getCategoriesWithCounts(supabase), getShopCatalog(supabase)]);
+
+  const q = query.toLowerCase();
+  const matches = q
+    ? catalog.filter((p) => [p.name, p.description, p.categoryLabel ?? ""].some((s) => s.toLowerCase().includes(q))).length
+    : catalog.length;
+
+  if (query && matches === 0) {
+    return (
+      <>
+        <Navbar categories={categories} />
+        <main className="flex w-full flex-col">
+          <SearchNoResults key={query} query={query} />
+        </main>
+        <Footer />
+      </>
+    );
+  }
 
   return (
     <>

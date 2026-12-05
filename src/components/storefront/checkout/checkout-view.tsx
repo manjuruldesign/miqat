@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import { useBag, clearCart } from "@/components/storefront/bag-store";
 import { spendAtCheckout } from "@/components/storefront/account/points-store";
 import { addPlacedOrder, type PlacedOrder } from "@/components/storefront/account/orders-store";
@@ -120,6 +120,20 @@ export function CheckoutView() {
   const [voucherOpen, setVoucherOpen] = useState(false);
   const [voucherInput, setVoucherInput] = useState("");
   const [voucher, setVoucher] = useState<{ code: string; amount: number; label: string } | null>(null);
+
+  // Carried over from the cart page: ?zone=outside&voucher=CODE
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get("zone") === "outside") setDelivery("outside");
+      const code = sp.get("voucher");
+      if (code) {
+        setVoucherInput(code.toUpperCase());
+        setVoucherOpen(true);
+      }
+    }, 0);
+    return () => clearTimeout(t);
+  }, []);
 
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
   const savings = items.reduce((s, i) => s + (i.compareAt && i.compareAt > i.price ? (i.compareAt - i.price) * i.qty : 0), 0);

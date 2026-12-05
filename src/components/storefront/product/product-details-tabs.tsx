@@ -1,20 +1,35 @@
 "use client";
 
-import { useState } from "react";
-import { Star1 } from "@/lib/iconsax";
+import { useEffect, useState } from "react";
 import type { ProductSpec } from "@/lib/storefront/product-content";
+import type { Review, ReviewSummary } from "@/lib/storefront/reviews";
+import { ReviewsPanel, type ReviewProduct } from "./reviews";
 
 type Props = {
   headline: string;
   paragraphs: string[];
   specs: ProductSpec[];
   howToUse: string[];
+  reviewProduct: ReviewProduct;
+  reviews: Review[];
+  summary: ReviewSummary;
 };
 
 /** Figma "Details" card (4380:11652): tabs, description and a specifications table. */
-export function ProductDetailsTabs({ headline, paragraphs, specs, howToUse }: Props) {
-  const tabs = ["Details", "How to use", "Reviews (0)"] as const;
-  const [tab, setTab] = useState<(typeof tabs)[number]>("Details");
+export function ProductDetailsTabs({ headline, paragraphs, specs, howToUse, reviewProduct, reviews, summary }: Props) {
+  const reviewsTab = `Reviews (${summary.count})`;
+  const tabs = ["Details", "How to use", reviewsTab];
+  const [tab, setTab] = useState<string>("Details");
+  // "#reviews" (from the rating link or the share sheet) opens the Reviews tab.
+  useEffect(() => {
+    const open = () => window.location.hash === "#reviews" && setTab(reviewsTab);
+    const t = setTimeout(open, 0);
+    window.addEventListener("hashchange", open);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("hashchange", open);
+    };
+  }, [reviewsTab]);
 
   return (
     <section className="flex w-full flex-col gap-6 rounded-[24px] border border-[#e1e4ea] bg-white p-5 md:gap-8 md:p-8">
@@ -69,17 +84,7 @@ export function ProductDetailsTabs({ headline, paragraphs, specs, howToUse }: Pr
         </ol>
       )}
 
-      {tab === "Reviews (0)" && (
-        <div role="tabpanel" className="flex flex-col items-center gap-3 py-8 text-center">
-          <span className="flex size-12 items-center justify-center rounded-full bg-[#fdf1f4] text-[#89122e]">
-            <Star1 size={22} variant="Linear" />
-          </span>
-          <p className="text-base font-medium text-[#181b25]">No reviews yet</p>
-          <p className="max-w-[380px] text-sm leading-5 text-[#717784]">
-            Bought this? You’ll be able to leave a review from your orders once it’s delivered.
-          </p>
-        </div>
-      )}
+      {tab === reviewsTab && <ReviewsPanel product={reviewProduct} reviews={reviews} summary={summary} />}
     </section>
   );
 }

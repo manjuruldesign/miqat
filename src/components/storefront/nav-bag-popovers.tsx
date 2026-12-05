@@ -258,7 +258,7 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
               <Header
                 title="Your cart"
                 sub={`${count} ${count === 1 ? "item" : "items"}`}
-                action={<Link href="/checkout" onClick={close} className={linkCls}>Edit cart</Link>}
+                action={<Link href="/cart" onClick={close} className={linkCls}>Edit cart</Link>}
               />
               <ul className={`${card} flex max-h-[270px] flex-col overflow-y-auto px-5 py-2`}>
                 {cart.map((l, i) => (
@@ -310,7 +310,7 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
                   <p className="text-lg font-medium leading-7 text-[#181b25]">{formatBDT(subtotal)}</p>
                 </div>
                 <div className="flex gap-2.5">
-                  <Link href="/checkout" onClick={close} className={secondaryBtn}>View cart</Link>
+                  <Link href="/cart" onClick={close} className={secondaryBtn}>View cart</Link>
                   <Link href="/checkout" onClick={close} className={primaryBtn}>
                     Checkout
                     <ArrowRight2 size={20} variant="Linear" color="currentColor" />
