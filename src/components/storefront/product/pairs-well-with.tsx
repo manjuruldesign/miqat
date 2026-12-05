@@ -85,7 +85,7 @@ export function PairsWellWith({
                 </Link>
                 <div className="flex items-center gap-2">
                   <span className="text-sm leading-5 text-[#d54033]">{p.price !== null ? bdt(p.price) : "—"}</span>
-                  {onSale && <s className="text-xs leading-4 text-[#99a0ae]">{bdt(p.compareAtPrice!)}</s>}
+                  {onSale && <s className="text-xs leading-4 text-[#d54033] opacity-60">{bdt(p.compareAtPrice!)}</s>}
                 </div>
               </div>
             </li>

@@ -1,6 +1,5 @@
+import { getCategoriesCached } from "@/lib/storefront/cached";
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
-import { getCategoriesWithCounts } from "@/lib/storefront/listing";
 import { getAccountViewer } from "@/lib/storefront/account-viewer";
 import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
@@ -14,8 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AccountLayout({ children }: { children: React.ReactNode }) {
-  const supabase = await createClient();
-  const [categories, viewer] = await Promise.all([getCategoriesWithCounts(supabase), getAccountViewer()]);
+  const [categories, viewer] = await Promise.all([getCategoriesCached(), getAccountViewer()]);
 
   return (
     <ToastProvider>

@@ -1,7 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import type { ProductStatus, ProductVariantInput } from "@/lib/catalog/queries";
 
 export interface ProductFormInput {
@@ -100,6 +100,8 @@ export async function createProduct(input: ProductFormInput): Promise<ActionResu
   }
 
   revalidatePath("/admin/products");
+
+  revalidateTag("catalog", "max");
   return { success: true, id: product.id };
 }
 
@@ -187,6 +189,8 @@ export async function updateProduct(id: string, input: ProductFormInput): Promis
   }
 
   revalidatePath("/admin/products");
+
+  revalidateTag("catalog", "max");
   revalidatePath(`/admin/products/${id}`);
   return { success: true, id };
 }
@@ -199,5 +203,6 @@ export async function setProductStatus(id: string, status: ProductStatus): Promi
     .eq("id", id);
   if (error) return { success: false, error: error.message };
   revalidatePath("/admin/products");
+  revalidateTag("catalog", "max");
   return { success: true, id };
 }

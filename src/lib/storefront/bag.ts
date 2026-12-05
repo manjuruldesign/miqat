@@ -77,3 +77,17 @@ export async function getBagSeed(supabase: SupabaseClient): Promise<BagSeed> {
 
   return { cart, wishlist };
 }
+
+export const DELIVERY_ZONES = {
+  inside: { label: "Inside Dhaka", eta: "Arrives in 2–3 days", fee: 70 },
+  outside: { label: "Outside Dhaka", eta: "Arrives in 3–5 days", fee: 130 },
+} as const;
+export type DeliveryZone = keyof typeof DELIVERY_ZONES;
+
+/** Same rule the order RPC applies: free inside Dhaka from FREE_DELIVERY_MIN. */
+export function deliveryFee(zone: DeliveryZone, subtotal: number) {
+  return zone === "inside" && subtotal >= FREE_DELIVERY_MIN ? 0 : DELIVERY_ZONES[zone].fee;
+}
+
+/** Points earned on an order (1 per ৳100 paid). */
+export const pointsEarned = (total: number) => Math.floor(total / 100);

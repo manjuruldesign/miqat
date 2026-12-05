@@ -1,7 +1,6 @@
+import { getCategoriesCached, getProductCached } from "@/lib/storefront/cached";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { getCategoriesWithCounts, getProductBySlug } from "@/lib/storefront/listing";
 import { ALL_ARTICLES, getArticle, getRelatedArticles, hasDetail } from "@/lib/storefront/about";
 import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
@@ -29,11 +28,10 @@ export default async function Page({ params }: Props) {
   const article = getArticle(slug);
   if (!article || !hasDetail(article)) notFound();
 
-  const supabase = await createClient();
   const productSlugs = (article.body ?? []).flatMap((b) => (b.type === "products" ? b.slugs : []));
   const [categories, found] = await Promise.all([
-    getCategoriesWithCounts(supabase),
-    Promise.all(productSlugs.map((s) => getProductBySlug(supabase, s))),
+    getCategoriesCached(),
+    Promise.all(productSlugs.map((s) => getProductCached(s))),
   ]);
 
   const products: Record<string, ArticleProduct> = {};

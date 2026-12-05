@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight2, Moon } from "@/lib/iconsax";
@@ -88,8 +90,7 @@ export function ShopPromoBanner() {
     >
       <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-[760px] md:block">
         {s.image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={s.image} alt="" className="size-full object-cover" />
+          <Image src={s.image} alt="" fill sizes="760px" className="object-cover" />
         ) : (
           <div className="size-full bg-[radial-gradient(55%_85%_at_72%_55%,rgba(207,161,51,0.3)_0%,rgba(137,18,46,0.2)_40%,rgba(33,5,23,0)_72%)]" />
         )}

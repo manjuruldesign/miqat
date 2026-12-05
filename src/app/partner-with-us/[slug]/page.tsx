@@ -1,7 +1,6 @@
+import { getCategoriesCached } from "@/lib/storefront/cached";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { getCategoriesWithCounts } from "@/lib/storefront/listing";
 import { PARTNER_PAGES, getPartnerPage } from "@/lib/storefront/partners";
 import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
@@ -24,8 +23,7 @@ export default async function Page({ params, searchParams }: Props) {
   if (!page) notFound();
   const { request } = await searchParams;
   const allowed = page.mediaKit?.items.map((i) => i.title) ?? [];
-  const supabase = await createClient();
-  const categories = await getCategoriesWithCounts(supabase);
+  const categories = await getCategoriesCached();
   return (
     <>
       <Navbar categories={categories} />

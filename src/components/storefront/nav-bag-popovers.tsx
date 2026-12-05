@@ -184,11 +184,11 @@ function WishlistPreview({ signedIn }: { signedIn: boolean }) {
                           <p className="flex items-center gap-1.5 whitespace-nowrap">
                             {w.compareAt !== null && w.compareAt > w.price ? (
                               <>
-                                <span className="text-sm font-medium leading-5 text-[#750d2e]">{formatBDT(w.price)}</span>
-                                <span className="text-xs leading-4 text-[#717784] line-through">{formatBDT(w.compareAt)}</span>
+                                <span className="text-sm font-medium leading-5 text-[#d54033]">{formatBDT(w.price)}</span>
+                                <span className="text-xs leading-4 text-[#d54033] line-through opacity-60">{formatBDT(w.compareAt)}</span>
                               </>
                             ) : (
-                              <span className="text-sm font-medium leading-5 text-[#181b25]">{formatBDT(w.price)}</span>
+                              <span className="text-sm font-medium leading-5 text-[#d54033]">{formatBDT(w.price)}</span>
                             )}
                           </p>
                         )}
@@ -273,7 +273,7 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
                       </div>
                     </Link>
                     <div className="flex shrink-0 flex-col items-end gap-1.5 whitespace-nowrap font-medium">
-                      <span className="text-base leading-6 tracking-[-0.1px] text-[#181b25]">{formatBDT(l.price * l.qty)}</span>
+                      <span className="text-base leading-6 tracking-[-0.1px] text-[#d54033]">{formatBDT(l.price * l.qty)}</span>
                       <button
                         type="button"
                         onClick={() => removeFromCart(l.slug)}
@@ -292,7 +292,7 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
                     <Truck size={16} variant="Linear" color="#750d2e" className="shrink-0" />
                     {remaining > 0 ? (
                       <span>
-                        Add <span className="font-medium text-[#750d2e]">{formatBDT(remaining)}</span> more for free delivery inside Dhaka
+                        Add <span className="font-medium text-[#d54033]">{formatBDT(remaining)}</span> more for free delivery inside Dhaka
                       </span>
                     ) : (
                       <span>You’ve unlocked free delivery inside Dhaka</span>
@@ -307,7 +307,7 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
                     <p className="text-base font-medium leading-6 text-[#181b25]">Subtotal</p>
                     <p className="text-xs leading-4 text-[#717784]">Delivery calculated at checkout</p>
                   </div>
-                  <p className="text-lg font-medium leading-7 text-[#181b25]">{formatBDT(subtotal)}</p>
+                  <p className="text-lg font-medium leading-7 text-[#d54033]">{formatBDT(subtotal)}</p>
                 </div>
                 <div className="flex gap-2.5">
                   <Link href="/cart" onClick={close} className={secondaryBtn}>View cart</Link>

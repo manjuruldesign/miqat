@@ -223,10 +223,10 @@ function FeaturedCard({ product, onNavigate }: { product: MegaFeatured; onNaviga
         {typeof product.rating === "number" && <Rating value={product.rating} />}
         <div className="flex items-center justify-between pl-0.5 pr-1">
           <div className="flex items-center gap-2 tracking-[-0.1px]">
-            <span className={`text-lg font-medium leading-7 ${onSale ? "text-[#d54033]" : "text-[#0c0a20]"}`}>
+            <span className="text-lg font-medium leading-7 text-[#d54033]">
               {product.price !== null ? formatBDT(product.price) : "—"}
             </span>
-            {onSale && <s className="text-sm leading-5 text-[#99a0ae]">{formatBDT(product.compareAtPrice!)}</s>}
+            {onSale && <s className="text-sm leading-5 text-[#d54033] opacity-60">{formatBDT(product.compareAtPrice!)}</s>}
           </div>
           <Link
             href={href}

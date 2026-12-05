@@ -55,7 +55,7 @@ export function useBag() {
   return useSyncExternalStore(subscribe, () => state, () => EMPTY);
 }
 
-/** First visit after sign-in: fill with the demo bag once. Sign-out clears it. */
+/** Marks the bag as ready for a signed-in shopper (starts empty — no demo items). Sign-out clears it. */
 export function syncBag(signedIn: boolean, seed: BagSeed) {
   hydrate();
   viewerSignedIn = signedIn;
@@ -64,6 +64,19 @@ export function syncBag(signedIn: boolean, seed: BagSeed) {
     return;
   }
   if (!state.seeded) set({ cart: seed.cart, wishlist: seed.wishlist, seeded: true });
+  // Earlier builds filled new accounts with a sample bag; drop it once so real shoppers start clean.
+  try {
+    if (!window.localStorage.getItem("miqat.bag.demo-cleared")) {
+      window.localStorage.setItem("miqat.bag.demo-cleared", "1");
+      const demo = new Set(["oud-al-layl-attar-6ml", "the-seekers-journal", "medjool-dates-1kg"]);
+      const demoWish = new Set(["velvet-prayer-mat-maroon", "minimalist-field-watch", "signature-gift-box"]);
+      const cart = state.cart.length && state.cart.every((l) => demo.has(l.slug)) ? [] : state.cart;
+      const wishlist = state.wishlist.length && state.wishlist.every((w) => demoWish.has(w.slug)) ? [] : state.wishlist;
+      if (cart !== state.cart || wishlist !== state.wishlist) set({ ...state, cart, wishlist });
+    }
+  } catch {
+    /* storage unavailable */
+  }
 }
 
 export function clearCart() {

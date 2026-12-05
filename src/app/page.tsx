@@ -1,6 +1,5 @@
-import { createClient } from "@/lib/supabase/server";
-import { getProductsBySlug } from "@/lib/storefront/products";
-import { getCategoriesWithCounts } from "@/lib/storefront/listing";
+import type { ListingCategory } from "@/lib/storefront/listing";
+import { getCategoriesCached, getProductsBySlugCached } from "@/lib/storefront/cached";
 import { Navbar } from "@/components/storefront/navbar";
 import { Hero } from "@/components/storefront/hero";
 import { CategoriesSection } from "@/components/storefront/categories-section";
@@ -31,19 +30,17 @@ const HOMEPAGE_CATEGORY_SLUGS = [
 ];
 
 export default async function Home() {
-  const supabase = await createClient();
-
-  const [{ data: allCategories }, flashDeals, curated, bundles, categoriesWithCounts] = await Promise.all([
-    supabase.from("categories").select("id, name, slug"),
-    getProductsBySlug(supabase, [...FLASH_DEALS_SLUGS]),
-    getProductsBySlug(supabase, [...CURATED_SLUGS]),
-    getProductsBySlug(supabase, [...BUNDLE_SLUGS]),
-    getCategoriesWithCounts(supabase),
+  const [flashDeals, curated, bundles, categoriesWithCounts] = await Promise.all([
+    getProductsBySlugCached([...FLASH_DEALS_SLUGS]),
+    getProductsBySlugCached([...CURATED_SLUGS]),
+    getProductsBySlugCached([...BUNDLE_SLUGS]),
+    getCategoriesCached(),
   ]);
+  const allCategories = categoriesWithCounts;
 
   const categoriesBySlug = new Map((allCategories ?? []).map((c) => [c.slug, c]));
   const homepageCategories = HOMEPAGE_CATEGORY_SLUGS.map((slug) => categoriesBySlug.get(slug)).filter(
-    (c): c is { id: string; name: string; slug: string } => Boolean(c)
+    (c): c is ListingCategory => Boolean(c)
   );
 
   return (

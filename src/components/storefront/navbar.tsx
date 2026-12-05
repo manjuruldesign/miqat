@@ -1,6 +1,6 @@
 import { MiqatLogo } from "@/components/icons";
 import { NavBag } from "./nav-bag-popovers";
-import { getBagSeed, type BagSeed } from "@/lib/storefront/bag";
+import type { BagSeed } from "@/lib/storefront/bag";
 import Link from "next/link";
 import { AccountMenu, type Viewer } from "@/components/storefront/account-menu";
 import { createClient } from "@/lib/supabase/server";
@@ -9,7 +9,7 @@ import { SearchBar, SearchTrigger } from "@/components/storefront/search-bar";
 import { AnnouncementBanner } from "@/components/storefront/announcement-banner";
 import { MegaMenuNav } from "@/components/storefront/mega-menu";
 import { MEGA_FEATURED_SLUGS, type MegaFeatured } from "@/lib/storefront/mega-featured";
-import { getProductsBySlug } from "@/lib/storefront/products";
+import { getProductsBySlugCached } from "@/lib/storefront/cached";
 import { COMPARE_AT } from "@/lib/storefront/compare-at";
 import { productImages } from "@/lib/storefront/product-content";
 import type { ListingCategory } from "@/lib/storefront/listing";
@@ -35,8 +35,7 @@ async function getViewer(): Promise<Viewer> {
 
 async function getMegaFeatured(): Promise<Record<string, MegaFeatured>> {
   try {
-    const supabase = await createClient();
-    const products = await getProductsBySlug(supabase, Object.values(MEGA_FEATURED_SLUGS));
+    const products = await getProductsBySlugCached(Object.values(MEGA_FEATURED_SLUGS));
     const bySlug = new Map(products.map((p) => [p.slug, p]));
     const out: Record<string, MegaFeatured> = {};
     for (const [menu, slug] of Object.entries(MEGA_FEATURED_SLUGS)) {
@@ -56,16 +55,11 @@ async function getMegaFeatured(): Promise<Record<string, MegaFeatured>> {
   }
 }
 
-async function getSeed(): Promise<BagSeed> {
-  try {
-    return await getBagSeed(await createClient());
-  } catch {
-    return { cart: [], wishlist: [] };
-  }
-}
+const EMPTY_SEED: BagSeed = { cart: [], wishlist: [] };
 
 export async function Navbar({ categories = [] }: { categories?: ListingCategory[] }) {
-  const [viewer, featured, seed] = await Promise.all([getViewer(), getMegaFeatured(), getSeed()]);
+  const [viewer, featured] = await Promise.all([getViewer(), getMegaFeatured()]);
+  const seed = EMPTY_SEED;
   return (
     <header className="sticky top-0 z-50 w-full">
       {/* Top announcement banner */}

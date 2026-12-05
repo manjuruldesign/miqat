@@ -90,7 +90,7 @@ export function OrdersList({ realOrders = [] }: { realOrders?: AccountOrder[] })
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-1 tracking-[-0.1px]">
                 <p className="text-base font-medium leading-6 text-[#181b25]">
-                  {o.itemCount} items · {formatBDT(o.total)}
+                  {o.itemCount} items · <span className="text-[#d54033]">{formatBDT(o.total)}</span>
                 </p>
                 <p className="text-sm leading-5 text-[#525866]">{o.detail}</p>
                 {o.progress !== undefined && (
@@ -127,7 +127,7 @@ export function OrdersList({ realOrders = [] }: { realOrders?: AccountOrder[] })
                 ))}
                 <div className="mt-1 flex justify-between border-t border-[#e1e4ea] pt-2 font-medium text-[#181b25]">
                   <span>Total paid · Cash on delivery</span>
-                  <span>{formatBDT(o.total)}</span>
+                  <span className="text-[#d54033]">{formatBDT(o.total)}</span>
                 </div>
               </div>
             )}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { addToCart, isViewerSignedIn, toggleWishlist, useBag } from "@/components/storefront/bag-store";
-import { Add, Award, Heart, Minus, Money, Refresh2, Share, Truck } from "@/lib/iconsax";
+import { Add, Award, Heart, Minus, Money, Refresh2, Truck } from "@/lib/iconsax";
 import { AddedToCartModal, ShareModal, type AddedItem } from "@/components/storefront/product/bag-modals";
 import type { ProductDetail } from "@/lib/storefront/listing";
 
@@ -102,9 +102,10 @@ export function ProductPurchasePanel({
               type="button"
               onClick={() => setSharing(true)}
               aria-label="Share this product"
-              className="flex size-12 shrink-0 items-center justify-center rounded-full border border-[#e1e4ea] bg-white text-[#181b25] transition-colors hover:text-[#89122e] md:size-14"
+              className="flex size-12 shrink-0 items-center justify-center rounded-full border border-[#e1e4ea] bg-white transition-colors hover:bg-[#f5f7fa] md:size-14"
             >
-              <Share size={22} variant="Linear" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- exact supplied SVG (Figma 4455:21098) */}
+              <img src="/icons/share.svg" alt="" width={22} height={22} className="size-[22px]" />
             </button>
             <button
               type="button"
@@ -135,10 +136,10 @@ export function ProductPurchasePanel({
 
         {/* Price */}
         <div className="flex items-center gap-3 tracking-[-0.1px]">
-          <span className={`text-[30px] font-medium leading-[38px] ${onSale ? "text-[#d54033]" : "text-[#181b25]"}`}>
+          <span className="text-[30px] font-medium leading-[38px] text-[#d54033]">
             {price !== null ? bdt(price) : "—"}
           </span>
-          {onSale && <s className="text-lg leading-7 text-[#99a0ae]">{bdt(product.compareAtPrice!)}</s>}
+          {onSale && <s className="text-lg leading-7 text-[#d54033] opacity-60">{bdt(product.compareAtPrice!)}</s>}
         </div>
 
         <div className="h-px w-full bg-[#f2f5f8]" />
@@ -163,7 +164,7 @@ export function ProductPurchasePanel({
                     }`}
                   >
                     <span className={`max-w-full truncate text-base leading-6 ${on ? "text-[#750d2e]" : "text-[#181b25]"}`}>{v.label}</span>
-                    <span className="text-xs leading-4 text-[#717784]">{v.inStock ? bdt(v.price) : "Sold out"}</span>
+                    <span className={`text-xs leading-4 ${v.inStock ? "text-[#d54033]" : "text-[#717784]"}`}>{v.inStock ? bdt(v.price) : "Sold out"}</span>
                   </button>
                 );
               })}

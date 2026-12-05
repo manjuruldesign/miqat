@@ -77,9 +77,9 @@ export function BundlesSection({ products }: { products: StorefrontProduct[] }) 
         </button>
       </div>
 
-      <div className="flex flex-col gap-4 md:gap-6 lg:flex-row">
+      <div className="flex flex-col gap-4 md:gap-6 xl:flex-row">
         {/* Featured bundle */}
-        <div className="flex w-full flex-col lg:w-[632px] lg:shrink-0 overflow-hidden rounded-[24px] border border-[var(--color-border-default,#e1e4ea)] bg-white">
+        <div className="flex w-full flex-col xl:w-[632px] xl:shrink-0 overflow-hidden rounded-[24px] border border-[var(--color-border-default,#e1e4ea)] bg-white">
           <div className="relative h-[200px] w-full bg-gradient-to-br md:h-[260px] lg:h-[320px] from-[#2e0f1a] via-[#4a1424] to-[#89122e]">
             <div className="absolute left-6 top-6 flex gap-2">
               <span className="rounded-full bg-[var(--color-brand-background,#89122e)] px-2 py-[2px] text-xs font-medium text-white">
@@ -124,12 +124,12 @@ export function BundlesSection({ products }: { products: StorefrontProduct[] }) 
             <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-col gap-[2px]">
                 <div className="flex flex-wrap items-center gap-[10px]">
-                  <span className="text-2xl font-medium text-[var(--color-brand-text,#750d2e)]">
+                  <span className="text-2xl font-medium text-[#d54033]">
                     {featured?.price !== null && featured?.price !== undefined
                       ? formatBDT(featured.price)
                       : "৳2,400"}
                   </span>
-                  <span className="text-base text-[var(--color-text-tertiary,#717784)] line-through">
+                  <span className="text-base text-[#d54033] line-through opacity-60">
                     ৳2,900
                   </span>
                   <span className="rounded-full bg-[var(--color-status-success-background-subtle,#fdf1f4)] px-2 py-[2px] text-xs font-medium text-[var(--color-brand-text,#750d2e)]">
@@ -152,7 +152,7 @@ export function BundlesSection({ products }: { products: StorefrontProduct[] }) 
         </div>
 
         {/* Compact bundle list */}
-        <div className="flex flex-1 flex-col gap-4 md:gap-6">
+        <div className="flex min-w-0 flex-1 flex-col gap-4 md:gap-6">
           {COMPACT_BUNDLES.map((bundle) => {
             const product = bySlug.get(bundle.slug);
             const compareAt = COMPARE_AT[bundle.slug];
@@ -172,12 +172,12 @@ export function BundlesSection({ products }: { products: StorefrontProduct[] }) 
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-[10px]">
-                      <span className="text-xl font-medium text-[var(--color-brand-text,#750d2e)]">
+                      <span className="text-xl font-medium text-[#d54033]">
                         {product?.price !== null && product?.price !== undefined
                           ? formatBDT(product.price)
                           : "—"}
                       </span>
-                      <span className="text-sm text-[var(--color-text-tertiary,#717784)] line-through">
+                      <span className="text-sm text-[#d54033] line-through opacity-60">
                         {formatBDT(compareAt)}
                       </span>
                       <span className="rounded-full bg-[var(--color-status-success-background-subtle,#fdf1f4)] px-2 py-[2px] text-xs font-medium text-[var(--color-brand-text,#750d2e)]">

@@ -1,7 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 export interface ReceiveStockInput {
   variant_id: string;
@@ -69,6 +69,8 @@ export async function receiveStock(input: ReceiveStockInput): Promise<ActionResu
   if (error) return { success: false, error: error.message };
 
   revalidatePath("/admin/inventory");
+
+  revalidateTag("catalog", "max");
   return { success: true, id: data.id };
 }
 
@@ -118,6 +120,8 @@ export async function adjustBatch(id: string, input: AdjustBatchInput): Promise<
   if (error) return { success: false, error: error.message };
 
   revalidatePath("/admin/inventory");
+
+  revalidateTag("catalog", "max");
   revalidatePath(`/admin/inventory/${id}`);
   return { success: true, id };
 }

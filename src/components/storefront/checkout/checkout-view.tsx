@@ -8,24 +8,24 @@ import { spendAtCheckout } from "@/components/storefront/account/points-store";
 import { addPlacedOrder, type PlacedOrder } from "@/components/storefront/account/orders-store";
 import { placeOrder as placeOrderAction } from "@/lib/storefront/place-order";
 import { OrderPlacedModal } from "./order-placed-modal";
-import { Award, Card, Money, Wallet, Wallet2 } from "@/lib/iconsax";
+import { ArrowDown2, Award, CallCalling, Card, Headphone, Money, ShieldTick, Wallet, Wallet2 } from "@/lib/iconsax";
 import type { Icon } from "iconsax-react";
-import { DEMO_PROFILE, formatBDT, formatNumber } from "@/lib/storefront/account";
-import { FieldLabel, ProductThumb, SelectInput, TextInput, Toggle, useToast } from "@/components/storefront/account/ui";
+import { formatBDT, formatNumber } from "@/lib/storefront/account";
+import { ProductThumb, Toggle, useToast } from "@/components/storefront/account/ui";
+import { DELIVERY_ZONES as DELIVERY, deliveryFee as feeFor, pointsEarned, type DeliveryZone } from "@/lib/storefront/bag";
+import type { SavedDelivery } from "@/lib/storefront/saved-address";
+import { FlowBanner, Stepper, SummaryLine, SummaryShell } from "./shared";
 import { usePoints } from "@/components/storefront/account/points-store";
 
 export type CheckoutItem = { slug: string; name: string; variant: string; price: number; compareAt: number | null; qty: number };
 
-const DELIVERY = {
-  inside: { label: "Inside Dhaka", eta: "Arrives in 2–3 days", fee: 70 },
-  outside: { label: "Outside Dhaka", eta: "Arrives in 3–5 days", fee: 130 },
-} as const;
+const PRICE = "text-[#d54033]";
 
 const PAYMENTS: { id: string; label: string; body: string; icon: Icon }[] = [
   { id: "cod", label: "Cash on delivery", body: "Pay in cash when your order arrives", icon: Money },
-  { id: "bkash", label: "bKash", body: "Pay instantly with your bKash account", icon: Wallet2 },
-  { id: "nagad", label: "Nagad", body: "Pay instantly with your Nagad account", icon: Wallet },
-  { id: "card", label: "Card", body: "Visa, Mastercard or Amex — secured by SSLCommerz", icon: Card },
+  { id: "bkash", label: "bKash", body: "Pay from your bKash account", icon: Wallet2 },
+  { id: "nagad", label: "Nagad", body: "Pay from your Nagad account", icon: Wallet },
+  { id: "card", label: "Card", body: "Visa, Mastercard or Amex", icon: Card },
 ];
 
 const AREAS: Record<string, string[]> = {
@@ -73,7 +73,7 @@ function Radio({ checked }: { checked: boolean }) {
 }
 
 function optionClass(active: boolean) {
-  return `flex w-full cursor-pointer items-center gap-3.5 rounded-xl px-[18px] py-4 text-left transition-colors ${
+  return `flex w-full cursor-pointer items-center gap-3.5 rounded-[20px] px-4 py-4 text-left transition-colors sm:px-[18px] ${
     active ? "border-[1.5px] border-[#89122e] bg-[#fdf1f4]" : "border border-[#e1e4ea] hover:bg-[#f9f9fb]"
   }`;
 }
@@ -87,7 +87,43 @@ function CardTitle({ n, children }: { n: number; children: string }) {
   );
 }
 
-export function CheckoutView() {
+/* Figma pill fields (4454:12171 etc.) */
+const pill =
+  "w-full min-w-0 rounded-full border border-[#e1e4ea] bg-white px-5 py-4 text-base leading-6 tracking-[-0.1px] text-[#181b25] outline-none transition-[border-color,box-shadow] placeholder:text-[#717784] focus:border-[#89122e] focus:shadow-[0_0_0_3px_#f9d4cc] sm:px-6";
+
+function Label({ children, optional, htmlFor }: { children: string; optional?: boolean; htmlFor?: string }) {
+  return (
+    <label htmlFor={htmlFor} className="text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25]">
+      {children}
+      {optional && <span className="text-[#717784]"> (optional)</span>}
+    </label>
+  );
+}
+
+function PillSelect({ id, value, onChange, options }: { id: string; value: string; onChange: (v: string) => void; options: string[] }) {
+  return (
+    <div className="relative w-full">
+      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className={`${pill} cursor-pointer appearance-none pr-12`}>
+        {options.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+      <ArrowDown2 size={16} variant="Linear" className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 text-[#525866]" />
+    </div>
+  );
+}
+
+function BdFlag() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden className="shrink-0 rounded-full">
+      <circle cx="10" cy="10" r="10" fill="#006a4e" />
+      <circle cx="9" cy="10" r="4.6" fill="#f42a41" />
+    </svg>
+  );
+}
+export function CheckoutView({ firstName, saved }: { firstName: string; saved: SavedDelivery }) {
   const toast = useToast();
   const { cart, seeded } = useBag();
   const items: (CheckoutItem & { image: string | null })[] = cart.map((l) => ({
@@ -103,23 +139,25 @@ export function CheckoutView() {
   const [placed, setPlaced] = useState<PlacedOrder | null>(null);
   const { balance, vouchers } = usePoints();
 
+  const savedDistrict = saved?.district && AREAS[saved.district] ? saved.district : "Dhaka";
   const [form, setForm] = useState({
-    name: DEMO_PROFILE.fullName,
-    phone: DEMO_PROFILE.phone,
-    email: DEMO_PROFILE.email,
-    district: "Dhaka",
-    area: "Dhanmondi",
-    postcode: "1209",
-    address: "House 27, Road 9/A, Dhanmondi",
+    name: saved?.name ?? "",
+    phone: saved?.phone ?? "",
+    email: saved?.email ?? "",
+    district: saved?.district || "Dhaka",
+    area: saved?.area || AREAS[savedDistrict][0],
+    postcode: saved?.postcode ?? "",
+    address: saved?.line ?? "",
     note: "",
   });
-  const [delivery, setDelivery] = useState<keyof typeof DELIVERY>("inside");
+  const [delivery, setDelivery] = useState<DeliveryZone>(form.district === "Dhaka" ? "inside" : "outside");
   const [payment, setPayment] = useState("cod");
   const [usePointsOn, setUsePointsOn] = useState(true);
   const [points, setPoints] = useState<number | null>(null);
   const [voucherOpen, setVoucherOpen] = useState(false);
   const [voucherInput, setVoucherInput] = useState("");
   const [voucher, setVoucher] = useState<{ code: string; amount: number; label: string } | null>(null);
+  const [errors, setErrors] = useState<{ name?: string; phone?: string; address?: string }>({});
 
   // Carried over from the cart page: ?zone=outside&voucher=CODE
   useEffect(() => {
@@ -137,17 +175,24 @@ export function CheckoutView() {
 
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
   const savings = items.reduce((s, i) => s + (i.compareAt && i.compareAt > i.price ? (i.compareAt - i.price) * i.qty : 0), 0);
-  const deliveryFee = DELIVERY[delivery].fee;
+  const deliveryFee = feeFor(delivery, subtotal);
   const maxPoints = Math.max(0, Math.min(balance, Math.floor(subtotal * 0.2)));
   const pointsUsed = usePointsOn ? Math.min(points ?? maxPoints, maxPoints) : 0;
   const voucherOff = voucher ? (voucher.amount === -1 ? deliveryFee : voucher.amount) : 0;
   const total = Math.max(0, subtotal + deliveryFee - pointsUsed - voucherOff);
-  const earn = Math.floor(total / 100);
+  const earn = pointsEarned(total);
   const paymentLabel = PAYMENTS.find((p) => p.id === payment)!.label;
   const pct = maxPoints ? (pointsUsed / maxPoints) * 100 : 0;
 
-  const areas = useMemo(() => AREAS[form.district] ?? [form.area], [form.district, form.area]);
-  const set = (k: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
+  const districts = useMemo(() => (AREAS[form.district] ? Object.keys(AREAS) : [form.district, ...Object.keys(AREAS)]), [form.district]);
+  const areas = useMemo(() => {
+    const list = AREAS[form.district] ?? [];
+    return list.includes(form.area) || !form.area ? list : [form.area, ...list];
+  }, [form.district, form.area]);
+  const set = (k: keyof typeof form) => (v: string) => {
+    setForm((f) => ({ ...f, [k]: v }));
+    if (k in errors) setErrors((e) => ({ ...e, [k]: undefined }));
+  };
 
   function applyVoucher() {
     const code = voucherInput.trim().toUpperCase();
@@ -167,8 +212,14 @@ export function CheckoutView() {
   }
 
   function placeOrder() {
-    if (!form.name.trim() || form.phone.replace(/\D/g, "").length < 10 || !form.address.trim()) {
-      toast("Please add your name, a valid phone number and address");
+    const next: typeof errors = {};
+    if (!form.name.trim()) next.name = "Please add your full name";
+    if (form.phone.replace(/\D/g, "").length < 10) next.phone = "Please add a valid phone number";
+    if (!form.address.trim()) next.address = "Please add your house, road and area";
+    setErrors(next);
+    if (Object.keys(next).length) {
+      document.getElementById(next.name ? "co-name" : next.phone ? "co-phone" : "co-address")?.focus();
+      toast("Please check your delivery details");
       return;
     }
     const address = [form.address.trim(), form.area, form.district, form.postcode].filter(Boolean).join(", ");
@@ -207,7 +258,7 @@ export function CheckoutView() {
         address,
         eta: etaRange(delivery),
         zone: `${DELIVERY[delivery].label}  ·  ${delivery === "inside" ? "2–3" : "3–5"} working days`,
-        pointsToEarn: Math.floor(res.total / 100),
+        pointsToEarn: pointsEarned(res.total),
       };
       addPlacedOrder(order);
       spendAtCheckout(Math.min(pointsUsed, res.discount), res.number, voucher?.code);
@@ -220,105 +271,137 @@ export function CheckoutView() {
     return <OrderPlacedModal order={placed} />;
   }
 
-  if (!seeded) {
-    return <div className="h-[640px] w-full animate-pulse rounded-[20px] bg-[#f5f7fa]" aria-label="Loading your bag" />;
-  }
+  const banner = (
+    <FlowBanner
+      title={`Almost there${firstName ? `, ${firstName}` : ""}`}
+      subtitle="Review your details and place your order. We’ll call to confirm before anything ships."
+      chips={[
+        { icon: Money, label: "Cash on delivery available" },
+        { icon: Headphone, label: "Confirmation call before dispatch" },
+        ...(pointsUsed > 0 ? [{ icon: Award, label: `Saving ${formatBDT(pointsUsed)} with points` }] : []),
+      ]}
+    />
+  );
 
-  if (items.length === 0) {
+  if (!seeded) {
     return (
-      <div className="flex w-full flex-col items-center gap-3 rounded-[20px] border border-dashed border-[#e1e4ea] px-6 py-20 text-center">
-        <p className="text-xl font-medium leading-[30px] text-[#181b25]">Your bag is empty</p>
-        <p className="max-w-[360px] text-sm leading-5 text-[#717784]">Add something you love, then come back here to check out.</p>
-        <Link href="/search" className="mt-2 rounded-full bg-[#89122e] px-6 py-3 text-sm font-medium text-white hover:bg-[#750d2e]">
-          Browse the shop
-        </Link>
+      <div className="flex w-full flex-col gap-9">
+        <div className="h-[176px] w-full animate-pulse rounded-3xl bg-[#f5f7fa]" />
+        <div className="h-[640px] w-full animate-pulse rounded-[20px] bg-[#f5f7fa]" aria-label="Loading your bag" />
       </div>
     );
   }
 
-  return (
-    <div className="flex w-full flex-col gap-12">
-      <ol className="flex flex-wrap items-center gap-3 text-sm font-medium leading-5 tracking-[-0.1px]">
-        <li className="flex items-center gap-2">
-          <span className="flex size-6 items-center justify-center rounded-full bg-[#ebf8cc] text-xs text-[#1d4b03]">✓</span>
-          <span className="text-[#181b25]">Bag</span>
-        </li>
-        <li aria-hidden className="h-px w-12 bg-[#cacfd8]" />
-        <li className="flex items-center gap-2" aria-current="step">
-          <span className="flex size-6 items-center justify-center rounded-full bg-[#89122e] text-xs text-white">2</span>
-          <span className="text-[#181b25]">Delivery &amp; payment</span>
-        </li>
-        <li aria-hidden className="h-px w-12 bg-[#cacfd8]" />
-        <li className="flex items-center gap-2">
-          <span className="flex size-6 items-center justify-center rounded-full border border-[#cacfd8] text-xs text-[#717784]">3</span>
-          <span className="text-[#717784]">Confirmation</span>
-        </li>
-      </ol>
+  if (items.length === 0) {
+    return (
+      <>
+        {banner}
+        <div className="flex w-full flex-col items-center gap-3 rounded-[20px] border border-dashed border-[#e1e4ea] px-6 py-20 text-center">
+          <p className="text-xl font-medium leading-[30px] text-[#181b25]">Your bag is empty</p>
+          <p className="max-w-[360px] text-sm leading-5 text-[#717784]">Add something you love, then come back here to check out.</p>
+          <Link href="/search" className="mt-2 rounded-full bg-[#89122e] px-6 py-3 text-sm font-medium text-white hover:bg-[#750d2e]">
+            Browse the shop
+          </Link>
+        </div>
+      </>
+    );
+  }
 
-      <div className="flex w-full flex-col items-start gap-10 lg:flex-row">
+  const err = (m?: string) => (m ? <span className="text-xs font-medium leading-4 text-[#c42c15]">{m}</span> : null);
+  const bad = (m?: string) => (m ? " border-[#c42c15]" : "");
+
+  return (
+    <>
+      {banner}
+      <Stepper current={2} />
+
+      <div className="flex w-full flex-col items-start gap-5 lg:flex-row">
         <div className="flex w-full min-w-0 flex-1 flex-col gap-6">
-          <section className="flex w-full flex-col gap-5 rounded-[20px] border border-[#e1e4ea] p-5 md:p-7">
+          {/* Figma 4392:14050 */}
+          <section className="flex w-full flex-col gap-5 rounded-[20px] border border-[#e1e4ea] p-4 sm:p-6 md:p-7">
             <CardTitle n={1}>Delivery details</CardTitle>
-            <div className="grid gap-4 md:grid-cols-2">
-              <label className="flex flex-col gap-1.5">
-                <FieldLabel>Full name</FieldLabel>
-                <TextInput value={form.name} onChange={(e) => set("name")(e.target.value)} autoComplete="name" />
-              </label>
-              <label className="flex flex-col gap-1.5">
-                <FieldLabel>Phone number</FieldLabel>
-                <div className="flex w-full items-center gap-2.5 rounded-xl border border-[#e1e4ea] px-4 py-3 transition-[border-color,box-shadow] focus-within:border-[#89122e] focus-within:shadow-[0_0_0_0.5px_#89122e]">
-                  <span className="text-base font-medium leading-6 text-[#181b25]">+880</span>
-                  <span aria-hidden className="h-5 w-px bg-[#e1e4ea]" />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="co-name">Full name</Label>
+                <input id="co-name" className={pill + bad(errors.name)} value={form.name} onChange={(e) => set("name")(e.target.value)} autoComplete="name" placeholder="Your full name" />
+                {err(errors.name)}
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="co-phone">Phone number</Label>
+                <div
+                  className={`flex w-full items-center gap-2 rounded-full border bg-white px-5 py-4 transition-[border-color,box-shadow] focus-within:border-[#89122e] focus-within:shadow-[0_0_0_3px_#f9d4cc] ${
+                    errors.phone ? "border-[#c42c15]" : "border-[#e1e4ea]"
+                  }`}
+                >
+                  <BdFlag />
+                  <span className="text-base leading-6 text-[#181b25]">+880</span>
+                  <span aria-hidden className="mx-1 h-5 w-px bg-[#e1e4ea]" />
                   <input
+                    id="co-phone"
                     value={form.phone}
                     onChange={(e) => set("phone")(e.target.value)}
                     inputMode="tel"
                     autoComplete="tel-national"
-                    aria-label="Phone number"
-                    className="min-w-0 flex-1 bg-transparent text-base leading-6 text-[#181b25] outline-none"
+                    placeholder="1XXX-XXXXXX"
+                    className="min-w-0 flex-1 bg-transparent text-base leading-6 text-[#181b25] outline-none placeholder:text-[#717784]"
                   />
                 </div>
-                <span className="text-xs font-medium leading-4 text-[#717784]">We’ll call to confirm before dispatch</span>
-              </label>
-              <label className="flex flex-col gap-1.5">
-                <FieldLabel optional>Email</FieldLabel>
-                <TextInput type="email" value={form.email} onChange={(e) => set("email")(e.target.value)} autoComplete="email" />
-              </label>
+                {err(errors.phone)}
+              </div>
               <div className="flex flex-col gap-1.5">
-                <FieldLabel>District</FieldLabel>
-                <SelectInput
-                  ariaLabel="District"
+                <Label htmlFor="co-email" optional>
+                  Email
+                </Label>
+                <input id="co-email" type="email" className={pill} value={form.email} onChange={(e) => set("email")(e.target.value)} autoComplete="email" placeholder="name@example.com" />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="co-district">District</Label>
+                <PillSelect
+                  id="co-district"
                   value={form.district}
                   onChange={(v) => {
                     setForm((f) => ({ ...f, district: v, area: (AREAS[v] ?? [""])[0] }));
                     setDelivery(v === "Dhaka" ? "inside" : "outside");
                   }}
-                  options={Object.keys(AREAS)}
+                  options={districts}
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <FieldLabel>Area / thana</FieldLabel>
-                <SelectInput ariaLabel="Area or thana" value={form.area} onChange={set("area")} options={areas} />
+                <Label htmlFor="co-area">Area / thana</Label>
+                <PillSelect id="co-area" value={form.area} onChange={set("area")} options={areas} />
               </div>
-              <label className="flex flex-col gap-1.5">
-                <FieldLabel optional>Postcode</FieldLabel>
-                <TextInput value={form.postcode} onChange={(e) => set("postcode")(e.target.value)} inputMode="numeric" />
-              </label>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="co-post" optional>
+                  Postcode
+                </Label>
+                <input id="co-post" className={pill} value={form.postcode} onChange={(e) => set("postcode")(e.target.value)} inputMode="numeric" autoComplete="postal-code" placeholder="1209" />
+              </div>
             </div>
-            <label className="flex flex-col gap-1.5">
-              <FieldLabel>Full address</FieldLabel>
-              <TextInput value={form.address} onChange={(e) => set("address")(e.target.value)} autoComplete="street-address" />
-            </label>
-            <label className="flex flex-col gap-1.5">
-              <FieldLabel optional>Delivery note</FieldLabel>
-              <TextInput value={form.note} onChange={(e) => set("note")(e.target.value)} placeholder="e.g. call before arriving, leave with guard" />
-            </label>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="co-address">Full address</Label>
+              <input
+                id="co-address"
+                className={pill + bad(errors.address)}
+                value={form.address}
+                onChange={(e) => set("address")(e.target.value)}
+                autoComplete="street-address"
+                placeholder="House, road and area"
+              />
+              {err(errors.address)}
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="co-note" optional>
+                Delivery note
+              </Label>
+              <input id="co-note" className={pill} value={form.note} onChange={(e) => set("note")(e.target.value)} placeholder="e.g. call before arriving, leave with guard" />
+            </div>
 
             <p className="text-sm font-medium leading-5 text-[#181b25]">Delivery method</p>
-            <div role="radiogroup" aria-label="Delivery method" className="grid gap-3 md:grid-cols-2">
-              {(Object.keys(DELIVERY) as (keyof typeof DELIVERY)[]).map((k) => {
+            <div role="radiogroup" aria-label="Delivery method" className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {(Object.keys(DELIVERY) as DeliveryZone[]).map((k) => {
                 const d = DELIVERY[k];
                 const active = delivery === k;
+                const fee = feeFor(k, subtotal);
                 return (
                   <button key={k} type="button" role="radio" aria-checked={active} onClick={() => setDelivery(k)} className={optionClass(active)}>
                     <Radio checked={active} />
@@ -326,14 +409,15 @@ export function CheckoutView() {
                       <span className="text-base leading-6 text-[#181b25]">{d.label}</span>
                       <span className="text-xs leading-4 text-[#717784]">{d.eta}</span>
                     </span>
-                    <span className="text-base font-medium text-[#181b25]">{formatBDT(d.fee)}</span>
+                    <span className={`text-base font-medium ${PRICE}`}>{fee ? formatBDT(fee) : "Free"}</span>
                   </button>
                 );
               })}
             </div>
           </section>
 
-          <section className="flex w-full flex-col gap-5 rounded-[20px] border border-[#e1e4ea] p-5 md:p-7">
+          {/* Figma 4392:14120 */}
+          <section className="flex w-full flex-col gap-5 rounded-[20px] border border-[#e1e4ea] p-4 sm:p-6 md:p-7">
             <CardTitle n={2}>Payment</CardTitle>
             <div role="radiogroup" aria-label="Payment method" className="flex flex-col gap-3">
               {PAYMENTS.map((p) => {
@@ -341,7 +425,6 @@ export function CheckoutView() {
                 const IconC = p.icon;
                 return (
                   <button key={p.id} type="button" role="radio" aria-checked={active} onClick={() => setPayment(p.id)} className={optionClass(active)}>
-                    <Radio checked={active} />
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] border border-[#f2f5f8] bg-white text-[#89122e]">
                       <IconC size={18} variant="Linear" />
                     </span>
@@ -349,25 +432,60 @@ export function CheckoutView() {
                       <span className="text-base leading-6 text-[#181b25]">{p.label}</span>
                       <span className="text-xs leading-4 text-[#717784]">{p.body}</span>
                     </span>
+                    <Radio checked={active} />
                   </button>
                 );
               })}
             </div>
+            {payment !== "cod" && (
+              <p className="flex items-start gap-2 rounded-xl bg-[#f5f7fa] px-4 py-3 text-sm leading-5 text-[#525866]">
+                <CallCalling size={16} variant="Linear" className="mt-0.5 shrink-0" />
+                Nothing is charged online. We’ll share how to pay with {paymentLabel} when we call to confirm your order.
+              </p>
+            )}
           </section>
         </div>
 
-        <aside className="flex w-full flex-col gap-5 rounded-[20px] bg-[#f5f7fa] p-6 lg:sticky lg:top-28 lg:w-[400px] lg:shrink-0">
+        {/* Figma 4392:14154 */}
+        <SummaryShell
+          deliveringTo={`${form.area ? `${form.area}, ` : ""}${form.district} · ${DELIVERY[delivery].label}`}
+          changeHref="#co-district"
+          footnotes={
+            <>
+              {balance > 0 && (
+                <p className="flex items-center gap-1.5 text-xs font-medium leading-4 text-[#750d2e]">
+                  <Award size={14} variant="Linear" className="shrink-0" />
+                  {formatNumber(balance - pointsUsed)} points left · you’ll earn {earn} more on this order
+                </p>
+              )}
+              <p className="flex items-start gap-2 text-xs font-medium leading-4 text-[#717784]">
+                <ShieldTick size={14} variant="Linear" className="shrink-0" />
+                <span>
+                  By placing this order you agree to our{" "}
+                  <Link href="/terms" className="underline">
+                    terms
+                  </Link>{" "}
+                  and{" "}
+                  <Link href="/returns-exchanges" className="underline">
+                    returns policy
+                  </Link>
+                  . We’ll call to confirm before dispatch.
+                </span>
+              </p>
+            </>
+          }
+        >
           <div className="flex items-center justify-between font-medium tracking-[-0.1px]">
             <h2 className="text-xl leading-[30px] text-[#181b25]">Your order</h2>
-            <Link href="/search" className="text-sm leading-5 text-[#750d2e] hover:underline">
-              Add more
+            <Link href="/cart" className="text-sm leading-5 text-[#750d2e] hover:underline">
+              Edit cart
             </Link>
           </div>
 
           <ul className="flex flex-col gap-3.5">
             {items.map((i) => (
               <li key={i.slug} className="flex items-center gap-3">
-                <div className="relative">
+                <div className="relative shrink-0">
                   {i.image ? (
                     <span className="relative block size-14 overflow-hidden rounded-[10px] bg-[#f2f5f8]">
                       <Image src={i.image} alt="" fill sizes="56px" className="object-cover" />
@@ -381,130 +499,102 @@ export function CheckoutView() {
                 </div>
                 <Link href={`/product/${i.slug}`} className="flex min-w-0 flex-1 flex-col font-medium tracking-[-0.1px] hover:underline">
                   <span className="truncate text-sm leading-5 text-[#181b25]">{i.name.split(" · ")[0]}</span>
-                  <span className="text-xs leading-4 text-[#717784]">{i.variant}</span>
+                  <span className="truncate text-xs leading-4 text-[#717784]">{i.variant}</span>
                 </Link>
-                <span className="text-sm font-medium text-[#181b25]">{formatBDT(i.price * i.qty)}</span>
+                <span className={`whitespace-nowrap text-sm font-medium ${PRICE}`}>{formatBDT(i.price * i.qty)}</span>
               </li>
             ))}
           </ul>
 
-          <div className="flex flex-col gap-3 rounded-2xl border border-[#f2a39e] bg-white p-4">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <span className="flex size-8 items-center justify-center rounded-full bg-[#fdf1f4] text-[#89122e]">
-                  <Award size={16} variant="Linear" />
-                </span>
-                <span className="flex flex-col font-medium tracking-[-0.1px]">
-                  <span className="text-sm leading-5 text-[#181b25]">Use MIQAT points</span>
-                  <span className="text-xs leading-4 text-[#717784]">{formatNumber(balance)} available · 1 pt = ৳1</span>
-                </span>
-              </div>
-              <Toggle label="Use MIQAT points" checked={usePointsOn} onChange={setUsePointsOn} />
-            </div>
-            {usePointsOn && (
-              <>
-                <div className="relative h-5 w-full">
-                  <div className="absolute top-2 h-1 w-full rounded-[2px] bg-[#f9d4cc]" />
-                  <div className="absolute top-2 h-1 rounded-[2px] bg-[#89122e]" style={{ width: `${pct}%` }} />
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute top-0 size-5 rounded-full border-2 border-[#89122e] bg-white shadow-[0px_2px_4px_0px_rgba(0,0,0,0.15)]"
-                    style={{ left: `calc(${pct}% - ${(pct / 100) * 20}px)` }}
-                  />
-                  <input
-                    type="range"
-                    aria-label="Points to use"
-                    min={0}
-                    max={maxPoints}
-                    step={10}
-                    value={pointsUsed}
-                    onChange={(e) => setPoints(Number(e.target.value))}
-                    className="absolute inset-0 w-full cursor-pointer opacity-0"
-                  />
-                </div>
-                <div className="flex items-center justify-between tracking-[-0.1px]">
-                  <p className="text-sm leading-5 text-[#525866]">
-                    Using <span className="font-medium text-[#750d2e]">{formatNumber(pointsUsed)}</span> points
-                  </p>
-                  <p className="text-xs font-medium leading-4 text-[#717784]">Max 20% of order</p>
-                </div>
-              </>
-            )}
-            <div className="flex flex-col gap-2 border-t border-[#f2f5f8] pt-2.5">
-              <div className="flex items-center gap-2 text-xs font-medium leading-4 tracking-[-0.1px]">
-                <Money size={14} variant="Linear" className="text-[#717784]" />
-                <span className="flex-1 text-[#717784]">
-                  {voucher ? `Voucher ${voucher.code} applied` : "Have a voucher code instead?"}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => (voucher ? setVoucher(null) : setVoucherOpen((o) => !o))}
-                  className="text-[#750d2e] hover:underline"
-                >
-                  {voucher ? "Remove" : "Apply"}
-                </button>
-              </div>
-              {voucherOpen && !voucher && (
-                <div className="flex gap-2">
-                  <input
-                    value={voucherInput}
-                    onChange={(e) => setVoucherInput(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && applyVoucher()}
-                    placeholder="e.g. MQ500-X7K2"
-                    aria-label="Voucher code"
-                    className="min-w-0 flex-1 rounded-lg border border-[#e1e4ea] px-3 py-2 text-sm uppercase outline-none focus:border-[#89122e]"
-                  />
-                  <button type="button" onClick={applyVoucher} className="rounded-lg bg-[#181b25] px-3 text-sm font-medium text-white">
-                    Apply
+          {(maxPoints > 0 || vouchers.length > 0) && (
+            <div className="flex flex-col gap-3 rounded-2xl border border-[#f2a39e] bg-white p-4">
+              {maxPoints > 0 && (
+                <>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#fdf1f4] text-[#89122e]">
+                        <Award size={16} variant="Linear" />
+                      </span>
+                      <span className="flex min-w-0 flex-col font-medium tracking-[-0.1px]">
+                        <span className="text-sm leading-5 text-[#181b25]">Use MIQAT points</span>
+                        <span className="text-xs leading-4 text-[#717784]">{formatNumber(balance)} available · 1 pt = ৳1</span>
+                      </span>
+                    </div>
+                    <Toggle label="Use MIQAT points" checked={usePointsOn} onChange={setUsePointsOn} />
+                  </div>
+                  {usePointsOn && (
+                    <>
+                      <div className="relative h-5 w-full">
+                        <div className="absolute top-2 h-1 w-full rounded-[2px] bg-[#f9d4cc]" />
+                        <div className="absolute top-2 h-1 rounded-[2px] bg-[#89122e]" style={{ width: `${pct}%` }} />
+                        <div
+                          aria-hidden
+                          className="pointer-events-none absolute top-0 size-5 rounded-full border-2 border-[#89122e] bg-white shadow-[0px_2px_4px_0px_rgba(0,0,0,0.15)]"
+                          style={{ left: `calc(${pct}% - ${(pct / 100) * 20}px)` }}
+                        />
+                        <input
+                          type="range"
+                          aria-label="Points to use"
+                          min={0}
+                          max={maxPoints}
+                          step={10}
+                          value={pointsUsed}
+                          onChange={(e) => setPoints(Number(e.target.value))}
+                          className="absolute inset-0 w-full cursor-pointer opacity-0"
+                        />
+                      </div>
+                      <div className="flex items-center justify-between gap-2 tracking-[-0.1px]">
+                        <p className="text-sm leading-5 text-[#525866]">
+                          Using <span className="font-medium text-[#750d2e]">{formatNumber(pointsUsed)}</span> points
+                        </p>
+                        <p className="text-xs font-medium leading-4 text-[#717784]">Max 20% of order</p>
+                      </div>
+                    </>
+                  )}
+                </>
+              )}
+              <div className={`flex flex-col gap-2 ${maxPoints > 0 ? "border-t border-[#f2f5f8] pt-2.5" : ""}`}>
+                <div className="flex items-center gap-2 text-xs font-medium leading-4 tracking-[-0.1px]">
+                  <Money size={14} variant="Linear" className="shrink-0 text-[#717784]" />
+                  <span className="flex-1 text-[#717784]">{voucher ? `Voucher ${voucher.code} applied` : "Have a voucher code instead?"}</span>
+                  <button type="button" onClick={() => (voucher ? setVoucher(null) : setVoucherOpen((o) => !o))} className="text-[#750d2e] hover:underline">
+                    {voucher ? "Remove" : "Apply"}
                   </button>
                 </div>
-              )}
+                {voucherOpen && !voucher && (
+                  <div className="flex gap-2">
+                    <input
+                      value={voucherInput}
+                      onChange={(e) => setVoucherInput(e.target.value)}
+                      onKeyDown={(e) => e.key === "Enter" && applyVoucher()}
+                      placeholder="e.g. MQ500-X7K2"
+                      aria-label="Voucher code"
+                      className="min-w-0 flex-1 rounded-full border border-[#e1e4ea] px-4 py-2 text-sm uppercase outline-none focus:border-[#89122e]"
+                    />
+                    <button type="button" onClick={applyVoucher} className="rounded-full bg-[#181b25] px-4 text-sm font-medium text-white">
+                      Apply
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          )}
 
-          <dl className="flex flex-col gap-3 border-t border-[#e1e4ea] pt-5 text-sm leading-5 tracking-[-0.1px]">
-            <div className="flex justify-between">
-              <dt className="text-[#525866]">Subtotal</dt>
-              <dd className="font-medium text-[#181b25]">{formatBDT(subtotal)}</dd>
-            </div>
-            {savings > 0 && (
-              <div className="flex justify-between">
-                <dt className="text-[#525866]">You save</dt>
-                <dd className="font-medium text-[#1d4b03]">−{formatBDT(savings)}</dd>
-              </div>
-            )}
-            <div className="flex justify-between">
-              <dt className="text-[#525866]">Delivery · {DELIVERY[delivery].label}</dt>
-              <dd className="font-medium text-[#181b25]">{formatBDT(deliveryFee)}</dd>
-            </div>
-            {pointsUsed > 0 && (
-              <div className="flex justify-between">
-                <dt className="text-[#525866]">MIQAT points ({formatNumber(pointsUsed)} pts)</dt>
-                <dd className="font-medium text-[#1d4b03]">−{formatBDT(pointsUsed)}</dd>
-              </div>
-            )}
-            {voucher && (
-              <div className="flex justify-between">
-                <dt className="text-[#525866]">Voucher · {voucher.label}</dt>
-                <dd className="font-medium text-[#1d4b03]">−{formatBDT(voucherOff)}</dd>
-              </div>
-            )}
-            <div className="flex justify-between">
-              <dt className="text-[#525866]">Payment · {paymentLabel}</dt>
-              <dd className="font-medium text-[#181b25]">Free</dd>
-            </div>
+          <div className="h-px w-full bg-[#f2f5f8]" />
+          <dl className="flex flex-col gap-3">
+            <SummaryLine label="Subtotal" value={formatBDT(subtotal)} />
+            {savings > 0 && <SummaryLine label="You save" value={`−${formatBDT(savings)}`} tone="success" />}
+            <div className="h-px w-full bg-[#f2f5f8]" />
+            <SummaryLine label={`Delivery · ${DELIVERY[delivery].label}`} value={deliveryFee ? formatBDT(deliveryFee) : "Free"} />
+            {pointsUsed > 0 && <SummaryLine label={`MIQAT points (${formatNumber(pointsUsed)} pts)`} value={`−${formatBDT(pointsUsed)}`} tone="success" />}
+            {voucher && <SummaryLine label={`Voucher · ${voucher.label}`} value={`−${formatBDT(voucherOff)}`} tone="success" />}
+            <SummaryLine label={`Payment · ${paymentLabel}`} value="Free" />
           </dl>
-
-          <div className="flex items-center justify-between border-t border-[#e1e4ea] pt-4 font-medium text-[#181b25]">
-            <span className="text-lg leading-7">Total</span>
-            <span className="text-2xl leading-8">{formatBDT(total)}</span>
+          <div className="h-px w-full bg-[#f2f5f8]" />
+          <div className="flex items-center justify-between font-medium tracking-[-0.1px]">
+            <span className="text-lg leading-7 text-[#181b25]">Total</span>
+            <span className={`text-2xl leading-8 ${PRICE}`}>{formatBDT(total)}</span>
           </div>
-
-          <p className="flex items-center gap-1.5 text-xs font-medium leading-4 text-[#750d2e]">
-            <Award size={14} variant="Linear" />
-            {formatNumber(balance - pointsUsed)} points left · you’ll earn {earn} more on this order
-          </p>
-
           <button
             type="button"
             onClick={placeOrder}
@@ -513,11 +603,8 @@ export function CheckoutView() {
           >
             {pending ? "Placing your order…" : `Place order · ${formatBDT(total)}`}
           </button>
-          <p className="text-center text-xs font-medium leading-4 text-[#717784]">
-            By placing this order you agree to our terms and returns policy. We’ll call to confirm before dispatch.
-          </p>
-        </aside>
+        </SummaryShell>
       </div>
-    </div>
+    </>
   );
 }

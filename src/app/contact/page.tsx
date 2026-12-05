@@ -1,6 +1,5 @@
+import { getCategoriesCached } from "@/lib/storefront/cached";
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
-import { getCategoriesWithCounts } from "@/lib/storefront/listing";
 import { isContactTopic } from "@/lib/storefront/contact";
 import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
@@ -16,8 +15,7 @@ type Props = { searchParams: Promise<{ topic?: string }> };
 
 export default async function Page({ searchParams }: Props) {
   const { topic } = await searchParams;
-  const supabase = await createClient();
-  const categories = await getCategoriesWithCounts(supabase);
+  const categories = await getCategoriesCached();
   return (
     <>
       <Navbar categories={categories} />

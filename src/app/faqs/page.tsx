@@ -1,6 +1,5 @@
+import { getCategoriesCached } from "@/lib/storefront/cached";
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
-import { getCategoriesWithCounts } from "@/lib/storefront/listing";
 import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
 import { FaqView } from "@/components/storefront/about/faq-view";
@@ -11,8 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-  const supabase = await createClient();
-  const categories = await getCategoriesWithCounts(supabase);
+  const categories = await getCategoriesCached();
   return (
     <>
       <Navbar categories={categories} />

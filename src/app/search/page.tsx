@@ -1,7 +1,5 @@
+import { getCategoriesCached, getShopCatalogCached } from "@/lib/storefront/cached";
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
-import { getCategoriesWithCounts } from "@/lib/storefront/listing";
-import { getShopCatalog } from "@/lib/storefront/shop-catalog";
 import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
 import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
@@ -20,8 +18,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 export default async function SearchPage({ searchParams }: { searchParams: Promise<Params> }) {
   const sp = await searchParams;
   const query = (sp.q ?? "").trim().slice(0, 80);
-  const supabase = await createClient();
-  const [categories, catalog] = await Promise.all([getCategoriesWithCounts(supabase), getShopCatalog(supabase)]);
+  const [categories, catalog] = await Promise.all([getCategoriesCached(), getShopCatalogCached()]);
 
   const q = query.toLowerCase();
   const matches = q

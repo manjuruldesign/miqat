@@ -40,8 +40,8 @@ export function AddedToCartModal({ item, onClose }: { item: AddedItem; onClose: 
             <span className="rounded-[6px] bg-[#f5f7fa] px-2 py-0.5 text-xs font-medium leading-4 text-[#525866]">Qty {item.qty}</span>
           </div>
           <div className="flex shrink-0 flex-col items-end gap-0.5 whitespace-nowrap tracking-[-0.1px]">
-            <span className="text-base font-medium leading-6 text-[#181b25]">{bdt(item.price * item.qty)}</span>
-            {item.compareAt !== null && item.compareAt > item.price && <s className="text-xs leading-4 text-[#717784]">{bdt(item.compareAt * item.qty)}</s>}
+            <span className="text-base font-medium leading-6 text-[#d54033]">{bdt(item.price * item.qty)}</span>
+            {item.compareAt !== null && item.compareAt > item.price && <s className="text-xs leading-4 text-[#d54033] opacity-60">{bdt(item.compareAt * item.qty)}</s>}
           </div>
         </div>
 
@@ -50,7 +50,7 @@ export function AddedToCartModal({ item, onClose }: { item: AddedItem; onClose: 
             <Truck size={18} variant="Linear" color="#750d2e" className="shrink-0" />
             {remaining > 0 ? (
               <span>
-                Add <span className="font-medium text-[#750d2e]">{bdt(remaining)}</span> more for free delivery inside Dhaka
+                Add <span className="font-medium text-[#d54033]">{bdt(remaining)}</span> more for free delivery inside Dhaka
               </span>
             ) : (
               <span>You’ve unlocked free delivery inside Dhaka</span>
@@ -66,7 +66,7 @@ export function AddedToCartModal({ item, onClose }: { item: AddedItem; onClose: 
             <span className="text-base leading-6 text-[#525866]">
               Cart subtotal ({count} {count === 1 ? "item" : "items"})
             </span>
-            <span className="text-lg font-medium leading-7 text-[#181b25]">{bdt(subtotal)}</span>
+            <span className="text-lg font-medium leading-7 text-[#d54033]">{bdt(subtotal)}</span>
           </div>
           {points > 0 && (
             <p className="flex items-center gap-1.5 text-sm font-medium leading-5 tracking-[-0.1px] text-[#750d2e]">
@@ -206,8 +206,8 @@ export function ShareModal({ product, onClose }: { product: ShareProduct; onClos
             <p className="truncate text-base font-medium leading-6 text-[#181b25]">{product.name}</p>
             {product.price !== null && (
               <p className="flex items-center gap-2">
-                <span className={`text-sm font-medium leading-5 ${onSale ? "text-[#750d2e]" : "text-[#181b25]"}`}>{bdt(product.price)}</span>
-                {onSale && <s className="text-xs leading-4 text-[#717784]">{bdt(product.compareAt!)}</s>}
+                <span className={`text-sm font-medium leading-5 text-[#d54033]`}>{bdt(product.price)}</span>
+                {onSale && <s className="text-xs leading-4 text-[#d54033] opacity-60">{bdt(product.compareAt!)}</s>}
               </p>
             )}
             {product.reviews > 0 && (

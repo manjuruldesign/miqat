@@ -93,7 +93,7 @@ export function OrderPlacedModal({ order }: { order: PlacedOrder }) {
             </div>
             <div className="flex shrink-0 flex-col items-end gap-0.5 tracking-[-0.1px]">
               <span className="text-xs leading-4 text-[#717784]">Total</span>
-              <span className="text-lg font-medium leading-7 text-[#181b25]">{formatBDT(order.total)}</span>
+              <span className="text-lg font-medium leading-7 text-[#d54033]">{formatBDT(order.total)}</span>
             </div>
           </div>
           <Row

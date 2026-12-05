@@ -1,7 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import type { OrderStatus } from "@/lib/dashboard/format";
 import type { PaymentStatus } from "@/lib/orders/queries";
 
@@ -87,6 +87,7 @@ export async function updateOrderStatus(id: string, nextStatus: OrderStatus): Pr
   revalidatePath("/admin/orders");
   revalidatePath(`/admin/orders/${id}`);
   revalidatePath("/admin/inventory");
+  revalidateTag("catalog", "max");
   return { success: true };
 }
 

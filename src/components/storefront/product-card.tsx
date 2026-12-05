@@ -38,11 +38,11 @@ export function ProductCard({
         <p className="truncate text-sm font-medium text-[var(--color-text-primary,#181b25)]">{name}</p>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-[var(--color-brand-text,#750d2e)]">
+            <span className="text-sm font-medium text-[#d54033]">
               {price !== null ? formatBDT(price) : "—"}
             </span>
             {onSale && (
-              <span className="text-xs text-[var(--color-text-tertiary,#717784)] line-through">
+              <span className="text-xs text-[#d54033] line-through opacity-60">
                 {formatBDT(compareAtPrice!)}
               </span>
             )}

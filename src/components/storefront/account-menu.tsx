@@ -51,7 +51,7 @@ export function AccountMenu({ viewer }: { viewer: Viewer }) {
     <div ref={wrapRef} className="relative hidden shrink-0 items-center gap-px sm:flex">
       <Link
         href="/account/points"
-        className="flex h-10 items-center gap-0.5 rounded-l-full bg-[#f9f9f9] px-[13px] transition-colors hover:bg-[#f3f3f4]"
+        className="flex h-10 items-center gap-0.5 rounded-l-full bg-[#f9f9f9] px-[13px] transition-colors hover:bg-[#f3f3f4] lg:hidden xl:flex"
       >
         <SparkleIcon className="shrink-0 text-[var(--color-primary-400,#b84050)]" />
         <span className="whitespace-nowrap text-xs tracking-[0.24px] text-black">{formatNumber(balance)} points</span>
@@ -62,7 +62,7 @@ export function AccountMenu({ viewer }: { viewer: Viewer }) {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className={`flex h-10 items-center rounded-r-full pl-2.5 pr-3 text-[#0c0a20] transition-colors ${open ? "bg-[#f3f3f4]" : "bg-[#f9f9f9] hover:bg-[#f3f3f4]"}`}
+        className={`flex h-10 items-center rounded-r-full pl-2.5 pr-3 lg:rounded-l-full xl:rounded-l-none text-[#0c0a20] transition-colors ${open ? "bg-[#f3f3f4]" : "bg-[#f9f9f9] hover:bg-[#f3f3f4]"}`}
       >
         <UserIcon />
         <ChevronsIcon />

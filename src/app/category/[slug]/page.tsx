@@ -1,8 +1,8 @@
+import { getCategoriesCached, getShopCatalogCached } from "@/lib/storefront/cached";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCategoriesWithCounts } from "@/lib/storefront/listing";
-import { CATEGORY_LABEL, getShopCatalog } from "@/lib/storefront/shop-catalog";
+import { CATEGORY_LABEL } from "@/lib/storefront/shop-catalog";
 import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
 import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
@@ -31,7 +31,7 @@ export default async function CategoryPage({
   const { data: category } = await supabase.from("categories").select("id, name, slug, description").eq("slug", slug).maybeSingle();
   if (!category) notFound();
 
-  const [categories, catalog] = await Promise.all([getCategoriesWithCounts(supabase), getShopCatalog(supabase)]);
+  const [categories, catalog] = await Promise.all([getCategoriesCached(), getShopCatalogCached()]);
   const label = CATEGORY_LABEL[category.slug] ?? category.name;
 
   return (

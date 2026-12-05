@@ -13,11 +13,14 @@ export function AnnouncementBanner() {
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
-    try {
-      if (window.localStorage.getItem(DISMISS_KEY) === "1") setDismissed(true);
-    } catch {
-      // ignore (private browsing / storage disabled)
-    }
+    const t = setTimeout(() => {
+      try {
+        if (window.localStorage.getItem(DISMISS_KEY) === "1") setDismissed(true);
+      } catch {
+        // ignore (private browsing / storage disabled)
+      }
+    }, 0);
+    return () => clearTimeout(t);
   }, []);
 
   if (dismissed) return null;
@@ -32,11 +35,11 @@ export function AnnouncementBanner() {
   }
 
   return (
-    <div className="relative flex w-full items-center justify-center gap-3 bg-[var(--color-greyscale-900,#0c0a20)] px-4 py-[10px] text-center">
+    <div className="relative flex w-full items-center justify-center gap-3 bg-[var(--color-greyscale-900,#0c0a20)] py-[10px] pl-4 pr-11 text-center sm:px-12">
       <span className="rounded-full bg-gradient-to-r from-[#f9d65c] to-[#e8a93a] px-2 py-[2px] text-[10px] font-medium tracking-[-0.1px] text-[#3a2a06]">
         NEW
       </span>
-      <p className="text-sm tracking-[-0.1px] text-white">
+      <p className="text-xs tracking-[-0.1px] text-white sm:text-sm">
         The Ramadan edit is here · Cash on delivery across Bangladesh
       </p>
       <button

@@ -1,6 +1,5 @@
+import { getCategoriesCached } from "@/lib/storefront/cached";
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
-import { getCategoriesWithCounts } from "@/lib/storefront/listing";
 import { LEGAL_DOCS } from "@/lib/storefront/legal";
 import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
@@ -11,8 +10,7 @@ const doc = LEGAL_DOCS["privacy-policy"];
 export const metadata: Metadata = { title: `${doc.title} — MIQAT`, description: doc.intro };
 
 export default async function Page() {
-  const supabase = await createClient();
-  const categories = await getCategoriesWithCounts(supabase);
+  const categories = await getCategoriesCached();
   return (
     <>
       <Navbar categories={categories} />

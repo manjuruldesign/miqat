@@ -1,8 +1,7 @@
+import { getCategoriesCached, getProductCached, getRelatedCached, getReviewsCached } from "@/lib/storefront/cached";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
-import { getCategoriesWithCounts, getProductBySlug, getRelatedProducts } from "@/lib/storefront/listing";
 import {
   DEFAULT_HOW_TO_USE,
   HOW_TO_USE_BY_CATEGORY,
@@ -15,15 +14,14 @@ import { ProductPurchasePanel } from "@/components/storefront/product-purchase-p
 import { ProductGallery } from "@/components/storefront/product/product-gallery";
 import { ProductDetailsTabs } from "@/components/storefront/product/product-details-tabs";
 import { PairsWellWith } from "@/components/storefront/product/pairs-well-with";
-import { detailKeysFor, getProductReviews } from "@/lib/storefront/reviews";
+import { detailKeysFor } from "@/lib/storefront/reviews";
 import { CATEGORY_LABEL } from "@/lib/storefront/shop-catalog";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const supabase = await createClient();
-  const product = await getProductBySlug(supabase, slug);
+  const product = await getProductCached(slug);
   if (!product) return {};
   return {
     title: `${product.name} — MIQAT`,
@@ -33,15 +31,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
-  const supabase = await createClient();
 
-  const product = await getProductBySlug(supabase, slug);
+  const product = await getProductCached(slug);
   if (!product) notFound();
 
   const [categories, related, { reviews, summary }] = await Promise.all([
-    getCategoriesWithCounts(supabase),
-    getRelatedProducts(supabase, product.categoryId, product.id),
-    getProductReviews(supabase, product.id),
+    getCategoriesCached(),
+    getRelatedCached(product.categoryId, product.id),
+    getReviewsCached(product.id),
   ]);
 
   const content = PRODUCT_CONTENT[slug] ?? {};
