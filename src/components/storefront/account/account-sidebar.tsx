@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { Award, Bag2, Headphone, Heart, Location, Logout, Setting2, User } from "@/lib/iconsax";
 import type { Icon } from "iconsax-react";
-import { createClient } from "@/lib/supabase/client";
+import { LogoutConfirm } from "../logout-confirm";
 import { ACCOUNT_ORDERS, formatNumber, POINTS } from "@/lib/storefront/account";
 import { useBag } from "@/components/storefront/bag-store";
 import { usePoints } from "./points-store";
@@ -16,7 +17,6 @@ type Item = { href: string; label: string; icon: Icon; count?: string };
 /** Figma "Sidebar" (4474:10801) — shared by every account page. */
 export function AccountSidebar({ fullName }: { fullName: string }) {
   const pathname = usePathname();
-  const router = useRouter();
   const { balance } = usePoints();
   const { wishlist } = useBag();
   const placed = usePlacedOrders();
@@ -35,15 +35,8 @@ export function AccountSidebar({ fullName }: { fullName: string }) {
     { href: "/account/help", label: "Help & support", icon: Headphone },
   ];
 
-  async function logOut() {
-    try {
-      await createClient().auth.signOut();
-    } catch {
-      /* not signed in */
-    }
-    router.push("/login");
-    router.refresh();
-  }
+  const [confirmOut, setConfirmOut] = useState(false);
+  const logOut = () => setConfirmOut(true);
 
   const itemBase =
     "flex shrink-0 items-center gap-2 rounded-full px-4 py-3 text-sm font-medium leading-5 tracking-[-0.1px] transition-colors lg:w-full";
@@ -96,6 +89,7 @@ export function AccountSidebar({ fullName }: { fullName: string }) {
           <span className="whitespace-nowrap text-left lg:flex-1">Log out</span>
         </button>
       </nav>
+      <LogoutConfirm open={confirmOut} onClose={() => setConfirmOut(false)} redirectTo="/login" />
     </aside>
   );
 }

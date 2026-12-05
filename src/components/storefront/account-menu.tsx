@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 import { useNavPopover } from "./nav-popover";
 import { Card, Headphone, Logout, Truck, User } from "@/lib/iconsax";
 import { ChevronsIcon, SparkleIcon, UserIcon } from "./nav-icons";
-import { createClient } from "@/lib/supabase/client";
+import { LogoutConfirm } from "./logout-confirm";
 import { UserAvatar } from "./user-avatar";
 import { PENDING_ORDER_COUNT, formatNumber } from "@/lib/storefront/account";
 import { usePoints } from "@/components/storefront/account/points-store";
@@ -19,7 +18,6 @@ export type Viewer = { name: string; email: string; signedIn: boolean };
  * opening a sign-in / create-account menu.
  */
 export function AccountMenu({ viewer }: { viewer: Viewer }) {
-  const router = useRouter();
   const { balance } = usePoints();
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -27,15 +25,10 @@ export function AccountMenu({ viewer }: { viewer: Viewer }) {
   const close = useCallback(() => setOpen(false), []);
   useNavPopover("account", open, close, wrapRef);
 
-  async function logOut() {
+  const [confirmOut, setConfirmOut] = useState(false);
+  function logOut() {
     setOpen(false);
-    try {
-      await createClient().auth.signOut();
-    } catch {
-      /* not signed in */
-    }
-    router.push("/");
-    router.refresh();
+    setConfirmOut(true);
   }
 
   if (!viewer.signedIn) return <GuestMenu open={open} setOpen={setOpen} wrapRef={wrapRef} />;
@@ -115,6 +108,7 @@ export function AccountMenu({ viewer }: { viewer: Viewer }) {
           </div>
         </div>
       )}
+      <LogoutConfirm open={confirmOut} onClose={() => setConfirmOut(false)} />
     </div>
   );
 }

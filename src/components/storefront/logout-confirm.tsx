@@ -1,0 +1,61 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Logout } from "@/lib/iconsax";
+import { createClient } from "@/lib/supabase/client";
+import { Modal } from "@/components/storefront/account/ui";
+
+/** "Log out?" confirmation used by the navbar menu and the account sidebar. */
+export function LogoutConfirm({ open, onClose, redirectTo = "/" }: { open: boolean; onClose: () => void; redirectTo?: string }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+
+  async function confirm() {
+    setBusy(true);
+    try {
+      await createClient().auth.signOut();
+    } catch {
+      /* already signed out */
+    }
+    setBusy(false);
+    onClose();
+    router.push(redirectTo);
+    router.refresh();
+  }
+
+  return (
+    <Modal open={open} onClose={busy ? () => {} : onClose} labelledBy="logout-title" className="max-w-[400px]">
+      <div className="flex flex-col items-center gap-5 px-6 pb-6 pt-8 text-center sm:px-8">
+        <span className="flex size-14 items-center justify-center rounded-full bg-[#fdf1f4] text-[#89122e]">
+          <Logout size={26} variant="Linear" />
+        </span>
+        <div className="flex flex-col gap-2 tracking-[-0.1px]">
+          <h2 id="logout-title" className="text-2xl font-medium leading-8 text-[#181b25]">
+            Log out of MIQAT?
+          </h2>
+          <p className="text-base leading-6 text-[#525866]">You’ll need to log in again to see your orders, points and saved details.</p>
+        </div>
+        <div className="flex w-full flex-col-reverse gap-3 sm:flex-row">
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={busy}
+            className="flex-1 rounded-full border border-[#e1e4ea] bg-white px-5 py-3.5 text-base font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa] disabled:opacity-50"
+          >
+            Stay logged in
+          </button>
+          <button
+            type="button"
+            onClick={confirm}
+            disabled={busy}
+            autoFocus
+            className="flex-1 rounded-full bg-[#89122e] px-5 py-3.5 text-base font-medium text-white transition-colors hover:bg-[#750d2e] disabled:opacity-60"
+          >
+            {busy ? "Logging out…" : "Log out"}
+          </button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
