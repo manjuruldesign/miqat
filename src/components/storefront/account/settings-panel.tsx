@@ -1,20 +1,18 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { DEMO_PROFILE } from "@/lib/storefront/account";
-import { Button, Modal, Toggle, usePersistentState, useToast } from "./ui";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { Button, FieldLabel, Modal, TextInput, Toggle, usePersistentState, useToast } from "./ui";
+import { DEFAULT_PREFS, parsePrefs, SETTINGS_KEY, type Prefs } from "./settings-prefs";
 
-type Prefs = {
-  language: "en" | "bn";
-  orderUpdates: boolean;
-  whatsapp: boolean;
-  restocks: boolean;
-  offers: boolean;
-};
-
-const DEFAULT_PREFS: Prefs = { language: "en", orderUpdates: true, whatsapp: true, restocks: true, offers: false };
+function sinceLabel(iso: string) {
+  const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
+  if (days < 1) return "Last changed today";
+  if (days < 30) return `Last changed ${days} ${days === 1 ? "day" : "days"} ago`;
+  const months = Math.floor(days / 30);
+  return `Last changed ${months} ${months === 1 ? "month" : "months"} ago`;
+}
 
 const NOTIFICATIONS: { key: keyof Omit<Prefs, "language">; title: string; body: string }[] = [
   { key: "orderUpdates", title: "Order updates", body: "Confirmation call, dispatch and delivery — by SMS" },
@@ -44,17 +42,47 @@ function Row({ title, body, first, children }: { title: string; body: string; fi
   );
 }
 
-export function SettingsPanel() {
+export function SettingsPanel({
+  signedIn,
+  phone,
+  serverPrefs,
+  passwordChangedAt,
+}: {
+  signedIn: boolean;
+  phone: string | null;
+  serverPrefs: unknown;
+  passwordChangedAt: string | null;
+}) {
   const toast = useToast();
   const router = useRouter();
-  const [prefs, setPrefs] = usePersistentState<Prefs>("miqat.settings.v1", DEFAULT_PREFS);
-  const [devices, setDevices] = useState(["iPhone 13", "Chrome on MacBook"]);
-  const [dialog, setDialog] = useState<null | "phone" | "devices" | "delete">(null);
+  const [prefs, setPrefs] = usePersistentState<Prefs>(SETTINGS_KEY, DEFAULT_PREFS);
+  const [dialog, setDialog] = useState<null | "password" | "devices" | "delete">(null);
+  const [changedAt, setChangedAt] = useState(passwordChangedAt);
+
+  // Signed-in customers: the account copy of their choices wins over this browser's copy.
+  useEffect(() => {
+    const saved = parsePrefs(serverPrefs);
+    if (!signedIn || !saved) return;
+    const t = setTimeout(() => setPrefs(saved), 0);
+    return () => clearTimeout(t);
+  }, [signedIn, serverPrefs, setPrefs]);
+
+  async function save(next: Prefs, message: string) {
+    setPrefs(next);
+    if (!signedIn) {
+      toast(message);
+      return;
+    }
+    const { error } = await createClient().auth.updateUser({ data: { notification_prefs: next } });
+    toast(error ? "Saved on this device — couldn’t sync to your account" : message);
+  }
 
   function setLanguage(language: Prefs["language"]) {
     if (language === prefs.language) return;
-    setPrefs({ ...prefs, language });
-    toast(language === "bn" ? "ভাষা পছন্দ সংরক্ষিত হয়েছে" : "Language set to English");
+    save(
+      { ...prefs, language },
+      language === "bn" ? "Saved — we’ll switch you to বাংলা when the Bangla site launches" : "Language set to English"
+    );
   }
 
   return (
@@ -93,23 +121,24 @@ export function SettingsPanel() {
             <Toggle
               label={n.title}
               checked={prefs[n.key]}
-              onChange={(v) => {
-                setPrefs({ ...prefs, [n.key]: v });
-                toast(`${n.title} ${v ? "on" : "off"}`);
-              }}
+              onChange={(v) => save({ ...prefs, [n.key]: v }, `${n.title} ${v ? "on" : "off"}`)}
             />
           </Row>
         ))}
       </Section>
 
       <Section title="Login & security">
-        <Row first title="Phone number" body={`+880 ${DEMO_PROFILE.phone} · used to log in with OTP`}>
-          <Button onClick={() => setDialog("phone")}>Change</Button>
+        <Row
+          first
+          title="Phone number"
+          body={phone ? `+880 ${phone} · we call this number to confirm orders` : "Add a number so we can confirm your orders"}
+        >
+          <Button onClick={() => router.push("/account")}>{phone ? "Change" : "Add"}</Button>
         </Row>
-        <Row title="Password" body="Last changed 3 months ago">
-          <Button onClick={() => router.push("/forgot-password")}>Update</Button>
+        <Row title="Password" body={changedAt ? sinceLabel(changedAt) : "Use at least 8 characters you don’t use elsewhere"}>
+          <Button onClick={() => (signedIn ? setDialog("password") : router.push("/forgot-password"))}>Update</Button>
         </Row>
-        <Row title="Logged-in devices" body={devices.length ? devices.join(" · ") : "Only this device"}>
+        <Row title="Logged-in devices" body="This browser, plus any others you’ve signed in on">
           <Button onClick={() => setDialog("devices")}>Manage</Button>
         </Row>
       </Section>
@@ -126,28 +155,15 @@ export function SettingsPanel() {
         </Button>
       </section>
 
-      <Modal open={dialog === "phone"} onClose={() => setDialog(null)} labelledBy="phone-title">
-        <div className="flex flex-col gap-5 p-8">
-          <h2 id="phone-title" className="pr-8 text-2xl font-medium leading-8 text-[#181b25]">
-            Change phone number
-          </h2>
-          <p className="text-base leading-6 text-[#525866]">
-            Your phone number is how you log in, so we change it with you over a quick call to keep your account and
-            points safe.
-          </p>
-          <div className="flex gap-3">
-            <Button size="md" block onClick={() => setDialog(null)}>
-              Cancel
-            </Button>
-            <Link
-              href="/contact"
-              className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] px-4 py-3 text-base font-medium text-white hover:bg-[#750d2e]"
-            >
-              Contact support
-            </Link>
-          </div>
-        </div>
-      </Modal>
+      <PasswordDialog
+        open={dialog === "password"}
+        onClose={() => setDialog(null)}
+        onChanged={(iso) => {
+          setChangedAt(iso);
+          setDialog(null);
+          toast("Password updated");
+        }}
+      />
 
       <Modal open={dialog === "devices"} onClose={() => setDialog(null)} labelledBy="devices-title">
         <div className="flex flex-col gap-5 p-8">
@@ -159,24 +175,28 @@ export function SettingsPanel() {
               <span className="font-medium text-[#181b25]">This browser</span>
               <span className="rounded-full bg-[#ebf8cc] px-2 py-0.5 text-xs font-medium text-[#1d4b03]">Current</span>
             </div>
-            {devices.map((d) => (
-              <div key={d} className="flex items-center justify-between border-t border-[#e1e4ea] py-4 text-sm">
-                <span className="text-[#181b25]">{d}</span>
-                <button
-                  className="font-medium text-[#710610] hover:underline"
-                  onClick={() => {
-                    setDevices((list) => list.filter((x) => x !== d));
-                    toast(`Logged out of ${d}`);
-                  }}
-                >
-                  Log out
-                </button>
-              </div>
-            ))}
           </div>
-          <Button size="md" onClick={() => setDialog(null)}>
-            Done
-          </Button>
+          <p className="text-sm leading-5 text-[#525866]">
+            Lost a phone or used a shared computer? Log out everywhere else — you’ll stay signed in here.
+          </p>
+          <div className="flex gap-3">
+            <Button size="md" block onClick={() => setDialog(null)}>
+              Done
+            </Button>
+            <Button
+              size="md"
+              variant="primary"
+              block
+              disabled={!signedIn}
+              onClick={async () => {
+                const { error } = await createClient().auth.signOut({ scope: "others" });
+                setDialog(null);
+                toast(error ? "Couldn’t log out other devices — please try again" : "Logged out of all other devices");
+              }}
+            >
+              Log out other devices
+            </Button>
+          </div>
         </div>
       </Modal>
 
@@ -203,5 +223,80 @@ export function SettingsPanel() {
         </div>
       </Modal>
     </>
+  );
+}
+
+function PasswordDialog({
+  open,
+  onClose,
+  onChanged,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onChanged: (iso: string) => void;
+}) {
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  function close() {
+    setPassword("");
+    setConfirm("");
+    setError(null);
+    onClose();
+  }
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (password.length < 8) return setError("Use at least 8 characters.");
+    if (password !== confirm) return setError("The two passwords don’t match.");
+    setBusy(true);
+    const iso = new Date().toISOString();
+    const { error: err } = await createClient().auth.updateUser({ password, data: { password_changed_at: iso } });
+    setBusy(false);
+    if (err) return setError(err.message);
+    setPassword("");
+    setConfirm("");
+    setError(null);
+    onChanged(iso);
+  }
+
+  return (
+    <Modal open={open} onClose={close} labelledBy="password-title">
+      <form onSubmit={submit} className="flex flex-col gap-5 p-8">
+        <h2 id="password-title" className="pr-8 text-2xl font-medium leading-8 text-[#181b25]">
+          Update password
+        </h2>
+        <div className="flex flex-col gap-1.5">
+          <FieldLabel>New password</FieldLabel>
+          <TextInput
+            type="password"
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="At least 8 characters"
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <FieldLabel>Confirm new password</FieldLabel>
+          <TextInput
+            type="password"
+            autoComplete="new-password"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+          />
+        </div>
+        {error && <p className="text-sm leading-5 text-[#c42c15]">{error}</p>}
+        <div className="flex gap-3">
+          <Button size="md" block onClick={close}>
+            Cancel
+          </Button>
+          <Button size="md" variant="primary" block type="submit" disabled={busy}>
+            {busy ? "Saving…" : "Save password"}
+          </Button>
+        </div>
+      </form>
+    </Modal>
   );
 }

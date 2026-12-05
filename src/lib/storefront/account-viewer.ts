@@ -5,7 +5,15 @@ export type AccountViewer = {
   signedIn: boolean;
   fullName: string;
   email: string;
+  /** Phone saved on the profile, without the +880 prefix. */
+  phone: string | null;
+  /** Settings-page preferences saved to the account (raw JSON). */
+  prefs: unknown;
+  /** ISO time the password was last changed through Settings, when known. */
+  passwordChangedAt: string | null;
 };
+
+const GUEST = { phone: DEMO_PROFILE.phone, prefs: null, passwordChangedAt: null };
 
 /** Signed-in customer's name/email, falling back to the demo account. */
 export async function getAccountViewer(): Promise<AccountViewer> {
@@ -13,15 +21,23 @@ export async function getAccountViewer(): Promise<AccountViewer> {
     const supabase = await createClient();
     const { data } = await supabase.auth.getUser();
     const user = data.user;
-    if (!user) return { signedIn: false, fullName: DEMO_PROFILE.fullName, email: DEMO_PROFILE.email };
+    if (!user) return { signedIn: false, fullName: DEMO_PROFILE.fullName, email: DEMO_PROFILE.email, ...GUEST };
     const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
     const name =
       (typeof meta.full_name === "string" && meta.full_name) ||
       (typeof meta.name === "string" && meta.name) ||
       user.email?.split("@")[0] ||
       DEMO_PROFILE.fullName;
-    return { signedIn: true, fullName: name, email: user.email ?? DEMO_PROFILE.email };
+    const rawPhone = (typeof meta.phone === "string" && meta.phone) || user.phone || "";
+    return {
+      signedIn: true,
+      fullName: name,
+      email: user.email ?? DEMO_PROFILE.email,
+      phone: rawPhone ? rawPhone.replace(/^\+?880\s*/, "") : null,
+      prefs: meta.notification_prefs ?? null,
+      passwordChangedAt: typeof meta.password_changed_at === "string" ? meta.password_changed_at : null,
+    };
   } catch {
-    return { signedIn: false, fullName: DEMO_PROFILE.fullName, email: DEMO_PROFILE.email };
+    return { signedIn: false, fullName: DEMO_PROFILE.fullName, email: DEMO_PROFILE.email, ...GUEST };
   }
 }
