@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
 import { Award } from "@/lib/iconsax";
 import { DEMO_PROFILE, type AccountProfile } from "@/lib/storefront/account";
 import { Button, FieldLabel, SelectInput, TextInput, usePersistentState, useToast } from "./ui";
@@ -9,13 +11,42 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 const DAYS = Array.from({ length: 31 }, (_, i) => String(i + 1));
 const YEARS = Array.from({ length: 80 }, (_, i) => String(2012 - i));
 
-export function ProfileForm({ name, email }: { name: string; email: string }) {
+type Details = { gender: string; birthDay: string; birthMonth: string; birthYear: string } | null;
+
+export function ProfileForm({
+  signedIn,
+  name,
+  email,
+  phone,
+  details,
+}: {
+  signedIn: boolean;
+  name: string;
+  email: string;
+  phone: string | null;
+  details: Details;
+}) {
   const toast = useToast();
-  const [saved, setSaved] = usePersistentState<AccountProfile>("miqat.profile.v1", {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  // Signed in: the account is the source of truth. Guests: the demo profile kept on this browser.
+  const accountProfile: AccountProfile = {
+    fullName: name,
+    email,
+    phone: phone ?? "",
+    gender: details?.gender || "Prefer not to say",
+    birthDay: details?.birthDay || "1",
+    birthMonth: details?.birthMonth || "January",
+    birthYear: details?.birthYear || "1995",
+  };
+  const [guestSaved, setGuestSaved] = usePersistentState<AccountProfile>("miqat.profile.v1", {
     ...DEMO_PROFILE,
     fullName: name,
     email,
   });
+  const [accountSaved, setAccountSaved] = useState(accountProfile);
+  const saved = signedIn ? accountSaved : guestSaved;
+  const setSaved = signedIn ? setAccountSaved : setGuestSaved;
   // null = no unsaved edits; the form shows the saved profile.
   const [edits, setEdits] = useState<AccountProfile | null>(null);
   const draft = edits ?? saved;
@@ -24,15 +55,44 @@ export function ProfileForm({ name, email }: { name: string; email: string }) {
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
   const set = (key: keyof AccountProfile) => (v: string) => setDraft((d) => ({ ...d, [key]: v }));
 
-  function save(e: React.FormEvent) {
+  async function save(e: React.FormEvent) {
     e.preventDefault();
-    if (!draft.fullName.trim()) {
+    const fullName = draft.fullName.trim().replace(/\s+/g, " ");
+    if (!fullName) {
       toast("Please add your full name");
       return;
     }
-    setSaved(draft);
+    const next = { ...draft, fullName, phone: draft.phone.trim() };
+    if (!signedIn) {
+      setSaved(next);
+      setEdits(null);
+      toast("Your details are saved");
+      return;
+    }
+    setBusy(true);
+    const supabase = createClient();
+    const { data, error } = await supabase.auth.updateUser({
+      data: {
+        full_name: next.fullName,
+        phone: next.phone ? `+880 ${next.phone}` : null,
+        profile: { gender: next.gender, birthDay: next.birthDay, birthMonth: next.birthMonth, birthYear: next.birthYear },
+      },
+    });
+    if (!error && data.user) {
+      await supabase
+        .from("customers")
+        .upsert({ id: data.user.id, full_name: next.fullName, phone: next.phone ? `+880 ${next.phone}` : null, email: data.user.email });
+    }
+    setBusy(false);
+    if (error) {
+      toast("Couldn’t save your details — please try again");
+      return;
+    }
+    setSaved(next);
     setEdits(null);
     toast("Your details are saved");
+    // Re-render the server parts (sidebar, banner greeting, navbar menu) with the new name.
+    router.refresh();
   }
 
   return (
@@ -53,15 +113,23 @@ export function ProfileForm({ name, email }: { name: string; email: string }) {
               value={draft.phone}
               onChange={(e) => set("phone")(e.target.value)}
               inputMode="tel"
+              placeholder="1XXX-XXXXXX"
               autoComplete="tel-national"
               className="min-w-0 flex-1 bg-transparent text-base leading-6 tracking-[-0.1px] text-[#181b25] outline-none"
             />
-            <span className="rounded-full bg-[#ebf8cc] px-2 py-0.5 text-xs font-medium leading-4 text-[#1d4b03]">Verified</span>
           </div>
         </label>
         <label className="flex flex-col gap-1.5">
           <FieldLabel>Email</FieldLabel>
-          <TextInput type="email" value={draft.email} onChange={(e) => set("email")(e.target.value)} autoComplete="email" />
+          <TextInput
+            type="email"
+            value={draft.email}
+            onChange={(e) => set("email")(e.target.value)}
+            autoComplete="email"
+            readOnly={signedIn}
+            title={signedIn ? "This is the email you sign in with" : undefined}
+            className={signedIn ? "cursor-default text-[#717784]" : undefined}
+          />
         </label>
         <div className="flex flex-col gap-1.5">
           <FieldLabel>Gender</FieldLabel>
@@ -86,8 +154,8 @@ export function ProfileForm({ name, email }: { name: string; email: string }) {
         <Button size="md" onClick={() => setEdits(null)} disabled={!dirty}>
           Cancel
         </Button>
-        <Button size="md" variant="primary" type="submit">
-          Save changes
+        <Button size="md" variant="primary" type="submit" disabled={busy}>
+          {busy ? "Saving…" : "Save changes"}
         </Button>
       </div>
     </form>

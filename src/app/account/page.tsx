@@ -7,7 +7,13 @@ export default async function MyAccountPage() {
   return (
     <>
       <PageHeader title="My account" subtitle="Keep your details up to date so deliveries reach you without a call-back." />
-      <ProfileForm name={viewer.fullName} email={viewer.email} />
+      <ProfileForm
+        signedIn={viewer.signedIn}
+        name={viewer.fullName}
+        email={viewer.email}
+        phone={viewer.phone}
+        details={viewer.details}
+      />
     </>
   );
 }

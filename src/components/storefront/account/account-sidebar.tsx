@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Award, Bag2, Headphone, Heart, Location, Logout, Setting2, Star1, User } from "@/lib/iconsax";
+import { Award, Bag2, Headphone, Heart, Location, Logout, Setting2, User } from "@/lib/iconsax";
 import type { Icon } from "iconsax-react";
 import { createClient } from "@/lib/supabase/client";
 import { ACCOUNT_ORDERS, formatNumber, POINTS } from "@/lib/storefront/account";
@@ -26,9 +26,9 @@ export function AccountSidebar({ fullName }: { fullName: string }) {
   const tier = POINTS.tier === "Member" ? "MIQAT member" : `${POINTS.tier} member`;
 
   const items: Item[] = [
-    { href: "/account/points", label: "MIQAT points", icon: Award, count: formatNumber(balance) },
-    { href: "/account/orders", label: "My orders", icon: Bag2, count: inFlight ? String(inFlight) : undefined },
     { href: "/account", label: "My account", icon: User },
+    { href: "/account/orders", label: "My orders", icon: Bag2, count: inFlight ? String(inFlight) : undefined },
+    { href: "/account/points", label: "MIQAT points", icon: Award, count: formatNumber(balance) },
     { href: "/account/addresses", label: "Addresses", icon: Location },
     { href: "/account/wishlist", label: "Wishlist", icon: Heart, count: wishlist.length ? String(wishlist.length) : undefined },
     { href: "/account/settings", label: "Settings", icon: Setting2 },
@@ -55,7 +55,8 @@ export function AccountSidebar({ fullName }: { fullName: string }) {
         <div className="flex min-w-0 flex-col gap-0.5 tracking-[-0.1px]">
           <p className="truncate text-base font-medium leading-6 text-[#181b25]">{fullName}</p>
           <div className="flex items-center gap-1 text-[#750d2e]">
-            <Star1 size={12} variant="Bold" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- exact supplied SVG */}
+            <img src="/icons/star-brand.svg" alt="" width={12} height={12} className="size-3 shrink-0" />
             <p className="truncate text-xs leading-4">
               {tier} · {formatNumber(balance)} points
             </p>

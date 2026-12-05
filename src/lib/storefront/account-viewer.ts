@@ -11,9 +11,11 @@ export type AccountViewer = {
   prefs: unknown;
   /** ISO time the password was last changed through Settings, when known. */
   passwordChangedAt: string | null;
+  /** Optional profile details saved from My account. */
+  details: { gender: string; birthDay: string; birthMonth: string; birthYear: string } | null;
 };
 
-const GUEST = { phone: DEMO_PROFILE.phone, prefs: null, passwordChangedAt: null };
+const GUEST = { phone: DEMO_PROFILE.phone, prefs: null, passwordChangedAt: null, details: null };
 
 /** Signed-in customer's name/email, falling back to the demo account. */
 export async function getAccountViewer(): Promise<AccountViewer> {
@@ -36,6 +38,14 @@ export async function getAccountViewer(): Promise<AccountViewer> {
       phone: rawPhone ? rawPhone.replace(/^\+?880\s*/, "") : null,
       prefs: meta.notification_prefs ?? null,
       passwordChangedAt: typeof meta.password_changed_at === "string" ? meta.password_changed_at : null,
+      details:
+        meta.profile && typeof meta.profile === "object"
+          ? (() => {
+              const d = meta.profile as Record<string, unknown>;
+              const str = (k: string) => (typeof d[k] === "string" ? (d[k] as string) : "");
+              return { gender: str("gender"), birthDay: str("birthDay"), birthMonth: str("birthMonth"), birthYear: str("birthYear") };
+            })()
+          : null,
     };
   } catch {
     return { signedIn: false, fullName: DEMO_PROFILE.fullName, email: DEMO_PROFILE.email, ...GUEST };
