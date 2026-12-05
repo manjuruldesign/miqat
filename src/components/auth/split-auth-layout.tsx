@@ -17,9 +17,20 @@ export function SplitAuthLayout({ children }: { children: React.ReactNode }) {
             alt="A maroon MIQAT panjabi with books, honey, a watch, a gift box and a lantern"
             fill
             sizes="50vw"
-            className="object-cover object-[50%_60%]"
+            className="object-cover object-bottom"
             priority
           />
+          {/* Figma "Forms and Content" (4035:6349): headline over the still life */}
+          <div aria-hidden className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-[rgba(40,4,16,0.55)] to-transparent" />
+          <div className="relative flex flex-col gap-3 px-10 pt-10 tracking-[-0.1px] text-white xl:px-[60px] xl:pr-[70px] xl:pt-[60px]">
+            <h2 className="max-w-[560px] text-[28px] font-medium leading-9 xl:text-4xl xl:leading-[44px]">
+              A thoughtful way to <br className="hidden xl:block" />
+              embrace your Islamic lifestyle.
+            </h2>
+            <p className="max-w-[540px] text-base leading-6 opacity-80 xl:text-lg xl:leading-7">
+              Discover thoughtfully curated essentials that bring faith, elegance, and purpose into your everyday life.
+            </p>
+          </div>
         </div>
       </div>
       <div className="flex min-h-screen flex-1 items-center justify-center px-4 py-10 sm:px-6">
