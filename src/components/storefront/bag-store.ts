@@ -60,7 +60,8 @@ export function syncBag(signedIn: boolean, seed: BagSeed) {
   hydrate();
   viewerSignedIn = signedIn;
   if (!signedIn) {
-    if (state.seeded || state.cart.length || state.wishlist.length) set(EMPTY);
+    // Guests have no bag; mark it ready so the cart page shows its empty state instead of a skeleton.
+    if (!state.seeded || state.cart.length || state.wishlist.length) set({ cart: [], wishlist: [], seeded: true });
     return;
   }
   if (!state.seeded) set({ cart: seed.cart, wishlist: seed.wishlist, seeded: true });
