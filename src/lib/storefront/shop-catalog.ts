@@ -44,6 +44,25 @@ function momentsFor(slug: string, cat: string | null): Moment[] {
   return [...m];
 }
 
+/** "Featured" order (Figma 4371:12721); anything not listed follows in catalog order. */
+const FEATURED = [
+  "the-seekers-journal",
+  "oud-al-layl-attar-6ml",
+  "charcoal-everyday-panjabi",
+  "minimalist-field-watch",
+  "medjool-dates-1kg",
+  "classic-reading-set-3-books",
+  "raw-sundarbans-honey-500g",
+  "cream-everyday-panjabi",
+  "velvet-prayer-mat-maroon",
+  "wooden-tasbih-33-beads",
+  "signature-gift-box",
+];
+const rank = (slug: string) => {
+  const i = FEATURED.indexOf(slug);
+  return i === -1 ? FEATURED.length : i;
+};
+
 export type ShopProduct = {
   id: string;
   name: string;
@@ -79,7 +98,8 @@ export async function getShopCatalog(supabase: SupabaseClient): Promise<ShopProd
     .eq("status", "active")
     .order("created_at", { ascending: true });
 
-  return ((data ?? []) as Row[]).map((r) => {
+  const rows = ((data ?? []) as Row[]).slice().sort((a, b) => rank(a.slug) - rank(b.slug));
+  return rows.map((r) => {
     const c = Array.isArray(r.categories) ? r.categories[0] : r.categories;
     const prices = (r.product_variants ?? []).filter((v) => v.is_active).map((v) => Number(v.selling_price));
     const price = prices.length ? Math.min(...prices) : null;
