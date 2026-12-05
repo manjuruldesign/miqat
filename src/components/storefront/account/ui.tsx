@@ -21,7 +21,7 @@ export function Button({ variant = "secondary", size = "sm", block, className = 
     secondary:
       "border border-[#e1e4ea] bg-white text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] hover:bg-[#f9f9f9]",
     primary:
-      "border border-white bg-[#89122e] text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3),inset_0px_0px_6px_2px_rgba(0,0,0,0.04)] hover:bg-[#750d2e]",
+      "border border-white bg-[#89122e] text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3),inset_0px_0px_6px_2px_rgba(0,0,0,0.04)] hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:border-transparent disabled:bg-[#f9d4cc] disabled:text-white disabled:!opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]",
     danger: "h-10 bg-[#c42c15] text-white shadow-[0px_1px_2px_0px_rgba(13,13,18,0.06)] hover:bg-[#a92410]",
   }[variant];
   return (

@@ -127,7 +127,7 @@ function Thumb({ src, alt }: { src: string | null; alt: string }) {
 const secondaryBtn =
   "flex h-11 flex-1 items-center justify-center rounded-full border border-[#e1e4ea] bg-white px-4 text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]";
 const primaryBtn =
-  "flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-[#89122e] px-4 text-sm font-medium leading-5 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e] disabled:opacity-40";
+  "flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-[#89122e] px-4 text-sm font-medium leading-5 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]";
 const linkCls = "shrink-0 text-sm font-medium leading-5 tracking-[-0.1px] text-[#750d2e] underline underline-offset-2 hover:text-[#89122e]";
 
 function Empty({ title, text, children }: { title: string; text: string; children: ReactNode }) {

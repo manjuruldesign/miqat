@@ -599,7 +599,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
             type="button"
             onClick={placeOrder}
             disabled={pending}
-            className="w-full rounded-full bg-[#89122e] px-5 py-4 text-base font-medium leading-6 text-white transition-colors hover:bg-[#750d2e] disabled:opacity-60"
+            className="w-full rounded-full bg-[#89122e] px-5 py-4 text-base font-medium leading-6 text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
           >
             {pending ? "Placing your order…" : `Place order · ${formatBDT(total)}`}
           </button>

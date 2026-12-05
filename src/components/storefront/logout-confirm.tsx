@@ -50,7 +50,7 @@ export function LogoutConfirm({ open, onClose, redirectTo = "/" }: { open: boole
             onClick={confirm}
             disabled={busy}
             autoFocus
-            className="flex-1 rounded-full bg-[#89122e] px-5 py-3.5 text-base font-medium text-white transition-colors hover:bg-[#750d2e] disabled:opacity-60"
+            className="flex-1 rounded-full bg-[#89122e] px-5 py-3.5 text-base font-medium text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
           >
             {busy ? "Logging out…" : "Log out"}
           </button>

@@ -23,7 +23,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "border border-[var(--color-neutral-0)] bg-[var(--color-brand-bg)] text-[var(--color-brand-on-brand)] shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3)] hover:bg-[var(--color-brand-bg-hover)]",
+          "border border-[var(--color-neutral-0)] bg-[var(--color-brand-bg)] text-[var(--color-brand-on-brand)] shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3)] hover:bg-[var(--color-brand-bg-hover)] disabled:cursor-not-allowed disabled:border-transparent disabled:bg-[#f9d4cc] disabled:text-white disabled:!opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]",
         secondary:
           "border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]",
         tertiary:

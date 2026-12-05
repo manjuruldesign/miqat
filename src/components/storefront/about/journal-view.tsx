@@ -302,7 +302,7 @@ export function JournalView() {
             <button
               type="submit"
               disabled={subState === "saving"}
-              className="h-10 shrink-0 rounded-full bg-[var(--color-brand-background,#89122e)] px-4 text-sm font-medium text-white hover:bg-[#750d2e] disabled:opacity-60"
+              className="h-10 shrink-0 rounded-full bg-[var(--color-brand-background,#89122e)] px-4 text-sm font-medium text-white hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
             >
               {subState === "saving" ? "Saving…" : "Subscribe"}
             </button>
