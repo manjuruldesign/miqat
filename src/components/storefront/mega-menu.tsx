@@ -138,7 +138,7 @@ export function MegaMenuNav({
           <div key={item.slug} className="relative" onMouseEnter={() => openNow(item.slug)}>
             <Link
               href={`/category/${item.slug}`}
-              className={`flex items-center gap-[2px] rounded-xl py-2.5 pl-3 pr-2.5 text-xs tracking-[-0.12px] transition-colors ${
+              className={`flex items-center gap-[2px] whitespace-nowrap rounded-xl py-2.5 pl-2 pr-1.5 text-xs xl:pl-3 xl:pr-2.5 tracking-[-0.12px] transition-colors ${
                 isOpen ? "bg-[#f5f7fa] text-[#181b25]" : "text-[#525866] hover:bg-[#f9f9f9] hover:text-[#181b25]"
               }`}
             >
