@@ -113,7 +113,7 @@ export default function LoginPage() {
             label="Password"
             id="password"
             type={showPassword ? "text" : "password"}
-            placeholder="Create a password"
+            placeholder="Enter your password"
             autoComplete="current-password"
             value={password}
             onChange={(e) => {
@@ -145,7 +145,7 @@ export default function LoginPage() {
             onChange={(e) => setRememberMe(e.target.checked)}
             label="Remember me"
           />
-          <Link href="/forgot-password" className="text-[16px] font-medium text-black">
+          <Link href="/forgot-password" className="shrink-0 whitespace-nowrap text-[16px] font-medium text-black">
             Forgot password?
           </Link>
         </div>
