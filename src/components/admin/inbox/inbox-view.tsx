@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft2, Clock, InfoCircle, MessageText, Profile, SearchNormal1, Send, TickCircle } from "@/lib/iconsax";
+import { ArrowLeft2, Clock, Filter, InfoCircle, MessageText, Profile, SearchNormal1, Send, TickCircle } from "@/lib/iconsax";
 import { Button } from "@/components/ui/button";
 import {
   createCustomerFromConversation,
@@ -77,6 +77,64 @@ function Avatar({ c, size = 40 }: { c: ConversationRow; size?: number }) {
   );
 }
 
+/** Filter button next to search: opens a menu of conversation views (Open, Unread, Mine…). */
+function StatusFilter({ views, view, href }: { views: string[][]; view: string; href: (k: string) => string }) {
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && setOpen(false);
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
+  const filtered = view !== "all";
+  return (
+    <div ref={ref} className="relative shrink-0">
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`Filter conversations${filtered ? ` (${views.find(([k]) => k === view)?.[1]})` : ""}`}
+        title="Filter"
+        onClick={() => setOpen((o) => !o)}
+        className={cn(
+          "relative flex size-14 items-center justify-center rounded-full border transition-colors",
+          open || filtered ? "border-[var(--color-brand-500)] bg-[var(--color-brand-50)] text-[var(--color-brand-text)]" : "border-[var(--color-border-default)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]"
+        )}
+      >
+        <Filter size={20} color="currentColor" />
+        {filtered && <span aria-hidden className="absolute right-3.5 top-3.5 size-2 rounded-full bg-[var(--color-brand-bg)] ring-2 ring-white" />}
+      </button>
+      {open && (
+        <div role="menu" className="absolute right-0 top-full z-30 mt-2 flex w-56 flex-col gap-0.5 rounded-[var(--radius-2xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] p-1.5 shadow-[0px_12px_32px_0px_rgba(24,24,27,0.12)]">
+          <p className="px-3 pb-1 pt-2 text-[length:var(--text-xs)] font-medium text-[var(--color-text-tertiary)]">Show conversations</p>
+          {views.map(([k, l]) => (
+            <Link
+              key={k}
+              role="menuitemradio"
+              aria-checked={view === k}
+              href={href(k)}
+              onClick={() => setOpen(false)}
+              className={cn(
+                "flex h-11 items-center justify-between rounded-[var(--radius-xl)] px-3 text-[length:var(--text-sm)] hover:bg-[var(--color-bg-secondary)]",
+                view === k ? "font-medium text-[var(--color-brand-text)]" : "text-[var(--color-text-primary)]"
+              )}
+            >
+              {l}
+              {view === k && <TickCircle size={18} variant="Bold" color="currentColor" />}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function InboxView({
   rows,
   selected,
@@ -102,7 +160,6 @@ export function InboxView({
   const path = usePathname();
   const sp = useSearchParams();
   const view = sp.get("view") ?? "all";
-  const channel = sp.get("channel") ?? "all";
   const [q, setQ] = React.useState(sp.get("q") ?? "");
 
   // New messages arrive through the webhook — refresh quietly while the tab is visible.
@@ -140,32 +197,27 @@ export function InboxView({
       {/* Conversation list */}
       <aside className={cn("flex w-full flex-col border-r border-[var(--color-border-default)] md:w-[340px] md:shrink-0", selected && "hidden md:flex")}>
         <div className="flex flex-col gap-2 border-b border-[var(--color-border-default)] p-3">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              router.push(href({ q, c: null }));
-            }}
-          >
-            <label className="flex h-14 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-5">
-              <SearchNormal1 size={16} color="currentColor" className="text-[var(--color-text-tertiary)]" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, number or message" className="w-full bg-transparent text-[length:var(--text-sm)] outline-none" aria-label="Search conversations" />
-            </label>
-          </form>
-          <div className="flex gap-1 overflow-x-auto">
-            {views.map(([k, l]) => (
-              <Link key={k} href={href({ view: k, c: null })} className={cn("shrink-0 rounded-full px-3 py-1 text-[length:var(--text-xs)] font-medium", view === k ? "bg-[var(--color-brand-bg)] text-white" : "bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)]")}>
-                {l}
-              </Link>
-            ))}
+          <div className="flex items-center gap-2">
+            <form
+              className="min-w-0 flex-1"
+              onSubmit={(e) => {
+                e.preventDefault();
+                router.push(href({ q, c: null }));
+              }}
+            >
+              <label className="flex h-14 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-5">
+                <SearchNormal1 size={16} color="currentColor" className="shrink-0 text-[var(--color-text-tertiary)]" />
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, number or message" className="w-full min-w-0 bg-transparent text-[length:var(--text-sm)] outline-none" aria-label="Search conversations" />
+              </label>
+            </form>
+            <StatusFilter views={views} view={view} href={(k) => href({ view: k, c: null })} />
           </div>
-          <div className="flex gap-1">
-            {(["all", "messenger", "instagram", "whatsapp"] as const).map((ch) => (
-              <Link key={ch} href={href({ channel: ch, c: null })} className={cn("flex items-center gap-1 rounded-full border px-2 py-0.5 text-[length:var(--text-xs)]", channel === ch ? "border-[var(--color-brand-500)] text-[var(--color-brand-text)]" : "border-[var(--color-border-default)] text-[var(--color-text-secondary)]")}>
-                {ch !== "all" && <ChannelDot channel={ch} size={12} />}
-                {ch === "all" ? "All channels" : CHANNEL_INFO[ch].short}
-              </Link>
-            ))}
-          </div>
+          {view !== "all" && (
+            <p className="flex items-center justify-between px-1 text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
+              <span>Showing: <span className="font-medium text-[var(--color-text-primary)]">{views.find(([k]) => k === view)?.[1]}</span></span>
+              <Link href={href({ view: null, c: null })} className="font-medium text-[var(--color-brand-text)] hover:underline">Clear</Link>
+            </p>
+          )}
         </div>
         <ul className="flex-1 overflow-y-auto">
           {error && <li className="p-4 text-[length:var(--text-sm)] text-[var(--color-error-500)]">{error}</li>}

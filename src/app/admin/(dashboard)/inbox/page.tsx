@@ -1,10 +1,9 @@
-import Link from "next/link";
 import { getAdminMe } from "@/lib/settings/admin";
 import { getContactPanel, getThread, listConversations, listQuickReplies, staffOptions } from "@/lib/inbox/queries";
 import { channelStatus } from "@/lib/inbox/meta";
 import { InboxView } from "@/components/admin/inbox/inbox-view";
 import type { Channel } from "@/lib/inbox/types";
-import { buttonVariants } from "@/components/ui/button";
+import { InboxHeaderControls } from "@/components/admin/inbox/inbox-header-controls";
 
 export default async function InboxPage({
   searchParams,
@@ -41,9 +40,7 @@ export default async function InboxPage({
             Messenger, Instagram and WhatsApp in one place{unread ? ` · ${unread} unread` : ""}
           </p>
         </div>
-        <Link href="/admin/inbox/setup" className={buttonVariants({ variant: "secondary" })}>
-          {status.messenger || status.instagram || status.whatsapp ? "Channels" : "Connect channels"}
-        </Link>
+        <InboxHeaderControls connected={{ messenger: status.messenger, instagram: status.instagram, whatsapp: status.whatsapp }} />
       </div>
       <InboxView
         rows={rows}

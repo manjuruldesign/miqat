@@ -37,6 +37,7 @@ export const CallCalling = withDefaultColor(Iconsax.CallCalling, "CallCalling");
 export const ArrowLeft2 = withDefaultColor(Iconsax.ArrowLeft2, "ArrowLeft2");
 export const ArrowRight2 = withDefaultColor(Iconsax.ArrowRight2, "ArrowRight2");
 export const Filter = withDefaultColor(Iconsax.Filter, "Filter");
+export const Link21 = withDefaultColor(Iconsax.Link21, "Link21");
 export const ArrowSwapVertical = withDefaultColor(Iconsax.ArrowSwapVertical, "ArrowSwapVertical");
 export const ArrowUp = withDefaultColor(Iconsax.ArrowUp, "ArrowUp");
 export const Award = withDefaultColor(Iconsax.Award, "Award");
