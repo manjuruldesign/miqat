@@ -17,7 +17,7 @@ import { cn } from "@/lib/cn";
  * are a close approximation from the symbols' pixel dimensions — refine
  * against Figma if a specific flow needs an exact match.
  */
-const buttonVariants = cva(
+export const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-[var(--spacing-md)] whitespace-nowrap rounded-[var(--radius-full)] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40",
   {
     variants: {

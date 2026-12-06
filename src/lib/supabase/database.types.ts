@@ -42,33 +42,241 @@ export type Database = {
         }
         Relationships: []
       }
+      app_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          updated_by: string | null
+          value: Json
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+          value: Json
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: Json
+        }
+        Relationships: []
+      }
+      customer_activity: {
+        Row: {
+          actor_id: string | null
+          channel: string | null
+          created_at: string
+          customer_id: string
+          detail: string | null
+          direction: string | null
+          id: string
+          kind: string
+          summary: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          channel?: string | null
+          created_at?: string
+          customer_id: string
+          detail?: string | null
+          direction?: string | null
+          id?: string
+          kind: string
+          summary: string
+        }
+        Update: {
+          actor_id?: string | null
+          channel?: string | null
+          created_at?: string
+          customer_id?: string
+          detail?: string | null
+          direction?: string | null
+          id?: string
+          kind?: string
+          summary?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_activity_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_addresses: {
+        Row: {
+          address: string
+          area: string | null
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          district: string
+          id: string
+          is_default: boolean
+          label: string
+          landmark: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          area?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          district: string
+          id?: string
+          is_default?: boolean
+          label?: string
+          landmark?: string | null
+        }
+        Update: {
+          address?: string
+          area?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          district?: string
+          id?: string
+          is_default?: boolean
+          label?: string
+          landmark?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_addresses_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_duplicate_dismissals: {
+        Row: {
+          created_at: string
+          customer_a: string
+          customer_b: string
+          dismissed_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          customer_a: string
+          customer_b: string
+          dismissed_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          customer_a?: string
+          customer_b?: string
+          dismissed_by?: string | null
+        }
+        Relationships: []
+      }
+      customer_notes: {
+        Row: {
+          author_id: string | null
+          body: string
+          created_at: string
+          customer_id: string
+          id: string
+          pinned: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string | null
+          body: string
+          created_at?: string
+          customer_id: string
+          id?: string
+          pinned?: boolean
+        }
+        Update: {
+          author_id?: string | null
+          body?: string
+          created_at?: string
+          customer_id?: string
+          id?: string
+          pinned?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_notes_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customers: {
         Row: {
           address: string | null
+          alt_phone: string | null
+          archived_at: string | null
           created_at: string
+          created_by: string | null
+          customer_no: number
           email: string | null
           full_name: string
           id: string
+          merged_into: string | null
           phone: string | null
+          social_handle: string | null
+          source: string
+          status: string
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
           address?: string | null
+          alt_phone?: string | null
+          archived_at?: string | null
           created_at?: string
+          created_by?: string | null
+          customer_no?: number
           email?: string | null
           full_name: string
           id?: string
+          merged_into?: string | null
           phone?: string | null
+          social_handle?: string | null
+          source?: string
+          status?: string
+          updated_at?: string
         }
         Update: {
           address?: string | null
+          alt_phone?: string | null
+          archived_at?: string | null
           created_at?: string
+          created_by?: string | null
+          customer_no?: number
           email?: string | null
           full_name?: string
           id?: string
+          merged_into?: string | null
           phone?: string | null
+          social_handle?: string | null
+          source?: string
+          status?: string
+          updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "customers_merged_into_fkey"
+            columns: ["merged_into"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       inventory_allocations: {
         Row: {
