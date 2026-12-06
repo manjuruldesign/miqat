@@ -18,6 +18,10 @@ function Star({ filled }: { filled: boolean }) {
 }
 
 /** Figma "Info" (4380:11520): heading, price, size options, quantity, actions and delivery & trust rows. */
+/* Figma quantity stepper buttons: 50px circles that fill brand maroon on hover. */
+const stepBtn =
+  "flex size-[50px] items-center justify-center rounded-full text-[#525866] transition-colors hover:bg-[#89122e] hover:text-white focus-visible:bg-[#89122e] focus-visible:text-white focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-transparent disabled:text-[#cacfd8]";
+
 export function ProductPurchasePanel({
   product,
   subtitle,
@@ -88,20 +92,41 @@ export function ProductPurchasePanel({
   ];
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-6 overflow-hidden rounded-[32px] border border-[#f2f5f8] bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] p-2 md:rounded-[40px] lg:flex-1">
-      <div className="flex flex-col gap-6 px-4 pt-5 md:px-8 md:pt-8">
-        {/* Heading */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-start gap-4">
-            <div className="flex min-w-0 flex-1 flex-col gap-1 tracking-[-0.1px]">
-              <h1 className="text-[26px] font-medium leading-[34px] text-[#181b25] md:text-[30px] md:leading-[38px]">{product.name}</h1>
+    <div className="flex w-full min-w-0 flex-col gap-6 overflow-hidden rounded-[40px] border border-[#f2f5f8] bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] p-2 lg:flex-1">
+      <div className="flex flex-col gap-6 px-4 pt-4 md:px-8 md:pt-8">
+        {/* Heading — Figma 4541:33782 (mobile) / 4495:138783 (desktop actions) */}
+        <div className="flex items-start gap-4">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
+            <div className="flex flex-col gap-1 tracking-[-0.1px]">
+              <h1 className="text-[30px] font-medium leading-[38px] text-[#181b25]">{product.name}</h1>
               {subtitle && <p className="text-base leading-6 text-[#525866]">{subtitle}</p>}
             </div>
+            <a href="#reviews" className="flex items-center gap-2 text-sm tracking-[-0.1px]">
+              <span className="flex gap-0.5">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <Star key={i} filled={i < Math.round(rating.average)} />
+                ))}
+              </span>
+              {rating.count > 0 ? (
+                <span className="leading-5 text-[#717784]">
+                  <span className="font-medium text-[#181b25]">{rating.average.toFixed(1)}</span> · {rating.count}{" "}
+                  {rating.count === 1 ? "review" : "reviews"}
+                </span>
+              ) : (
+                <span className="leading-5 text-[#717784] underline-offset-2 hover:underline">No reviews yet · be the first</span>
+              )}
+            </a>
+            <div className="flex flex-wrap items-center gap-x-3 tracking-[-0.1px]">
+              <span className="text-[30px] font-medium leading-[38px] text-[#d54033]">{price !== null ? bdt(price) : "—"}</span>
+              {onSale && <s className="text-lg leading-7 text-[#99a0ae]">{bdt(product.compareAtPrice!)}</s>}
+            </div>
+          </div>
+          <div className="flex shrink-0 flex-col gap-2 md:flex-row">
             <button
               type="button"
               onClick={() => setSharing(true)}
               aria-label="Share this product"
-              className="flex size-12 shrink-0 items-center justify-center rounded-full border border-[#e1e4ea] bg-white transition-colors hover:bg-[#f5f7fa] md:size-14"
+              className="flex size-14 items-center justify-center rounded-full border border-[#e1e4ea] bg-white transition-colors hover:bg-[#f5f7fa]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- exact supplied SVG (Figma 4455:21098) */}
               <img src="/icons/share.svg" alt="" width={22} height={22} className="size-[22px]" />
@@ -111,34 +136,13 @@ export function ProductPurchasePanel({
               onClick={onLike}
               aria-pressed={liked}
               aria-label={liked ? "Remove from wishlist" : "Save to wishlist"}
-              className="flex size-12 shrink-0 items-center justify-center rounded-full border border-[#e1e4ea] bg-white text-[#181b25] transition-colors hover:text-[#89122e] md:size-14"
+              className={`flex size-14 items-center justify-center rounded-full transition-colors ${
+                liked ? "bg-[#89122e] text-white hover:bg-[#750d2e]" : "border border-[#e1e4ea] bg-white text-[#181b25] hover:text-[#89122e]"
+              }`}
             >
-              <Heart size={22} variant={liked ? "Bold" : "Linear"} className={liked ? "text-[#89122e]" : ""} />
+              <Heart size={22} variant={liked ? "Bold" : "Linear"} color="currentColor" />
             </button>
           </div>
-          <a href="#reviews" className="flex items-center gap-2 text-sm tracking-[-0.1px]">
-            <span className="flex gap-0.5">
-              {Array.from({ length: 5 }, (_, i) => (
-                <Star key={i} filled={i < Math.round(rating.average)} />
-              ))}
-            </span>
-            {rating.count > 0 ? (
-              <span className="leading-5 text-[#525866]">
-                <span className="font-medium text-[#181b25]">{rating.average.toFixed(1)}</span> · {rating.count}{" "}
-                {rating.count === 1 ? "review" : "reviews"}
-              </span>
-            ) : (
-              <span className="leading-5 text-[#717784] underline-offset-2 hover:underline">No reviews yet · be the first</span>
-            )}
-          </a>
-        </div>
-
-        {/* Price */}
-        <div className="flex items-center gap-3 tracking-[-0.1px]">
-          <span className="text-[30px] font-medium leading-[38px] text-[#d54033]">
-            {price !== null ? bdt(price) : "—"}
-          </span>
-          {onSale && <s className="text-lg leading-7 text-[#99a0ae]">{bdt(product.compareAtPrice!)}</s>}
         </div>
 
         <div className="h-px w-full bg-[#f2f5f8]" />
@@ -147,7 +151,7 @@ export function ProductPurchasePanel({
         {showSizes && (
           <div className="flex flex-col gap-2">
             <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">Size:</span>
-            <div role="radiogroup" aria-label="Size" className="flex gap-2.5">
+            <div role="radiogroup" aria-label="Size" className="flex w-full gap-2.5">
               {product.variants.map((v) => {
                 const on = v.id === variant?.id;
                 return (
@@ -158,7 +162,7 @@ export function ProductPurchasePanel({
                     aria-checked={on}
                     disabled={!v.inStock}
                     onClick={() => setActiveVariant(v.id)}
-                    className={`flex min-w-0 max-w-[184px] flex-1 flex-col items-center gap-0.5 rounded-[20px] bg-white px-3 py-2.5 font-medium tracking-[-0.1px] transition-colors disabled:cursor-not-allowed disabled:opacity-40 md:px-5 ${
+                    className={`flex min-w-0 flex-1 flex-col md:max-w-[184px] items-center gap-0.5 rounded-[20px] bg-white px-3 py-2.5 font-medium tracking-[-0.1px] transition-colors disabled:cursor-not-allowed disabled:opacity-40 md:px-5 ${
                       on ? "border-[1.5px] border-[#89122e]" : "border border-[#e1e4ea] hover:border-[#cacfd8]"
                     }`}
                   >
@@ -173,17 +177,18 @@ export function ProductPurchasePanel({
       </div>
 
       {/* Purchase + trust */}
-      <div className="flex flex-col gap-2 rounded-[28px] bg-white p-2 md:rounded-[40px]">
-        <div className="flex flex-col gap-3 rounded-[32px] bg-white p-3 md:p-5">
-          <div className="flex items-center justify-between rounded-full border border-[#e1e4ea] bg-white px-6 py-[18px] md:py-5">
+      <div className="flex flex-col gap-2 rounded-[40px] bg-white p-2">
+        <div className="flex flex-col gap-3 rounded-[32px] bg-white p-5">
+          {/* Quantity selector — Figma 4541:34051 (Default / Hover action) */}
+          <div className="flex w-full items-center justify-between rounded-full border border-[#e1e4ea] bg-white p-1">
             <button
               type="button"
               aria-label="Decrease quantity"
               disabled={quantity <= 1}
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="text-[#181b25] disabled:text-[#cacfd8]"
+              className={stepBtn}
             >
-              <Minus size={22} variant="Linear" />
+              <Minus size={22} variant="Linear" color="currentColor" />
             </button>
             <span aria-live="polite" className="text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25]">
               {String(quantity).padStart(2, "0")}
@@ -193,12 +198,12 @@ export function ProductPurchasePanel({
               aria-label="Increase quantity"
               disabled={quantity >= 20}
               onClick={() => setQuantity((q) => Math.min(20, q + 1))}
-              className="text-[#181b25] disabled:text-[#cacfd8]"
+              className={stepBtn}
             >
-              <Add size={22} variant="Linear" />
+              <Add size={22} variant="Linear" color="currentColor" />
             </button>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <button
               type="button"
               disabled={!inStock}
@@ -224,7 +229,7 @@ export function ProductPurchasePanel({
           </div>
         </div>
 
-        <ul className="overflow-hidden rounded-[24px] bg-[#faf9f9] md:rounded-[32px]">
+        <ul className="overflow-hidden rounded-[32px] bg-[#f5f7fa]">
           {trust.map(({ Icon, title, text }, i) => (
             <li key={title} className={`flex items-center gap-3.5 px-5 py-3.5 ${i > 0 ? "border-t border-[#f2f5f8]" : ""}`}>
               <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#89122e]">
