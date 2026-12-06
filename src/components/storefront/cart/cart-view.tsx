@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ArrowRight2, Award, CallCalling, Money, Refresh2, Truck } from "@/lib/iconsax";
 import { addToCart, cartCount, cartSubtotal, removeFromCart, saveForLater, setCartQty, useBag } from "@/components/storefront/bag-store";
 import { usePoints } from "@/components/storefront/account/points-store";
-import { DELIVERY_ZONES as ZONES, deliveryFee, FREE_DELIVERY_MIN, pointsEarned, type DeliveryZone } from "@/lib/storefront/bag";
+import { useDeliveryRules } from "@/components/storefront/store-config";
 import { FlowBanner, Stepper, SummaryLine, SummaryShell } from "@/components/storefront/checkout/shared";
 import type { ShopProduct } from "@/lib/storefront/shop-catalog";
 import { bdt } from "@/components/storefront/product/shared";
@@ -24,11 +24,16 @@ export function CartView({
   giftBox: ShopProduct | null;
   /** "Dhanmondi, Dhaka" from the customer's last order, if any. */
   place: string | null;
-  savedZone: DeliveryZone;
+  savedZone: string;
 }) {
   const { cart, seeded } = useBag();
   const { balance } = usePoints();
-  const [zone, setZone] = useState<DeliveryZone>(savedZone);
+  const rules = useDeliveryRules();
+  const [zoneKey, setZone] = useState<string>(savedZone);
+  const zone = rules.validZone(zoneKey);
+  const zoneInfo = rules.zoneFor(zone);
+  const FREE_DELIVERY_MIN = rules.freeMin;
+  const pointsEarned = rules.pointsEarned;
   const [code, setCode] = useState("");
   const [codeSaved, setCodeSaved] = useState<string | null>(null);
 
@@ -43,14 +48,15 @@ export function CartView({
   const count = cartCount(cart);
   const subtotal = cartSubtotal(cart);
   const savings = cart.reduce((s, l) => s + (l.compareAt && l.compareAt > l.price ? (l.compareAt - l.price) * l.qty : 0), 0);
-  const fee = deliveryFee(zone, subtotal);
+  const fee = rules.fee(zone, subtotal);
   const total = subtotal + fee;
   const remaining = Math.max(0, FREE_DELIVERY_MIN - subtotal);
-  const usable = Math.max(0, Math.min(balance, Math.floor(subtotal * 0.2)));
+  const usable = Math.max(0, Math.min(balance, Math.floor((subtotal * rules.maxPointsShare) / 100)));
   const inCart = new Set(cart.map((l) => l.slug));
   const ideas = suggestions.filter((p) => !inCart.has(p.slug) && p.price !== null).slice(0, 3);
-  const checkoutHref = `/checkout${zone === "outside" || codeSaved ? "?" : ""}${new URLSearchParams({
-    ...(zone === "outside" ? { zone } : {}),
+  const defaultZone = rules.zones[0]?.key;
+  const checkoutHref = `/checkout${zone !== defaultZone || codeSaved ? "?" : ""}${new URLSearchParams({
+    ...(zone !== defaultZone ? { zone } : {}),
     ...(codeSaved ? { voucher: codeSaved } : {}),
   }).toString()}`;
 
@@ -92,16 +98,17 @@ export function CartView({
     <div className="flex w-full flex-col items-start gap-5 lg:flex-row">
       <div className="flex w-full min-w-0 flex-1 flex-col gap-5">
         {/* Free delivery */}
+        {rules.hasFreeDelivery && (
         <div className="flex flex-col gap-2.5 rounded-2xl bg-[#fdf1f4] px-5 py-4">
           <div className="flex flex-wrap items-center gap-2.5 tracking-[-0.1px]">
             <Truck size={20} variant="Linear" color="#750d2e" />
             <p className="min-w-0 flex-1 text-base leading-6 text-[#181b25]">
               {remaining > 0 ? (
                 <>
-                  Add <span className="font-medium text-[#d54033]">{bdt(remaining)}</span> more for free delivery inside Dhaka
+                  Add <span className="font-medium text-[#d54033]">{bdt(remaining)}</span> more for free delivery {rules.freeLabel.toLowerCase().startsWith("inside") ? rules.freeLabel.charAt(0).toLowerCase() + rules.freeLabel.slice(1) : `to ${rules.freeLabel}`}
                 </>
               ) : (
-                "You’ve unlocked free delivery inside Dhaka"
+                `You’ve unlocked free delivery · ${rules.freeLabel}`
               )}
             </p>
             <span className="text-sm font-medium leading-5 text-[#d54033]">
@@ -112,6 +119,7 @@ export function CartView({
             <span className="block h-1.5 rounded-[3px] bg-[#89122e] transition-[width]" style={{ width: `${Math.min(1, subtotal / FREE_DELIVERY_MIN) * 100}%` }} />
           </span>
         </div>
+        )}
 
         {/* Items */}
         <ul className="flex flex-col rounded-[20px] border border-[#e1e4ea] px-4 py-2 md:px-6">
@@ -216,8 +224,8 @@ export function CartView({
 
       {/* Summary — Figma 4440:12273 */}
       <SummaryShell
-        deliveringTo={`${place ? `${place} · ` : ""}${ZONES[zone].label}`}
-        onChange={() => setZone((z) => (z === "inside" ? "outside" : "inside"))}
+        deliveringTo={`${place ? `${place} · ` : ""}${zoneInfo.label}`}
+        onChange={() => { const i = rules.zones.findIndex((z) => z.key === zone); setZone(rules.zones[(i + 1) % rules.zones.length].key); }}
         footnotes={
           <ul className="flex flex-col gap-2.5 text-sm leading-5 tracking-[-0.1px] text-[#525866]">
             <li className="flex items-center gap-2">
@@ -274,7 +282,7 @@ export function CartView({
         <dl className="flex flex-col gap-[18px]">
           <SummaryLine size="md" label={`Subtotal (${count} ${count === 1 ? "item" : "items"})`} value={bdt(subtotal)} />
           {savings > 0 && <SummaryLine size="md" label="You save" value={`−${bdt(savings)}`} tone="success" />}
-          <SummaryLine size="md" label={`Delivery · ${ZONES[zone].label}`} value={fee ? bdt(fee) : "Free"} />
+          <SummaryLine size="md" label={`Delivery · ${zoneInfo.label}`} value={fee ? bdt(fee) : "Free"} />
         </dl>
         <div className="h-px w-full bg-[#f2f5f8]" />
         <div className="flex items-center justify-between font-medium tracking-[-0.1px]">

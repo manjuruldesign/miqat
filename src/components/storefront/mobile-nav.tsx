@@ -1,5 +1,7 @@
 "use client";
 
+import { StorePhone } from "@/components/storefront/store-config";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -128,7 +130,7 @@ export function MobileNav({ categories = [] }: { categories?: ListingCategory[] 
                   <Link href="/returns-exchanges" className="hover:text-[#181b25]">Returns</Link>
                   <Link href="/terms" className="hover:text-[#181b25]">Terms</Link>
                 </div>
-                <a href="tel:+8801848302978" className="text-[#181b25]">+880 1848-302978</a>
+                <StorePhone className="text-[#181b25]" />
               </div>
             </nav>
           </div>,

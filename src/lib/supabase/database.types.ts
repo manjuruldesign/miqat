@@ -42,6 +42,37 @@ export type Database = {
         }
         Relationships: []
       }
+      admin_activity: {
+        Row: {
+          action: string
+          actor_id: string | null
+          area: string
+          created_at: string
+          detail: string | null
+          id: string
+          sensitive: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          area: string
+          created_at?: string
+          detail?: string | null
+          id?: string
+          sensitive?: boolean
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          area?: string
+          created_at?: string
+          detail?: string | null
+          id?: string
+          sensitive?: boolean
+        }
+        Relationships: []
+      }
       app_settings: {
         Row: {
           key: string
@@ -765,6 +796,24 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_grant_staff: {
+        Args: { p_email: string; p_name?: string; p_role: string }
+        Returns: string
+      }
+      admin_list_staff: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          email: string
+          full_name: string | null
+          last_sign_in_at: string | null
+          role: string
+          user_id: string
+        }[]
+      }
+      admin_remove_staff: { Args: { p_user: string }; Returns: undefined }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      update_my_staff_name: { Args: { p_name: string }; Returns: undefined }
       confirm_order_stock: { Args: { p_order_id: string }; Returns: undefined }
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       release_order_stock: { Args: { p_order_id: string }; Returns: undefined }

@@ -12,7 +12,7 @@ import { ArrowDown2, Award, CallCalling, Card, Headphone, Money, ShieldTick, Wal
 import type { Icon } from "iconsax-react";
 import { formatBDT, formatNumber } from "@/lib/storefront/account";
 import { ProductThumb, Toggle, useToast } from "@/components/storefront/account/ui";
-import { DELIVERY_ZONES as DELIVERY, deliveryFee as feeFor, pointsEarned, type DeliveryZone } from "@/lib/storefront/bag";
+import { useDeliveryRules } from "@/components/storefront/store-config";
 import type { SavedDelivery } from "@/lib/storefront/saved-address";
 import { FlowBanner, Stepper, SummaryLine, SummaryShell } from "./shared";
 import { usePoints } from "@/components/storefront/account/points-store";
@@ -45,8 +45,7 @@ const VOUCHER_RULES: Record<string, { amount: number; min: number }> = {
 };
 
 /** "Sun 6 – Mon 7 Dec" — working-day window from today. */
-function etaRange(zone: "inside" | "outside") {
-  const [a, b] = zone === "inside" ? [2, 3] : [3, 5];
+function etaRange(a: number, b: number) {
   const d = (n: number) => {
     const x = new Date();
     x.setDate(x.getDate() + n);
@@ -150,8 +149,18 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
     address: saved?.line ?? "",
     note: "",
   });
-  const [delivery, setDelivery] = useState<DeliveryZone>(form.district === "Dhaka" ? "inside" : "outside");
-  const [payment, setPayment] = useState("cod");
+  const rules = useDeliveryRules();
+  const enabledPayments = PAYMENTS.filter((p) => rules.payments[p.id as keyof typeof rules.payments]?.enabled !== false).map((p) => ({
+    ...p,
+    body: rules.payments[p.id as keyof typeof rules.payments]?.note || p.body,
+  }));
+  const [deliveryKey, setDelivery] = useState<string>(form.district === "Dhaka" ? "inside" : "outside");
+  const delivery = rules.validZone(deliveryKey);
+  const zoneInfo = rules.zoneFor(delivery);
+  const feeFor = rules.fee;
+  const pointsEarned = rules.pointsEarned;
+  const [paymentPick, setPayment] = useState("cod");
+  const payment = enabledPayments.some((p) => p.id === paymentPick) ? paymentPick : enabledPayments[0]?.id ?? "cod";
   const [usePointsOn, setUsePointsOn] = useState(true);
   const [points, setPoints] = useState<number | null>(null);
   const [voucherOpen, setVoucherOpen] = useState(false);
@@ -163,7 +172,8 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
   useEffect(() => {
     const t = setTimeout(() => {
       const sp = new URLSearchParams(window.location.search);
-      if (sp.get("zone") === "outside") setDelivery("outside");
+      const z = sp.get("zone");
+      if (z) setDelivery(z);
       const code = sp.get("voucher");
       if (code) {
         setVoucherInput(code.toUpperCase());
@@ -176,12 +186,12 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
   const savings = items.reduce((s, i) => s + (i.compareAt && i.compareAt > i.price ? (i.compareAt - i.price) * i.qty : 0), 0);
   const deliveryFee = feeFor(delivery, subtotal);
-  const maxPoints = Math.max(0, Math.min(balance, Math.floor(subtotal * 0.2)));
+  const maxPoints = Math.max(0, Math.min(balance, Math.floor((subtotal * rules.maxPointsShare) / 100)));
   const pointsUsed = usePointsOn ? Math.min(points ?? maxPoints, maxPoints) : 0;
   const voucherOff = voucher ? (voucher.amount === -1 ? deliveryFee : voucher.amount) : 0;
   const total = Math.max(0, subtotal + deliveryFee - pointsUsed - voucherOff);
   const earn = pointsEarned(total);
-  const paymentLabel = PAYMENTS.find((p) => p.id === payment)!.label;
+  const paymentLabel = (PAYMENTS.find((p) => p.id === payment) ?? PAYMENTS[0]).label;
   const pct = maxPoints ? (pointsUsed / maxPoints) * 100 : 0;
 
   const districts = useMemo(() => (AREAS[form.district] ? Object.keys(AREAS) : [form.district, ...Object.keys(AREAS)]), [form.district]);
@@ -250,14 +260,14 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
         total: res.total,
         thumbs: snapshot.map((i) => i.name),
         images: snapshot.map((i) => i.image),
-        detail: `${etaRange(delivery)} · ${form.area}`,
+        detail: `${etaRange(zoneInfo.eta_min, zoneInfo.eta_max)} · ${form.area}`,
         secondaryAction: "Track order",
         payment: paymentLabel,
         name: form.name.trim(),
         phone: form.phone.trim(),
         address,
-        eta: etaRange(delivery),
-        zone: `${DELIVERY[delivery].label}  ·  ${delivery === "inside" ? "2–3" : "3–5"} working days`,
+        eta: etaRange(zoneInfo.eta_min, zoneInfo.eta_max),
+        zone: `${zoneInfo.label}  ·  ${rules.eta(delivery)} working days`,
         pointsToEarn: pointsEarned(res.total),
       };
       addPlacedOrder(order);
@@ -398,8 +408,8 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
 
             <p className="text-sm font-medium leading-5 text-[#181b25]">Delivery method</p>
             <div role="radiogroup" aria-label="Delivery method" className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {(Object.keys(DELIVERY) as DeliveryZone[]).map((k) => {
-                const d = DELIVERY[k];
+              {rules.zones.map((d) => {
+                const k = d.key;
                 const active = delivery === k;
                 const fee = feeFor(k, subtotal);
                 return (
@@ -407,7 +417,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
                     <Radio checked={active} />
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5 font-medium">
                       <span className="text-base leading-6 text-[#181b25]">{d.label}</span>
-                      <span className="text-xs leading-4 text-[#717784]">{d.eta}</span>
+                      <span className="text-xs leading-4 text-[#717784]">Arrives in {d.eta_min}–{d.eta_max} days</span>
                     </span>
                     <span className={`text-base font-medium ${PRICE}`}>{fee ? formatBDT(fee) : "Free"}</span>
                   </button>
@@ -420,7 +430,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
           <section className="flex w-full flex-col gap-5 rounded-[20px] border border-[#e1e4ea] p-4 sm:p-6 md:p-7">
             <CardTitle n={2}>Payment</CardTitle>
             <div role="radiogroup" aria-label="Payment method" className="flex flex-col gap-3">
-              {PAYMENTS.map((p) => {
+              {enabledPayments.map((p) => {
                 const active = payment === p.id;
                 const IconC = p.icon;
                 return (
@@ -448,7 +458,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
 
         {/* Figma 4392:14154 */}
         <SummaryShell
-          deliveringTo={`${form.area ? `${form.area}, ` : ""}${form.district} · ${DELIVERY[delivery].label}`}
+          deliveringTo={`${form.area ? `${form.area}, ` : ""}${form.district} · ${zoneInfo.label}`}
           changeHref="#co-district"
           footnotes={
             <>
@@ -585,7 +595,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
             <SummaryLine label="Subtotal" value={formatBDT(subtotal)} />
             {savings > 0 && <SummaryLine label="You save" value={`−${formatBDT(savings)}`} tone="success" />}
             <div className="h-px w-full bg-[#f2f5f8]" />
-            <SummaryLine label={`Delivery · ${DELIVERY[delivery].label}`} value={deliveryFee ? formatBDT(deliveryFee) : "Free"} />
+            <SummaryLine label={`Delivery · ${zoneInfo.label}`} value={deliveryFee ? formatBDT(deliveryFee) : "Free"} />
             {pointsUsed > 0 && <SummaryLine label={`MIQAT points (${formatNumber(pointsUsed)} pts)`} value={`−${formatBDT(pointsUsed)}`} tone="success" />}
             {voucher && <SummaryLine label={`Voucher · ${voucher.label}`} value={`−${formatBDT(voucherOff)}`} tone="success" />}
             <SummaryLine label={`Payment · ${paymentLabel}`} value="Free" />

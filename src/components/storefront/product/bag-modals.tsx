@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight2, Award, Box, Truck } from "@/lib/iconsax";
 import { cartCount, cartSubtotal, useBag } from "@/components/storefront/bag-store";
-import { FREE_DELIVERY_MIN } from "@/lib/storefront/bag";
+import { useDeliveryRules } from "@/components/storefront/store-config";
 import { bdt, btnPrimary, btnSecondary, CloseButton, Dialog } from "./shared";
 
 export type AddedItem = { name: string; meta: string; qty: number; price: number; compareAt: number | null; image: string | null };
@@ -15,8 +15,10 @@ export function AddedToCartModal({ item, onClose }: { item: AddedItem; onClose: 
   const { cart } = useBag();
   const count = cartCount(cart);
   const subtotal = cartSubtotal(cart);
+  const rules = useDeliveryRules();
+  const FREE_DELIVERY_MIN = Math.max(1, rules.freeMin);
   const remaining = Math.max(0, FREE_DELIVERY_MIN - subtotal);
-  const points = Math.floor(subtotal / 100);
+  const points = rules.pointsEarned(subtotal);
 
   return (
     <Dialog open onClose={onClose} label="Added to your cart" className="max-w-[480px]">
@@ -45,21 +47,23 @@ export function AddedToCartModal({ item, onClose }: { item: AddedItem; onClose: 
           </div>
         </div>
 
+        {rules.hasFreeDelivery && (
         <div className="flex flex-col gap-2.5 rounded-[14px] bg-[#fdf1f4] px-4 py-3.5">
           <p className="flex items-center gap-2.5 text-sm leading-5 tracking-[-0.1px] text-[#181b25]">
             <Truck size={18} variant="Linear" color="#750d2e" className="shrink-0" />
             {remaining > 0 ? (
               <span>
-                Add <span className="font-medium text-[#d54033]">{bdt(remaining)}</span> more for free delivery inside Dhaka
+                Add <span className="font-medium text-[#d54033]">{bdt(remaining)}</span> more for free delivery · {rules.freeLabel}
               </span>
             ) : (
-              <span>You’ve unlocked free delivery inside Dhaka</span>
+              <span>You’ve unlocked free delivery · {rules.freeLabel}</span>
             )}
           </p>
           <span className="h-1.5 w-full overflow-hidden rounded-[3px] bg-white">
             <span className="block h-1.5 rounded-[3px] bg-[#89122e]" style={{ width: `${Math.min(1, subtotal / FREE_DELIVERY_MIN) * 100}%` }} />
           </span>
         </div>
+        )}
 
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between tracking-[-0.1px]">

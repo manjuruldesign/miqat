@@ -20,7 +20,7 @@ export const PRIMARY_NAV: NavItem[] = [
 ];
 
 export const SECONDARY_NAV: NavItem[] = [
-  { label: "Settings", href: "/admin/settings", icon: Setting2, disabled: true },
+  { label: "Settings", href: "/admin/settings", icon: Setting2 },
 ];
 
 /** Bottom nav shows a 5-tab subset on mobile; "More" opens the drawer for the rest. */

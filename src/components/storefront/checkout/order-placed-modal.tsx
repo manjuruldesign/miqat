@@ -1,5 +1,7 @@
 "use client";
 
+import { StorePhone } from "@/components/storefront/store-config";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -135,9 +137,7 @@ export function OrderPlacedModal({ order }: { order: PlacedOrder }) {
         </div>
         <p className="flex flex-wrap justify-center gap-1 text-sm leading-5 tracking-[-0.1px] text-[#717784]">
           Need to change something?
-          <a href="tel:+8801848302978" className="font-medium text-[#181b25] underline underline-offset-2">
-            Call +880 1848-302978
-          </a>
+          <StorePhone prefix="Call " className="font-medium text-[#181b25] underline underline-offset-2" />
         </p>
       </div>
     </Modal>

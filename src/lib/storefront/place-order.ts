@@ -8,7 +8,7 @@ export type PlaceOrderInput = {
   phone: string;
   email: string;
   address: string;
-  zone: "inside" | "outside";
+  zone: string;
   payment: string;
   points: number;
   voucherCode: string | null;

@@ -1,3 +1,5 @@
+import { getStoreConfigCached } from "@/lib/settings/store";
+import { telHref } from "@/lib/settings/types";
 import { MiqatLogo } from "@/components/icons";
 import Link from "next/link";
 import { Call, Location, Sms } from "@/lib/iconsax";
@@ -67,7 +69,10 @@ const SOCIAL_ICONS = [
   { label: "YouTube", href: "https://www.youtube.com/@miqatbd", path: "M21.6 7.4a2.8 2.8 0 0 0-2-2C17.9 5 12 5 12 5s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.6 2.8 2.8 0 0 0 2 2C6.1 19 12 19 12 19s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.6zM10 15V9l5.2 3L10 15z" },
 ];
 
-export function Footer() {
+export async function Footer() {
+  const { business: b } = await getStoreConfigCached();
+  const place = [b.address, b.city, "Bangladesh"].filter(Boolean).join(", ");
+  const socialHref: Record<string, string> = { Facebook: b.facebook, Instagram: b.instagram, TikTok: b.tiktok, YouTube: b.youtube };
   return (
     <footer className="w-full bg-[var(--color-greyscale-900,#0c0a20)] px-5 pt-12 md:px-10 md:pt-16 lg:px-20">
       <div className="flex flex-col gap-10 border-b border-white/10 pb-12 md:pb-16 lg:flex-row lg:gap-20">
@@ -82,22 +87,22 @@ export function Footer() {
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-[10px] text-sm text-[var(--color-text-disabled,#99a0ae)]">
               <Call size={18} variant="Linear" />
-              +880 1848-302978
+              <a href={telHref(b.phone)} className="hover:text-white">{b.phone}</a>
             </div>
             <div className="flex items-center gap-[10px] text-sm text-[var(--color-text-disabled,#99a0ae)]">
               <Sms size={18} variant="Linear" />
-              hellomiqat@gmail.com
+              <a href={`mailto:${b.email}`} className="hover:text-white">{b.email}</a>
             </div>
             <div className="flex items-center gap-[10px] text-sm text-[var(--color-text-disabled,#99a0ae)]">
               <Location size={18} variant="Linear" />
-              Shyamnagar, Satkhira, Bangladesh
+              {place}
             </div>
           </div>
           <div className="flex gap-3">
-            {SOCIAL_ICONS.map((icon) => (
+            {SOCIAL_ICONS.filter((icon) => (socialHref[icon.label] ?? icon.href)).map((icon) => (
               <a
                 key={icon.label}
-                href={icon.href}
+                href={socialHref[icon.label] || icon.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`MIQAT on ${icon.label} (opens in a new tab)`}
@@ -131,7 +136,7 @@ export function Footer() {
 
       <div className="flex flex-col-reverse items-start gap-4 py-6 md:flex-row md:items-center md:justify-between">
         <p className="text-sm text-[var(--color-text-disabled,#99a0ae)]">
-          © 2026 MIQAT. All rights reserved.
+          © 2026 {b.name}. All rights reserved.
         </p>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[var(--color-text-disabled,#99a0ae)]">
           <Link href="/privacy-policy" className="hover:text-white">Privacy policy</Link>

@@ -15,7 +15,8 @@ import {
   syncBag,
   useBag,
 } from "./bag-store";
-import { FREE_DELIVERY_MIN, type BagSeed } from "@/lib/storefront/bag";
+import { type BagSeed } from "@/lib/storefront/bag";
+import { useDeliveryRules } from "@/components/storefront/store-config";
 import { formatBDT } from "@/lib/storefront/account";
 
 /**
@@ -220,6 +221,7 @@ function WishlistPreview({ signedIn }: { signedIn: boolean }) {
 /* ------------------------------------------------------------------- cart */
 
 function CartPreview({ signedIn }: { signedIn: boolean }) {
+  const rules = useDeliveryRules();
   const { cart } = useBag();
   const { open, close, toggle, ref, top } = usePopover("cart");
   useEffect(() => {
@@ -232,6 +234,7 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
   }, [open, toggle]);
   const count = cartCount(cart);
   const subtotal = cartSubtotal(cart);
+  const FREE_DELIVERY_MIN = Math.max(1, rules.freeMin);
   const remaining = Math.max(0, FREE_DELIVERY_MIN - subtotal);
   const progress = Math.min(1, subtotal / FREE_DELIVERY_MIN);
 
@@ -287,21 +290,23 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
                 ))}
               </ul>
               <div className={`${card} flex flex-col gap-3.5 px-5 py-4`}>
+                {rules.hasFreeDelivery && (
                 <div className="flex flex-col gap-2 rounded-xl bg-[#fdf1f4] px-3 py-2.5">
                   <p className="flex items-center gap-2 text-xs leading-4 tracking-[-0.1px] text-[#181b25]">
                     <Truck size={16} variant="Linear" color="#750d2e" className="shrink-0" />
                     {remaining > 0 ? (
                       <span>
-                        Add <span className="font-medium text-[#d54033]">{formatBDT(remaining)}</span> more for free delivery inside Dhaka
+                        Add <span className="font-medium text-[#d54033]">{formatBDT(remaining)}</span> more for free delivery · {rules.freeLabel}
                       </span>
                     ) : (
-                      <span>You’ve unlocked free delivery inside Dhaka</span>
+                      <span>You’ve unlocked free delivery · {rules.freeLabel}</span>
                     )}
                   </p>
                   <div className="h-1 w-full overflow-hidden rounded-[2px] bg-white">
                     <div className="h-1 rounded-[2px] bg-[#89122e] transition-[width] duration-300" style={{ width: `${progress * 100}%` }} />
                   </div>
                 </div>
+                )}
                 <div className="flex items-center justify-between gap-3 tracking-[-0.1px]">
                   <div className="flex flex-col gap-0.5">
                     <p className="text-base font-medium leading-6 text-[#181b25]">Subtotal</p>
