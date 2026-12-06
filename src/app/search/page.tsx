@@ -1,3 +1,4 @@
+import { seoFor } from "@/lib/content/store";
 import { getCategoriesCached, getShopCatalogCached } from "@/lib/storefront/cached";
 import type { Metadata } from "next";
 import { Navbar } from "@/components/storefront/navbar";
@@ -11,7 +12,8 @@ type Params = { q?: string; category?: string; moment?: string; sort?: string; p
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Params> }): Promise<Metadata> {
   const { q } = await searchParams;
-  return { title: q ? `“${q}” — MIQAT` : "Shop the collection — MIQAT" };
+  if (q) return { title: `“${q}” — MIQAT` };
+  return seoFor("/search", { title: "Shop the collection — MIQAT" });
 }
 
 /** Figma "Search & Filter / Hi-Fi" (4370:12598). */

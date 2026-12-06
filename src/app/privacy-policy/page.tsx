@@ -1,3 +1,4 @@
+import { seoFor } from "@/lib/content/store";
 import { getCategoriesCached } from "@/lib/storefront/cached";
 import type { Metadata } from "next";
 import { LEGAL_DOCS } from "@/lib/storefront/legal";
@@ -7,7 +8,10 @@ import { LegalPage } from "@/components/storefront/legal/legal-page";
 
 const doc = LEGAL_DOCS["privacy-policy"];
 
-export const metadata: Metadata = { title: `${doc.title} — MIQAT`, description: doc.intro };
+export async function generateMetadata(): Promise<Metadata> {
+  const base = { title: `${doc.title} — MIQAT`, description: doc.intro };
+  return { ...base, ...(await seoFor("/privacy-policy", { title: base.title, description: base.description })) };
+}
 
 export default async function Page() {
   const categories = await getCategoriesCached();

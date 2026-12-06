@@ -1,3 +1,6 @@
+import { getSiteContentCached } from "@/lib/content/store";
+import { isLive } from "@/lib/content/types";
+import { requestTime } from "@/lib/content/time";
 import { MiqatLogo } from "@/components/icons";
 import { NavBag } from "./nav-bag-popovers";
 import type { BagSeed } from "@/lib/storefront/bag";
@@ -58,12 +61,13 @@ async function getMegaFeatured(): Promise<Record<string, MegaFeatured>> {
 const EMPTY_SEED: BagSeed = { cart: [], wishlist: [] };
 
 export async function Navbar({ categories = [] }: { categories?: ListingCategory[] }) {
-  const [viewer, featured] = await Promise.all([getViewer(), getMegaFeatured()]);
+  const [viewer, featured, content] = await Promise.all([getViewer(), getMegaFeatured(), getSiteContentCached()]);
+  const a = content.announcement;
   const seed = EMPTY_SEED;
   return (
     <header className="sticky top-0 z-50 w-full">
       {/* Top announcement banner */}
-      <AnnouncementBanner />
+      {isLive(a, requestTime()) && <AnnouncementBanner badge={a.badge} text={a.text} link={a.link} />}
 
       {/* Main navbar */}
       <NavbarRow>

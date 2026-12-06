@@ -16,7 +16,7 @@ export const PRIMARY_NAV: NavItem[] = [
   { label: "Products", href: "/admin/products", icon: I3Dcube },
   { label: "Inventory", href: "/admin/inventory", icon: Archive },
   { label: "Customers", href: "/admin/customers", icon: Profile2User },
-  { label: "Content", href: "/admin/content", icon: MenuBoard, disabled: true },
+  { label: "Content", href: "/admin/content", icon: MenuBoard },
 ];
 
 export const SECONDARY_NAV: NavItem[] = [

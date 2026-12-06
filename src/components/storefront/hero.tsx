@@ -1,13 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "@/lib/iconsax";
+import { DEFAULT_CONTENT, type HomepageContent } from "@/lib/content/types";
 
 /**
  * Home hero — Figma "Section" 4333:13991 (1440 × 606).
  * Assets are the Figma exports: /home/hero-wave.svg (Vector 22) and
  * /home/hero-model.png (image 7, 806 × 606, transparent background).
  */
-export function Hero() {
+export function Hero({ content = DEFAULT_CONTENT.homepage.hero }: { content?: HomepageContent["hero"] }) {
+  const lines = content.heading.split("\n");
   return (
     <section className="relative isolate w-full overflow-hidden bg-[var(--color-primary-50,#fff5f0)] px-5 pt-8 md:px-10 md:pt-12 lg:flex lg:min-h-[606px] lg:items-center lg:px-20 lg:py-[100px]">
       {/* Background wave (Vector 22) */}
@@ -25,8 +27,8 @@ export function Hero() {
       {/* Model photo (image 7) — absolutely placed on desktop, stacked under the card below lg */}
       <div className="pointer-events-none absolute inset-y-0 left-[44%] hidden w-[56%] max-w-[806px] lg:block xl:left-[634px] xl:w-[806px]">
         <Image
-          src="/home/hero-model.png"
-          alt="A man in a maroon MIQAT panjabi sitting on a leather chair"
+          src={content.image_url || "/home/hero-model.png"}
+          alt={content.image_alt}
           fill
           priority
           sizes="806px"
@@ -43,19 +45,22 @@ export function Hero() {
         <div className="flex w-full flex-col items-start gap-[26px] overflow-hidden rounded-[32px] bg-white p-7 sm:p-10 md:rounded-[40px] lg:w-1/2 lg:rounded-[50px] lg:p-[60px]">
           <div className="flex w-full flex-col items-start gap-4">
             <h1 className="font-display text-[36px] font-medium leading-[1.2] tracking-[-0.72px] text-[#0c0a20] sm:text-[44px] sm:tracking-[-0.88px] lg:text-[56px] lg:tracking-[-1.12px]">
-              Islamic lifestyle,
-              <br />
-              thoughtfully curated.
+              {lines.map((l, i) => (
+                <span key={i}>
+                  {i > 0 && <br />}
+                  {l}
+                </span>
+              ))}
             </h1>
             <p className="text-lg leading-[28px] text-[#555463] lg:text-xl lg:leading-[30px]">
-              Books, attar, panjabi, watches and gifts — chosen for everyday Muslim life and checked by hand.
+              {content.subheading}
             </p>
           </div>
           <Link
-            href="/search"
+            href={content.cta_href || "/search"}
             className="inline-flex h-[50px] items-center justify-center gap-2 rounded-full bg-[#89122e] px-6 text-base font-medium text-white transition-colors hover:bg-[#750d2f]"
           >
-            Explore the collection
+            {content.cta_label}
             <ArrowRight size={20} variant="Linear" />
           </Link>
         </div>
@@ -65,7 +70,7 @@ export function Hero() {
       <div className="relative -mx-5 mt-2 flex justify-center md:-mx-10 lg:hidden">
         <div className="relative aspect-[806/606] w-full max-w-[560px]">
           <Image
-            src="/home/hero-model.png"
+            src={content.image_url || "/home/hero-model.png"}
             alt=""
             aria-hidden
             fill

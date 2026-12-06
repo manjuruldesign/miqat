@@ -1,62 +1,65 @@
+import { Fragment } from "react";
 import type { ListingCategory } from "@/lib/storefront/listing";
 import { getCategoriesCached, getProductsBySlugCached } from "@/lib/storefront/cached";
 import { Navbar } from "@/components/storefront/navbar";
 import { Hero } from "@/components/storefront/hero";
 import { CategoriesSection } from "@/components/storefront/categories-section";
 import { FlashDealsSection } from "@/components/storefront/flash-deals-section";
-import { FLASH_DEALS_SLUGS } from "@/lib/storefront/home-picks";
 import { MomentsSection } from "@/components/storefront/moments-section";
 import { RamadanBanner } from "@/components/storefront/ramadan-banner";
-import { CuratedSection, CURATED_SLUGS } from "@/components/storefront/curated-section";
+import { CuratedSection } from "@/components/storefront/curated-section";
 import { BundlesSection, BUNDLE_SLUGS } from "@/components/storefront/bundles-section";
 import { CustomerExperiences } from "@/components/storefront/customer-experiences";
 import { CUSTOMER_STORIES, STORIES_ARE_SAMPLES } from "@/lib/storefront/customer-stories";
 import { MembershipSection } from "@/components/storefront/membership-section";
 import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
 import { Footer } from "@/components/storefront/footer";
+import type { Metadata } from "next";
+import { getSiteContentCached, seoFor } from "@/lib/content/store";
+import { isLive, type HomeSectionKey } from "@/lib/content/types";
+import { requestTime } from "@/lib/content/time";
 
-// Homepage category tiles, in the order shown in the Figma design
-// (node 4333:14008). Real DB categories are used in place of the design's
-// placeholder labels ("Books" -> Islamic Books, "Fashion" -> Panjabi &
-// Clothing, etc.) per the founder's "it's front end, connect real data"
-// direction.
-const HOMEPAGE_CATEGORY_SLUGS = [
-  "islamic-books",
-  "watches",
-  "foods",
-  "panjabi-clothing",
-  "attar-fragrances",
-  "islamic-gifts",
-];
+export async function generateMetadata(): Promise<Metadata> {
+  return seoFor("/", {});
+}
 
 export default async function Home() {
+  const content = await getSiteContentCached();
+  const home = content.homepage;
   const [flashDeals, curated, bundles, categoriesWithCounts] = await Promise.all([
-    getProductsBySlugCached([...FLASH_DEALS_SLUGS]),
-    getProductsBySlugCached([...CURATED_SLUGS]),
+    getProductsBySlugCached(home.picks_slugs),
+    getProductsBySlugCached(home.curated_slugs),
     getProductsBySlugCached([...BUNDLE_SLUGS]),
     getCategoriesCached(),
   ]);
-  const allCategories = categoriesWithCounts;
 
-  const categoriesBySlug = new Map((allCategories ?? []).map((c) => [c.slug, c]));
-  const homepageCategories = HOMEPAGE_CATEGORY_SLUGS.map((slug) => categoriesBySlug.get(slug)).filter(
+  const categoriesBySlug = new Map((categoriesWithCounts ?? []).map((c) => [c.slug, c]));
+  const homepageCategories = home.category_slugs.map((slug) => categoriesBySlug.get(slug)).filter(
     (c): c is ListingCategory => Boolean(c)
   );
+  const now = requestTime();
+
+  // Order and visibility come from Admin → Content → Homepage; banners also respect their schedule.
+  const render: Record<HomeSectionKey, () => React.ReactNode> = {
+    hero: () => <Hero content={home.hero} />,
+    categories: () => <CategoriesSection categories={homepageCategories} />,
+    picks: () => (flashDeals.length ? <FlashDealsSection products={flashDeals} /> : null),
+    moments: () => <MomentsSection />,
+    seasonal: () => (isLive(content.banners.seasonal, now) ? <RamadanBanner banner={content.banners.seasonal} /> : null),
+    curated: () => (curated.length ? <CuratedSection products={curated} /> : null),
+    membership: () => <MembershipSection />,
+    bundles: () => <BundlesSection products={bundles} />,
+    stories: () => <CustomerExperiences stories={CUSTOMER_STORIES} samples={STORIES_ARE_SAMPLES} />,
+    giftbox: () => (isLive(content.banners.giftbox, now) ? <GiftBoxBanner banner={content.banners.giftbox} /> : null),
+  };
 
   return (
     <>
       <Navbar categories={categoriesWithCounts} />
       <main className="flex w-full flex-col">
-        <Hero />
-        <CategoriesSection categories={homepageCategories} />
-        <FlashDealsSection products={flashDeals} />
-        <MomentsSection />
-        <RamadanBanner />
-        <CuratedSection products={curated} />
-        <MembershipSection />
-        <BundlesSection products={bundles} />
-        <CustomerExperiences stories={CUSTOMER_STORIES} samples={STORIES_ARE_SAMPLES} />
-        <GiftBoxBanner />
+        {home.sections.filter((s) => s.visible).map((s) => (
+          <Fragment key={s.key}>{render[s.key]()}</Fragment>
+        ))}
       </main>
       <Footer />
     </>

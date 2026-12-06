@@ -760,6 +760,37 @@ export type Database = {
         }
         Relationships: []
       }
+      site_content: {
+        Row: {
+          draft: Json | null
+          key: string
+          published: Json | null
+          published_at: string | null
+          published_by: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          draft?: Json | null
+          key: string
+          published?: Json | null
+          published_at?: string | null
+          published_by?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          draft?: Json | null
+          key?: string
+          published?: Json | null
+          published_at?: string | null
+          published_by?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       suppliers: {
         Row: {
           contact_name: string | null
@@ -813,6 +844,10 @@ export type Database = {
       }
       admin_remove_staff: { Args: { p_user: string }; Returns: undefined }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      get_site_content: {
+        Args: Record<PropertyKey, never>
+        Returns: { key: string; value: Json; published_at: string | null }[]
+      }
       update_my_staff_name: { Args: { p_name: string }; Returns: undefined }
       confirm_order_stock: { Args: { p_order_id: string }; Returns: undefined }
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
