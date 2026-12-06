@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/ui/input";
 import { MiqatLogo } from "@/components/icons";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -199,57 +200,36 @@ export default function ResetPasswordPage() {
         </div>
 
         <div className="flex w-full flex-col items-start gap-4">
-          <div className="flex w-full flex-col items-start gap-1.5">
-            <label htmlFor="password" className="w-full text-base font-medium leading-6 text-[#181b25]">
-              New password
-            </label>
-            <div className="flex w-full items-center gap-2 rounded-full border border-[#e1e4ea] px-6 py-4">
-              <span className="text-[#717784]">
-                <LockIcon />
-              </span>
-              <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                placeholder="At least 8 characters"
-                required
-                minLength={8}
-                autoComplete="new-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full flex-1 bg-transparent text-base leading-6 text-[#181b25] placeholder:text-[#717784] focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((v) => !v)}
-                className="text-[#717784]"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
+          <Input
+            id="password"
+            label="New password"
+            type={showPassword ? "text" : "password"}
+            placeholder="At least 8 characters"
+            required
+            minLength={8}
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            leadingIcon={<LockIcon />}
+            trailingIcon={
+              <button type="button" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? "Hide password" : "Show password"}>
                 <EyeIcon open={showPassword} />
               </button>
-            </div>
-          </div>
+            }
+          />
 
-          <div className="flex w-full flex-col items-start gap-1.5">
-            <label htmlFor="confirmPassword" className="w-full text-base font-medium leading-6 text-[#181b25]">
-              Confirm password
-            </label>
-            <div className="flex w-full items-center gap-2 rounded-full border border-[#e1e4ea] px-6 py-4">
-              <span className="text-[#717784]">
-                <LockIcon />
-              </span>
-              <input
-                id="confirmPassword"
-                type={showPassword ? "text" : "password"}
-                placeholder="Re-enter your password"
-                required
-                minLength={8}
-                autoComplete="new-password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full flex-1 bg-transparent text-base leading-6 text-[#181b25] placeholder:text-[#717784] focus:outline-none"
-              />
-            </div>
-          </div>
+          <Input
+            id="confirmPassword"
+            label="Confirm password"
+            type={showPassword ? "text" : "password"}
+            placeholder="Re-enter your password"
+            required
+            minLength={8}
+            autoComplete="new-password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            leadingIcon={<LockIcon />}
+          />
         </div>
 
         {error && <p className="w-full text-sm text-red-600">{error}</p>}

@@ -5,15 +5,17 @@ import Link from "next/link";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ArrowDown2, ArrowRight2, TickCircle } from "@/lib/iconsax";
 import { createClient } from "@/lib/supabase/client";
+import { Input } from "@/components/ui/input";
 import { CONTACT, CONTACT_TOPICS, type ContactTopic } from "@/lib/storefront/contact";
 
 type Fields = { name: string; phone: string; email: string; topic: ContactTopic; order: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
 
+/** Select / textarea styled as the Figma text input so the form reads as one system. */
 const input =
-  "w-full rounded-xl border bg-white px-4 py-3 text-base leading-6 tracking-[-0.1px] text-[#181b25] placeholder:text-[#717784] transition-colors focus:border-[#89122e] focus:outline-none focus:ring-2 focus:ring-[#89122e]/15";
-const label = "text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25]";
-const optional = <span className="font-normal text-[#717784]"> (optional)</span>;
+  "w-full rounded-[var(--radius-full)] border bg-white px-6 py-4 text-[length:var(--text-md)] leading-[var(--leading-md)] tracking-[var(--tracking-regular)] text-[var(--color-neutral-900)] placeholder:text-[var(--color-neutral-500)] transition-[border-color,box-shadow] focus:border-[var(--color-brand-500)] focus:shadow-focus-brand focus:outline-none";
+const label = "text-[length:var(--text-md)] font-medium leading-[var(--leading-md)] tracking-[var(--tracking-regular)] text-[var(--color-neutral-900)]";
+const optional = <span className="font-normal text-[var(--color-neutral-500)]"> (optional)</span>;
 
 function validate(f: Fields): Errors {
   const e: Errors = {};
@@ -87,11 +89,11 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
 
   const err = (k: keyof Fields) =>
     errors[k] ? (
-      <p id={`contact-${k}-error`} className="text-sm text-[#c0392b]">
+      <p id={`contact-${k}-error`} className="text-[length:var(--text-md)] leading-[var(--leading-md)] text-[var(--color-error-500)]">
         {errors[k]}
       </p>
     ) : null;
-  const ring = (k: keyof Fields) => (errors[k] ? "border-[#c0392b]" : "border-[#e1e4ea]");
+  const ring = (k: keyof Fields) => (errors[k] ? "border-[var(--color-error-300)] shadow-focus-error" : "border-[var(--color-neutral-200)]");
   const aria = (k: keyof Fields) =>
     errors[k] ? { "aria-invalid": true as const, "aria-describedby": `contact-${k}-error` } : {};
 
@@ -112,13 +114,13 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
           <label htmlFor="contact-name" className={label}>
             Full name
           </label>
-          <input
+          <Input
             id="contact-name"
             autoComplete="name"
             value={f.name}
             onChange={set("name")}
             placeholder="e.g. Nusrat Jahan"
-            className={`${input} ${ring("name")}`}
+            invalid={!!errors.name}
             {...aria("name")}
           />
           {err("name")}
@@ -127,37 +129,29 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
           <label htmlFor="contact-phone" className={label}>
             Phone number
           </label>
-          <div
-            className={`flex items-center gap-[10px] rounded-xl border bg-white px-4 py-3 focus-within:border-[#89122e] focus-within:ring-2 focus-within:ring-[#89122e]/15 ${ring("phone")}`}
-          >
-            <span className="text-base font-medium leading-6 text-[#181b25]">+880</span>
-            <span aria-hidden className="h-5 w-px bg-[#e1e4ea]" />
-            <input
-              id="contact-phone"
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel-national"
-              value={f.phone}
-              onChange={set("phone")}
-              placeholder="1712-345678"
-              className="min-w-0 flex-1 bg-transparent text-base leading-6 tracking-[-0.1px] text-[#181b25] placeholder:text-[#717784] focus:outline-none"
-              {...aria("phone")}
-            />
-          </div>
+          <Input
+            id="contact-phone"
+            phone
+            value={f.phone}
+            onChange={set("phone")}
+            placeholder="1712-345678"
+            invalid={!!errors.phone}
+            {...aria("phone")}
+          />
           {err("phone")}
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="contact-email" className={label}>
             Email{optional}
           </label>
-          <input
+          <Input
             id="contact-email"
             type="email"
             autoComplete="email"
             value={f.email}
             onChange={set("email")}
             placeholder="you@example.com"
-            className={`${input} ${ring("email")}`}
+            invalid={!!errors.email}
             {...aria("email")}
           />
           {err("email")}
@@ -192,13 +186,7 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
         <label htmlFor="contact-order" className={label}>
           Order number{optional}
         </label>
-        <input
-          id="contact-order"
-          value={f.order}
-          onChange={set("order")}
-          placeholder="e.g. MQ-23904"
-          className={`${input} ${ring("order")}`}
-        />
+        <Input id="contact-order" value={f.order} onChange={set("order")} placeholder="e.g. MQ-23904" />
       </div>
 
       <div className="flex flex-col gap-2">
@@ -212,7 +200,7 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
           value={f.message}
           onChange={set("message")}
           placeholder="Tell us how we can help…"
-          className={`${input} ${ring("message")} min-h-[140px] resize-y py-[14px]`}
+          className={`${input} ${ring("message")} min-h-[140px] resize-y !rounded-[20px]`}
           {...aria("message")}
         />
         {err("message")}

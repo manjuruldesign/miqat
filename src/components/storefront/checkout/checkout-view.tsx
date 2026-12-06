@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useTransition } from "react";
@@ -88,7 +89,7 @@ function CardTitle({ n, children }: { n: number; children: string }) {
 
 /* Figma pill fields (4454:12171 etc.) */
 const pill =
-  "w-full min-w-0 rounded-full border border-[#e1e4ea] bg-white px-5 py-4 text-base leading-6 tracking-[-0.1px] text-[#181b25] outline-none transition-[border-color,box-shadow] placeholder:text-[#717784] focus:border-[#89122e] focus:shadow-[0_0_0_3px_#f9d4cc] sm:px-6";
+  "w-full min-w-0 rounded-full border border-[#e1e4ea] bg-white px-5 py-4 text-base leading-6 tracking-[-0.1px] text-[#181b25] outline-none transition-[border-color,box-shadow] placeholder:text-[#717784] focus:border-[#89122e] focus:shadow-focus-brand sm:px-6";
 
 function Label({ children, optional, htmlFor }: { children: string; optional?: boolean; htmlFor?: string }) {
   return (
@@ -114,14 +115,6 @@ function PillSelect({ id, value, onChange, options }: { id: string; value: strin
   );
 }
 
-function BdFlag() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden className="shrink-0 rounded-full">
-      <circle cx="10" cy="10" r="10" fill="#006a4e" />
-      <circle cx="9" cy="10" r="4.6" fill="#f42a41" />
-    </svg>
-  );
-}
 export function CheckoutView({ firstName, saved }: { firstName: string; saved: SavedDelivery }) {
   const toast = useToast();
   const { cart, seeded } = useBag();
@@ -317,8 +310,6 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
     );
   }
 
-  const err = (m?: string) => (m ? <span className="text-xs font-medium leading-4 text-[#c42c15]">{m}</span> : null);
-  const bad = (m?: string) => (m ? " border-[#c42c15]" : "");
 
   return (
     <>
@@ -331,39 +322,9 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
           <section className="flex w-full flex-col gap-5 rounded-[20px] border border-[#e1e4ea] p-4 sm:p-6 md:p-7">
             <CardTitle n={1}>Delivery details</CardTitle>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="co-name">Full name</Label>
-                <input id="co-name" className={pill + bad(errors.name)} value={form.name} onChange={(e) => set("name")(e.target.value)} autoComplete="name" placeholder="Your full name" />
-                {err(errors.name)}
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="co-phone">Phone number</Label>
-                <div
-                  className={`flex w-full items-center gap-2 rounded-full border bg-white px-5 py-4 transition-[border-color,box-shadow] focus-within:border-[#89122e] focus-within:shadow-[0_0_0_3px_#f9d4cc] ${
-                    errors.phone ? "border-[#c42c15]" : "border-[#e1e4ea]"
-                  }`}
-                >
-                  <BdFlag />
-                  <span className="text-base leading-6 text-[#181b25]">+880</span>
-                  <span aria-hidden className="mx-1 h-5 w-px bg-[#e1e4ea]" />
-                  <input
-                    id="co-phone"
-                    value={form.phone}
-                    onChange={(e) => set("phone")(e.target.value)}
-                    inputMode="tel"
-                    autoComplete="tel-national"
-                    placeholder="1XXX-XXXXXX"
-                    className="min-w-0 flex-1 bg-transparent text-base leading-6 text-[#181b25] outline-none placeholder:text-[#717784]"
-                  />
-                </div>
-                {err(errors.phone)}
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="co-email" optional>
-                  Email
-                </Label>
-                <input id="co-email" type="email" className={pill} value={form.email} onChange={(e) => set("email")(e.target.value)} autoComplete="email" placeholder="name@example.com" />
-              </div>
+              <Input id="co-name" label="Full name" value={form.name} onChange={(e) => set("name")(e.target.value)} autoComplete="name" placeholder="Your full name" error={errors.name} />
+              <Input id="co-phone" label="Phone number" phone value={form.phone} onChange={(e) => set("phone")(e.target.value)} placeholder="1XXX-XXXXXX" error={errors.phone} />
+              <Input id="co-email" label="Email" optional type="email" value={form.email} onChange={(e) => set("email")(e.target.value)} autoComplete="email" placeholder="name@example.com" />
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="co-district">District</Label>
                 <PillSelect
@@ -380,31 +341,18 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
                 <Label htmlFor="co-area">Area / thana</Label>
                 <PillSelect id="co-area" value={form.area} onChange={set("area")} options={areas} />
               </div>
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="co-post" optional>
-                  Postcode
-                </Label>
-                <input id="co-post" className={pill} value={form.postcode} onChange={(e) => set("postcode")(e.target.value)} inputMode="numeric" autoComplete="postal-code" placeholder="1209" />
-              </div>
+              <Input id="co-post" label="Postcode" optional value={form.postcode} onChange={(e) => set("postcode")(e.target.value)} inputMode="numeric" autoComplete="postal-code" placeholder="1209" />
             </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="co-address">Full address</Label>
-              <input
-                id="co-address"
-                className={pill + bad(errors.address)}
-                value={form.address}
-                onChange={(e) => set("address")(e.target.value)}
-                autoComplete="street-address"
-                placeholder="House, road and area"
-              />
-              {err(errors.address)}
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="co-note" optional>
-                Delivery note
-              </Label>
-              <input id="co-note" className={pill} value={form.note} onChange={(e) => set("note")(e.target.value)} placeholder="e.g. call before arriving, leave with guard" />
-            </div>
+            <Input
+              id="co-address"
+              label="Full address"
+              value={form.address}
+              onChange={(e) => set("address")(e.target.value)}
+              autoComplete="street-address"
+              placeholder="House, road and area"
+              error={errors.address}
+            />
+            <Input id="co-note" label="Delivery note" optional value={form.note} onChange={(e) => set("note")(e.target.value)} placeholder="e.g. call before arriving, leave with guard" />
 
             <p className="text-sm font-medium leading-5 text-[#181b25]">Delivery method</p>
             <div role="radiogroup" aria-label="Delivery method" className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -573,13 +521,15 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
                 </div>
                 {voucherOpen && !voucher && (
                   <div className="flex gap-2">
-                    <input
+                    <Input
+                      size="sm"
                       value={voucherInput}
                       onChange={(e) => setVoucherInput(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && applyVoucher()}
                       placeholder="e.g. MQ500-X7K2"
                       aria-label="Voucher code"
-                      className="min-w-0 flex-1 rounded-full border border-[#e1e4ea] px-4 py-2 text-sm uppercase outline-none focus:border-[#89122e]"
+                      containerClassName="min-w-0 flex-1"
+                      className="uppercase"
                     />
                     <button type="button" onClick={applyVoucher} className="rounded-full bg-[#181b25] px-4 text-sm font-medium text-white">
                       Apply

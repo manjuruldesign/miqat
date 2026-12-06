@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/ui/input";
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -409,8 +410,8 @@ function Thread({
             <div className="flex flex-col gap-2">
               <p className="text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">It&apos;s been over 24 hours since their last message. WhatsApp only allows an approved message template until they reply.</p>
               <div className="flex gap-2">
-                <input value={template.name} onChange={(e) => setTemplate({ ...template, name: e.target.value })} placeholder="Template name, e.g. order_update" className="h-10 flex-1 rounded-full border border-[var(--color-border-default)] px-4 text-[length:var(--text-sm)]" aria-label="Template name" />
-                <input value={template.language} onChange={(e) => setTemplate({ ...template, language: e.target.value })} className="h-10 w-20 rounded-full border border-[var(--color-border-default)] px-3 text-[length:var(--text-sm)]" aria-label="Template language" />
+                <Input size="sm" containerClassName="min-w-0 flex-1" value={template.name} onChange={(e) => setTemplate({ ...template, name: e.target.value })} placeholder="Template name, e.g. order_update" aria-label="Template name" />
+                <Input size="sm" containerClassName="w-24 shrink-0" value={template.language} onChange={(e) => setTemplate({ ...template, language: e.target.value })} aria-label="Template language" />
                 <Button type="button" size="small" disabled={!template.name.trim() || pending} onClick={sendTpl}>Send template</Button>
               </div>
             </div>
@@ -497,8 +498,8 @@ function ContactPanel({ c, panel, open, onClose }: { c: ConversationRow; panel: 
         </div>
       ) : creating ? (
         <div className="flex flex-col gap-2">
-          <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Full name" className="h-10 rounded-full border border-[var(--color-border-default)] px-4 text-[length:var(--text-sm)]" aria-label="Customer name" />
-          <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="Mobile (optional)" className="h-10 rounded-full border border-[var(--color-border-default)] px-4 text-[length:var(--text-sm)]" aria-label="Customer mobile" />
+          <Input size="sm" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Full name" aria-label="Customer name" />
+          <Input size="sm" phone value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="Mobile (optional)" aria-label="Customer mobile" />
           <div className="flex gap-2">
             <Button type="button" size="small" disabled={pending} onClick={create}>Create and link</Button>
             <Button type="button" size="small" variant="tertiary" onClick={() => setCreating(false)}>Cancel</Button>

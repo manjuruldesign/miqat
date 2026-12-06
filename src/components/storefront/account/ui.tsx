@@ -1,5 +1,6 @@
 "use client";
 
+import { Input, type InputProps } from "@/components/ui/input";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ArrowDown2, CloseCircle, TickCircle } from "@/lib/iconsax";
@@ -70,18 +71,20 @@ export function Toggle({
 
 export function FieldLabel({ children, optional }: { children: ReactNode; optional?: boolean }) {
   return (
-    <span className="flex items-start gap-1 text-sm leading-5 tracking-[-0.1px]">
-      <span className="font-medium text-[#181b25]">{children}</span>
-      {optional && <span className="text-[#717784]">(optional)</span>}
+    <span className="flex items-baseline gap-1 text-[length:var(--text-md)] leading-[var(--leading-md)] tracking-[var(--tracking-regular)]">
+      <span className="font-medium text-[var(--color-neutral-900)]">{children}</span>
+      {optional && <span className="text-[var(--color-neutral-500)]">(optional)</span>}
     </span>
   );
 }
 
-const inputBox =
-  "w-full rounded-xl border border-[#e1e4ea] bg-white px-4 py-3 text-base leading-6 tracking-[-0.1px] text-[#181b25] placeholder:text-[#717784] outline-none transition-[border-color,box-shadow] focus:border-[#89122e] focus:shadow-[0_0_0_3px_#fdf1f4]";
+/** Select box styled as the Figma text input (Small) so account forms read as one system. */
+const selectBox =
+  "w-full rounded-[var(--radius-full)] border border-[var(--color-neutral-200)] bg-white px-4 py-3 text-[length:var(--text-md)] leading-[var(--leading-md)] tracking-[var(--tracking-regular)] text-[var(--color-neutral-900)] outline-none transition-[border-color,box-shadow] focus:border-[var(--color-brand-500)] focus:shadow-focus-brand";
 
-export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={`${inputBox} ${props.className ?? ""}`} />;
+/** Account form field — the shared Figma text input (Small). Labels stay in FieldLabel. */
+export function TextInput(props: Omit<InputProps, "size" | "label">) {
+  return <Input size="sm" {...props} />;
 }
 
 export function SelectInput({
@@ -101,7 +104,7 @@ export function SelectInput({
         aria-label={ariaLabel}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`${inputBox} cursor-pointer appearance-none pr-10`}
+        className={`${selectBox} cursor-pointer appearance-none pr-10`}
       >
         {options.map((o) => (
           <option key={o} value={o}>

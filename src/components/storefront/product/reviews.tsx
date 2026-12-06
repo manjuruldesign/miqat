@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { UserAvatar } from "../user-avatar";
 import Link from "next/link";
@@ -622,16 +623,7 @@ function WriteReview({ product, onClose }: { product: ReviewProduct; onClose: ()
 
           {/* Right: words and photos */}
           <div className="flex min-w-0 flex-1 flex-col gap-5 px-7 py-6">
-            <label className="flex flex-col gap-1.5">
-              <span className="text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25]">Review title</span>
-              <input
-                value={title}
-                maxLength={120}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="Sum it up in a few words"
-                className="w-full rounded-full border border-[#e1e4ea] px-6 py-4 text-base leading-6 text-[#181b25] outline-none placeholder:text-[#99a0ae] focus:border-[#89122e]"
-              />
-            </label>
+            <Input label="Review title" value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} placeholder="Sum it up in a few words" />
             <label className="flex flex-col gap-2">
               <span className="text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25]">Your review</span>
               <span className="flex flex-col gap-2 rounded-xl border border-[#e1e4ea] px-4 py-3.5 focus-within:border-[1.5px] focus-within:border-[#89122e]">

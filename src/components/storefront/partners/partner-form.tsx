@@ -6,11 +6,13 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { ArrowDown2, ArrowRight2, Box, CloseCircle, TickCircle } from "@/lib/iconsax";
 import { createClient } from "@/lib/supabase/client";
 import { DateField, toYMD } from "@/components/ui/date-picker";
+import { Input } from "@/components/ui/input";
 import { PARTNER_PAGES, type Field, type PartnerKind } from "@/lib/storefront/partners";
 
+/** Select / textarea styled as the Figma text input so the form reads as one system. */
 const input =
-  "w-full rounded-xl border bg-white px-4 py-3 text-base leading-6 tracking-[-0.1px] text-[#181b25] placeholder:text-[#717784] transition-colors focus:border-[#89122e] focus:outline-none focus:ring-2 focus:ring-[#89122e]/15";
-const labelCls = "text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25]";
+  "w-full rounded-[var(--radius-full)] border bg-white px-6 py-4 text-[length:var(--text-md)] leading-[var(--leading-md)] tracking-[var(--tracking-regular)] text-[var(--color-neutral-900)] placeholder:text-[var(--color-neutral-500)] transition-[border-color,box-shadow] focus:border-[var(--color-brand-500)] focus:shadow-focus-brand focus:outline-none";
+const labelCls = "text-[length:var(--text-md)] font-medium leading-[var(--leading-md)] tracking-[var(--tracking-regular)] text-[var(--color-neutral-900)]";
 const MAX_FILE = 10 * 1024 * 1024;
 const FILE_TYPES = ".pdf,.xls,.xlsx,.csv,.jpg,.jpeg,.png,.webp";
 
@@ -164,11 +166,11 @@ export function PartnerForm({ kind, request }: { kind: PartnerKind; request?: st
     );
   }
 
-  const ring = (n: string) => (errors[n] ? "border-[#c0392b]" : "border-[#e1e4ea]");
+  const ring = (n: string) => (errors[n] ? "border-[var(--color-error-300)] shadow-focus-error" : "border-[var(--color-neutral-200)]");
   const aria = (n: string) => (errors[n] ? { "aria-invalid": true as const, "aria-describedby": `${id(n)}-error` } : {});
   const err = (n: string) =>
     errors[n] ? (
-      <p id={`${id(n)}-error`} className="text-sm text-[#c0392b]">
+      <p id={`${id(n)}-error`} className="text-[length:var(--text-md)] leading-[var(--leading-md)] text-[var(--color-error-500)]">
         {errors[n]}
       </p>
     ) : null;
@@ -179,23 +181,15 @@ export function PartnerForm({ kind, request }: { kind: PartnerKind; request?: st
     switch (f.type) {
       case "phone":
         return (
-          <div
-            className={`flex items-center gap-[10px] rounded-xl border bg-white px-4 py-3 focus-within:border-[#89122e] focus-within:ring-2 focus-within:ring-[#89122e]/15 ${ring(f.name)}`}
-          >
-            <span className="text-base font-medium leading-6 text-[#181b25]">+880</span>
-            <span aria-hidden className="h-5 w-px bg-[#e1e4ea]" />
-            <input
-              id={id(f.name)}
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel-national"
-              value={String(val)}
-              onChange={(e) => setField(f.name, e.target.value)}
-              placeholder="1712-345678"
-              className="min-w-0 flex-1 bg-transparent text-base leading-6 tracking-[-0.1px] text-[#181b25] placeholder:text-[#717784] focus:outline-none"
-              {...aria(f.name)}
-            />
-          </div>
+          <Input
+            id={id(f.name)}
+            phone
+            value={String(val)}
+            onChange={(e) => setField(f.name, e.target.value)}
+            placeholder="1712-345678"
+            invalid={!!errors[f.name]}
+            {...aria(f.name)}
+          />
         );
       case "textarea":
         return (
@@ -205,7 +199,7 @@ export function PartnerForm({ kind, request }: { kind: PartnerKind; request?: st
             value={String(val)}
             onChange={(e) => setField(f.name, e.target.value)}
             placeholder={f.placeholder}
-            className={`${input} ${ring(f.name)} min-h-[120px] resize-y`}
+            className={`${input} ${ring(f.name)} min-h-[120px] resize-y !rounded-[20px]`}
             {...aria(f.name)}
           />
         );
@@ -352,22 +346,21 @@ export function PartnerForm({ kind, request }: { kind: PartnerKind; request?: st
             onChange={(v) => setField(f.name, v)}
             placeholder={f.placeholder ?? "Select date"}
             min={toYMD(new Date())}
-            triggerClassName={`rounded-xl px-4 py-3 text-base leading-6 tracking-[-0.1px] focus-visible:shadow-none focus-visible:ring-2 focus-visible:ring-[#89122e]/15 ${ring(f.name)}`}
+            triggerClassName={errors[f.name] ? "border-[var(--color-error-300)] shadow-focus-error" : undefined}
           />
         );
       default:
         return (
-          <input
+          <Input
             id={id(f.name)}
             type={f.type}
             autoComplete={f.autoComplete}
             value={String(val)}
             onChange={(e) => setField(f.name, e.target.value)}
             placeholder={f.placeholder}
-            className={`${input} ${ring(f.name)}`}
+            invalid={!!errors[f.name]}
             {...aria(f.name)}
-          />
-        );
+          />        );
     }
   }
 

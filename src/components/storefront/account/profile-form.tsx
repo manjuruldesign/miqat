@@ -106,18 +106,12 @@ export function ProfileForm({
         </label>
         <label className="flex flex-col gap-1.5">
           <FieldLabel>Phone number</FieldLabel>
-          <div className="flex w-full items-center gap-2.5 rounded-xl border border-[#e1e4ea] px-4 py-3 transition-[border-color,box-shadow] focus-within:border-[#89122e] focus-within:shadow-[0_0_0_3px_#fdf1f4]">
-            <span className="text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25]">+880</span>
-            <span aria-hidden className="h-5 w-px bg-[#e1e4ea]" />
-            <input
-              value={draft.phone}
-              onChange={(e) => set("phone")(e.target.value)}
-              inputMode="tel"
-              placeholder="1XXX-XXXXXX"
-              autoComplete="tel-national"
-              className="min-w-0 flex-1 bg-transparent text-base leading-6 tracking-[-0.1px] text-[#181b25] outline-none"
-            />
-          </div>
+          <TextInput
+            phone
+            value={draft.phone}
+            onChange={(e) => set("phone")(e.target.value)}
+            placeholder="1XXX-XXXXXX"
+          />
         </label>
         <label className="flex flex-col gap-1.5">
           <FieldLabel>Email</FieldLabel>
