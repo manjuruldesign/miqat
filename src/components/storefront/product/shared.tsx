@@ -2,31 +2,18 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { StarIcon, StarRating } from "@/components/ui/star-rating";
 
 export const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
-const STAR = "M12 2.5l2.95 5.98 6.6.96-4.78 4.65 1.13 6.57L12 17.56l-5.9 3.1 1.13-6.57L2.45 9.44l6.6-.96L12 2.5z";
-
-/** Five maroon stars; fills to the nearest whole star. */
+/** Five maroon stars (Figma star icon), with partial stars for decimals. */
 export function Stars({ value, size = 14, gap = 2 }: { value: number; size?: number; gap?: number }) {
-  const full = Math.round(value);
-  return (
-    <span className="flex" style={{ gap }} role="img" aria-label={`Rated ${value} out of 5`}>
-      {Array.from({ length: 5 }, (_, i) => (
-        <svg key={i} width={size} height={size} viewBox="0 0 24 24" aria-hidden>
-          <path d={STAR} fill={i < full ? "#89122e" : "none"} stroke={i < full ? "#89122e" : "#cacfd8"} strokeWidth={i < full ? 0 : 1.5} strokeLinejoin="round" />
-        </svg>
-      ))}
-    </span>
-  );
+  return <StarRating value={value} size={size} gap={gap} />;
 }
 
+/** One star in the review form's rating picker. */
 export function StarPath({ on, size = 32 }: { on: boolean; size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden>
-      <path d={STAR} fill={on ? "#89122e" : "none"} stroke={on ? "#89122e" : "#cacfd8"} strokeWidth={on ? 0 : 1.3} strokeLinejoin="round" />
-    </svg>
-  );
+  return <StarIcon fill={on ? 1 : 0} size={size} emptyColor="#e1e4ea" />;
 }
 
 export function CloseButton({ onClick, className = "" }: { onClick: () => void; className?: string }) {

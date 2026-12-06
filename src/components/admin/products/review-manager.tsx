@@ -1,9 +1,10 @@
 "use client";
 
+import { StarIcon, StarRating } from "@/components/ui/star-rating";
 import { DateField } from "@/components/ui/date-picker";
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Add, CloseCircle, Star1 } from "@/lib/iconsax";
+import { Add, CloseCircle } from "@/lib/iconsax";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -249,11 +250,7 @@ function Stat({ label, value, highlight }: { label: string; value: React.ReactNo
 
 function Rating({ value }: { value: number }) {
   return (
-    <span className="flex gap-0.5" aria-label={`${value} out of 5 stars`}>
-      {Array.from({ length: 5 }, (_, i) => (
-        <Star1 key={i} size={16} variant={i < value ? "Bold" : "Linear"} color={i < value ? "#cfa133" : "#cacfd8"} />
-      ))}
-    </span>
+    <StarRating value={value} size={16} gap={2} />
   );
 }
 
@@ -377,7 +374,7 @@ function AddReviewDialog({
                 onClick={() => set({ rating: n })}
                 className="p-0.5"
               >
-                <Star1 size={28} variant={n <= draft.rating ? "Bold" : "Linear"} color={n <= draft.rating ? "#cfa133" : "#cacfd8"} />
+                <StarIcon fill={n <= draft.rating ? 1 : 0} size={28} emptyColor="#e1e4ea" />
               </button>
             ))}
           </div>

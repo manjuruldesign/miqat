@@ -1,5 +1,6 @@
 "use client";
 
+import { StarRating } from "@/components/ui/star-rating";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -53,16 +54,7 @@ function TextCard({ story }: { story: Extract<CustomerStory, { kind: "text" }> }
     >
       <QuoteUp size={72} variant="Bold" aria-hidden className="absolute right-4 top-[19px] rotate-180 text-[#f2a39e]/60" />
       <figure className="relative flex flex-col gap-5">
-        <div className="flex gap-1 text-[#89122e]" role="img" aria-label={`Rated ${story.rating} out of 5`}>
-          {Array.from({ length: 5 }, (_, i) => (
-            <svg key={i} width="18" height="18" viewBox="0 0 24 24" aria-hidden className={i < story.rating ? "" : "opacity-25"}>
-              <path
-                fill="currentColor"
-                d="M12 2.5l2.95 5.98 6.6.96-4.78 4.65 1.13 6.57L12 17.56l-5.9 3.1 1.13-6.57L2.45 9.44l6.6-.96L12 2.5z"
-              />
-            </svg>
-          ))}
-        </div>
+        <StarRating value={story.rating} size={18} gap={4} />
         <blockquote className="text-base leading-6 tracking-[-0.1px] text-[#525866]">{story.quote}</blockquote>
       </figure>
       <div className="relative flex flex-col gap-4">

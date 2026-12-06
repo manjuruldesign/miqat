@@ -7,6 +7,7 @@ import { Add, Award, Bag2, BagHappy, Book, BookSaved, Cake, Candle, ColorSwatch,
 import type { Icon } from "iconsax-react";
 import type { ListingCategory } from "@/lib/storefront/listing";
 import { useStoreConfig } from "@/components/storefront/store-config";
+import { StarRating } from "@/components/ui/star-rating";
 
 type SubItem = { label: string; icon: Icon };
 
@@ -78,22 +79,11 @@ function formatBDT(value: number) {
 }
 
 
-/** Figma star assets: full and half (the half keeps the pale right side). */
+/** Featured product rating with the Figma star icon (partial stars for decimals). */
 function Rating({ value }: { value: number }) {
   return (
     <div className="flex items-center gap-1">
-      <div className="flex items-center" aria-label={`Rated ${value} out of 5`} role="img">
-        {Array.from({ length: 5 }, (_, i) => {
-          const fill = value - i;
-          const src = fill >= 0.75 ? "/icons/star-full.svg" : fill >= 0.25 ? "/icons/star-half.svg" : null;
-          return src ? (
-            // eslint-disable-next-line @next/next/no-img-element -- supplied Figma star SVGs
-            <img key={i} src={src} alt="" width={16} height={16} className="size-4" />
-          ) : (
-            <span key={i} className="size-4" />
-          );
-        })}
-      </div>
+      <StarRating value={value} size={16} gap={0} />
       <span className="text-xs font-medium text-[#0c0a20]">{value.toFixed(1)}</span>
     </div>
   );

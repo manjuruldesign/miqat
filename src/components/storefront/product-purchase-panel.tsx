@@ -1,5 +1,6 @@
 "use client";
 
+import { StarRating } from "@/components/ui/star-rating";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { addToCart, isViewerSignedIn, toggleWishlist, useBag } from "@/components/storefront/bag-store";
@@ -9,13 +10,6 @@ import type { ProductDetail } from "@/lib/storefront/listing";
 
 const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
-function Star({ filled }: { filled: boolean }) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden className={filled ? "text-[#89122e]" : "text-[#e1e4ea]"}>
-      <path fill="currentColor" d="M12 2.5l2.95 5.98 6.6.96-4.78 4.65 1.13 6.57L12 17.56l-5.9 3.1 1.13-6.57L2.45 9.44l6.6-.96L12 2.5z" />
-    </svg>
-  );
-}
 
 /** Figma "Info" (4380:11520): heading, price, size options, quantity, actions and delivery & trust rows. */
 /* Figma quantity stepper buttons: 50px circles that fill brand maroon on hover. */
@@ -104,11 +98,7 @@ export function ProductPurchasePanel({
             {/* Only shown once real reviews exist — no empty "be the first" row. */}
             {rating.count > 0 && (
               <a href="#reviews" className="flex items-center gap-2 text-sm tracking-[-0.1px]">
-                <span className="flex gap-0.5">
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <Star key={i} filled={i < Math.round(rating.average)} />
-                  ))}
-                </span>
+                <StarRating value={rating.average} size={20} gap={2} />
                 <span className="leading-5 text-[#717784]">
                   <span className="font-medium text-[#181b25]">{rating.average.toFixed(1)}</span> · {rating.count}{" "}
                   {rating.count === 1 ? "review" : "reviews"}
