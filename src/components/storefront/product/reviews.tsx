@@ -218,7 +218,7 @@ function ReviewList({ reviews }: { reviews: Review[] }) {
             How reviews work
           </Link>
         </div>
-        <label className="flex w-full items-center gap-2.5 rounded-full border border-[#e1e4ea] px-4 py-2.5 focus-within:border-[#89122e] sm:w-[320px]">
+        <label className="flex h-14 w-full items-center gap-2.5 rounded-full border border-[#e1e4ea] px-5 focus-within:border-[#89122e] sm:w-[320px]">
           <SearchNormal1 size={18} variant="Linear" color="#717784" />
           <input
             value={q}
@@ -660,7 +660,7 @@ function WriteReview({ product, onClose }: { product: ReviewProduct; onClose: ()
                   type="button"
                   disabled={uploads.length >= 5}
                   onClick={() => fileRef.current?.click()}
-                  className="h-8 rounded-full border border-[#e1e4ea] bg-white px-5 text-xs font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] disabled:opacity-40"
+                  className="h-14 rounded-full border border-[#e1e4ea] bg-white px-5 text-sm font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] disabled:opacity-40"
                 >
                   Browse file
                 </button>

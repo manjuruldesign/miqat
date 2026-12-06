@@ -184,4 +184,4 @@ export function SectionCard({
 }
 
 export const smallBtn =
-  "inline-flex h-8 items-center justify-center rounded-full border border-[var(--color-border-default)] px-3 text-[length:var(--text-xs)] font-medium text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-bg-secondary)]";
+  "inline-flex h-14 items-center justify-center rounded-full border border-[var(--color-border-default)] px-5 text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-bg-secondary)]";

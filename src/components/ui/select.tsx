@@ -47,7 +47,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         )}
         <div
           className={cn(
-            "flex w-full items-center gap-2 rounded-[var(--radius-full)] border bg-white px-6 py-4 transition-shadow",
+            "flex h-14 w-full items-center gap-2 rounded-[var(--radius-full)] border bg-white px-6 transition-shadow",
             error
               ? "border-[var(--color-error-300)] shadow-focus-error"
               : focused

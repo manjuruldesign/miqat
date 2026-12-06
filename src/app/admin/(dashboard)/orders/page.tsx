@@ -43,7 +43,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
     return `/admin/orders${s ? `?${s}` : ""}`;
   };
   const exportHref = `/admin/orders/export?${new URLSearchParams(Object.entries({ tab, payment, channel, q: sp.q ?? "", from, to }).filter(([, v]) => v && v !== "all") as [string, string][])}`;
-  const field = "h-10 rounded-full border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-4 text-[length:var(--text-sm)] outline-none focus:border-[var(--color-brand-500)]";
+  const field = "h-14 rounded-full border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-4 text-[length:var(--text-sm)] outline-none focus:border-[var(--color-brand-500)]";
 
   return (
     <div className="flex flex-col gap-[var(--spacing-xl)]">
@@ -82,7 +82,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
       <section className="flex flex-col rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
         <form method="get" className="flex flex-wrap items-end gap-[var(--spacing-md)] p-[var(--spacing-xl)]">
           {tab !== "all" && <input type="hidden" name="tab" value={tab} />}
-          <label className="flex h-10 min-w-[220px] flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4">
+          <label className="flex h-14 min-w-[220px] flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4">
             <SearchNormal1 size={16} color="currentColor" className="text-[var(--color-text-tertiary)]" />
             <input name="q" defaultValue={sp.q ?? ""} placeholder="Order ID, customer or phone" aria-label="Search orders" className="w-full bg-transparent text-[length:var(--text-sm)] outline-none" />
           </label>

@@ -289,7 +289,7 @@ export function OrderNoteBox({ id }: { id: string }) {
           placeholder="Write a note for the team…"
           maxLength={1000}
           aria-label="Internal note"
-          className="h-10 flex-1 rounded-full border border-[var(--color-border-default)] px-4 text-[length:var(--text-sm)] outline-none focus:border-[var(--color-brand-500)]"
+          className="h-14 flex-1 rounded-full border border-[var(--color-border-default)] px-5 text-[length:var(--text-sm)] outline-none focus:border-[var(--color-brand-500)]"
         />
         <Button type="button" size="small" variant="secondary" disabled={!text.trim() || pending} onClick={() => start(async () => { const r = await addOrderNote(id, text); if (!r.success) setError(r.error); else { setText(""); router.refresh(); } })}>Add</Button>
       </div>

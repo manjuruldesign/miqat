@@ -186,7 +186,7 @@ export function AddressesPanel() {
               </Button>
               <button
                 onClick={remove}
-                className="flex flex-1 items-center justify-center rounded-full bg-[#c42c15] px-4 py-3 text-base font-medium text-white hover:bg-[#a92410]"
+                className="flex h-14 flex-1 items-center justify-center rounded-full bg-[#c42c15] px-4 text-base font-medium text-white hover:bg-[#a92410]"
               >
                 Remove
               </button>

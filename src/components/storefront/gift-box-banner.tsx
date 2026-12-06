@@ -40,7 +40,7 @@ export function GiftBoxBanner({ banner = DEFAULT_CONTENT.banners.giftbox }: { ba
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <Link
             href={banner.cta_href || "/category/islamic-gifts"}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#89122e] px-5 py-4 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
+            className="inline-flex items-center justify-center gap-2 h-14 rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
           >
             {banner.cta_label || "Shop gift boxes"}
             <ArrowRight2 size={20} variant="Linear" />

@@ -245,7 +245,7 @@ export function OrderForm(p: Props) {
             <div className="flex justify-between"><dt className="text-[var(--color-text-secondary)]">Delivery</dt><dd>{bdt(Number.isFinite(feeNum) ? feeNum : 0)}</dd></div>
             <div className="flex items-center justify-between gap-3">
               <dt className="text-[var(--color-text-secondary)]">Discount</dt>
-              <dd><input aria-label="Discount (৳)" type="number" min={0} value={discount} onChange={(e) => setDiscount(e.target.value)} className="h-9 w-24 rounded-full border border-[var(--color-border-default)] px-3 text-right outline-none focus:border-[var(--color-brand-500)]" /></dd>
+              <dd><input aria-label="Discount (৳)" type="number" min={0} value={discount} onChange={(e) => setDiscount(e.target.value)} className="h-14 w-28 rounded-full border border-[var(--color-border-default)] px-3 text-right outline-none focus:border-[var(--color-brand-500)]" /></dd>
             </div>
             {fe.discount && <p className="text-[length:var(--text-xs)] text-[var(--color-error-500)]">{fe.discount}</p>}
             <div className="mt-1 flex justify-between border-t border-[var(--color-border-default)] pt-3 text-[length:var(--text-md)] font-medium"><dt>Total</dt><dd>{bdt(total)}</dd></div>

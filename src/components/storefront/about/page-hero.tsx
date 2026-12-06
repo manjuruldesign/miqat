@@ -59,6 +59,6 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 }
 
 export const btnPrimary =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-white bg-[var(--color-brand-background,#89122e)] px-4 py-3 text-base font-medium leading-6 tracking-[-0.1px] text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3),inset_0px_0px_6px_2px_rgba(0,0,0,0.04)] transition-colors hover:bg-[#750d2e]";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-white bg-[var(--color-brand-background,#89122e)] h-14 px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3),inset_0px_0px_6px_2px_rgba(0,0,0,0.04)] transition-colors hover:bg-[#750d2e]";
 export const btnSecondary =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-[#e1e4ea] bg-white px-4 py-3 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-[#e1e4ea] bg-white h-14 px-5 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]";

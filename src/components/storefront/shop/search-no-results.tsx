@@ -31,7 +31,7 @@ export function SearchNoResults({ query }: { query: string }) {
             const q = value.trim();
             router.push(q ? `/search?q=${encodeURIComponent(q)}` : "/search");
           }}
-          className="flex w-full items-center gap-2.5 rounded-full border-[1.5px] border-[#89122e] py-2 pl-[18px] pr-2 md:w-[440px]"
+          className="flex h-14 w-full items-center gap-2.5 rounded-full border-[1.5px] border-[#89122e] pl-5 pr-2 md:w-[440px]"
         >
           <SearchNormal1 size={20} variant="Linear" color="#525866" />
           <input
@@ -58,13 +58,13 @@ export function SearchNoResults({ query }: { query: string }) {
         <div className="flex w-full flex-col gap-3 pt-3 sm:flex-row">
           <Link
             href="/search"
-            className="flex flex-1 items-center justify-center rounded-full border border-[#e1e4ea] bg-white px-5 py-4 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
+            className="flex flex-1 items-center justify-center h-14 rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
           >
             Clear search
           </Link>
           <Link
             href="/search"
-            className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] px-5 py-4 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
+            className="flex flex-1 items-center justify-center h-14 rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
           >
             Browse all products
           </Link>

@@ -165,7 +165,7 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
               id="contact-topic"
               value={f.topic}
               onChange={set("topic")}
-              className={`${input} ${ring("topic")} appearance-none pr-11`}
+              className={`${input} ${ring("topic")} h-14 py-0 appearance-none pr-11`}
             >
               {CONTACT_TOPICS.map((t) => (
                 <option key={t.value} value={t.value}>
@@ -227,7 +227,7 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
         <button
           type="submit"
           disabled={state === "sending"}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--color-brand-background,#89122e)] px-5 py-4 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc] md:w-auto"
+          className="inline-flex w-full items-center justify-center gap-2 h-14 rounded-full bg-[var(--color-brand-background,#89122e)] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc] md:w-auto"
         >
           {state === "sending" ? "Sending…" : "Send message"}
           <ArrowRight2 size={20} variant="Linear" />

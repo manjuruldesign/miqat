@@ -166,7 +166,7 @@ export function JournalView() {
             aria-haspopup="listbox"
             aria-expanded={sortOpen}
             onClick={() => setSortOpen((o) => !o)}
-            className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#e1e4ea] px-[14px] py-[9px] text-sm tracking-[-0.1px]"
+            className="flex h-14 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#e1e4ea] px-5 text-sm tracking-[-0.1px]"
           >
             <span className="text-[#717784]">Sort by:</span>
             <span className="font-medium text-[#181b25]">{SORT_LABEL[sort]}</span>
@@ -283,7 +283,7 @@ export function JournalView() {
           </p>
         ) : (
           <form
-            className="flex w-full items-center gap-2 rounded-full bg-white py-1.5 pl-5 pr-1.5 lg:w-[460px] lg:shrink-0"
+            className="flex h-14 w-full items-center gap-2 rounded-full bg-white pl-5 pr-2 lg:w-[460px] lg:shrink-0"
             onSubmit={subscribe}
           >
             <Sms size={18} variant="Linear" className="shrink-0 text-[#717784]" />

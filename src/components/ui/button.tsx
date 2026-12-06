@@ -33,9 +33,9 @@ export const buttonVariants = cva(
       },
       size: {
         big: "h-14 px-[var(--spacing-2xl)] text-[length:var(--text-md)] leading-[var(--leading-md)]",
-        medium: "h-12 px-[var(--spacing-xl)] text-[length:var(--text-md)] leading-[var(--leading-md)]",
-        small: "h-10 px-[var(--spacing-xl)] text-[length:var(--text-sm)] leading-[var(--leading-sm)]",
-        xsmall: "h-8 px-[var(--spacing-lg)] text-[length:var(--text-sm)] leading-[var(--leading-sm)]",
+        medium: "h-14 px-[var(--spacing-xl)] text-[length:var(--text-md)] leading-[var(--leading-md)]",
+        small: "h-14 px-[var(--spacing-xl)] text-[length:var(--text-sm)] leading-[var(--leading-sm)]",
+        xsmall: "h-14 px-[var(--spacing-lg)] text-[length:var(--text-sm)] leading-[var(--leading-sm)]",
       },
       iconOnly: {
         true: "aspect-square px-0",

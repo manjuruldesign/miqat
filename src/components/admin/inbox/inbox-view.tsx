@@ -146,7 +146,7 @@ export function InboxView({
               router.push(href({ q, c: null }));
             }}
           >
-            <label className="flex h-10 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-3">
+            <label className="flex h-14 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-5">
               <SearchNormal1 size={16} color="currentColor" className="text-[var(--color-text-tertiary)]" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, number or message" className="w-full bg-transparent text-[length:var(--text-sm)] outline-none" aria-label="Search conversations" />
             </label>
@@ -303,7 +303,7 @@ function Thread({
             value={c.assigned_to ?? ""}
             onChange={(e) => update({ assigned_to: e.target.value || null })}
             aria-label="Assign to"
-            className="hidden h-9 rounded-full border border-[var(--color-border-default)] bg-transparent px-3 text-[length:var(--text-xs)] sm:block"
+            className="hidden h-14 rounded-full border border-[var(--color-border-default)] bg-transparent px-4 text-[length:var(--text-xs)] sm:block"
           >
             <option value="">Unassigned</option>
             {staff.map((s) => (
@@ -378,7 +378,7 @@ function Thread({
               {showQuick && (
                 <div className="flex flex-wrap gap-1.5">
                   {quickReplies.map((r) => (
-                    <button key={r.id} type="button" onClick={() => { setText(r.body); setShowQuick(false); }} title={r.body} className="rounded-full border border-[var(--color-border-default)] px-3 py-1 text-[length:var(--text-xs)] hover:bg-[var(--color-bg-secondary)]">
+                    <button key={r.id} type="button" onClick={() => { setText(r.body); setShowQuick(false); }} title={r.body} className="inline-flex h-14 items-center rounded-full border border-[var(--color-border-default)] px-5 text-[length:var(--text-sm)] hover:bg-[var(--color-bg-secondary)]">
                       {r.title}
                     </button>
                   ))}
@@ -510,7 +510,7 @@ function ContactPanel({ c, panel, open, onClose }: { c: ConversationRow; panel: 
           <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
             Not linked to a customer yet.{c.channel === "whatsapp" ? " WhatsApp numbers link automatically when they match a customer's phone." : ""}
           </p>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find customer by name or phone" className="h-10 rounded-full border border-[var(--color-border-default)] px-4 text-[length:var(--text-sm)]" aria-label="Find customer" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find customer by name or phone" className="h-14 rounded-full border border-[var(--color-border-default)] px-5 text-[length:var(--text-sm)]" aria-label="Find customer" />
           {results.length > 0 && q.trim().length >= 2 && (
             <ul className="flex flex-col rounded-[var(--radius-2xl)] border border-[var(--color-border-default)] p-1">
               {results.map((r) => (

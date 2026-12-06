@@ -17,13 +17,13 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 
 export function Button({ variant = "secondary", size = "sm", block, className = "", children, ...rest }: ButtonProps) {
   const text = size === "md" ? "text-base leading-6" : "text-sm leading-5";
-  const base = `relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-4 py-3 font-medium tracking-[-0.1px] whitespace-nowrap transition-[background-color,box-shadow,opacity] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_#f9d4cc] ${text} ${block ? "w-full flex-1" : ""}`;
+  const base = `relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full h-14 px-5 font-medium tracking-[-0.1px] whitespace-nowrap transition-[background-color,box-shadow,opacity] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_#f9d4cc] ${text} ${block ? "w-full flex-1" : ""}`;
   const styles = {
     secondary:
       "border border-[#e1e4ea] bg-white text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] hover:bg-[#f9f9f9]",
     primary:
       "border border-white bg-[#89122e] text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3),inset_0px_0px_6px_2px_rgba(0,0,0,0.04)] hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:border-transparent disabled:bg-[#f9d4cc] disabled:text-white disabled:!opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]",
-    danger: "h-10 bg-[#c42c15] text-white shadow-[0px_1px_2px_0px_rgba(13,13,18,0.06)] hover:bg-[#a92410]",
+    danger: "bg-[#c42c15] text-white shadow-[0px_1px_2px_0px_rgba(13,13,18,0.06)] hover:bg-[#a92410]",
   }[variant];
   return (
     <button type="button" className={`${base} ${styles} ${className}`} {...rest}>
@@ -80,7 +80,7 @@ export function FieldLabel({ children, optional }: { children: ReactNode; option
 
 /** Select box styled as the Figma text input (Small) so account forms read as one system. */
 const selectBox =
-  "w-full rounded-[var(--radius-full)] border border-[var(--color-neutral-200)] bg-white px-4 py-3 text-[length:var(--text-md)] leading-[var(--leading-md)] tracking-[var(--tracking-regular)] text-[var(--color-neutral-900)] outline-none transition-[border-color,box-shadow] focus:border-[var(--color-brand-500)] focus:shadow-focus-brand";
+  "h-14 w-full rounded-[var(--radius-full)] border border-[var(--color-neutral-200)] bg-white px-4 text-[length:var(--text-md)] leading-[var(--leading-md)] tracking-[var(--tracking-regular)] text-[var(--color-neutral-900)] outline-none transition-[border-color,box-shadow] focus:border-[var(--color-brand-500)] focus:shadow-focus-brand";
 
 /** Account form field — the shared Figma text input (Small). Labels stay in FieldLabel. */
 export function TextInput(props: Omit<InputProps, "size" | "label">) {

@@ -109,7 +109,7 @@ export function ShopPromoBanner() {
         <div className="flex flex-wrap items-center gap-4">
           <Link
             href={s.href}
-            className="flex items-center gap-2 rounded-full bg-[#89122e] px-4 py-3 text-base font-medium leading-6 text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3)] transition-colors hover:bg-[#750d2e]"
+            className="flex items-center gap-2 h-14 rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3)] transition-colors hover:bg-[#750d2e]"
           >
             {s.cta}
             <ArrowRight2 size={20} variant="Linear" color="currentColor" />

@@ -227,7 +227,7 @@ export function ShareModal({ product, onClose }: { product: ShareProduct; onClos
 
         <div className="flex flex-col gap-2">
           <span className="text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25]">Product link</span>
-          <div className="flex items-center gap-2.5 rounded-full border border-[#e1e4ea] py-1.5 pl-4 pr-1.5">
+          <div className="flex h-14 items-center gap-2.5 rounded-full border border-[#e1e4ea] pl-5 pr-2">
             <span className="min-w-0 flex-1 truncate text-base leading-6 text-[#525866]">miqat.bd/product/{product.slug}</span>
             <button type="button" onClick={copy} className="h-10 shrink-0 rounded-full bg-[#89122e] px-4 text-sm font-medium text-white hover:bg-[#750d2e]">
               {copied ? "Copied" : "Copy link"}
@@ -249,7 +249,7 @@ export function ShareModal({ product, onClose }: { product: ShareProduct; onClos
                 type="button"
                 onClick={copy}
                 title="Instagram has no web share — the link is copied so you can paste it in a story or DM"
-                className="flex h-12 items-center justify-center gap-2 rounded-full border border-[#e1e4ea] bg-white px-6 text-base font-medium text-[#181b25] hover:border-[#cacfd8]"
+                className="flex h-14 items-center justify-center gap-2 rounded-full border border-[#e1e4ea] bg-white px-6 text-base font-medium text-[#181b25] hover:border-[#cacfd8]"
               >
                 <Logo name={t.name} />
                 {t.name}
@@ -260,7 +260,7 @@ export function ShareModal({ product, onClose }: { product: ShareProduct; onClos
                 href={t.href}
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-12 items-center justify-center gap-2 rounded-full border border-[#e1e4ea] bg-white px-6 text-base font-medium text-[#181b25] hover:border-[#cacfd8]"
+                className="flex h-14 items-center justify-center gap-2 rounded-full border border-[#e1e4ea] bg-white px-6 text-base font-medium text-[#181b25] hover:border-[#cacfd8]"
               >
                 <Logo name={t.name} />
                 {t.name}

@@ -41,7 +41,7 @@ function ProductsBox({ title, products }: { title: string; products: ArticleProd
             </div>
             <Link
               href={`/product/${p.slug}`}
-              className="shrink-0 rounded-full border border-[#e1e4ea] bg-white px-3 py-2.5 text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] hover:bg-[#f5f7fa] md:px-4 md:py-3"
+              className="shrink-0 inline-flex h-14 items-center rounded-full border border-[#e1e4ea] bg-white px-5 text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] hover:bg-[#f5f7fa] md:px-4"
             >
               Add to bag
             </Link>

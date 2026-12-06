@@ -84,7 +84,7 @@ export function StaffManager({ staff, meId, isAdmin }: { staff: StaffRow[]; meId
                   </td>
                   <td className="px-3 py-3">
                     {isAdmin && s.user_id !== meId ? (
-                      <select value={s.role} disabled={pending} onChange={(e) => changeRole(s, e.target.value)} className="h-9 rounded-full border border-[var(--color-border-default)] bg-transparent px-3 text-[length:var(--text-sm)]" aria-label={`Role for ${s.email}`}>
+                      <select value={s.role} disabled={pending} onChange={(e) => changeRole(s, e.target.value)} className="h-14 rounded-full border border-[var(--color-border-default)] bg-transparent px-4 text-[length:var(--text-sm)]" aria-label={`Role for ${s.email}`}>
                         <option value="admin">Admin</option>
                         <option value="staff">Staff</option>
                       </select>

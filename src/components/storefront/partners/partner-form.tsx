@@ -210,7 +210,7 @@ export function PartnerForm({ kind, request }: { kind: PartnerKind; request?: st
               id={id(f.name)}
               value={String(val)}
               onChange={(e) => setField(f.name, e.target.value)}
-              className={`${input} ${ring(f.name)} appearance-none pr-11 ${val ? "" : "text-[#717784]"}`}
+              className={`${input} ${ring(f.name)} h-14 py-0 appearance-none pr-11 ${val ? "" : "text-[#717784]"}`}
               {...aria(f.name)}
             >
               {f.placeholder && (
@@ -408,7 +408,7 @@ export function PartnerForm({ kind, request }: { kind: PartnerKind; request?: st
         <button
           type="submit"
           disabled={state === "sending"}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-brand-background,#89122e)] px-5 py-4 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
+          className="inline-flex items-center justify-center gap-2 h-14 rounded-full bg-[var(--color-brand-background,#89122e)] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
         >
           {state === "sending" ? "Sending…" : form.submit}
           <ArrowRight2 size={20} variant="Linear" />

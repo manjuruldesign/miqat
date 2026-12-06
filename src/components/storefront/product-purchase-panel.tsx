@@ -14,7 +14,7 @@ const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
 /** Figma "Info" (4380:11520): heading, price, size options, quantity, actions and delivery & trust rows. */
 /* Figma quantity stepper buttons: 50px circles that fill brand maroon on hover. */
 const stepBtn =
-  "flex size-[50px] items-center justify-center rounded-full text-[#525866] transition-colors hover:bg-[#89122e] hover:text-white focus-visible:bg-[#89122e] focus-visible:text-white focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-transparent disabled:text-[#cacfd8]";
+  "flex size-[46px] items-center justify-center rounded-full text-[#525866] transition-colors hover:bg-[#89122e] hover:text-white focus-visible:bg-[#89122e] focus-visible:text-white focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-transparent disabled:text-[#cacfd8]";
 
 export function ProductPurchasePanel({
   product,
@@ -169,7 +169,7 @@ export function ProductPurchasePanel({
       <div className="flex flex-col gap-2 rounded-[40px] bg-white p-2">
         <div className="flex flex-col gap-3 rounded-[32px] bg-white p-5">
           {/* Quantity selector — Figma 4541:34051 (Default / Hover action) */}
-          <div className="flex w-full items-center justify-between rounded-full border border-[#e1e4ea] bg-white p-1">
+          <div className="flex h-14 w-full items-center justify-between rounded-full border border-[#e1e4ea] bg-white p-1">
             <button
               type="button"
               aria-label="Decrease quantity"
@@ -197,7 +197,7 @@ export function ProductPurchasePanel({
               type="button"
               disabled={!inStock}
               onClick={onAdd}
-              className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#dc696e] bg-white px-5 py-4 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#fff5f0] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#dc696e] bg-white h-14 px-5 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#fff5f0] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Add size={20} variant="Linear" />
               Add to cart
@@ -206,12 +206,12 @@ export function ProductPurchasePanel({
               <button
                 type="button"
                 onClick={onBuyNow}
-                className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] px-5 py-4 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
+                className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] h-14 px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
               >
                 Buy now
               </button>
             ) : (
-              <span className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] px-5 py-4 text-base font-medium leading-6 text-white opacity-40">
+              <span className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] h-14 px-5 text-base font-medium leading-6 text-white opacity-40">
                 Sold out
               </span>
             )}

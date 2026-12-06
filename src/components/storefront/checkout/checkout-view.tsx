@@ -89,7 +89,7 @@ function CardTitle({ n, children }: { n: number; children: string }) {
 
 /* Figma pill fields (4454:12171 etc.) */
 const pill =
-  "w-full min-w-0 rounded-full border border-[#e1e4ea] bg-white px-5 py-4 text-base leading-6 tracking-[-0.1px] text-[#181b25] outline-none transition-[border-color,box-shadow] placeholder:text-[#717784] focus:border-[#89122e] focus:shadow-focus-brand sm:px-6";
+  "h-14 w-full min-w-0 rounded-full border border-[#e1e4ea] bg-white px-5 text-base leading-6 tracking-[-0.1px] text-[#181b25] outline-none transition-[border-color,box-shadow] placeholder:text-[#717784] focus:border-[#89122e] focus:shadow-focus-brand sm:px-6";
 
 function Label({ children, optional, htmlFor }: { children: string; optional?: boolean; htmlFor?: string }) {
   return (
@@ -302,7 +302,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
         <div className="flex w-full flex-col items-center gap-3 rounded-[20px] border border-dashed border-[#e1e4ea] px-6 py-20 text-center">
           <p className="text-xl font-medium leading-[30px] text-[#181b25]">Your bag is empty</p>
           <p className="max-w-[360px] text-sm leading-5 text-[#717784]">Add something you love, then come back here to check out.</p>
-          <Link href="/search" className="mt-2 rounded-full bg-[#89122e] px-6 py-3 text-sm font-medium text-white hover:bg-[#750d2e]">
+          <Link href="/search" className="mt-2 inline-flex h-14 items-center rounded-full bg-[#89122e] px-6 text-sm font-medium text-white hover:bg-[#750d2e]">
             Browse the shop
           </Link>
         </div>
@@ -559,7 +559,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
             type="button"
             onClick={placeOrder}
             disabled={pending}
-            className="w-full rounded-full bg-[#89122e] px-5 py-4 text-base font-medium leading-6 text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
+            className="h-14 w-full rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
           >
             {pending ? "Placing your order…" : `Place order · ${formatBDT(total)}`}
           </button>

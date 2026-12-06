@@ -74,7 +74,7 @@ export function CategoryMenuManager({ initial }: { initial: ManagerRow[] }) {
             <span className="font-medium">{emptyShown.map((r) => r.menuLabel || r.name).join(", ")}</span>{" "}
             {emptyShown.length === 1 ? "is" : "are"} in the menu with no live products — customers will land on an empty page.
           </p>
-          <button type="button" onClick={hideEmpty} className="h-9 shrink-0 rounded-full bg-white px-4 text-[length:var(--text-sm)] font-medium">
+          <button type="button" onClick={hideEmpty} className="h-14 shrink-0 rounded-full bg-white px-5 text-[length:var(--text-sm)] font-medium">
             Hide empty categories
           </button>
         </section>
@@ -137,7 +137,7 @@ export function CategoryMenuManager({ initial }: { initial: ManagerRow[] }) {
                   maxLength={24}
                   onChange={(e) => patch(r.id, { menuLabel: e.target.value })}
                   aria-invalid={Boolean(fieldErrors[r.id])}
-                  className="h-10 rounded-full border border-[var(--color-border-default)] px-4 text-[length:var(--text-sm)] outline-none focus:border-[var(--color-brand-500)]"
+                  className="h-14 rounded-full border border-[var(--color-border-default)] px-5 text-[length:var(--text-sm)] outline-none focus:border-[var(--color-brand-500)]"
                 />
                 {fieldErrors[r.id] && <span className="text-[length:var(--text-xs)] text-[var(--color-error-500)]">{fieldErrors[r.id]}</span>}
               </label>
@@ -158,10 +158,10 @@ export function CategoryMenuManager({ initial }: { initial: ManagerRow[] }) {
         <div className="sticky bottom-4 z-20 mx-auto flex w-full max-w-[640px] items-center justify-between gap-3 rounded-full bg-[#181b25] py-2 pl-5 pr-2 text-white shadow-lg">
           <span className="text-[length:var(--text-sm)]">You have unsaved changes</span>
           <span className="flex gap-2">
-            <button type="button" onClick={() => { setRows(savedRows); setError(null); setFieldErrors({}); }} className="h-9 rounded-full px-4 text-[length:var(--text-sm)] font-medium hover:bg-white/10">
+            <button type="button" onClick={() => { setRows(savedRows); setError(null); setFieldErrors({}); }} className="h-14 rounded-full px-5 text-[length:var(--text-sm)] font-medium hover:bg-white/10">
               Discard
             </button>
-            <button type="button" disabled={pending} onClick={save} className="h-9 rounded-full bg-white px-4 text-[length:var(--text-sm)] font-medium text-[#181b25] disabled:opacity-60">
+            <button type="button" disabled={pending} onClick={save} className="h-14 rounded-full bg-white px-5 text-[length:var(--text-sm)] font-medium text-[#181b25] disabled:opacity-60">
               {pending ? "Saving…" : "Save"}
             </button>
           </span>

@@ -233,7 +233,7 @@ export function MediaPicker({ media, onPick, onClose }: { media: MediaOption[]; 
           <button type="button" aria-label="Close" onClick={onClose} className="text-[var(--color-text-tertiary)]"><CloseCircle size={24} color="currentColor" /></button>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <label className="flex h-10 flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4">
+          <label className="flex h-14 flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-5">
             <SearchNormal1 size={16} color="currentColor" className="text-[var(--color-text-tertiary)]" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by file name" className="w-full bg-transparent text-[length:var(--text-sm)] outline-none" />
           </label>
@@ -331,7 +331,7 @@ export function OrderedPicker({
       </ol>
       {selected.length < max && (
         <div className="relative">
-          <label className="flex h-10 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4">
+          <label className="flex h-14 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-5">
             <SearchNormal1 size={16} color="currentColor" className="text-[var(--color-text-tertiary)]" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search to add…" className="w-full bg-transparent text-[length:var(--text-sm)] outline-none" />
           </label>

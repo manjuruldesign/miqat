@@ -47,14 +47,14 @@ export function MembershipSection() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/signup"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#89122e] px-5 py-4 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#a0173a]"
+            className="inline-flex items-center justify-center gap-2 h-14 rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#a0173a]"
           >
             Join the community
             <ArrowRight2 size={20} variant="Linear" />
           </Link>
           <Link
             href="/faqs#faq-points"
-            className="inline-flex items-center justify-center rounded-full border border-[#e1e4ea] bg-white px-5 py-4 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
+            className="inline-flex items-center justify-center h-14 rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
           >
             How points work
           </Link>

@@ -178,10 +178,10 @@ export function UnsavedBar({ form, readOnly }: { form: { dirty: boolean; pending
     <div className="sticky bottom-4 z-20 mx-auto flex w-full max-w-[640px] items-center justify-between gap-3 rounded-full bg-[#181b25] py-2 pl-5 pr-2 text-white shadow-lg">
       <span className="text-[length:var(--text-sm)]">You have unsaved changes</span>
       <span className="flex gap-2">
-        <button type="button" onClick={form.discard} className="h-9 rounded-full px-4 text-[length:var(--text-sm)] font-medium hover:bg-white/10">
+        <button type="button" onClick={form.discard} className="h-14 rounded-full px-5 text-[length:var(--text-sm)] font-medium hover:bg-white/10">
           Discard
         </button>
-        <button type="button" disabled={form.pending} onClick={form.save} className="h-9 rounded-full bg-white px-4 text-[length:var(--text-sm)] font-medium text-[#181b25]">
+        <button type="button" disabled={form.pending} onClick={form.save} className="h-14 rounded-full bg-white px-5 text-[length:var(--text-sm)] font-medium text-[#181b25]">
           {form.pending ? "Saving…" : "Save"}
         </button>
       </span>

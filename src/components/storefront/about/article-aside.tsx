@@ -32,7 +32,7 @@ export function ArticleAside({ toc, title }: { toc: TocItem[]; title: string }) 
 
   const enc = encodeURIComponent;
   const shareBtn =
-    "rounded-full border border-[#e1e4ea] px-[14px] py-[7px] text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25] transition-colors hover:bg-[#f5f7fa]";
+    "inline-flex h-14 items-center rounded-full border border-[#e1e4ea] px-5 text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25] transition-colors hover:bg-[#f5f7fa]";
 
   return (
     <aside className="flex w-full flex-col gap-6 lg:sticky lg:top-28 lg:w-[260px] lg:shrink-0 lg:self-start">

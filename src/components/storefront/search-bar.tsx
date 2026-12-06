@@ -225,7 +225,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
     >
       {/* Field */}
       <div
-        className={`flex h-12 items-center gap-3 rounded-full border-[1.5px] bg-white py-2 pl-5 pr-4 transition-[border-color,box-shadow] lg:pr-5 ${
+        className={`flex h-14 items-center gap-3 rounded-full border-[1.5px] bg-white pl-5 pr-4 transition-[border-color,box-shadow] lg:pr-5 ${
           q ? "border-[#89122e] shadow-[0px_0px_0px_4px_rgba(137,18,46,0.12)]" : "border-[#e1e4ea]"
         }`}
       >

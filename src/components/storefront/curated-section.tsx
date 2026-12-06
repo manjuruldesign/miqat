@@ -36,7 +36,7 @@ export function CuratedSection({ products }: { products: StorefrontProduct[] }) 
         </div>
         <button
           type="button"
-          className="flex shrink-0 items-center gap-2 rounded-full border border-[var(--color-neutral-200,#e1e4ea)] px-5 py-3 text-sm md:py-4 md:text-base font-medium text-[var(--color-neutral-900,#181b25)] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)]"
+          className="flex shrink-0 items-center gap-2 rounded-full border border-[var(--color-neutral-200,#e1e4ea)] h-14 px-5 text-sm md:text-base font-medium text-[var(--color-neutral-900,#181b25)] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)]"
         >
           View all products
           <ArrowRight size={20} variant="Linear" />

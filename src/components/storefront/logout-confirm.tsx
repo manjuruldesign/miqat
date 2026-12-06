@@ -41,7 +41,7 @@ export function LogoutConfirm({ open, onClose, redirectTo = "/" }: { open: boole
             type="button"
             onClick={onClose}
             disabled={busy}
-            className="flex-1 rounded-full border border-[#e1e4ea] bg-white px-5 py-3.5 text-base font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa] disabled:opacity-50"
+            className="h-14 flex-1 rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa] disabled:opacity-50"
           >
             Stay logged in
           </button>
@@ -50,7 +50,7 @@ export function LogoutConfirm({ open, onClose, redirectTo = "/" }: { open: boole
             onClick={confirm}
             disabled={busy}
             autoFocus
-            className="flex-1 rounded-full bg-[#89122e] px-5 py-3.5 text-base font-medium text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
+            className="h-14 flex-1 rounded-full bg-[#89122e] px-5 text-base font-medium text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
           >
             {busy ? "Logging out…" : "Log out"}
           </button>
