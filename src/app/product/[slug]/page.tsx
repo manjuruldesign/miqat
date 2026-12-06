@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Admin titles are used as-is (they usually already end in "| MIQAT").
     title: product.seoTitle ? { absolute: product.seoTitle } : title,
     description,
-    keywords: product.seoKeywords.length ? product.seoKeywords : undefined,
+    keywords: product.seoKeywords?.length ? product.seoKeywords : undefined,
     alternates: { canonical: `/product/${slug}` },
     openGraph: {
       type: "website",
@@ -78,11 +78,11 @@ export default async function ProductPage({ params }: Props) {
   const paragraphs = product.details
     ? product.details.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
     : content.paragraphs ?? [product.description ?? "Chosen for everyday Muslim life and checked by hand before it ships."];
-  const howToUse = product.howToUse.length
+  const howToUse = product.howToUse?.length
     ? product.howToUse
     : content.howToUse ?? HOW_TO_USE_BY_CATEGORY[product.categorySlug ?? ""] ?? DEFAULT_HOW_TO_USE;
 
-  const specs = product.specs.length ? product.specs : content.specs ?? [
+  const specs = product.specs?.length ? product.specs : content.specs ?? [
     ...(product.categoryName ? [{ label: "Category", value: product.categoryName }] : []),
     ...(product.variants.length
       ? [{ label: product.variants.length > 1 ? "Options" : "Option", value: product.variants.map((v) => v.label).join(", ") }]
