@@ -1,5 +1,6 @@
 "use client";
 
+import { DateTimeField } from "@/components/ui/date-picker";
 import * as React from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,8 +10,6 @@ import {
   ImageField,
   PublishActions,
   PublishStatus,
-  fromLocalInput,
-  toLocalInput,
   useContentEditor,
   type MediaOption,
 } from "@/components/admin/content/editor-kit";
@@ -54,8 +53,8 @@ function Schedule({
   return (
     <div className="flex flex-col gap-1">
       <div className="grid grid-cols-1 gap-[var(--spacing-lg)] sm:grid-cols-2">
-        <Input label="Starts" type="datetime-local" value={toLocalInput(item.starts_at)} onChange={(e) => onChange({ starts_at: fromLocalInput(e.target.value) })} hint="Empty = straight away" />
-        <Input label="Ends" type="datetime-local" value={toLocalInput(item.ends_at)} onChange={(e) => onChange({ ends_at: fromLocalInput(e.target.value) })} hint="Empty = no end date" />
+        <DateTimeField label="Starts" value={item.starts_at} onChange={(v) => onChange({ starts_at: v })} hint="Empty = straight away" />
+        <DateTimeField label="Ends" value={item.ends_at} onChange={(v) => onChange({ ends_at: v })} hint="Empty = no end date" defaultTime="23:59" />
       </div>
       {error && <p className="text-[length:var(--text-sm)] text-[var(--color-error-500)]">{error}</p>}
     </div>
@@ -133,13 +132,13 @@ function BannerFields({
       )}
       <Schedule item={b} onChange={(p) => onChange(p)} error={errors[`${prefix}.schedule`]} />
       {withCountdown && (
-        <Input
+        <DateTimeField
           label="Count down to"
-          type="datetime-local"
-          value={toLocalInput(b.countdown_to ?? null)}
-          onChange={(e) => onChange({ countdown_to: fromLocalInput(e.target.value) })}
+          value={b.countdown_to ?? null}
+          onChange={(v) => onChange({ countdown_to: v })}
           hint="e.g. the first night of Ramadan. Empty = no countdown. It disappears once the time passes."
           error={errors[`${prefix}.countdown_to`]}
+          defaultTime="18:00"
         />
       )}
     </>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ArrowDown2, ArrowRight2, Box, CloseCircle, TickCircle } from "@/lib/iconsax";
 import { createClient } from "@/lib/supabase/client";
+import { DateField, toYMD } from "@/components/ui/date-picker";
 import { PARTNER_PAGES, type Field, type PartnerKind } from "@/lib/storefront/partners";
 
 const input =
@@ -343,6 +344,17 @@ export function PartnerForm({ kind, request }: { kind: PartnerKind; request?: st
             )}
           </div>
         );
+      case "date":
+        return (
+          <DateField
+            id={id(f.name)}
+            value={String(val)}
+            onChange={(v) => setField(f.name, v)}
+            placeholder={f.placeholder ?? "Select date"}
+            min={toYMD(new Date())}
+            triggerClassName={`rounded-xl px-4 py-3 text-base leading-6 tracking-[-0.1px] focus-visible:shadow-none focus-visible:ring-2 focus-visible:ring-[#89122e]/15 ${ring(f.name)}`}
+          />
+        );
       default:
         return (
           <input
@@ -351,9 +363,8 @@ export function PartnerForm({ kind, request }: { kind: PartnerKind; request?: st
             autoComplete={f.autoComplete}
             value={String(val)}
             onChange={(e) => setField(f.name, e.target.value)}
-            placeholder={f.placeholder ?? (f.type === "date" ? "Select date" : undefined)}
-            min={f.type === "date" ? new Date().toISOString().slice(0, 10) : undefined}
-            className={`${input} ${ring(f.name)} ${f.type === "date" && !val ? "text-[#717784]" : ""}`}
+            placeholder={f.placeholder}
+            className={`${input} ${ring(f.name)}`}
             {...aria(f.name)}
           />
         );

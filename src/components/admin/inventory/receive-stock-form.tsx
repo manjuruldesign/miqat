@@ -1,5 +1,6 @@
 "use client";
 
+import { DateField, toYMD } from "@/components/ui/date-picker";
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -99,11 +100,11 @@ export function ReceiveStockForm({
             onChange={(e) => setSupplierId(e.target.value)}
             options={suppliers.map((s) => ({ value: s.id, label: s.name }))}
           />
-          <Input
+          <DateField
             label="Purchase date"
-            type="date"
             value={purchaseDate}
-            onChange={(e) => setPurchaseDate(e.target.value)}
+            onChange={setPurchaseDate}
+            max={toYMD(new Date())}
             error={fieldErrors.purchase_date}
             required
           />

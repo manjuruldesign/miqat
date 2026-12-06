@@ -1,5 +1,6 @@
 "use client";
 
+import { DateField } from "@/components/ui/date-picker";
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Add, CloseCircle, Star1 } from "@/lib/iconsax";
@@ -339,12 +340,11 @@ function AddReviewDialog({
             options={OFFLINE_REVIEW_SOURCES}
             error={errors.source}
           />
-          <Input
+          <DateField
             label="Date received"
-            type="date"
             max={today()}
             value={draft.received_on}
-            onChange={(e) => set({ received_on: e.target.value })}
+            onChange={(v) => set({ received_on: v })}
             error={errors.received_on}
           />
           <Input

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FormDateField } from "@/components/ui/date-picker";
 import { Add, ReceiptText, SearchNormal1 } from "@/lib/iconsax";
 import { listOrders } from "@/lib/orders/queries";
 import { CHANNEL_LABEL, ORDER_STATUS, PAYMENT_STATUS, type OrderChannel, type OrderStatus, type PaymentStatus } from "@/lib/orders/types";
@@ -85,8 +86,8 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
             <SearchNormal1 size={16} color="currentColor" className="text-[var(--color-text-tertiary)]" />
             <input name="q" defaultValue={sp.q ?? ""} placeholder="Order ID, customer or phone" aria-label="Search orders" className="w-full bg-transparent text-[length:var(--text-sm)] outline-none" />
           </label>
-          <label className="flex flex-col gap-1 text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">From<input type="date" name="from" defaultValue={from} className={field} /></label>
-          <label className="flex flex-col gap-1 text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">To<input type="date" name="to" defaultValue={to} className={field} /></label>
+          <FormDateField name="from" defaultValue={from} aria-label="From" placeholder="From date" size="sm" clearable containerClassName="w-[168px]" />
+          <FormDateField name="to" defaultValue={to} aria-label="To" placeholder="To date" size="sm" clearable containerClassName="w-[168px]" />
           <select name="payment" defaultValue={payment} aria-label="Payment" className={field}>
             <option value="all">Payment: All</option>
             {(Object.keys(PAYMENT_STATUS) as PaymentStatus[]).map((p) => <option key={p} value={p}>{PAYMENT_STATUS[p].label}</option>)}
