@@ -230,7 +230,7 @@ export function DatePickerPanel({ value, min, max, onApply, onCancel, className,
                           : outside
                             ? "text-[var(--color-text-tertiary,#a4a7ae)] hover:bg-[var(--color-bg-secondary,#f5f7fa)]"
                             : "text-[var(--color-text-primary,#181b25)] hover:bg-[var(--color-bg-secondary,#f5f7fa)]",
-                        off && "cursor-not-allowed text-[var(--color-text-disabled,#d0d5dd)] line-through decoration-1 hover:bg-transparent"
+                        off && "cursor-not-allowed text-[var(--color-text-disabled,#d0d5dd)] hover:bg-transparent"
                       )}
                     >
                       {d.getDate()}
