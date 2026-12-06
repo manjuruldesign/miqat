@@ -6,17 +6,8 @@ import { Add, InfoCircle, Trash } from "@/lib/iconsax";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import {
-  CardHeading,
-  FormMessages,
-  PageTitle,
-  SCARD,
-  SaveButton,
-  Toggle,
-  ToggleRow,
-  UnsavedBar,
-  useSettingsForm,
-} from "@/components/admin/settings/settings-form";
+import { CardHeading, FormMessages, PageTitle, SaveButton, Toggle, ToggleRow, UnsavedBar, useSettingsForm } from "@/components/admin/settings/settings-form";
+import { SCARD } from "@/components/admin/settings/settings-styles";
 import {
   PAYMENT_LABEL,
   type BusinessSettings,

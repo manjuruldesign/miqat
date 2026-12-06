@@ -2,8 +2,9 @@ import Link from "next/link";
 import { Danger } from "@/lib/iconsax";
 import { getAdminMe, getAllSettings, listAdminActivity, listStaff } from "@/lib/settings/admin";
 import { PAYMENT_LABEL, type PaymentMethodKey } from "@/lib/settings/types";
-import { CardHeading, PageTitle, SCARD } from "@/components/admin/settings/settings-form";
-import { SETTINGS_NAV } from "@/components/admin/settings/settings-nav";
+import { CardHeading, PageTitle } from "@/components/admin/settings/settings-form";
+import { SCARD } from "@/components/admin/settings/settings-styles";
+import { SETTINGS_NAV } from "@/components/admin/settings/settings-nav-items";
 import { Initials } from "@/components/admin/customers/ui";
 import { cn } from "@/lib/cn";
 

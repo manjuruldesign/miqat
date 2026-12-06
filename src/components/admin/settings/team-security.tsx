@@ -8,7 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { createClient } from "@/lib/supabase/client";
 import { grantStaff, logSecurityEvent, removeStaff, updateMyName } from "@/lib/settings/actions";
-import { CardHeading, SCARD } from "@/components/admin/settings/settings-form";
+import { CardHeading } from "@/components/admin/settings/settings-form";
+import { SCARD } from "@/components/admin/settings/settings-styles";
 import { ConfirmDialog } from "@/components/admin/customers/customer-panels";
 
 /* ------------------------------------------------------------ staff */

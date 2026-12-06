@@ -8,7 +8,6 @@ import { saveSettings } from "@/lib/settings/actions";
 import type { SettingsKey, SettingsMap } from "@/lib/settings/types";
 import { cn } from "@/lib/cn";
 
-export const SCARD = "flex flex-col gap-[var(--spacing-lg)] rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)]";
 
 export function CardHeading({ title, hint, action }: { title: string; hint?: string; action?: React.ReactNode }) {
   return (

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CardHeading, PageTitle, SCARD } from "@/components/admin/settings/settings-form";
+import { CardHeading, PageTitle } from "@/components/admin/settings/settings-form";
+import { SCARD } from "@/components/admin/settings/settings-styles";
 
 const ROWS: { area: string; admin: string; staff: string }[] = [
   { area: "Overview dashboard", admin: "Full", staff: "Full" },

@@ -1,4 +1,5 @@
-import { CardHeading, PageTitle, SCARD } from "@/components/admin/settings/settings-form";
+import { CardHeading, PageTitle } from "@/components/admin/settings/settings-form";
+import { SCARD } from "@/components/admin/settings/settings-styles";
 import { cn } from "@/lib/cn";
 
 type Item = { name: string; what: string; env: string[]; always?: boolean };

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Clock, SearchNormal1 } from "@/lib/iconsax";
 import { listAdminActivity } from "@/lib/settings/admin";
-import { PageTitle, SCARD } from "@/components/admin/settings/settings-form";
+import { PageTitle } from "@/components/admin/settings/settings-form";
+import { SCARD } from "@/components/admin/settings/settings-styles";
 import { EmptyState } from "@/components/admin/empty-state";
 import { cn } from "@/lib/cn";
 
