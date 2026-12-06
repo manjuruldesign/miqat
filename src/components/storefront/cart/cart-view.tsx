@@ -83,7 +83,7 @@ export function CartView({
         <Image src="/illustrations/no-results.svg" alt="" width={200} height={150} />
         <p className="text-2xl font-medium leading-8 text-[#181b25]">Your cart is empty</p>
         <p className="max-w-[380px] text-base leading-6 text-[#525866]">Add something you love and it will wait for you here.</p>
-        <Link href="/search" className="mt-2 inline-flex h-14 items-center rounded-full bg-[#89122e] px-6 text-base font-medium text-white hover:bg-[#750d2e]">
+        <Link href="/search" className="mt-2 inline-flex h-14 whitespace-nowrap items-center rounded-full bg-[#89122e] px-6 text-base font-medium text-white hover:bg-[#750d2e]">
           Browse all products
         </Link>
       </div>
@@ -187,7 +187,7 @@ export function CartView({
             <button
               type="button"
               onClick={() => addSuggestion(giftBox)}
-              className="h-14 rounded-full border border-[#e1e4ea] bg-white px-5 text-sm font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] hover:bg-[#f5f7fa]"
+              className="h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-sm font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] hover:bg-[#f5f7fa]"
             >
               Add gift box
             </button>
@@ -297,7 +297,7 @@ export function CartView({
         )}
         <Link
           href={checkoutHref}
-          className="flex items-center justify-center gap-2 h-14 rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
+          className="flex items-center justify-center gap-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
         >
           Proceed to checkout
           <ArrowRight2 size={20} variant="Linear" color="currentColor" />

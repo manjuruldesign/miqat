@@ -249,7 +249,7 @@ export function ShareModal({ product, onClose }: { product: ShareProduct; onClos
                 type="button"
                 onClick={copy}
                 title="Instagram has no web share — the link is copied so you can paste it in a story or DM"
-                className="flex h-14 items-center justify-center gap-2 rounded-full border border-[#e1e4ea] bg-white px-6 text-base font-medium text-[#181b25] hover:border-[#cacfd8]"
+                className="flex h-14 whitespace-nowrap items-center justify-center gap-2 rounded-full border border-[#e1e4ea] bg-white px-6 text-base font-medium text-[#181b25] hover:border-[#cacfd8]"
               >
                 <Logo name={t.name} />
                 {t.name}
@@ -260,7 +260,7 @@ export function ShareModal({ product, onClose }: { product: ShareProduct; onClos
                 href={t.href}
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-14 items-center justify-center gap-2 rounded-full border border-[#e1e4ea] bg-white px-6 text-base font-medium text-[#181b25] hover:border-[#cacfd8]"
+                className="flex h-14 whitespace-nowrap items-center justify-center gap-2 rounded-full border border-[#e1e4ea] bg-white px-6 text-base font-medium text-[#181b25] hover:border-[#cacfd8]"
               >
                 <Logo name={t.name} />
                 {t.name}

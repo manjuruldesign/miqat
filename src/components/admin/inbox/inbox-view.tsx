@@ -378,7 +378,7 @@ function Thread({
               {showQuick && (
                 <div className="flex flex-wrap gap-1.5">
                   {quickReplies.map((r) => (
-                    <button key={r.id} type="button" onClick={() => { setText(r.body); setShowQuick(false); }} title={r.body} className="inline-flex h-14 items-center rounded-full border border-[var(--color-border-default)] px-5 text-[length:var(--text-sm)] hover:bg-[var(--color-bg-secondary)]">
+                    <button key={r.id} type="button" onClick={() => { setText(r.body); setShowQuick(false); }} title={r.body} className="inline-flex h-14 whitespace-nowrap items-center rounded-full border border-[var(--color-border-default)] px-5 text-[length:var(--text-sm)] hover:bg-[var(--color-bg-secondary)]">
                       {r.title}
                     </button>
                   ))}

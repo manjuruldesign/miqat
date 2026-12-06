@@ -38,7 +38,7 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
             <option key={v} value={v}>{l}</option>
           ))}
         </select>
-        <button type="submit" className="h-14 rounded-full border border-[var(--color-border-default)] px-5 text-[length:var(--text-sm)] font-medium hover:bg-[var(--color-bg-secondary)]">Apply</button>
+        <button type="submit" className="h-14 whitespace-nowrap rounded-full border border-[var(--color-border-default)] px-5 text-[length:var(--text-sm)] font-medium hover:bg-[var(--color-bg-secondary)]">Apply</button>
         {(q || area !== "all") && <Link href="/admin/settings/activity" className="text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)]">Clear</Link>}
       </form>
       {error ? (

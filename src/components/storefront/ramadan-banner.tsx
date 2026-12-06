@@ -22,13 +22,13 @@ export function RamadanBanner({ banner = DEFAULT_CONTENT.banners.seasonal }: { b
 
         <div className="mt-2 flex flex-wrap gap-3">
           {banner.cta_label && (
-            <Link href={banner.cta_href || "/search"} className="inline-flex h-14 items-center justify-center rounded-full bg-[var(--color-primary-500,#89122e)] px-6 text-sm font-medium text-white transition-colors hover:bg-[#750d2e]">
+            <Link href={banner.cta_href || "/search"} className="inline-flex h-14 whitespace-nowrap items-center justify-center rounded-full bg-[var(--color-primary-500,#89122e)] px-6 text-sm font-medium text-white transition-colors hover:bg-[#750d2e]">
               {banner.cta_label}
             </Link>
           )}
           <Link
             href="/signup"
-            className="inline-flex h-14 items-center justify-center rounded-full border border-[#e1e4ea] bg-white px-6 text-sm font-medium text-[var(--color-greyscale-900,#0c0a20)] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)]"
+            className="inline-flex h-14 whitespace-nowrap items-center justify-center rounded-full border border-[#e1e4ea] bg-white px-6 text-sm font-medium text-[var(--color-greyscale-900,#0c0a20)] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)]"
           >
             Join for early access
           </Link>

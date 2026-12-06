@@ -215,7 +215,7 @@ export function SettingsPanel({
             </Button>
             <a
               href="mailto:hellomiqat@gmail.com?subject=Delete%20my%20MIQAT%20account"
-              className="flex h-14 flex-1 items-center justify-center rounded-full bg-[#c42c15] px-4 text-base font-medium text-white hover:bg-[#a92410]"
+              className="flex h-14 whitespace-nowrap flex-1 items-center justify-center rounded-full bg-[#c42c15] px-4 text-base font-medium text-white hover:bg-[#a92410]"
             >
               Email support
             </a>

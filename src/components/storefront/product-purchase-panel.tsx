@@ -197,7 +197,7 @@ export function ProductPurchasePanel({
               type="button"
               disabled={!inStock}
               onClick={onAdd}
-              className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#dc696e] bg-white h-14 px-5 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#fff5f0] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#dc696e] bg-white h-14 whitespace-nowrap px-5 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#fff5f0] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Add size={20} variant="Linear" />
               Add to cart
@@ -206,7 +206,7 @@ export function ProductPurchasePanel({
               <button
                 type="button"
                 onClick={onBuyNow}
-                className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] h-14 px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
+                className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] h-14 whitespace-nowrap px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
               >
                 Buy now
               </button>

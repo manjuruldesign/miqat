@@ -68,7 +68,7 @@ export function BundlesSection({ products }: { products: StorefrontProduct[] }) 
         </div>
         <Link
           href="/search?offer=bundles"
-          className="flex shrink-0 items-center gap-2 h-14 rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
+          className="flex shrink-0 items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
         >
           Shop all bundles
           <ArrowRight size={20} variant="Linear" color="currentColor" />

@@ -208,7 +208,7 @@ function BundlesPromo({ onShop }: { onShop: () => void }) {
         <button
           type="button"
           onClick={onShop}
-          className="flex w-fit items-center gap-2 h-14 rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
+          className="flex w-fit items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
         >
           Shop bundles
           <ArrowRight2 size={20} variant="Linear" color="currentColor" />
@@ -436,7 +436,7 @@ export function ShopExplorer({
           <button
             type="button"
             onClick={() => setDrawer(true)}
-            className="flex items-center gap-2 h-14 rounded-full border border-[#e1e4ea] px-5 text-sm font-medium leading-5 text-[#181b25] lg:hidden"
+            className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] px-5 text-sm font-medium leading-5 text-[#181b25] lg:hidden"
           >
             <Filter size={16} variant="Linear" color="currentColor" />
             Filters{activeCount > 0 && ` (${activeCount})`}
@@ -447,7 +447,7 @@ export function ShopExplorer({
               onClick={() => setSortOpen((o) => !o)}
               aria-haspopup="listbox"
               aria-expanded={sortOpen}
-              className="flex items-center gap-2 h-14 rounded-full border border-[#e1e4ea] pl-5 pr-4 text-sm leading-5 tracking-[-0.1px] transition-colors hover:border-[#cacfd8]"
+              className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] pl-5 pr-4 text-sm leading-5 tracking-[-0.1px] transition-colors hover:border-[#cacfd8]"
             >
               <span className="text-[#717784]">Sort by:</span>
               <span className="font-medium text-[#181b25]">{SORTS.find((s) => s.key === sort)!.label}</span>
@@ -492,7 +492,7 @@ export function ShopExplorer({
               <p className="text-xl font-medium leading-[30px] text-[#181b25]">No pieces match these filters</p>
               <p className="max-w-[360px] text-sm leading-5 text-[#717784]">Try removing a filter or searching for something broader.</p>
               {activeCount > 0 && (
-                <button type="button" onClick={clearAll} className="mt-2 h-14 rounded-full bg-[#89122e] px-6 text-sm font-medium text-white hover:bg-[#750d2e]">
+                <button type="button" onClick={clearAll} className="mt-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-6 text-sm font-medium text-white hover:bg-[#750d2e]">
                   Clear all filters
                 </button>
               )}
@@ -516,7 +516,7 @@ export function ShopExplorer({
                 type="button"
                 disabled={current === 1}
                 onClick={() => go(current - 1)}
-                className="flex items-center gap-2 h-14 rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] disabled:opacity-40"
+                className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] disabled:opacity-40"
               >
                 <ArrowLeft2 size={20} variant="Linear" color="currentColor" className="sm:hidden" />
                 <span className="hidden sm:inline">Previous</span>
@@ -545,7 +545,7 @@ export function ShopExplorer({
                 type="button"
                 disabled={current === pages}
                 onClick={() => go(current + 1)}
-                className="flex items-center gap-2 h-14 rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] disabled:opacity-40"
+                className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] disabled:opacity-40"
               >
                 <span className="hidden sm:inline">Next</span>
                 <ArrowRight2 size={20} variant="Linear" color="currentColor" />
@@ -568,10 +568,10 @@ export function ShopExplorer({
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto">{filters}</div>
             <div className="flex gap-2.5 border-t border-[#e1e4ea] p-4">
-              <button type="button" onClick={clearAll} className="h-14 flex-1 rounded-full border border-[#e1e4ea] px-4 text-sm font-medium text-[#181b25]">
+              <button type="button" onClick={clearAll} className="h-14 whitespace-nowrap flex-1 rounded-full border border-[#e1e4ea] px-4 text-sm font-medium text-[#181b25]">
                 Clear all
               </button>
-              <button type="button" onClick={() => setDrawer(false)} className="h-14 flex-1 rounded-full bg-[#89122e] px-4 text-sm font-medium text-white">
+              <button type="button" onClick={() => setDrawer(false)} className="h-14 whitespace-nowrap flex-1 rounded-full bg-[#89122e] px-4 text-sm font-medium text-white">
                 Show {results.length} {results.length === 1 ? "result" : "results"}
               </button>
             </div>

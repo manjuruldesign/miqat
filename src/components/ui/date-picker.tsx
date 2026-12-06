@@ -257,7 +257,7 @@ export function DatePickerPanel({ value, min, max, onApply, onCancel, className,
         <button
           type="button"
           onClick={onCancel}
-          className="flex items-center justify-center rounded-full border border-[var(--color-neutral-200,#e1e4ea)] bg-white h-14 px-5 text-[16px] font-medium leading-6 tracking-[-0.1px] text-[var(--color-neutral-900,#181b25)] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] hover:bg-[var(--color-bg-secondary,#f5f7fa)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]"
+          className="flex items-center justify-center rounded-full border border-[var(--color-neutral-200,#e1e4ea)] bg-white h-14 whitespace-nowrap px-5 text-[16px] font-medium leading-6 tracking-[-0.1px] text-[var(--color-neutral-900,#181b25)] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] hover:bg-[var(--color-bg-secondary,#f5f7fa)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]"
         >
           Cancel
         </button>
@@ -265,7 +265,7 @@ export function DatePickerPanel({ value, min, max, onApply, onCancel, className,
           type="button"
           disabled={!draft}
           onClick={() => draft && onApply(toYMD(draft))}
-          className="flex items-center justify-center gap-2 rounded-full bg-[var(--color-brand-bg,#89122e)] h-14 px-5 text-[16px] font-medium leading-6 tracking-[-0.1px] text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3),inset_0px_0px_6px_2px_rgba(0,0,0,0.04)] hover:bg-[var(--color-brand-bg-hover)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] focus-visible:ring-offset-2"
+          className="flex items-center justify-center gap-2 rounded-full bg-[var(--color-brand-bg,#89122e)] h-14 whitespace-nowrap px-5 text-[16px] font-medium leading-6 tracking-[-0.1px] text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3),inset_0px_0px_6px_2px_rgba(0,0,0,0.04)] hover:bg-[var(--color-brand-bg-hover)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] focus-visible:ring-offset-2"
         >
           Apply
           <ArrowRight size={20} color="currentColor" variant="Linear" />

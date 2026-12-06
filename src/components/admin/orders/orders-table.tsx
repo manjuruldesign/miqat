@@ -64,9 +64,9 @@ export function OrdersTable({ rows }: { rows: OrderListRow[] }) {
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-2xl)] bg-[#181b25] px-4 py-2.5 text-white">
           <span className="text-[length:var(--text-sm)]">{selected.size} selected{pendingSelected.length !== selected.size ? ` · ${pendingSelected.length} pending` : ""}</span>
           <span className="flex gap-2">
-            <button type="button" onClick={() => setSelected(new Set())} className="h-14 rounded-full px-4 text-[length:var(--text-sm)] hover:bg-white/10">Clear</button>
-            <a href={`/admin/orders/export?ids=${[...selected].join(",")}`} download className="inline-flex h-14 items-center rounded-full px-4 text-[length:var(--text-sm)] hover:bg-white/10">Export selected</a>
-            <button type="button" disabled={!pendingSelected.length} onClick={() => setConfirming(true)} className="h-14 rounded-full bg-white px-5 text-[length:var(--text-sm)] font-medium text-[#181b25] disabled:opacity-40">
+            <button type="button" onClick={() => setSelected(new Set())} className="h-14 whitespace-nowrap rounded-full px-4 text-[length:var(--text-sm)] hover:bg-white/10">Clear</button>
+            <a href={`/admin/orders/export?ids=${[...selected].join(",")}`} download className="inline-flex h-14 whitespace-nowrap items-center rounded-full px-4 text-[length:var(--text-sm)] hover:bg-white/10">Export selected</a>
+            <button type="button" disabled={!pendingSelected.length} onClick={() => setConfirming(true)} className="h-14 whitespace-nowrap rounded-full bg-white px-5 text-[length:var(--text-sm)] font-medium text-[#181b25] disabled:opacity-40">
               Confirm {pendingSelected.length || ""} pending
             </button>
           </span>

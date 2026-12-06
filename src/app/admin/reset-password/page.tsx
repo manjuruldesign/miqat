@@ -161,7 +161,7 @@ export default function ResetPasswordPage() {
         </div>
         <a
           href="/admin/login"
-          className="flex h-14 w-full items-center justify-center rounded-full bg-[#dc696e] px-5 text-center text-base font-medium text-white"
+          className="flex h-14 whitespace-nowrap w-full items-center justify-center rounded-full bg-[#dc696e] px-5 text-center text-base font-medium text-white"
         >
           Back to sign in
         </a>
@@ -237,7 +237,7 @@ export default function ResetPasswordPage() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="h-14 w-full rounded-full bg-[#dc696e] px-5 text-base font-medium text-white transition-opacity disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
+          className="h-14 whitespace-nowrap w-full rounded-full bg-[#dc696e] px-5 text-base font-medium text-white transition-opacity disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
         >
           {status === "submitting" ? "Updating…" : "Update password"}
         </button>

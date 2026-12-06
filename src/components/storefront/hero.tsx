@@ -58,7 +58,7 @@ export function Hero({ content = DEFAULT_CONTENT.homepage.hero }: { content?: Ho
           </div>
           <Link
             href={content.cta_href || "/search"}
-            className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[#89122e] px-6 text-base font-medium text-white transition-colors hover:bg-[#750d2f]"
+            className="inline-flex h-14 whitespace-nowrap items-center justify-center gap-2 rounded-full bg-[#89122e] px-6 text-base font-medium text-white transition-colors hover:bg-[#750d2f]"
           >
             {content.cta_label}
             <ArrowRight size={20} variant="Linear" />
