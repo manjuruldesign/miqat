@@ -313,6 +313,72 @@ export type Database = {
           },
         ]
       }
+      product_reviews: {
+        Row: {
+          body: string
+          created_at: string
+          customer_id: string | null
+          details: Json
+          display_name: string
+          entered_by: string | null
+          helpful_yes: number
+          id: string
+          location: string | null
+          moderated_at: string | null
+          moderated_by: string | null
+          photos: string[]
+          product_id: string
+          rating: number
+          source: string
+          status: string
+          title: string
+          variant_label: string | null
+          verified: boolean
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          customer_id?: string | null
+          details?: Json
+          display_name: string
+          entered_by?: string | null
+          helpful_yes?: number
+          id?: string
+          location?: string | null
+          moderated_at?: string | null
+          moderated_by?: string | null
+          photos?: string[]
+          product_id: string
+          rating: number
+          source?: string
+          status?: string
+          title: string
+          variant_label?: string | null
+          verified?: boolean
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          customer_id?: string | null
+          details?: Json
+          display_name?: string
+          entered_by?: string | null
+          helpful_yes?: number
+          id?: string
+          location?: string | null
+          moderated_at?: string | null
+          moderated_by?: string | null
+          photos?: string[]
+          product_id?: string
+          rating?: number
+          source?: string
+          status?: string
+          title?: string
+          variant_label?: string | null
+          verified?: boolean
+        }
+        Relationships: []
+      }
       product_variants: {
         Row: {
           created_at: string
@@ -361,6 +427,17 @@ export type Database = {
           created_at: string
           currency: string
           description: string | null
+          compare_at_price: number | null
+          details: string | null
+          headline: string | null
+          how_to_use: string[]
+          og_image_url: string | null
+          returns_note: string | null
+          seo_description: string | null
+          seo_keywords: string[]
+          seo_title: string | null
+          specs: Json
+          subtitle: string | null
           id: string
           name: string
           slug: string
@@ -373,6 +450,17 @@ export type Database = {
           created_at?: string
           currency?: string
           description?: string | null
+          compare_at_price?: number | null
+          details?: string | null
+          headline?: string | null
+          how_to_use?: string[]
+          og_image_url?: string | null
+          returns_note?: string | null
+          seo_description?: string | null
+          seo_keywords?: string[]
+          seo_title?: string | null
+          specs?: Json
+          subtitle?: string | null
           id?: string
           name: string
           slug: string
@@ -384,6 +472,17 @@ export type Database = {
           created_at?: string
           currency?: string
           description?: string | null
+          compare_at_price?: number | null
+          details?: string | null
+          headline?: string | null
+          how_to_use?: string[]
+          og_image_url?: string | null
+          returns_note?: string | null
+          seo_description?: string | null
+          seo_keywords?: string[]
+          seo_title?: string | null
+          specs?: Json
+          subtitle?: string | null
           id?: string
           name?: string
           slug?: string

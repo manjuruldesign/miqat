@@ -26,9 +26,27 @@ export type Review = {
   body: string;
   photos: string[];
   verified: boolean;
+  /** Where the customer shared it; "website" unless staff recorded it from elsewhere. */
+  source: string;
   helpful: number;
   createdAt: string;
 };
+
+const SOURCE_LABEL: Record<string, string> = {
+  whatsapp: "WhatsApp",
+  facebook: "Facebook",
+  instagram: "Instagram",
+  phone: "a phone call",
+  in_person: "in person",
+  email: "email",
+};
+/** "Shared via WhatsApp" etc. for reviews recorded by staff; null for website reviews. */
+export const reviewSourceNote = (source: string) =>
+  source === "website" || !SOURCE_LABEL[source]
+    ? null
+    : source === "in_person"
+      ? "Shared in person"
+      : `Shared via ${SOURCE_LABEL[source]}`;
 
 export type ReviewSummary = {
   count: number;
@@ -49,7 +67,7 @@ export async function getProductReviews(
   try {
     const { data } = await supabase
       .from("product_reviews")
-      .select("id, display_name, location, variant_label, rating, details, title, body, photos, verified, helpful_yes, created_at")
+      .select("id, display_name, location, variant_label, rating, details, title, body, photos, verified, source, helpful_yes, created_at")
       .eq("product_id", productId)
       .eq("status", "approved")
       .order("created_at", { ascending: false });
@@ -81,6 +99,7 @@ export async function getProductReviews(
         body: r.body,
         photos: (r.photos ?? []).map(reviewPhotoUrl),
         verified: r.verified,
+        source: r.source ?? "website",
         helpful: r.helpful_yes,
         createdAt: r.created_at,
       })),

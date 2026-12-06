@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { ArrowDown2, Box, Clock, CloseCircle, Export, Money, SearchNormal1, ShieldTick, Star1, TickCircle, Truck } from "@/lib/iconsax";
 import { createClient } from "@/lib/supabase/client";
-import { REVIEW_DETAILS, type DetailKey, type Review, type ReviewSummary } from "@/lib/storefront/reviews";
+import { REVIEW_DETAILS, reviewSourceNote, type DetailKey, type Review, type ReviewSummary } from "@/lib/storefront/reviews";
 import { getReviewerContext, submitReview } from "@/lib/storefront/review-actions";
 import { btnPrimary, btnSecondary, CloseButton, Dialog, StarPath, Stars } from "./shared";
 
@@ -126,6 +126,9 @@ function ReviewItem({ r }: { r: Review }) {
             <p className="flex flex-wrap items-center gap-2">
               <span className="text-sm leading-5 text-[#181b25]">{r.name}</span>
               {r.verified && <span className="rounded-full bg-[#ebf8cc] px-2 py-0.5 text-xs leading-4 text-[#1d4b03]">Verified purchase</span>}
+              {reviewSourceNote(r.source) && (
+                <span className="rounded-full bg-[#f2f5f8] px-2 py-0.5 text-xs leading-4 text-[#525866]">{reviewSourceNote(r.source)}</span>
+              )}
             </p>
             {(r.location || r.variant) && (
               <p className="text-xs leading-4 text-[#717784]">{[r.location, r.variant && `Size ${r.variant}`].filter(Boolean).join(" · ")}</p>
@@ -293,23 +296,27 @@ function ReviewList({ reviews }: { reviews: Review[] }) {
 /** Reviews tab (Figma 4455:22349). Shows approved reviews only. */
 export function ReviewsPanel({ product, reviews, summary }: { product: ReviewProduct; reviews: Review[]; summary: ReviewSummary }) {
   const [writing, setWriting] = useState(false);
+  // No reviews yet: no zero score or empty list — just a quiet invitation,
+  // so genuine reviews can still come in.
+  if (reviews.length === 0) {
+    return (
+      <div role="tabpanel" className="flex flex-col items-start justify-between gap-4 rounded-3xl bg-[#f5f7fa] px-6 py-6 md:flex-row md:items-center md:px-8">
+        <div className="flex flex-col gap-1 tracking-[-0.1px]">
+          <p className="text-lg font-medium leading-7 text-[#181b25]">Bought {product.name}?</p>
+          <p className="text-sm leading-5 text-[#525866]">Share how it went — your review helps the next person choose.</p>
+        </div>
+        <button type="button" onClick={() => setWriting(true)} className={`${btnSecondary} !flex-none !px-6 !py-3`}>
+          Write a review
+        </button>
+        {writing && <WriteReview product={product} onClose={() => setWriting(false)} />}
+      </div>
+    );
+  }
+
   return (
     <div role="tabpanel" className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-20">
       <Summary summary={summary} product={product} onWrite={() => setWriting(true)} />
-      {reviews.length > 0 ? (
-        <ReviewList reviews={reviews} />
-      ) : (
-        <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-[#e1e4ea] px-6 py-16 text-center lg:self-stretch">
-          <Stars value={0} size={22} gap={4} />
-          <p className="text-xl font-medium leading-[30px] text-[#181b25]">Be the first to review {product.name}</p>
-          <p className="max-w-[420px] text-sm leading-5 text-[#717784]">
-            Reviews from customers appear here after a quick check. Add photos to help others see what arrives.
-          </p>
-          <button type="button" onClick={() => setWriting(true)} className={`${btnPrimary} mt-2 !flex-none !px-6 !py-3`}>
-            Write a review
-          </button>
-        </div>
-      )}
+      <ReviewList reviews={reviews} />
       {writing && <WriteReview product={product} onClose={() => setWriting(false)} />}
     </div>
   );

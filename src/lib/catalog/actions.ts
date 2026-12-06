@@ -3,6 +3,13 @@
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import type { ProductStatus, ProductVariantInput } from "@/lib/catalog/queries";
+import {
+  REQUIRED_PRODUCT_PHOTOS,
+  type ProductImageInput,
+  type ProductPageContent,
+  type ProductSeo,
+} from "@/lib/catalog/types";
+import type { Json } from "@/lib/supabase/database.types";
 
 export interface ProductFormInput {
   name: string;
@@ -11,13 +18,79 @@ export interface ProductFormInput {
   category_id: string | null;
   status: ProductStatus;
   variants: ProductVariantInput[];
+  images: ProductImageInput[];
+  content: ProductPageContent;
+  seo: ProductSeo;
+}
+
+const SEO_TITLE_MAX = 70;
+const SEO_DESCRIPTION_MAX = 170;
+
+/** Content + SEO columns, trimmed and nulled for storage. */
+function contentColumns(input: ProductFormInput) {
+  const c = input.content;
+  const seo = input.seo;
+  const clean = (v: string) => v.trim() || null;
+  return {
+    subtitle: clean(c.subtitle),
+    headline: clean(c.headline),
+    details: clean(c.details),
+    specs: c.specs
+      .map((s) => ({ label: s.label.trim(), value: s.value.trim() }))
+      .filter((s) => s.label && s.value) as unknown as Json,
+    how_to_use: c.how_to_use.map((s) => s.trim()).filter(Boolean),
+    returns_note: clean(c.returns_note),
+    compare_at_price: c.compare_at_price,
+    seo_title: clean(seo.seo_title),
+    seo_description: clean(seo.seo_description),
+    seo_keywords: Array.from(
+      new Set(seo.seo_keywords.map((k) => k.trim().toLowerCase()).filter(Boolean))
+    ),
+    og_image_url: seo.og_image_url || null,
+  };
+}
+
+/**
+ * Makes product_images match the form: removes photos taken out, inserts new
+ * ones, and rewrites sort order (first photo = cover). Runs before any status
+ * change so the publish trigger counts the final set.
+ */
+async function syncImages(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  productId: string,
+  images: ProductImageInput[]
+): Promise<string | null> {
+  const { data: current, error: readError } = await supabase
+    .from("product_images")
+    .select("id")
+    .eq("product_id", productId);
+  if (readError) return readError.message;
+
+  const keep = new Set(images.filter((i) => i.id).map((i) => i.id!));
+  const remove = (current ?? []).map((r) => r.id).filter((id) => !keep.has(id));
+  if (remove.length) {
+    const { error } = await supabase.from("product_images").delete().in("id", remove);
+    if (error) return error.message;
+  }
+
+  for (const [index, img] of images.entries()) {
+    const row = { url: img.url, alt_text: img.alt_text?.trim() || null, sort_order: index };
+    const { error } = img.id
+      ? await supabase.from("product_images").update(row).eq("id", img.id)
+      : await supabase.from("product_images").insert({ ...row, product_id: productId });
+    if (error) return error.message;
+  }
+  return null;
 }
 
 export type ActionResult =
   | { success: true; id: string }
   | { success: false; error: string; fieldErrors?: Record<string, string> };
 
-function validate(input: ProductFormInput): Record<string, string> | null {
+function validate(
+  input: ProductFormInput,
+  opts: { alreadyLive?: boolean } = {}
+): Record<string, string> | null {
   const errors: Record<string, string> = {};
   if (!input.name.trim()) errors.name = "Product name is required.";
   if (!input.slug.trim()) errors.slug = "Slug is required.";
@@ -36,6 +109,25 @@ function validate(input: ProductFormInput): Record<string, string> | null {
   const skus = input.variants.map((v) => v.sku_code.trim().toUpperCase());
   const dupeSku = skus.find((s, i) => s && skus.indexOf(s) !== i);
   if (dupeSku) errors.variants = `SKU "${dupeSku}" is used more than once in this product.`;
+
+  // Products already live before the photo rule existed can still be edited;
+  // the rule applies whenever a product goes live (matches the DB trigger).
+  if (input.status === "active" && !opts.alreadyLive && input.images.length < REQUIRED_PRODUCT_PHOTOS) {
+    errors.images = `Add ${REQUIRED_PRODUCT_PHOTOS - input.images.length} more photo${
+      REQUIRED_PRODUCT_PHOTOS - input.images.length === 1 ? "" : "s"
+    } to publish — every live product needs at least ${REQUIRED_PRODUCT_PHOTOS}. You can still save it as a draft.`;
+  }
+  const cap = input.content.compare_at_price;
+  if (cap != null) {
+    const minPrice = Math.min(...input.variants.map((v) => v.selling_price));
+    if (!Number.isFinite(cap) || cap <= 0) errors.compare_at_price = "Previous price must be greater than 0.";
+    else if (Number.isFinite(minPrice) && cap <= minPrice)
+      errors.compare_at_price = "Previous price must be higher than the selling price, or leave it empty.";
+  }
+  if (input.seo.seo_title.trim().length > SEO_TITLE_MAX)
+    errors.seo_title = `Keep the meta title to ${SEO_TITLE_MAX} characters or fewer.`;
+  if (input.seo.seo_description.trim().length > SEO_DESCRIPTION_MAX)
+    errors.seo_description = `Keep the meta description to ${SEO_DESCRIPTION_MAX} characters or fewer.`;
 
   return Object.keys(errors).length ? errors : null;
 }
@@ -58,7 +150,10 @@ export async function createProduct(input: ProductFormInput): Promise<ActionResu
       slug: input.slug.trim(),
       description: input.description.trim() || null,
       category_id: input.category_id,
-      status: input.status,
+      // Always created as a draft; the requested status is applied once the
+      // photos exist, so the publish trigger sees them.
+      status: "draft",
+      ...contentColumns(input),
     })
     .select("id")
     .single();
@@ -99,6 +194,20 @@ export async function createProduct(input: ProductFormInput): Promise<ActionResu
     return { success: false, error: variantsError.message };
   }
 
+  const imageError = await syncImages(supabase, product.id, input.images);
+  if (imageError) {
+    revalidatePath("/admin/products");
+    return { success: false, error: `Product saved as a draft, but photos failed: ${imageError}` };
+  }
+
+  if (input.status !== "draft") {
+    const { error } = await supabase.from("products").update({ status: input.status }).eq("id", product.id);
+    if (error) {
+      revalidatePath("/admin/products");
+      return { success: false, error: `Product saved as a draft. ${error.message}` };
+    }
+  }
+
   revalidatePath("/admin/products");
 
   revalidateTag("catalog", "max");
@@ -106,10 +215,11 @@ export async function createProduct(input: ProductFormInput): Promise<ActionResu
 }
 
 export async function updateProduct(id: string, input: ProductFormInput): Promise<ActionResult> {
-  const fieldErrors = validate(input);
-  if (fieldErrors) return { success: false, error: "Please fix the highlighted fields.", fieldErrors };
-
   const supabase = await createClient();
+  const { data: current } = await supabase.from("products").select("status").eq("id", id).maybeSingle();
+
+  const fieldErrors = validate(input, { alreadyLive: current?.status === "active" });
+  if (fieldErrors) return { success: false, error: "Please fix the highlighted fields.", fieldErrors };
 
   const { error: productError } = await supabase
     .from("products")
@@ -118,7 +228,7 @@ export async function updateProduct(id: string, input: ProductFormInput): Promis
       slug: input.slug.trim(),
       description: input.description.trim() || null,
       category_id: input.category_id,
-      status: input.status,
+      ...contentColumns(input),
       updated_at: new Date().toISOString(),
     })
     .eq("id", id);
@@ -187,6 +297,15 @@ export async function updateProduct(id: string, input: ProductFormInput): Promis
       return { success: false, error: error.message };
     }
   }
+
+  const imageError = await syncImages(supabase, id, input.images);
+  if (imageError) return { success: false, error: imageError };
+
+  const { error: statusError } = await supabase
+    .from("products")
+    .update({ status: input.status })
+    .eq("id", id);
+  if (statusError) return { success: false, error: statusError.message };
 
   revalidatePath("/admin/products");
 

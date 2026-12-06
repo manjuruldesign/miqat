@@ -115,6 +115,15 @@ export interface ProductVariantInput {
   is_active: boolean;
 }
 
+export {
+  REQUIRED_PRODUCT_PHOTOS,
+  type ProductImageInput,
+  type ProductSpec,
+  type ProductPageContent,
+  type ProductSeo,
+} from "@/lib/catalog/types";
+import type { ProductImageInput, ProductSpec, ProductPageContent, ProductSeo } from "@/lib/catalog/types";
+
 export interface ProductDetail {
   id: string;
   name: string;
@@ -123,6 +132,9 @@ export interface ProductDetail {
   status: ProductStatus;
   category_id: string | null;
   variants: ProductVariantInput[];
+  images: ProductImageInput[];
+  content: ProductPageContent;
+  seo: ProductSeo;
 }
 
 export async function getProductDetail(id: string): Promise<{
@@ -132,7 +144,13 @@ export async function getProductDetail(id: string): Promise<{
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("products")
-    .select("id, name, slug, description, status, category_id, product_variants ( id, sku_code, variant_label, selling_price, reorder_threshold, is_active )")
+    .select(
+      `id, name, slug, description, status, category_id,
+       subtitle, headline, details, specs, how_to_use, returns_note, compare_at_price,
+       seo_title, seo_description, seo_keywords, og_image_url,
+       product_variants ( id, sku_code, variant_label, selling_price, reorder_threshold, is_active ),
+       product_images ( id, url, alt_text, sort_order )`
+    )
     .eq("id", id)
     .maybeSingle();
 
@@ -155,7 +173,73 @@ export async function getProductDetail(id: string): Promise<{
         reorder_threshold: v.reorder_threshold,
         is_active: v.is_active,
       })),
+      images: [...(data.product_images ?? [])]
+        .sort((a, b) => a.sort_order - b.sort_order)
+        .map((img) => ({ id: img.id, url: img.url, alt_text: img.alt_text })),
+      content: {
+        subtitle: data.subtitle ?? "",
+        headline: data.headline ?? "",
+        details: data.details ?? "",
+        specs: Array.isArray(data.specs)
+          ? (data.specs as unknown as ProductSpec[]).filter((s) => s && typeof s.label === "string")
+          : [],
+        how_to_use: data.how_to_use ?? [],
+        returns_note: data.returns_note ?? "",
+        compare_at_price: data.compare_at_price == null ? null : Number(data.compare_at_price),
+      },
+      seo: {
+        seo_title: data.seo_title ?? "",
+        seo_description: data.seo_description ?? "",
+        seo_keywords: data.seo_keywords ?? [],
+        og_image_url: data.og_image_url,
+      },
     },
     error: null,
   };
+}
+
+/** Every review for one product, any status, newest first — for moderation. */
+export async function listProductReviews(productId: string): Promise<{
+  rows: import("@/lib/catalog/review-types").AdminReview[];
+  error: string | null;
+}> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("product_reviews")
+    .select(
+      "id, display_name, location, variant_label, rating, title, body, photos, verified, status, source, entered_by, created_at, moderated_at"
+    )
+    .eq("product_id", productId)
+    .order("created_at", { ascending: false });
+  if (error) return { rows: [], error: error.message };
+  return {
+    rows: (data ?? []).map((r) => ({
+      id: r.id,
+      display_name: r.display_name,
+      location: r.location,
+      variant_label: r.variant_label,
+      rating: r.rating,
+      title: r.title,
+      body: r.body,
+      photos: r.photos ?? [],
+      verified: r.verified,
+      status: r.status as import("@/lib/catalog/review-types").AdminReviewStatus,
+      source: r.source as import("@/lib/catalog/review-types").ReviewSource,
+      entered_by_staff: r.entered_by != null,
+      created_at: r.created_at,
+      moderated_at: r.moderated_at,
+    })),
+    error: null,
+  };
+}
+
+/** Pending review count per product, for the product tabs badge. */
+export async function countPendingReviews(productId: string): Promise<number> {
+  const supabase = await createClient();
+  const { count } = await supabase
+    .from("product_reviews")
+    .select("id", { count: "exact", head: true })
+    .eq("product_id", productId)
+    .eq("status", "pending");
+  return count ?? 0;
 }

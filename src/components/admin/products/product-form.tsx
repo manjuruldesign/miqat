@@ -16,7 +16,33 @@ import {
 } from "@/lib/catalog/actions";
 import { slugify } from "@/lib/catalog/slug";
 import type { ProductDetail, ProductStatus, ProductVariantInput } from "@/lib/catalog/queries";
+import {
+  REQUIRED_PRODUCT_PHOTOS,
+  type ProductPageContent,
+  type ProductSeo,
+  type ProductSpec,
+} from "@/lib/catalog/types";
 import type { Tables } from "@/lib/supabase/database.types";
+import { ProductPhotosField, type DraftImage } from "@/components/admin/products/product-photos-field";
+import { ProductSeoFields } from "@/components/admin/products/product-seo-fields";
+
+const SECTION =
+  "flex flex-col gap-[var(--spacing-lg)] rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] p-[var(--spacing-2xl)]";
+
+type DraftSpec = ProductSpec & { key: string };
+type DraftStep = { key: string; text: string };
+
+function SectionHeading({ title, hint, action }: { title: string; hint?: string; action?: React.ReactNode }) {
+  return (
+    <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-col gap-1">
+        <h2 className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">{title}</h2>
+        {hint && <p className="text-[length:var(--text-sm)] text-[var(--color-text-tertiary)]">{hint}</p>}
+      </div>
+      {action}
+    </div>
+  );
+}
 
 type DraftVariant = ProductVariantInput & { key: string };
 
@@ -55,6 +81,27 @@ export function ProductForm({
       : [emptyVariant()]
   );
 
+  const [images, setImages] = React.useState<DraftImage[]>(
+    (product?.images ?? []).map((img) => ({ ...img, key: img.id ?? crypto.randomUUID() }))
+  );
+  const content = product?.content;
+  const [subtitle, setSubtitle] = React.useState(content?.subtitle ?? "");
+  const [headline, setHeadline] = React.useState(content?.headline ?? "");
+  const [details, setDetails] = React.useState(content?.details ?? "");
+  const [specs, setSpecs] = React.useState<DraftSpec[]>(
+    (content?.specs ?? []).map((sp) => ({ ...sp, key: crypto.randomUUID() }))
+  );
+  const [steps, setSteps] = React.useState<DraftStep[]>(
+    (content?.how_to_use ?? []).map((text) => ({ text, key: crypto.randomUUID() }))
+  );
+  const [returnsNote, setReturnsNote] = React.useState(content?.returns_note ?? "");
+  const [compareAt, setCompareAt] = React.useState<string>(
+    content?.compare_at_price != null ? String(content.compare_at_price) : ""
+  );
+  const [seo, setSeo] = React.useState<ProductSeo>(
+    product?.seo ?? { seo_title: "", seo_description: "", seo_keywords: [], og_image_url: null }
+  );
+
   const [formError, setFormError] = React.useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
 
@@ -90,6 +137,21 @@ export function ProductForm({
         reorder_threshold: v.reorder_threshold,
         is_active: v.is_active,
       })),
+      images: images.map(({ id, url, alt_text }) => ({ id, url, alt_text })),
+      content: {
+        subtitle,
+        headline,
+        details,
+        specs: specs.map(({ label, value }) => ({ label, value })),
+        how_to_use: steps.map((st) => st.text),
+        returns_note: returnsNote,
+        compare_at_price: compareAt.trim() ? Number(compareAt) : null,
+      } satisfies ProductPageContent,
+      seo: {
+        ...seo,
+        // Drop a share image that's no longer among the photos.
+        og_image_url: seo.og_image_url && images.some((i) => i.url === seo.og_image_url) ? seo.og_image_url : null,
+      },
     };
 
     startTransition(async () => {
@@ -99,6 +161,7 @@ export function ProductForm({
       if (!result.success) {
         setFormError(result.error);
         setFieldErrors(result.fieldErrors ?? {});
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
       router.push(`/admin/products/${result.id}`);
@@ -114,7 +177,7 @@ export function ProductForm({
         </div>
       )}
 
-      <section className="flex flex-col gap-[var(--spacing-lg)] rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] p-[var(--spacing-2xl)]">
+      <section className={SECTION}>
         <h2 className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">
           Basic information
         </h2>
@@ -156,14 +219,39 @@ export function ProductForm({
             onChange={(e) => setStatus(e.target.value as ProductStatus)}
             options={[
               { value: "draft", label: "Draft" },
-              { value: "active", label: "Active" },
+              { value: "active", label: "Active (published)" },
               { value: "archived", label: "Archived" },
             ]}
           />
         </div>
+        {status === "active" && images.length < REQUIRED_PRODUCT_PHOTOS && product?.status !== "active" && (
+          <p className="text-[length:var(--text-sm)] text-[var(--color-warning-700)]">
+            Publishing needs {REQUIRED_PRODUCT_PHOTOS} photos — {REQUIRED_PRODUCT_PHOTOS - images.length} still to add
+            below.
+          </p>
+        )}
+        {status === "active" && images.length < REQUIRED_PRODUCT_PHOTOS && product?.status === "active" && (
+          <p className="text-[length:var(--text-sm)] text-[var(--color-warning-700)]">
+            This product is live with fewer than {REQUIRED_PRODUCT_PHOTOS} photos (published before the photo rule).
+            Add photos so its page isn&apos;t showing a placeholder.
+          </p>
+        )}
       </section>
 
-      <section className="flex flex-col gap-[var(--spacing-lg)] rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] p-[var(--spacing-2xl)]">
+      <section className={SECTION}>
+        <SectionHeading
+          title="Photos"
+          hint={`At least ${REQUIRED_PRODUCT_PHOTOS} to publish. Shown in this order on the product page; the first is the cover.`}
+        />
+        <ProductPhotosField
+          images={images}
+          onChange={setImages}
+          error={fieldErrors.images}
+          publishing={status === "active"}
+        />
+      </section>
+
+      <section className={SECTION}>
         <div className="flex items-center justify-between">
           <h2 className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">
             Variants
@@ -245,6 +333,148 @@ export function ProductForm({
         </div>
       </section>
 
+      <section className={SECTION}>
+        <SectionHeading
+          title="Product page content"
+          hint="What shoppers read on the product page. Empty fields are simply hidden."
+        />
+        <Input
+          label="Subtitle"
+          value={subtitle}
+          placeholder="e.g. Alcohol-free oud attar · 6ml roll-on"
+          hint="One line under the product name."
+          maxLength={120}
+          onChange={(e) => setSubtitle(e.target.value)}
+        />
+        <Input
+          label="Previous price (৳)"
+          type="number"
+          min={0}
+          step="0.01"
+          value={compareAt}
+          placeholder="Leave empty if it isn't discounted"
+          hint="Shown struck through next to the selling price. Only use a price you actually charged before."
+          onChange={(e) => setCompareAt(e.target.value)}
+          error={fieldErrors.compare_at_price}
+        />
+        <Input
+          label="Details headline"
+          value={headline}
+          placeholder="e.g. A deep, quiet oud for the evening"
+          maxLength={120}
+          onChange={(e) => setHeadline(e.target.value)}
+        />
+        <Textarea
+          label="Details"
+          value={details}
+          rows={6}
+          placeholder="Describe the product. Leave a blank line between paragraphs."
+          hint="Shown in the Details tab. Falls back to the short description above if empty."
+          onChange={(e) => setDetails(e.target.value)}
+        />
+
+        <div className="flex flex-col gap-[var(--spacing-md)]">
+          <SectionHeading
+            title="Specifications"
+            hint="Label and value pairs, e.g. Volume — 6ml roll-on."
+            action={
+              <Button
+                type="button"
+                variant="secondary"
+                size="xsmall"
+                onClick={() => setSpecs((prev) => [...prev, { key: crypto.randomUUID(), label: "", value: "" }])}
+              >
+                <Add size={16} color="currentColor" />
+                Add row
+              </Button>
+            }
+          />
+          {specs.map((sp) => (
+            <div key={sp.key} className="flex items-end gap-[var(--spacing-md)]">
+              <Input
+                containerClassName="flex-1"
+                aria-label="Specification label"
+                placeholder="Label"
+                value={sp.label}
+                onChange={(e) =>
+                  setSpecs((prev) => prev.map((x) => (x.key === sp.key ? { ...x, label: e.target.value } : x)))
+                }
+              />
+              <Input
+                containerClassName="flex-[2]"
+                aria-label="Specification value"
+                placeholder="Value"
+                value={sp.value}
+                onChange={(e) =>
+                  setSpecs((prev) => prev.map((x) => (x.key === sp.key ? { ...x, value: e.target.value } : x)))
+                }
+              />
+              <RemoveButton label="Remove row" onClick={() => setSpecs((prev) => prev.filter((x) => x.key !== sp.key))} />
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-col gap-[var(--spacing-md)]">
+          <SectionHeading
+            title="How to use"
+            hint="Numbered steps. Leave empty to use the category's default steps."
+            action={
+              <Button
+                type="button"
+                variant="secondary"
+                size="xsmall"
+                onClick={() => setSteps((prev) => [...prev, { key: crypto.randomUUID(), text: "" }])}
+              >
+                <Add size={16} color="currentColor" />
+                Add step
+              </Button>
+            }
+          />
+          {steps.map((st, i) => (
+            <div key={st.key} className="flex items-end gap-[var(--spacing-md)]">
+              <span className="mb-4 w-5 shrink-0 text-[length:var(--text-sm)] text-[var(--color-text-tertiary)]">
+                {i + 1}.
+              </span>
+              <Input
+                containerClassName="flex-1"
+                aria-label={`Step ${i + 1}`}
+                placeholder="e.g. Roll onto pulse points after wudu"
+                value={st.text}
+                onChange={(e) =>
+                  setSteps((prev) => prev.map((x) => (x.key === st.key ? { ...x, text: e.target.value } : x)))
+                }
+              />
+              <RemoveButton label="Remove step" onClick={() => setSteps((prev) => prev.filter((x) => x.key !== st.key))} />
+            </div>
+          ))}
+        </div>
+
+        <Input
+          label="Returns note"
+          value={returnsNote}
+          placeholder="e.g. Unopened bottles, full refund"
+          hint="Short line under “7-day easy returns”."
+          maxLength={80}
+          onChange={(e) => setReturnsNote(e.target.value)}
+        />
+      </section>
+
+      <section className={SECTION}>
+        <SectionHeading
+          title="Search and sharing (SEO)"
+          hint="How this product appears on Google and when shared. Empty fields use the product name, subtitle and cover photo."
+        />
+        <ProductSeoFields
+          seo={seo}
+          onChange={setSeo}
+          fallbackTitle={name.trim()}
+          fallbackDescription={subtitle.trim() || description.trim()}
+          slug={slug}
+          photos={images.map((i) => i.url)}
+          errors={fieldErrors}
+        />
+      </section>
+
       <div className="flex items-center justify-end gap-[var(--spacing-md)]">
         <Button type="button" variant="secondary" onClick={() => router.push("/admin/products")}>
           Cancel
@@ -254,5 +484,19 @@ export function ProductForm({
         </Button>
       </div>
     </form>
+  );
+}
+
+function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className="mb-2 flex size-10 shrink-0 items-center justify-center rounded-full text-[var(--color-error-500)] transition-colors hover:bg-[var(--color-error-50)]"
+    >
+      <Trash size={18} color="currentColor" />
+    </button>
   );
 }

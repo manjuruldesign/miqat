@@ -23,9 +23,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductCached(slug);
   if (!product) return {};
+  const title = product.seoTitle ?? `${product.name} — MIQAT`;
+  const description =
+    product.seoDescription ?? product.subtitle ?? PRODUCT_CONTENT[slug]?.subtitle ?? product.description ?? undefined;
+  const ogImage = product.ogImageUrl ?? productImages(slug, product.images)[0] ?? null;
   return {
-    title: `${product.name} — MIQAT`,
-    description: PRODUCT_CONTENT[slug]?.subtitle ?? product.description ?? undefined,
+    // Admin titles are used as-is (they usually already end in "| MIQAT").
+    title: product.seoTitle ? { absolute: product.seoTitle } : title,
+    description,
+    keywords: product.seoKeywords.length ? product.seoKeywords : undefined,
+    alternates: { canonical: `/product/${slug}` },
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: `/product/${slug}`,
+      images: ogImage ? [{ url: ogImage, alt: product.name }] : undefined,
+    },
+    twitter: {
+      card: ogImage ? "summary_large_image" : "summary",
+      title,
+      description,
+      images: ogImage ? [ogImage] : undefined,
+    },
   };
 }
 
@@ -50,7 +70,19 @@ export default async function ProductPage({ params }: Props) {
       ? Math.round((1 - price / product.compareAtPrice) * 100)
       : 0;
 
-  const specs = content.specs ?? [
+  // Admin-entered content wins; the hand-written PRODUCT_CONTENT map and
+  // generic copy only fill gaps for products not yet edited in admin.
+  const subtitle = product.subtitle ?? content.subtitle ?? product.description;
+  const returnsNote = product.returnsNote ?? content.returnsNote ?? "Unused items in original packaging";
+  const headline = product.headline ?? content.headline ?? product.name;
+  const paragraphs = product.details
+    ? product.details.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+    : content.paragraphs ?? [product.description ?? "Chosen for everyday Muslim life and checked by hand before it ships."];
+  const howToUse = product.howToUse.length
+    ? product.howToUse
+    : content.howToUse ?? HOW_TO_USE_BY_CATEGORY[product.categorySlug ?? ""] ?? DEFAULT_HOW_TO_USE;
+
+  const specs = product.specs.length ? product.specs : content.specs ?? [
     ...(product.categoryName ? [{ label: "Category", value: product.categoryName }] : []),
     ...(product.variants.length
       ? [{ label: product.variants.length > 1 ? "Options" : "Option", value: product.variants.map((v) => v.label).join(", ") }]
@@ -83,11 +115,11 @@ export default async function ProductPage({ params }: Props) {
           </nav>
 
           <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-stretch">
-            <ProductGallery name={product.name} images={images} savePct={savePct} />
+            <ProductGallery name={product.name} images={images} alts={product.imageAlts} savePct={savePct} />
             <ProductPurchasePanel
               product={product}
-              subtitle={content.subtitle ?? product.description}
-              returnsNote={content.returnsNote ?? "Unused items in original packaging"}
+              subtitle={subtitle}
+              returnsNote={returnsNote}
               image={images[0] ?? null}
               rating={{ average: summary.average, count: summary.count }}
             />
@@ -97,10 +129,10 @@ export default async function ProductPage({ params }: Props) {
         <div id="product-info" className="relative scroll-mt-28">
           <span id="reviews" aria-hidden className="absolute -top-28" />
           <ProductDetailsTabs
-            headline={content.headline ?? product.name}
-            paragraphs={content.paragraphs ?? [product.description ?? "Chosen for everyday Muslim life and checked by hand before it ships."]}
+            headline={headline}
+            paragraphs={paragraphs}
             specs={specs}
-            howToUse={content.howToUse ?? HOW_TO_USE_BY_CATEGORY[product.categorySlug ?? ""] ?? DEFAULT_HOW_TO_USE}
+            howToUse={howToUse}
             reviews={reviews}
             summary={summary}
             reviewProduct={{

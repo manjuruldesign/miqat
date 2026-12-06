@@ -17,7 +17,7 @@ type Props = {
 
 /** Figma "Details" card (4380:11652): tabs, description and a specifications table. */
 export function ProductDetailsTabs({ headline, paragraphs, specs, howToUse, reviewProduct, reviews, summary }: Props) {
-  const reviewsTab = `Reviews (${summary.count})`;
+  const reviewsTab = summary.count > 0 ? `Reviews (${summary.count})` : "Reviews";
   const tabs = ["Details", "How to use", reviewsTab];
   const [tab, setTab] = useState<string>("Details");
   // "#reviews" (from the rating link or the share sheet) opens the Reviews tab.

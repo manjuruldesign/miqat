@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COMPARE_AT } from "./compare-at";
+import { productImages } from "./product-content";
 
 export type ListingProduct = {
   id: string;
@@ -9,6 +10,8 @@ export type ListingProduct = {
   categoryName: string | null;
   price: number | null;
   compareAtPrice: number | null;
+  /** Admin-uploaded cover photo, else the static fallback (may be null). */
+  image: string | null;
   /** Any active, sellable variant exists for this product. */
   inStock: boolean;
 };
@@ -45,6 +48,19 @@ export async function getCategoriesWithCounts(
   }));
 }
 
+const LIST_SELECT =
+  "id, name, slug, category_id, compare_at_price, categories(name), product_variants(selling_price, is_active), product_images(url, sort_order)";
+
+/** DB previous price wins; the hand-kept map covers products not yet edited in admin. */
+function compareAt(slug: string, db: number | null | undefined) {
+  return db != null ? Number(db) : COMPARE_AT[slug] ?? null;
+}
+
+function coverOf(images: { url: string; sort_order: number | null }[] | null | undefined) {
+  if (!images?.length) return null;
+  return [...images].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))[0].url;
+}
+
 function mapRow(row: {
   id: string;
   name: string;
@@ -52,6 +68,8 @@ function mapRow(row: {
   category_id: string | null;
   categories: { name: string } | { name: string }[] | null;
   product_variants: { selling_price: number; is_active: boolean }[] | null;
+  compare_at_price?: number | null;
+  product_images?: { url: string; sort_order: number | null }[] | null;
 }): ListingProduct {
   const variants = row.product_variants ?? [];
   const activePrices = variants.filter((v) => v.is_active).map((v) => Number(v.selling_price));
@@ -66,7 +84,8 @@ function mapRow(row: {
     categoryId: row.category_id,
     categoryName,
     price,
-    compareAtPrice: COMPARE_AT[row.slug] ?? null,
+    compareAtPrice: compareAt(row.slug, row.compare_at_price),
+    image: coverOf(row.product_images) ?? productImages(row.slug, [])[0] ?? null,
     inStock: activePrices.length > 0,
   };
 }
@@ -78,7 +97,7 @@ export async function getProductsByCategory(
 ): Promise<ListingProduct[]> {
   const { data } = await supabase
     .from("products")
-    .select("id, name, slug, category_id, categories(name), product_variants(selling_price, is_active)")
+    .select(LIST_SELECT)
     .eq("category_id", categoryId)
     .eq("status", "active");
 
@@ -95,7 +114,7 @@ export async function searchProducts(
 
   const { data } = await supabase
     .from("products")
-    .select("id, name, slug, description, category_id, categories(name), product_variants(selling_price, is_active)")
+    .select(`${LIST_SELECT}, description`)
     .or(`name.ilike.%${safe}%,description.ilike.%${safe}%`)
     .eq("status", "active");
 
@@ -125,6 +144,19 @@ export type ProductDetail = {
   variants: ProductVariantOption[];
   /** Image URLs from product_images, in sort order (may be empty). */
   images: string[];
+  /** Alt text per image, same order as `images`. */
+  imageAlts: (string | null)[];
+  /** Product page copy and SEO, entered in admin. Null/empty = use fallbacks. */
+  subtitle: string | null;
+  headline: string | null;
+  details: string | null;
+  specs: { label: string; value: string }[];
+  howToUse: string[];
+  returnsNote: string | null;
+  seoTitle: string | null;
+  seoDescription: string | null;
+  seoKeywords: string[];
+  ogImageUrl: string | null;
 };
 
 /** Single product with its variants, for /product/[slug]. */
@@ -135,7 +167,11 @@ export async function getProductBySlug(
   const { data } = await supabase
     .from("products")
     .select(
-      "id, name, slug, description, category_id, categories(name, slug), product_variants(id, variant_label, selling_price, is_active), product_images(url, sort_order)"
+      `id, name, slug, description, category_id, compare_at_price,
+       subtitle, headline, details, specs, how_to_use, returns_note,
+       seo_title, seo_description, seo_keywords, og_image_url,
+       categories(name, slug), product_variants(id, variant_label, selling_price, is_active),
+       product_images(url, alt_text, sort_order)`
     )
     .eq("slug", slug)
     .eq("status", "active")
@@ -160,6 +196,10 @@ export async function getProductBySlug(
     }))
     .sort((a, b) => a.price - b.price);
 
+  const sortedImages = ((data.product_images ?? []) as { url: string; alt_text: string | null; sort_order: number | null }[])
+    .slice()
+    .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+
   return {
     id: data.id,
     name: data.name,
@@ -168,11 +208,24 @@ export async function getProductBySlug(
     categoryId: data.category_id,
     categoryName: categoryObj?.name ?? null,
     categorySlug: categoryObj?.slug ?? null,
-    compareAtPrice: COMPARE_AT[data.slug] ?? null,
+    compareAtPrice: compareAt(data.slug, data.compare_at_price),
     variants,
-    images: ((data.product_images ?? []) as { url: string; sort_order: number | null }[])
-      .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
-      .map((i) => i.url),
+    images: sortedImages.map((i) => i.url),
+    imageAlts: sortedImages.map((i) => i.alt_text ?? null),
+    subtitle: data.subtitle ?? null,
+    headline: data.headline ?? null,
+    details: data.details ?? null,
+    specs: Array.isArray(data.specs)
+      ? (data.specs as { label?: unknown; value?: unknown }[])
+          .filter((sp) => typeof sp?.label === "string" && typeof sp?.value === "string")
+          .map((sp) => ({ label: sp.label as string, value: sp.value as string }))
+      : [],
+    howToUse: (data.how_to_use as string[] | null) ?? [],
+    returnsNote: data.returns_note ?? null,
+    seoTitle: data.seo_title ?? null,
+    seoDescription: data.seo_description ?? null,
+    seoKeywords: (data.seo_keywords as string[] | null) ?? [],
+    ogImageUrl: data.og_image_url ?? null,
   };
 }
 
@@ -184,7 +237,7 @@ export async function getRelatedProducts(
   excludeProductId: string,
   limit = 4
 ): Promise<ListingProduct[]> {
-  const select = "id, name, slug, category_id, categories(name), product_variants(selling_price, is_active)";
+  const select = LIST_SELECT;
   const same = categoryId
     ? (
         await supabase

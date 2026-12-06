@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight2, BagHappy, Heart } from "@/lib/iconsax";
 import type { ListingProduct } from "@/lib/storefront/listing";
-import { productImages } from "@/lib/storefront/product-content";
 
 const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
@@ -41,7 +40,7 @@ export function PairsWellWith({
         {products.map((p) => {
           const onSale = p.compareAtPrice !== null && p.price !== null && p.compareAtPrice > p.price;
           const off = onSale ? Math.round((1 - p.price! / p.compareAtPrice!) * 100) : 0;
-          const img = productImages(p.slug, [])[0];
+          const img = p.image;
           const isLiked = liked.has(p.id);
           return (
             <li key={p.id} className="flex min-w-0 flex-col gap-3">

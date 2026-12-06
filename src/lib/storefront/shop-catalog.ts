@@ -88,13 +88,23 @@ type Row = {
   created_at: string;
   categories: { name: string; slug: string } | { name: string; slug: string }[] | null;
   product_variants: { selling_price: number; is_active: boolean }[] | null;
+  compare_at_price: number | null;
+  product_images: { url: string; sort_order: number | null }[] | null;
 };
+
+/** The cover photo uploaded in admin (lowest sort_order), if any. */
+export function coverImage(images: { url: string; sort_order: number | null }[] | null | undefined) {
+  if (!images?.length) return null;
+  return [...images].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))[0].url;
+}
 
 /** The whole active catalog — small enough to filter in the browser. */
 export async function getShopCatalog(supabase: SupabaseClient): Promise<ShopProduct[]> {
   const { data } = await supabase
     .from("products")
-    .select("id, name, slug, description, created_at, categories(name, slug), product_variants(selling_price, is_active)")
+    .select(
+      "id, name, slug, description, created_at, compare_at_price, categories(name, slug), product_variants(selling_price, is_active), product_images(url, sort_order)"
+    )
     .eq("status", "active")
     .order("created_at", { ascending: true });
 
@@ -113,8 +123,11 @@ export async function getShopCatalog(supabase: SupabaseClient): Promise<ShopProd
       categorySlug: cat,
       categoryLabel: cat ? CATEGORY_LABEL[cat] ?? c?.name ?? null : null,
       price,
-      compareAt: COMPARE_AT[r.slug] ?? null,
-      image: productImages(r.slug, [])[0] ?? PICK_IMAGE[r.slug] ?? (cat ? CATEGORY_IMAGE[cat] ?? null : null),
+      compareAt: r.compare_at_price != null ? Number(r.compare_at_price) : COMPARE_AT[r.slug] ?? null,
+      image:
+        coverImage(r.product_images) ??
+        productImages(r.slug, [])[0] ??
+        PICK_IMAGE[r.slug] ?? (cat ? CATEGORY_IMAGE[cat] ?? null : null),
       inStock: prices.length > 0,
       isBundle,
       readyToGift: isBundle || cat === "islamic-gifts",

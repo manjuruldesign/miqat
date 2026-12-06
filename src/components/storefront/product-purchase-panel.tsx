@@ -101,21 +101,20 @@ export function ProductPurchasePanel({
               <h1 className="text-[30px] font-medium leading-[38px] text-[#181b25]">{product.name}</h1>
               {subtitle && <p className="text-base leading-6 text-[#525866]">{subtitle}</p>}
             </div>
-            <a href="#reviews" className="flex items-center gap-2 text-sm tracking-[-0.1px]">
-              <span className="flex gap-0.5">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <Star key={i} filled={i < Math.round(rating.average)} />
-                ))}
-              </span>
-              {rating.count > 0 ? (
+            {/* Only shown once real reviews exist — no empty "be the first" row. */}
+            {rating.count > 0 && (
+              <a href="#reviews" className="flex items-center gap-2 text-sm tracking-[-0.1px]">
+                <span className="flex gap-0.5">
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <Star key={i} filled={i < Math.round(rating.average)} />
+                  ))}
+                </span>
                 <span className="leading-5 text-[#717784]">
                   <span className="font-medium text-[#181b25]">{rating.average.toFixed(1)}</span> · {rating.count}{" "}
                   {rating.count === 1 ? "review" : "reviews"}
                 </span>
-              ) : (
-                <span className="leading-5 text-[#717784] underline-offset-2 hover:underline">No reviews yet · be the first</span>
-              )}
-            </a>
+              </a>
+            )}
             <div className="flex flex-wrap items-center gap-x-3 tracking-[-0.1px]">
               <span className="text-[30px] font-medium leading-[38px] text-[#d54033]">{price !== null ? bdt(price) : "—"}</span>
               {onSale && <s className="text-lg leading-7 text-[#99a0ae]">{bdt(product.compareAtPrice!)}</s>}

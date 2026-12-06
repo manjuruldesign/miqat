@@ -5,7 +5,18 @@ import Image from "next/image";
 import { BagHappy } from "@/lib/iconsax";
 
 /** Figma "Gallery" (4380:11508): 600×715 main image, save pill, counter and four thumbs. */
-export function ProductGallery({ name, images, savePct }: { name: string; images: string[]; savePct: number }) {
+export function ProductGallery({
+  name,
+  images,
+  alts = [],
+  savePct,
+}: {
+  name: string;
+  images: string[];
+  /** Admin alt text per image; falls back to a generated description. */
+  alts?: (string | null)[];
+  savePct: number;
+}) {
   const [index, setIndex] = useState(0);
   const current = images[index];
 
@@ -16,7 +27,7 @@ export function ProductGallery({ name, images, savePct }: { name: string; images
           <Image
             key={current}
             src={current}
-            alt={images.length > 1 ? `${name}, image ${index + 1} of ${images.length}` : name}
+            alt={alts[index] || (images.length > 1 ? `${name}, image ${index + 1} of ${images.length}` : name)}
             fill
             priority={index === 0}
             sizes="(min-width: 1024px) 600px, 100vw"
