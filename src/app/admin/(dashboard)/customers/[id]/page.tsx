@@ -74,7 +74,7 @@ export default async function CustomerDetailPage({
     { key: "orders", label: "Orders", count: c.orders.length },
     { key: "addresses", label: "Addresses", count: c.addresses.length },
     { key: "notes", label: "Notes", count: c.notes.length },
-    { key: "communication", label: "Communication", count: contacts.length + c.chats.length },
+    { key: "communication", label: "Communication", count: contacts.length },
     { key: "activity", label: "Activity" },
   ];
 
@@ -365,25 +365,6 @@ export default async function CustomerDetailPage({
 
       {tab === "communication" && (
         <div className="flex max-w-[820px] flex-col gap-[var(--spacing-md)]">
-          <SectionCard title="Chats" subtitle="Messenger, Instagram and WhatsApp conversations linked to this customer">
-            {c.chats.length === 0 ? (
-              <p className="text-[length:var(--text-sm)] text-[var(--color-text-tertiary)]">No linked chats. Link one from the Inbox&apos;s customer panel.</p>
-            ) : (
-              <ul className="flex flex-col gap-2">
-                {c.chats.map((ch) => (
-                  <li key={ch.id}>
-                    <Link href={`/admin/inbox?c=${ch.id}`} className="flex items-center justify-between gap-3 rounded-[var(--radius-2xl)] border border-[var(--color-border-default)] p-3 hover:bg-[var(--color-bg-secondary)]">
-                      <span className="min-w-0">
-                        <span className="block text-[length:var(--text-sm)] font-medium">{ch.channel === "messenger" ? "Facebook Messenger" : ch.channel === "instagram" ? "Instagram DM" : "WhatsApp"}</span>
-                        <span className="block truncate text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{ch.preview ?? ""}</span>
-                      </span>
-                      <span className="shrink-0 text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{ch.last_message_at ? shortDate(ch.last_message_at) : ""} · {ch.status}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </SectionCard>
           <SectionCard title="Logged contact" subtitle="Calls and messages recorded by staff" action={<LogContactButton customerId={id} />}>
             {timeline(contacts)}
           </SectionCard>
