@@ -1,5 +1,8 @@
-import { ArrowRight, BagHappy } from "@/lib/iconsax";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "@/lib/iconsax";
 import type { StorefrontProduct } from "@/lib/storefront/products";
+import { AddBundleButton } from "./add-bundle-button";
 
 export const BUNDLE_SLUGS = [
   "the-ramadan-reset-bundle",
@@ -8,6 +11,7 @@ export const BUNDLE_SLUGS = [
   "the-iftar-table-bundle",
 ] as const;
 
+/** Sum of the items bought separately — shown struck through next to the bundle price. */
 const COMPARE_AT: Record<string, number> = {
   "the-ramadan-reset-bundle": 2900,
   "the-gifting-edit-bundle": 3720,
@@ -15,185 +19,159 @@ const COMPARE_AT: Record<string, number> = {
   "the-iftar-table-bundle": 3070,
 };
 
+/* Photography: replace these with the Figma bundle shots once supplied. */
+const MEDIA: Record<string, string> = {
+  "the-ramadan-reset-bundle": "/home/categories/books.png",
+  "the-gifting-edit-bundle": "/home/categories/gifts.png",
+  "the-fragrance-duo-bundle": "/home/categories/fragrance.png",
+  "the-iftar-table-bundle": "/home/categories/foods.png",
+};
+
 const COMPACT_BUNDLES = [
-  {
-    slug: "the-gifting-edit-bundle",
-    name: "The Gifting Edit",
-    items: "4 items",
-    description: "Attar · Hardcover read · Raw honey · Prayer cap",
-  },
-  {
-    slug: "the-fragrance-duo-bundle",
-    name: "The Fragrance Duo",
-    items: "2 items",
-    description: "Oud Al Layl for evening · A fresh attar for the day",
-  },
-  {
-    slug: "the-iftar-table-bundle",
-    name: "The Iftar Table",
-    items: "3 items",
-    description: "Medjool dates · Raw honey · Signature gift box",
-  },
+  { slug: "the-gifting-edit-bundle", name: "The Gifting Edit", description: "Attar · Hardcover read · Raw honey · Prayer cap" },
+  { slug: "the-fragrance-duo-bundle", name: "The Fragrance Duo", description: "Oud Al Layl for evening · A fresh attar for the day" },
+  { slug: "the-iftar-table-bundle", name: "The Iftar Table", description: "Medjool dates · Raw honey · Signature gift box" },
 ];
 
 const RAMADAN_RESET_CONTENTS = [
-  { name: "The Sealed Nectar", meta: "Hardcover" },
-  { name: "Don't Be Sad", meta: "Hardcover" },
-  { name: "The Seekers Journal", meta: "Guided journal" },
-  { name: "Wooden tasbih", meta: "33 beads" },
+  { name: "The Sealed Nectar", meta: "Hardcover", thumb: "/home/categories/books.png" },
+  { name: "Don’t Be Sad", meta: "Hardcover", thumb: "/home/categories/books.png" },
+  { name: "The Seekers Journal", meta: "Guided journal", thumb: "/home/picks/the-seekers-journal.png" },
+  { name: "Wooden tasbih", meta: "33 beads", thumb: "/home/categories/gifts.png" },
 ];
 
-function formatBDT(value: number) {
-  return `৳${value.toLocaleString("en-US")}`;
+const bdt = (v: number) => `৳${v.toLocaleString("en-US")}`;
+
+function SavePill({ price, compareAt }: { price: number | null; compareAt: number }) {
+  if (price === null || compareAt <= price) return null;
+  return (
+    <span className="whitespace-nowrap rounded-full bg-[#fdf1f4] px-2 py-0.5 text-xs font-medium leading-4 tracking-[-0.1px] text-[#750d2e]">
+      Save {bdt(compareAt - price)}
+    </span>
+  );
 }
 
-function saveLabel(price: number | null, compareAt: number) {
-  if (price === null) return null;
-  const diff = compareAt - price;
-  return diff > 0 ? `Save ৳${diff.toLocaleString("en-US")}` : null;
-}
-
+/** Figma "Section 07 — Signature Bundles" (4333:14483). */
 export function BundlesSection({ products }: { products: StorefrontProduct[] }) {
   const bySlug = new Map(products.map((p) => [p.slug, p]));
-  const featured = bySlug.get("the-ramadan-reset-bundle");
+  const featuredSlug = "the-ramadan-reset-bundle";
+  const featured = bySlug.get(featuredSlug);
+  const featuredPrice = featured?.price ?? null;
 
   return (
-    <section id="bundles" className="scroll-mt-28 w-full px-5 py-10 md:px-10 md:py-14 lg:px-20 lg:py-16">
-      <div className="mb-6 flex flex-col items-start gap-4 md:mb-9 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-2">
-          <h2 className="font-display text-[24px] font-medium tracking-[-0.28px] md:text-[28px] text-[var(--color-text-primary,#181b25)]">
-            Signature bundles
-          </h2>
-          <p className="text-base text-[var(--color-text-secondary,#525866)]">
-            Considered sets built around a moment — priced together, packed together.
-          </p>
+    <section id="bundles" className="w-full scroll-mt-28 px-4 py-10 sm:px-5 md:px-10 md:py-14 lg:px-20 lg:py-20">
+      {/* Row — Signature bundles */}
+      <div className="mb-8 flex flex-col items-start gap-4 md:mb-12 md:flex-row md:items-center md:justify-between">
+        <div className="flex max-w-[560px] flex-col gap-2 tracking-[-0.1px]">
+          <h2 className="text-[26px] font-medium leading-[34px] text-[#181b25] md:text-[30px] md:leading-[38px]">Signature bundles</h2>
+          <p className="text-base leading-6 text-[#525866]">Considered sets built around a moment — priced together, packed together.</p>
         </div>
-        <button
-          type="button"
-          className="flex shrink-0 items-center gap-2 rounded-full border border-[var(--color-neutral-200,#e1e4ea)] px-5 py-3 text-sm md:py-4 md:text-base font-medium text-[var(--color-neutral-900,#181b25)] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)]"
+        <Link
+          href="/search?offer=bundles"
+          className="flex shrink-0 items-center gap-2 rounded-full border border-[#e1e4ea] bg-white px-5 py-4 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
         >
           Shop all bundles
-          <ArrowRight size={20} variant="Linear" />
-        </button>
+          <ArrowRight size={20} variant="Linear" color="currentColor" />
+        </Link>
       </div>
 
-      <div className="flex flex-col gap-4 md:gap-6 xl:flex-row">
-        {/* Featured bundle */}
-        <div className="flex w-full flex-col xl:w-[632px] xl:shrink-0 overflow-hidden rounded-[24px] border border-[var(--color-border-default,#e1e4ea)] bg-white">
-          <div className="relative h-[200px] w-full bg-gradient-to-br md:h-[260px] lg:h-[320px] from-[#2e0f1a] via-[#4a1424] to-[#89122e]">
-            <div className="absolute left-6 top-6 flex gap-2">
-              <span className="rounded-full bg-[var(--color-brand-background,#89122e)] px-2 py-[2px] text-xs font-medium text-white">
-                Seasonal pick
-              </span>
-              <span className="rounded-full border border-[var(--color-border-default,#e1e4ea)] bg-white px-2 py-[2px] text-xs font-medium text-[var(--color-text-secondary,#525866)]">
-                4 items
-              </span>
+      {/* Bundles layout */}
+      <div className="flex flex-col gap-6 xl:flex-row xl:items-stretch">
+        {/* Featured bundle — 4541:34139 */}
+        <article className="flex w-full flex-col overflow-hidden rounded-3xl border border-[#e1e4ea] bg-white p-2 xl:w-[632px] xl:shrink-0">
+          <div className="relative h-[220px] w-full overflow-hidden rounded-[20px] bg-[#f2f5f8] sm:h-[280px] md:h-[320px]">
+            <Image src={MEDIA[featuredSlug]} alt="The Ramadan Reset bundle" fill sizes="(min-width: 1280px) 616px, 100vw" className="object-cover" />
+            <div className="absolute left-4 top-4 flex gap-2 md:left-6 md:top-6">
+              <span className="rounded-full bg-[#89122e] px-2 py-0.5 text-xs font-medium leading-4 text-white">Seasonal pick</span>
+              <span className="rounded-full border border-[#e1e4ea] bg-white px-2 py-0.5 text-xs font-medium leading-4 text-[#525866]">4 items</span>
             </div>
           </div>
-          <div className="flex flex-col gap-5 p-5 md:gap-6 md:p-8">
-            <div className="flex flex-col gap-2">
-              <h3 className="font-display text-2xl font-medium text-[var(--color-text-primary,#181b25)]">
-                The Ramadan Reset
-              </h3>
-              <p className="text-base text-[var(--color-text-secondary,#525866)]">
-                Everything for a month of intention — two reflection reads, a
-                guided daily journal and a wooden tasbih.
+          <div className="flex flex-col gap-6 p-4 sm:p-6">
+            <Link href={`/product/${featuredSlug}`} className="group flex flex-col gap-2 tracking-[-0.1px]">
+              <h3 className="text-2xl font-medium leading-8 text-[#181b25] group-hover:underline">The Ramadan Reset</h3>
+              <p className="text-base leading-6 text-[#525866]">
+                Everything for a month of intention — two reflection reads, a guided daily journal and a wooden tasbih.
               </p>
-            </div>
+            </Link>
 
             <div className="flex flex-col gap-3">
-              <p className="text-sm font-medium text-[var(--color-text-tertiary,#717784)]">What&rsquo;s inside</p>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <p className="text-sm font-medium leading-5 tracking-[-0.1px] text-[#717784]">What’s inside</p>
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {RAMADAN_RESET_CONTENTS.map((item) => (
-                  <div
-                    key={item.name}
-                    className="flex items-center gap-3 rounded-xl bg-[var(--color-background-secondary,#f5f7fa)] py-2 pl-2 pr-3"
-                  >
-                    <div className="size-11 shrink-0 rounded-lg bg-[var(--color-background-tertiary,#f2f5f8)]" />
-                    <div className="flex flex-col">
-                      <p className="text-sm text-[var(--color-text-primary,#181b25)]">{item.name}</p>
-                      <p className="text-xs text-[var(--color-text-tertiary,#717784)]">{item.meta}</p>
-                    </div>
-                  </div>
+                  <li key={item.name} className="flex items-center gap-3 rounded-xl bg-[#f5f7fa] py-2 pl-2 pr-3">
+                    <span className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-[#f2f5f8]">
+                      <Image src={item.thumb} alt="" fill sizes="44px" className="object-cover" />
+                    </span>
+                    <span className="flex min-w-0 flex-col font-medium tracking-[-0.1px]">
+                      <span className="truncate text-sm leading-5 text-[#181b25]">{item.name}</span>
+                      <span className="truncate text-xs leading-4 text-[#717784]">{item.meta}</span>
+                    </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            <div className="h-px w-full bg-[var(--color-border-subtle,#f2f5f8)]" />
+            <div className="h-px w-full bg-[#f2f5f8]" />
 
-            <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex flex-col gap-[2px]">
-                <div className="flex flex-wrap items-center gap-[10px]">
-                  <span className="text-2xl font-medium text-[#d54033]">
-                    {featured?.price !== null && featured?.price !== undefined
-                      ? formatBDT(featured.price)
-                      : "৳2,400"}
-                  </span>
-                  <span className="text-base text-[#99a0ae] line-through">
-                    ৳2,900
-                  </span>
-                  <span className="rounded-full bg-[var(--color-status-success-background-subtle,#fdf1f4)] px-2 py-[2px] text-xs font-medium text-[var(--color-brand-text,#750d2e)]">
-                    {saveLabel(featured?.price ?? 2400, 2900) ?? "Save ৳500"}
-                  </span>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-0.5 tracking-[-0.1px]">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="text-2xl font-medium leading-8 text-[#d54033]">{featuredPrice !== null ? bdt(featuredPrice) : "—"}</span>
+                  <s className="text-base leading-6 text-[#99a0ae]">{bdt(COMPARE_AT[featuredSlug])}</s>
+                  <SavePill price={featuredPrice} compareAt={COMPARE_AT[featuredSlug]} />
                 </div>
-                <p className="text-xs text-[var(--color-text-tertiary,#717784)]">
-                  Bundle price vs. buying each item separately
-                </p>
+                <p className="text-xs font-medium leading-4 text-[#717784]">Bundle price vs. buying each item separately</p>
               </div>
-              <button
-                type="button"
-                className="flex items-center justify-center gap-2 rounded-full bg-[var(--color-brand-background,#89122e)] px-5 py-4 text-sm font-medium text-white"
-              >
-                <BagHappy size={20} variant="Linear" />
-                Add bundle to bag
-              </button>
+              <AddBundleButton
+                slug={featuredSlug}
+                name="The Ramadan Reset"
+                price={featuredPrice}
+                compareAt={COMPARE_AT[featuredSlug]}
+                image={MEDIA[featuredSlug]}
+                variant="primary"
+                label="Add bundle to bag"
+              />
             </div>
           </div>
-        </div>
+        </article>
 
-        {/* Compact bundle list */}
-        <div className="flex min-w-0 flex-1 flex-col gap-4 md:gap-6">
-          {COMPACT_BUNDLES.map((bundle) => {
-            const product = bySlug.get(bundle.slug);
-            const compareAt = COMPARE_AT[bundle.slug];
+        {/* More bundles — Bundle Card / Compact (4334:12086) */}
+        <div className="flex min-w-0 flex-1 flex-col gap-6">
+          {COMPACT_BUNDLES.map((b) => {
+            const price = bySlug.get(b.slug)?.price ?? null;
+            const compareAt = COMPARE_AT[b.slug];
             return (
-              <div
-                key={bundle.slug}
-                className="flex flex-1 gap-4 rounded-[24px] border border-[var(--color-border-default,#e1e4ea)] bg-white py-2 pl-2 pr-4 md:gap-6 md:pr-6"
+              <article
+                key={b.slug}
+                className="flex flex-1 flex-col gap-4 rounded-3xl border border-[#e1e4ea] bg-white p-2 sm:flex-row sm:gap-6 sm:pr-6"
               >
-                <div className="hidden w-[120px] shrink-0 self-stretch rounded-[20px] sm:block md:w-[204px] bg-[var(--color-background-tertiary,#f2f5f8)]" />
-                <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 py-3 pl-2 sm:pl-0 md:py-4">
-                  <div className="flex flex-col gap-2">
-                    <span className="w-fit rounded-full border border-[var(--color-border-default,#e1e4ea)] px-2 py-[2px] text-xs font-medium text-[var(--color-text-secondary,#525866)]">
-                      {bundle.items}
-                    </span>
-                    <p className="text-lg font-medium text-[var(--color-text-primary,#181b25)] md:text-xl">{bundle.name}</p>
-                    <p className="text-sm text-[var(--color-text-tertiary,#717784)]">{bundle.description}</p>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-[10px]">
-                      <span className="text-xl font-medium text-[#d54033]">
-                        {product?.price !== null && product?.price !== undefined
-                          ? formatBDT(product.price)
-                          : "—"}
-                      </span>
-                      <span className="text-sm text-[#99a0ae] line-through">
-                        {formatBDT(compareAt)}
-                      </span>
-                      <span className="rounded-full bg-[var(--color-status-success-background-subtle,#fdf1f4)] px-2 py-[2px] text-xs font-medium text-[var(--color-brand-text,#750d2e)]">
-                        {saveLabel(product?.price ?? null, compareAt) ?? ""}
+                <Link
+                  href={`/product/${b.slug}`}
+                  className="relative h-[180px] w-full shrink-0 overflow-hidden rounded-[20px] bg-[#f2f5f8] sm:h-auto sm:min-h-[180px] sm:w-[180px] md:w-[204px]"
+                >
+                  <Image src={MEDIA[b.slug]} alt={b.name} fill sizes="(min-width: 768px) 204px, (min-width: 640px) 180px, 100vw" className="object-cover" />
+                </Link>
+                <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 px-2 pb-2 sm:px-0 sm:py-4">
+                  <div className="flex flex-col gap-2 tracking-[-0.1px]">
+                    <div className="flex items-start justify-between gap-3">
+                      <Link href={`/product/${b.slug}`} className="text-xl font-medium leading-[30px] text-[#181b25] hover:underline">
+                        {b.name}
+                      </Link>
+                      <span className="pt-1.5">
+                        <SavePill price={price} compareAt={compareAt} />
                       </span>
                     </div>
-                    <button
-                      type="button"
-                      className="flex items-center gap-2 rounded-full border border-[var(--color-neutral-200,#e1e4ea)] px-4 py-3 text-sm font-medium text-[var(--color-neutral-900,#181b25)] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)]"
-                    >
-                      <BagHappy size={20} variant="Linear" />
-                      Add
-                    </button>
+                    <p className="text-sm leading-5 text-[#717784]">{b.description}</p>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 whitespace-nowrap tracking-[-0.1px]">
+                      <span className="text-xl font-medium leading-[30px] text-[#d54033]">{price !== null ? bdt(price) : "—"}</span>
+                      <s className="text-sm leading-5 text-[#99a0ae]">{bdt(compareAt)}</s>
+                    </div>
+                    <AddBundleButton slug={b.slug} name={b.name} price={price} compareAt={compareAt} image={MEDIA[b.slug]} label="Add" />
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
