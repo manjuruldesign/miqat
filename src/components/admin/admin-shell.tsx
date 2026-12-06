@@ -10,6 +10,7 @@ import { LogoutConfirmDialog } from "@/components/admin/logout-confirm-dialog";
 export interface NavBadgeCounts {
   orders: number;
   inventory: number;
+  inbox?: number;
 }
 
 export function AdminShell({

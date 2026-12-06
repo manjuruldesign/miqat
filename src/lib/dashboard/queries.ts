@@ -353,7 +353,7 @@ export async function getNotifications(): Promise<QueryResult<NotificationItem[]
 // variants under their reorder threshold)
 // ---------------------------------------------------------------------------
 
-export async function getNavBadgeCounts(): Promise<{ orders: number; inventory: number }> {
+export async function getNavBadgeCounts(): Promise<{ orders: number; inventory: number; inbox: number }> {
   try {
     const supabase = await createClient();
 
@@ -385,9 +385,10 @@ export async function getNavBadgeCounts(): Promise<{ orders: number; inventory: 
       if (remaining <= (thresholdByVariant.get(variantId) ?? 0)) lowStockCount += 1;
     }
 
-    return { orders: pending.count ?? 0, inventory: lowStockCount };
+    const { data: unread } = await supabase.from("inbox_conversations").select("id").neq("status", "closed").gt("unread_count", 0);
+    return { orders: pending.count ?? 0, inventory: lowStockCount, inbox: unread?.length ?? 0 };
   } catch {
-    return { orders: 0, inventory: 0 };
+    return { orders: 0, inventory: 0, inbox: 0 };
   }
 }
 

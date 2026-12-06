@@ -309,6 +309,142 @@ export type Database = {
           },
         ]
       }
+      inbox_conversations: {
+        Row: {
+          assigned_to: string | null
+          avatar_url: string | null
+          channel: string
+          contact_handle: string | null
+          contact_name: string | null
+          created_at: string
+          customer_id: string | null
+          external_id: string
+          id: string
+          last_inbound_at: string | null
+          last_message_at: string | null
+          last_message_preview: string | null
+          status: string
+          unread_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_to?: string | null
+          avatar_url?: string | null
+          channel: string
+          contact_handle?: string | null
+          contact_name?: string | null
+          created_at?: string
+          customer_id?: string | null
+          external_id: string
+          id?: string
+          last_inbound_at?: string | null
+          last_message_at?: string | null
+          last_message_preview?: string | null
+          status?: string
+          unread_count?: number
+        }
+        Update: {
+          assigned_to?: string | null
+          avatar_url?: string | null
+          channel?: string
+          contact_handle?: string | null
+          contact_name?: string | null
+          created_at?: string
+          customer_id?: string | null
+          external_id?: string
+          id?: string
+          last_inbound_at?: string | null
+          last_message_at?: string | null
+          last_message_preview?: string | null
+          status?: string
+          unread_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inbox_conversations_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inbox_messages: {
+        Row: {
+          attachments: Json
+          body: string | null
+          conversation_id: string
+          created_at: string
+          direction: string
+          error: string | null
+          external_message_id: string | null
+          id: string
+          sent_by: string | null
+          source: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          attachments?: Json
+          body?: string | null
+          conversation_id: string
+          created_at?: string
+          direction: string
+          error?: string | null
+          external_message_id?: string | null
+          id?: string
+          sent_by?: string | null
+          source?: string
+          status?: string
+        }
+        Update: {
+          attachments?: Json
+          body?: string | null
+          conversation_id?: string
+          created_at?: string
+          direction?: string
+          error?: string | null
+          external_message_id?: string | null
+          id?: string
+          sent_by?: string | null
+          source?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inbox_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "inbox_conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inbox_quick_replies: {
+        Row: {
+          body: string
+          created_at: string
+          created_by: string | null
+          id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          title: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          title?: string
+        }
+        Relationships: []
+      }
       inventory_allocations: {
         Row: {
           batch_id: string
@@ -827,6 +963,32 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      inbox_ingest: {
+        Args: {
+          p_at: string
+          p_attachments: Json
+          p_avatar?: string
+          p_body: string
+          p_channel: string
+          p_direction: string
+          p_external_id: string
+          p_external_message_id: string
+          p_handle?: string
+          p_name?: string
+          p_secret: string
+        }
+        Returns: string
+      }
+      inbox_mark_read_until: {
+        Args: { p_channel: string; p_external_id: string; p_secret: string; p_until: string }
+        Returns: undefined
+      }
+      inbox_secret_is_set: { Args: Record<PropertyKey, never>; Returns: boolean }
+      inbox_set_secret_hash: { Args: { p_hash: string }; Returns: undefined }
+      inbox_status: {
+        Args: { p_error?: string; p_external_message_id: string; p_secret: string; p_status: string }
+        Returns: undefined
+      }
       admin_grant_staff: {
         Args: { p_email: string; p_name?: string; p_role: string }
         Returns: string

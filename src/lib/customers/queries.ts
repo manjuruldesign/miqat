@@ -273,6 +273,7 @@ export interface CustomerDetail {
     created_at: string;
   }[];
   orders: (OrderLite & { itemSummary: string; itemCount: number })[];
+  chats: { id: string; channel: string; preview: string | null; last_message_at: string | null; status: string }[];
 }
 
 export async function getCustomerDetail(id: string): Promise<CustomerDetail | null> {
@@ -294,6 +295,11 @@ export async function getCustomerDetail(id: string): Promise<CustomerDetail | nu
     supabase.from("customers").select("id, phone, alt_phone, email").eq("status", "active"),
     supabase.from("customer_duplicate_dismissals").select("customer_a, customer_b"),
   ]);
+  const { data: chatRows } = await supabase
+    .from("inbox_conversations")
+    .select("id, channel, last_message_preview, last_message_at, status")
+    .eq("customer_id", id)
+    .order("last_message_at", { ascending: false, nullsFirst: false });
   const c = cust.data;
   if (!c) return null;
 
@@ -358,6 +364,7 @@ export async function getCustomerDetail(id: string): Promise<CustomerDetail | nu
       created_at: a.created_at,
     })),
     orders,
+    chats: (chatRows ?? []).map((r) => ({ id: r.id, channel: r.channel, preview: r.last_message_preview, last_message_at: r.last_message_at, status: r.status })),
   };
 }
 
