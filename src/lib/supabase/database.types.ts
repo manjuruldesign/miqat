@@ -552,6 +552,45 @@ export type Database = {
           },
         ]
       }
+      order_events: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          detail: string | null
+          id: string
+          kind: string
+          order_id: string
+          summary: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          detail?: string | null
+          id?: string
+          kind: string
+          order_id: string
+          summary: string
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          detail?: string | null
+          id?: string
+          kind?: string
+          order_id?: string
+          summary?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_events_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       order_items: {
         Row: {
           created_at: string
@@ -612,6 +651,21 @@ export type Database = {
           status: string
           subtotal: number
           total: number
+          cancel_reason: string | null
+          cancelled_at: string | null
+          channel: string
+          courier: string | null
+          created_by: string | null
+          delivery_zone: string | null
+          fulfillment_status: string
+          order_no: number
+          refund_amount: number | null
+          refund_method: string | null
+          refunded_at: string | null
+          return_reason: string | null
+          shipment_status: string
+          tracking_number: string | null
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
@@ -627,6 +681,21 @@ export type Database = {
           status?: string
           subtotal?: number
           total?: number
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          channel?: string
+          courier?: string | null
+          created_by?: string | null
+          delivery_zone?: string | null
+          fulfillment_status?: string
+          order_no?: number
+          refund_amount?: number | null
+          refund_method?: string | null
+          refunded_at?: string | null
+          return_reason?: string | null
+          shipment_status?: string
+          tracking_number?: string | null
+          updated_at?: string
         }
         Update: {
           customer_id?: string | null
@@ -641,6 +710,21 @@ export type Database = {
           status?: string
           subtotal?: number
           total?: number
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          channel?: string
+          courier?: string | null
+          created_by?: string | null
+          delivery_zone?: string | null
+          fulfillment_status?: string
+          order_no?: number
+          refund_amount?: number | null
+          refund_method?: string | null
+          refunded_at?: string | null
+          return_reason?: string | null
+          shipment_status?: string
+          tracking_number?: string | null
+          updated_at?: string
         }
         Relationships: [
           {
@@ -1006,6 +1090,7 @@ export type Database = {
       }
       admin_remove_staff: { Args: { p_user: string }; Returns: undefined }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      variant_stock: { Args: { p_variant_ids: string[] }; Returns: { variant_id: string; on_hand: number }[] }
       get_site_content: {
         Args: Record<PropertyKey, never>
         Returns: { key: string; value: Json; published_at: string | null }[]

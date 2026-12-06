@@ -4,6 +4,7 @@ import type { AccountOrder, OrderStatus } from "@/lib/storefront/account";
 const STATUS: Record<string, OrderStatus> = {
   pending: "to-confirm",
   confirmed: "packed",
+  processing: "packed",
   shipped: "on-the-way",
   delivered: "delivered",
   returned: "returned",
@@ -18,11 +19,12 @@ export async function getCustomerOrders(): Promise<AccountOrder[]> {
     if (!auth.user) return [];
     const { data } = await supabase
       .from("orders")
-      .select("id, status, total, placed_at, order_items(quantity, product_variants(products(name)))")
+      .select("id, order_no, status, total, placed_at, order_items(quantity, product_variants(products(name)))")
       .eq("customer_id", auth.user.id)
       .order("placed_at", { ascending: false });
     type Row = {
       id: string;
+      order_no: number | null;
       status: string;
       total: number;
       placed_at: string;
@@ -32,7 +34,7 @@ export async function getCustomerOrders(): Promise<AccountOrder[]> {
       const status = STATUS[o.status] ?? "to-confirm";
       const names = o.order_items.map((i) => i.product_variants?.products?.name ?? "MIQAT item");
       return {
-        id: `MQ-${o.id.slice(0, 8).toUpperCase()}`,
+        id: o.order_no ? `MQ-${o.order_no}` : `MQ-${o.id.slice(0, 8).toUpperCase()}`,
         placedOn: new Date(o.placed_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
         status,
         itemCount: o.order_items.reduce((n, i) => n + i.quantity, 0),

@@ -190,6 +190,7 @@ export async function getOrderOverview(
     const counts: Record<OrderStatus, number> = {
       pending: 0,
       confirmed: 0,
+      processing: 0,
       shipped: 0,
       delivered: 0,
       cancelled: 0,

@@ -127,4 +127,6 @@ export const Microphone2 = withDefaultColor(Iconsax.Microphone2, "Microphone2");
 export const DocumentDownload = withDefaultColor(Iconsax.DocumentDownload, "DocumentDownload");
 export const QuoteUp = withDefaultColor(Iconsax.QuoteUp, "QuoteUp");
 export const Send = withDefaultColor(Iconsax.Send, "Send");
+export const More = withDefaultColor(Iconsax.More, "More");
+export const Printer = withDefaultColor(Iconsax.Printer, "Printer");
 export const Play = withDefaultColor(Iconsax.Play, "Play");

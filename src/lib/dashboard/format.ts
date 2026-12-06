@@ -20,12 +20,13 @@ export type QueryResult<T> =
 export type OrderStatus =
   | "pending"
   | "confirmed"
+  | "processing"
   | "shipped"
   | "delivered"
   | "cancelled"
   | "returned";
 
-export const LIVE_STATUSES: OrderStatus[] = ["pending", "confirmed", "shipped", "delivered"];
+export const LIVE_STATUSES: OrderStatus[] = ["pending", "confirmed", "processing", "shipped", "delivered"];
 
 export interface KpiData {
   orderCount: number;

@@ -50,10 +50,11 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
       | { order_id: string; subtotal: number; shipping_fee: number; discount: number; total: number }
       | undefined;
     if (!row) return { ok: false, error: "We couldn’t place your order. Please try again." };
+    const { data: numbered } = await supabase.from("orders").select("order_no").eq("id", row.order_id).maybeSingle();
     return {
       ok: true,
       id: row.order_id,
-      number: `MQ-${row.order_id.slice(0, 8).toUpperCase()}`,
+      number: numbered?.order_no ? `MQ-${numbered.order_no}` : `MQ-${row.order_id.slice(0, 8).toUpperCase()}`,
       subtotal: Number(row.subtotal),
       shippingFee: Number(row.shipping_fee),
       discount: Number(row.discount),
