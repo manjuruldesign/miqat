@@ -24,8 +24,9 @@ export function AdminShell({
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const [logoutOpen, setLogoutOpen] = React.useState(false);
 
+  // Figma 4208:81438: linear, top to bottom, #FFF9FB 0% → #FDF1F4 100%, pinned to the viewport so long pages keep the full fade.
   return (
-    <div className="flex min-h-screen bg-gradient-to-b from-[#fff9fb] to-[#fdf1f4]">
+    <div className="flex min-h-screen bg-gradient-to-b from-[#fff9fb] from-0% to-[#fdf1f4] to-100% bg-fixed">
       <Sidebar onLogoutClick={() => setLogoutOpen(true)} navBadges={navBadges} />
 
       <div className="flex min-h-screen w-full min-w-0 flex-col">
