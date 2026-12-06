@@ -48,10 +48,15 @@ export default async function AdminProductsPage({
             Manage your catalog, variants, and pricing.
           </p>
         </div>
-        <LinkButton href="/admin/products/new" size="small">
-          <Add size={18} color="currentColor" />
-          Add product
-        </LinkButton>
+        <div className="flex flex-wrap gap-2">
+          <LinkButton href="/admin/products/categories" size="small" variant="secondary">
+            Categories
+          </LinkButton>
+          <LinkButton href="/admin/products/new" size="small">
+            <Add size={18} color="currentColor" />
+            Add product
+          </LinkButton>
+        </div>
       </div>
 
       <form className="flex flex-wrap items-center gap-[var(--spacing-md)]" method="get">

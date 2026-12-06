@@ -1,6 +1,6 @@
 "use client";
 
-import { StorePhone } from "@/components/storefront/store-config";
+import { StorePhone, useStoreConfig } from "@/components/storefront/store-config";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -9,14 +9,6 @@ import { createPortal } from "react-dom";
 import { ArrowRight2, Award, Bag, CloseCircle, HambergerMenu, Headphone, Heart, User } from "@/lib/iconsax";
 import type { ListingCategory } from "@/lib/storefront/listing";
 
-const NAV = [
-  { label: "Books", slug: "islamic-books" },
-  { label: "Watches", slug: "watches" },
-  { label: "Foods", slug: "foods" },
-  { label: "Fashion", slug: "panjabi-clothing" },
-  { label: "Fragrance", slug: "attar-fragrances" },
-  { label: "Gift items", slug: "islamic-gifts" },
-];
 
 const ACCOUNT = [
   { href: "/account", label: "My account", icon: User },
@@ -28,6 +20,7 @@ const ACCOUNT = [
 
 /** Hamburger + slide-in drawer replacing the mega menu below the lg breakpoint. */
 export function MobileNav({ categories = [] }: { categories?: ListingCategory[] }) {
+  const { menu } = useStoreConfig();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -77,7 +70,7 @@ export function MobileNav({ categories = [] }: { categories?: ListingCategory[] 
 
               <div className="flex flex-col px-3 py-3">
                 <p className="px-2 pb-1 pt-2 text-xs font-medium uppercase tracking-[0.08em] text-[#717784]">Shop</p>
-                {NAV.map((n) => {
+                {menu.map((n) => {
                   const count = categories.find((c) => c.slug === n.slug)?.count;
                   const active = pathname === `/category/${n.slug}`;
                   return (

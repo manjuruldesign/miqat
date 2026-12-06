@@ -16,12 +16,6 @@ const FOOTER_HREFS: Record<string, string> = {
   "Wholesale inquiries": "/partner-with-us/wholesale",
   "Press inquiries": "/partner-with-us/press",
   "Supplier inquiries": "/partner-with-us/supplier",
-  Books: "/category/islamic-books",
-  Watches: "/category/watches",
-  Foods: "/category/foods",
-  Fashion: "/category/panjabi-clothing",
-  Fragrance: "/category/attar-fragrances",
-  "Gift items": "/category/islamic-gifts",
   FAQs: "/faqs",
   "Our story": "/our-story",
   Journal: "/journal",
@@ -36,7 +30,7 @@ const LINK_COLUMNS = [
   },
   {
     title: "Shop",
-    links: ["Books", "Watches", "Foods", "Fashion", "Fragrance", "Gift items"],
+    links: [] as string[], // filled from Admin → Products → Categories
   },
   {
     title: "About us",
@@ -70,7 +64,11 @@ const SOCIAL_ICONS = [
 ];
 
 export async function Footer() {
-  const { business: b } = await getStoreConfigCached();
+  const { business: b, menu } = await getStoreConfigCached();
+  const columns = LINK_COLUMNS.map((c) =>
+    c.title === "Shop" ? { ...c, links: menu.map((m) => m.label) } : c
+  ).filter((c) => c.links.length > 0);
+  const hrefs: Record<string, string> = { ...FOOTER_HREFS, ...Object.fromEntries(menu.map((m) => [m.label, `/category/${m.slug}`])) };
   const place = [b.address, b.city, "Bangladesh"].filter(Boolean).join(", ");
   const socialHref: Record<string, string> = { Facebook: b.facebook, Instagram: b.instagram, TikTok: b.tiktok, YouTube: b.youtube };
   return (
@@ -115,14 +113,14 @@ export async function Footer() {
         </div>
 
         <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:flex lg:justify-between lg:gap-8">
-          {LINK_COLUMNS.map((column) => (
+          {columns.map((column) => (
             <div key={column.title} className="flex flex-col gap-4">
               <p className="text-base font-medium text-white">{column.title}</p>
               <div className="flex flex-col gap-3">
                 {column.links.map((link) => (
                   <Link
                     key={link}
-                    href={FOOTER_HREFS[link] ?? "#"}
+                    href={hrefs[link] ?? "#"}
                     className="text-sm text-[var(--color-text-disabled,#99a0ae)] hover:text-white"
                   >
                     {link}

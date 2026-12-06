@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Add, Award, Bag2, BagHappy, Book, BookSaved, Cake, Candle, ColorSwatch, Coffee, Crown1, Cup, Diamonds, Drop, Gift, Heart, Moon, ShoppingBag, Star1, Watch, ArrowDown2 } from "@/lib/iconsax";
 import type { Icon } from "iconsax-react";
 import type { ListingCategory } from "@/lib/storefront/listing";
+import { useStoreConfig } from "@/components/storefront/store-config";
 
 type SubItem = { label: string; icon: Icon };
 
@@ -76,14 +77,6 @@ function formatBDT(value: number) {
   return `৳${value.toLocaleString("en-US")}`;
 }
 
-const NAV_LINKS = [
-  { label: "Books", slug: "islamic-books" },
-  { label: "Watches", slug: "watches" },
-  { label: "Foods", slug: "foods" },
-  { label: "Fashion", slug: "panjabi-clothing" },
-  { label: "Fragrance", slug: "attar-fragrances" },
-  { label: "Gift items", slug: "islamic-gifts" },
-];
 
 /** Figma star assets: full and half (the half keeps the pale right side). */
 function Rating({ value }: { value: number }) {
@@ -112,6 +105,7 @@ export function MegaMenuNav({
   categories?: ListingCategory[];
   featured?: Record<string, MegaFeatured | undefined>;
 }) {
+  const { menu } = useStoreConfig();
   const [open, setOpen] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -130,7 +124,7 @@ export function MegaMenuNav({
       className="relative hidden items-center lg:flex"
       onMouseLeave={scheduleClose}
     >
-      {NAV_LINKS.map((item) => {
+      {menu.map((item) => {
         const isOpen = open === item.slug;
         const entry = MEGA_MENU[item.slug];
         const feat = featured[item.slug];

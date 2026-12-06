@@ -18,6 +18,7 @@ import type { Metadata } from "next";
 import { getSiteContentCached, seoFor } from "@/lib/content/store";
 import { isLive, type HomeSectionKey } from "@/lib/content/types";
 import { requestTime } from "@/lib/content/time";
+import { getStoreConfigCached } from "@/lib/settings/store";
 
 export async function generateMetadata(): Promise<Metadata> {
   return seoFor("/", {});
@@ -26,17 +27,25 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const content = await getSiteContentCached();
   const home = content.homepage;
-  const [flashDeals, curated, bundles, categoriesWithCounts] = await Promise.all([
+  const [flashDeals, curated, bundles, categoriesWithCounts, storeConfig] = await Promise.all([
     getProductsBySlugCached(home.picks_slugs),
     getProductsBySlugCached(home.curated_slugs),
     getProductsBySlugCached([...BUNDLE_SLUGS]),
     getCategoriesCached(),
+    getStoreConfigCached(),
   ]);
 
   const categoriesBySlug = new Map((categoriesWithCounts ?? []).map((c) => [c.slug, c]));
-  const homepageCategories = home.category_slugs.map((slug) => categoriesBySlug.get(slug)).filter(
-    (c): c is ListingCategory => Boolean(c)
-  );
+  // Categories switched off in Admin → Products → Categories never show as homepage tiles.
+  const inMenu = new Set(storeConfig.menu.map((m) => m.slug));
+  const homepageCategories = home.category_slugs
+    .filter((slug) => inMenu.has(slug))
+    .map((slug) => {
+      const c = categoriesBySlug.get(slug);
+      const label = storeConfig.menu.find((m) => m.slug === slug)?.label;
+      return c && label ? { ...c, name: label } : c;
+    })
+    .filter((c): c is ListingCategory => Boolean(c));
   const now = requestTime();
 
   // Order and visibility come from Admin → Content → Homepage; banners also respect their schedule.

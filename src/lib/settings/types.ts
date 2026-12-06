@@ -144,7 +144,23 @@ export function withDefaults<K extends SettingsKey>(key: K, stored: unknown): Se
 }
 
 /** Public subset the storefront needs (no internal fields). */
+/** A category shown in the storefront menus (header, mobile menu, footer, homepage tiles). */
+export interface MenuCategory {
+  slug: string;
+  label: string;
+}
+
+export const DEFAULT_MENU: MenuCategory[] = [
+  { slug: "islamic-books", label: "Books" },
+  { slug: "watches", label: "Watches" },
+  { slug: "foods", label: "Foods" },
+  { slug: "panjabi-clothing", label: "Fashion" },
+  { slug: "attar-fragrances", label: "Fragrance" },
+  { slug: "islamic-gifts", label: "Gift items" },
+];
+
 export interface StoreConfig {
+  menu: MenuCategory[];
   business: BusinessSettings;
   delivery: DeliverySettings;
   payments: PaymentSettings;
@@ -152,6 +168,7 @@ export interface StoreConfig {
 }
 
 export const DEFAULT_STORE_CONFIG: StoreConfig = {
+  menu: DEFAULT_MENU,
   business: DEFAULT_SETTINGS.business,
   delivery: DEFAULT_SETTINGS.delivery,
   payments: DEFAULT_SETTINGS.payments,

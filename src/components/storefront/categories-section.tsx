@@ -34,7 +34,7 @@ export function CategoriesSection({ categories }: { categories: Category[] }) {
       <ul className="grid grid-cols-3 gap-x-3 gap-y-5 sm:gap-x-4 md:grid-cols-6 lg:flex lg:justify-between lg:gap-4">
         {categories.map((category) => {
           const tile = TILE[category.slug];
-          const label = tile?.label ?? category.name;
+          const label = category.name || tile?.label;
           return (
             <li key={category.id} className="min-w-0">
               <Link href={`/category/${category.slug}`} className="group flex flex-col items-center gap-3">

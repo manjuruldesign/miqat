@@ -29,6 +29,7 @@ function withDefaultColor(IconComponent: any, displayName: string) {
 export const Add = withDefaultColor(Iconsax.Add, "Add");
 export const Archive = withDefaultColor(Iconsax.Archive, "Archive");
 export const ArrowDown2 = withDefaultColor(Iconsax.ArrowDown2, "ArrowDown2");
+export const ArrowUp2 = withDefaultColor(Iconsax.ArrowUp2, "ArrowUp2");
 export const ArrowLeft = withDefaultColor(Iconsax.ArrowLeft, "ArrowLeft");
 export const ArrowRight = withDefaultColor(Iconsax.ArrowRight, "ArrowRight");
 export const Share = withDefaultColor(Iconsax.Share, "Share");
