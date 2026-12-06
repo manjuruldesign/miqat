@@ -2,60 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/cn";
-import { MiqatLogo } from "@/components/icons";
 import { Logout } from "@/lib/iconsax";
-import { PRIMARY_NAV, SECONDARY_NAV, withNavBadges, type NavItem } from "@/components/admin/nav-items";
+import { PRIMARY_NAV, SECONDARY_NAV, withNavBadges } from "@/components/admin/nav-items";
+import { AdminNavButton, AdminNavLink, isNavActive } from "@/components/admin/admin-nav-item";
 import type { NavBadgeCounts } from "@/components/admin/admin-shell";
 
-function NavRow({ item, active }: { item: NavItem; active: boolean }) {
-  const Icon = item.icon;
-
-  if (item.disabled) {
-    return (
-      <span
-        className="flex cursor-not-allowed items-center gap-[var(--spacing-lg)] rounded-[var(--radius-lg)] px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[length:var(--text-md)] leading-[var(--leading-md)] text-[var(--color-text-disabled)]"
-        title="Coming soon"
-        aria-disabled="true"
-      >
-        <Icon variant="Bulk" size={20} color="currentColor" className="shrink-0" />
-        {item.label}
-      </span>
-    );
-  }
-
+/** Admin brand row — Figma 4208:81440. The asset is the exported 224×40 brand frame, used as-is. */
+export function AdminBrand({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <Link
-      href={item.href}
-      className={cn(
-        "flex items-center gap-[var(--spacing-lg)] rounded-[var(--radius-lg)] px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[length:var(--text-md)] leading-[var(--leading-md)] transition-colors",
-        active
-          ? "bg-[var(--color-brand-50)] font-medium text-[var(--color-brand-text)]"
-          : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]"
-      )}
-      aria-current={active ? "page" : undefined}
-    >
-      <Icon
-        variant="Bulk"
-        size={20}
-        color="currentColor"
-        className={cn("shrink-0", active ? "text-[var(--color-brand-text)]" : "")}
-      />
-      {item.label}
-      {item.badgeCount ? (
-        <span className="ml-auto rounded-[var(--radius-full)] bg-[var(--color-bg-tertiary)] px-[6px] py-[var(--spacing-xxs)] text-[length:var(--text-xs)] font-medium leading-[var(--leading-xs)] text-[var(--color-text-secondary)]">
-          {item.badgeCount}
-        </span>
-      ) : null}
+    <Link href="/admin" onClick={onNavigate} aria-label="MIQAT admin overview" className="flex h-10 w-full shrink-0 items-center justify-center">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/admin/brand.svg" alt="MIQAT" width={224} height={40} className="h-10 w-[224px] max-w-full" />
     </Link>
   );
 }
 
-function isActive(pathname: string, href: string) {
-  if (href === "/admin") return pathname === "/admin";
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
-
+/** Admin sidebar — Figma 4208:81439. 256px wide, 16px × 24px padding, 24px between brand, nav and log out. */
 export function Sidebar({
   onLogoutClick,
   navBadges,
@@ -64,34 +26,21 @@ export function Sidebar({
   navBadges?: NavBadgeCounts;
 }) {
   const pathname = usePathname();
-  const primaryNav = withNavBadges(PRIMARY_NAV, navBadges);
+  const nav = [...withNavBadges(PRIMARY_NAV, navBadges), ...SECONDARY_NAV];
 
   return (
-    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] py-[var(--spacing-2xl)] lg:flex">
-      <Link href="/admin" className="flex items-center gap-[var(--spacing-md)] px-[var(--spacing-lg)] pb-[var(--spacing-3xl)]">
-        <MiqatLogo height={28} />
-        <span className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">Admin</span>
-      </Link>
+    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col gap-[var(--spacing-3xl)] overflow-y-auto bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] py-[var(--spacing-3xl)] lg:flex">
+      <AdminBrand />
 
-      <nav className="flex flex-1 flex-col gap-[var(--spacing-xs)]">
-        {primaryNav.map((item) => (
-          <NavRow key={item.href} item={item} active={isActive(pathname, item.href)} />
+      <nav aria-label="Admin" className="flex w-full flex-col gap-[var(--spacing-xs)]">
+        {nav.map((item) => (
+          <AdminNavLink key={item.href} item={item} active={isNavActive(pathname, item.href)} />
         ))}
       </nav>
 
-      <div className="flex flex-col gap-[var(--spacing-xs)] border-t border-[var(--color-border-subtle)] pt-[var(--spacing-xl)]">
-        {SECONDARY_NAV.map((item) => (
-          <NavRow key={item.href} item={item} active={isActive(pathname, item.href)} />
-        ))}
-        <button
-          type="button"
-          onClick={onLogoutClick}
-          className="flex items-center gap-[var(--spacing-lg)] rounded-[var(--radius-lg)] px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-left text-[length:var(--text-md)] leading-[var(--leading-md)] text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-error-50,#fef3f1)] hover:text-[var(--color-error-600)]"
-        >
-          <Logout variant="Bulk" size={20} color="currentColor" className="shrink-0" />
-          Log out
-        </button>
-      </div>
+      <div className="min-h-0 flex-1" aria-hidden />
+
+      <AdminNavButton icon={Logout} label="Log out" onClick={onLogoutClick} />
     </aside>
   );
 }
