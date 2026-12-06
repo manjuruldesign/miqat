@@ -61,10 +61,13 @@ export function ProductForm({
   mode,
   product,
   categories,
+  defaultCategoryId,
 }: {
   mode: "create" | "edit";
   product?: ProductDetail;
   categories: Tables<"categories">[];
+  /** Preselected category when adding from a category tab. */
+  defaultCategoryId?: string;
 }) {
   const router = useRouter();
   const [pending, startTransition] = React.useTransition();
@@ -73,7 +76,7 @@ export function ProductForm({
   const [slug, setSlug] = React.useState(product?.slug ?? "");
   const [slugTouched, setSlugTouched] = React.useState(mode === "edit");
   const [description, setDescription] = React.useState(product?.description ?? "");
-  const [categoryId, setCategoryId] = React.useState(product?.category_id ?? "");
+  const [categoryId, setCategoryId] = React.useState(product?.category_id ?? defaultCategoryId ?? "");
   const [status, setStatus] = React.useState<ProductStatus>(product?.status ?? "draft");
   const [variants, setVariants] = React.useState<DraftVariant[]>(
     product?.variants.length

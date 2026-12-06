@@ -47,7 +47,9 @@ export async function listProducts(filters: ProductListFilters = {}): Promise<{
   if (filters.status && filters.status !== "all") {
     query = query.eq("status", filters.status);
   }
-  if (filters.categoryId && filters.categoryId !== "all") {
+  if (filters.categoryId === "none") {
+    query = query.is("category_id", null);
+  } else if (filters.categoryId && filters.categoryId !== "all") {
     query = query.eq("category_id", filters.categoryId);
   }
   if (filters.search?.trim()) {
@@ -95,6 +97,18 @@ export async function listProducts(filters: ProductListFilters = {}): Promise<{
   });
 
   return { rows, error: null };
+}
+
+/** Product count per category id ("none" for uncategorised), across all statuses. */
+export async function countProductsByCategory(): Promise<Record<string, number>> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("products").select("category_id");
+  const counts: Record<string, number> = {};
+  for (const row of data ?? []) {
+    const key = row.category_id ?? "none";
+    counts[key] = (counts[key] ?? 0) + 1;
+  }
+  return counts;
 }
 
 export async function listCategories(): Promise<{
