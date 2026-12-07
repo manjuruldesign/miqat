@@ -122,7 +122,8 @@ export function OrderForm(p: Props) {
   const pickable = p.variants.filter((v) => !lines.some((l) => l.variantId === v.id));
 
   return (
-    <div className="grid gap-[var(--spacing-xl)] lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="@container">
+    <div className="grid gap-[var(--spacing-xl)] @3xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="flex flex-col gap-[var(--spacing-xl)]">
         {p.mode === "create" ? (
           <section className={CARD} aria-label="Customer">
@@ -237,7 +238,7 @@ export function OrderForm(p: Props) {
         )}
       </div>
 
-      <aside className="flex flex-col gap-[var(--spacing-xl)] lg:sticky lg:top-6 lg:self-start">
+      <aside className="flex flex-col gap-[var(--spacing-xl)] @3xl:sticky @3xl:top-6 @3xl:self-start">
         <section className={CARD} aria-label="Summary">
           <h2 className="text-[length:var(--text-lg)] font-medium">Summary</h2>
           <dl className="flex flex-col gap-2 text-[length:var(--text-sm)]">
@@ -263,6 +264,7 @@ export function OrderForm(p: Props) {
           <Link href={p.mode === "create" ? "/admin/orders" : `/admin/orders/${p.orderId}`} className={buttonVariants({ variant: "secondary" })}>Cancel</Link>
         </section>
       </aside>
+    </div>
     </div>
   );
 }

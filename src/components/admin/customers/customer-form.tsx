@@ -90,10 +90,13 @@ export function CustomerForm({
   mode,
   customerId,
   initial,
+  inDrawer = false,
 }: {
   mode: "create" | "edit";
   customerId?: string;
   initial?: Partial<CustomerFormInput> & { source?: CustomerSource };
+  /** Inside a RouteDrawer: the drawer shows the title, and the actions move to the bottom. */
+  inDrawer?: boolean;
 }) {
   const router = useRouter();
   const [pending, start] = React.useTransition();
@@ -148,6 +151,7 @@ export function CustomerForm({
   const sourceLocked = mode === "edit" && form.source === "website";
 
   return (
+    <div className="@container">
     <form
       onSubmit={(e) => {
         e.preventDefault();
@@ -155,6 +159,7 @@ export function CustomerForm({
       }}
       className="flex flex-col gap-[var(--spacing-xl)]"
     >
+      {!inDrawer && (
       <div className="flex flex-wrap items-start justify-between gap-[var(--spacing-lg)]">
         <div>
           <Link href={backHref} className="text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)] hover:underline">
@@ -178,6 +183,7 @@ export function CustomerForm({
           </Button>
         </div>
       </div>
+      )}
 
       {formError && (
         <div role="alert" className="rounded-[var(--radius-2xl)] border border-[var(--color-error-300)] bg-[var(--color-error-50)] px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[length:var(--text-sm)] text-[var(--color-error-600)]">
@@ -205,7 +211,7 @@ export function CustomerForm({
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-[var(--spacing-md)] lg:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-1 gap-[var(--spacing-md)] @3xl:grid-cols-[1fr_340px]">
         <div className="flex flex-col gap-[var(--spacing-md)]">
           <section className={CARD}>
             <Heading title="Contact" hint="Bangladesh mobile numbers: 11 digits starting 013–019. Saved as +880." />
@@ -290,6 +296,17 @@ export function CustomerForm({
           </ul>
         </aside>
       </div>
+      {inDrawer && (
+        <div className="flex justify-end gap-[var(--spacing-md)]">
+          <Button type="button" variant="secondary" onClick={() => router.push(backHref)}>
+            Cancel
+          </Button>
+          <Button type="submit" disabled={pending}>
+            {pending ? "Saving…" : "Save customer"}
+          </Button>
+        </div>
+      )}
     </form>
+    </div>
   );
 }
