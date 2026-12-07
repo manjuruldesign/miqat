@@ -6,6 +6,7 @@ import {
   getCategoryCards,
   getProductDetail,
   listCategories,
+  listProductReviews,
   listProducts,
   type CategoryCard,
   type ProductStatus,
@@ -16,6 +17,7 @@ import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { EmptyState } from "@/components/admin/empty-state";
 import { RouteDrawer } from "@/components/admin/route-drawer";
 import { ProductForm } from "@/components/admin/products/product-form";
+import { ReviewManager } from "@/components/admin/products/review-manager";
 import { ProductsToolbar } from "@/components/admin/products/products-toolbar";
 import { CategoryCardView, priceRange } from "@/components/admin/products/category-card";
 
@@ -25,7 +27,7 @@ const STATUS_TONE: Record<ProductStatus, BadgeTone> = { draft: "neutral", active
 const STATUS_LABEL: Record<ProductStatus, string> = { draft: "Draft", active: "Active", archived: "Archived" };
 const STATUSES: ProductStatus[] = ["active", "draft", "archived"];
 
-type Sp = { q?: string; status?: string; category?: string; page?: string; product?: string };
+type Sp = { q?: string; status?: string; category?: string; page?: string; product?: string; tab?: string };
 
 function listHref(category: string, sp: Pick<Sp, "q" | "status" | "page">, extra: Record<string, string> = {}) {
   const p = new URLSearchParams({ category });
@@ -112,7 +114,7 @@ async function CategoryList({ sp, cards }: { sp: Sp; cards: CategoryCard[] }) {
   const categoryKey = searchingAll ? "all" : card!.slug;
   const [{ rows: all, error }, drawer] = await Promise.all([
     listProducts({ search: q, categoryId: searchingAll ? "all" : card!.id }),
-    sp.product ? loadDrawer(sp.product) : Promise.resolve(null),
+    sp.product ? loadDrawer(sp.product, sp.tab === "reviews") : Promise.resolve(null),
   ]);
   const rows = status === "all" ? all : all.filter((r) => r.status === status);
   const { page, pages, total, rows: shown } = paginate(rows, sp.page);
@@ -249,33 +251,55 @@ async function CategoryList({ sp, cards }: { sp: Sp; cards: CategoryCard[] }) {
       {drawer ? (
         <RouteDrawer title={drawer.product.name} description={`/${drawer.product.slug}`} closeHref={closeHref}>
           <div className="flex flex-col gap-[var(--spacing-lg)]">
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-2xl)] bg-[var(--color-bg-primary)] px-[var(--spacing-lg)] py-[var(--spacing-md)] text-[length:var(--text-sm)]">
-              <span className="text-[var(--color-text-secondary)]">
-                Reviews
-                {drawer.pendingReviews ? (
-                  <>
-                    {" · "}
-                    <span className="font-medium text-[var(--color-warning-700)]">{drawer.pendingReviews} pending</span>
-                  </>
-                ) : null}
-              </span>
-              <span className="flex gap-[var(--spacing-lg)]">
-                <Link href={`/admin/products/${drawer.product.id}/reviews`} className="font-medium text-[var(--color-brand-text)] hover:underline">
-                  Manage reviews
-                </Link>
-                <Link href={`/product/${drawer.product.slug}`} target="_blank" className="font-medium text-[var(--color-brand-text)] hover:underline">
-                  View on site
-                </Link>
-              </span>
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--color-border-default)]">
+              <nav aria-label="Product sections" className="flex gap-[var(--spacing-xs)]">
+                {(["details", "reviews"] as const).map((t) => {
+                  const active = (sp.tab === "reviews" ? "reviews" : "details") === t;
+                  return (
+                    <Link
+                      key={t}
+                      href={listHref(categoryKey, base, { product: drawer.product.id, ...(t === "reviews" ? { tab: "reviews" } : {}) })}
+                      scroll={false}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "-mb-px flex items-center gap-2 border-b-2 px-[var(--spacing-lg)] py-[var(--spacing-md)] text-[length:var(--text-sm)] font-medium transition-colors",
+                        active ? "border-[var(--color-brand-bg)] text-[var(--color-text-primary)]" : "border-transparent text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]"
+                      )}
+                    >
+                      {t === "details" ? "Details" : "Reviews"}
+                      {t === "reviews" && drawer.pendingReviews > 0 ? (
+                        <span className="rounded-full bg-[var(--color-warning-50)] px-2 py-0.5 text-[length:var(--text-xs)] text-[var(--color-warning-700)]">{drawer.pendingReviews} pending</span>
+                      ) : null}
+                    </Link>
+                  );
+                })}
+              </nav>
+              <Link href={`/product/${drawer.product.slug}`} target="_blank" className="text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)] hover:underline">
+                View on site
+              </Link>
             </div>
-            <ProductForm
-              key={drawer.product.id}
-              mode="edit"
-              product={drawer.product}
-              categories={drawer.categories}
-              cancelHref={closeHref}
-              savedHref={() => closeHref}
-            />
+            {sp.tab === "reviews" ? (
+              drawer.reviews?.error ? (
+                <p className="text-[length:var(--text-sm)] text-[var(--color-error-500)]">Couldn&apos;t load reviews: {drawer.reviews.error}</p>
+              ) : (
+                <ReviewManager
+                  key={drawer.product.id}
+                  productId={drawer.product.id}
+                  productName={drawer.product.name}
+                  variants={drawer.product.variants.map((v) => v.variant_label).filter((l): l is string => !!l)}
+                  reviews={drawer.reviews?.rows ?? []}
+                />
+              )
+            ) : (
+              <ProductForm
+                key={drawer.product.id}
+                mode="edit"
+                product={drawer.product}
+                categories={drawer.categories}
+                cancelHref={closeHref}
+                savedHref={() => closeHref}
+              />
+            )}
           </div>
         </RouteDrawer>
       ) : null}
@@ -283,10 +307,15 @@ async function CategoryList({ sp, cards }: { sp: Sp; cards: CategoryCard[] }) {
   );
 }
 
-async function loadDrawer(id: string) {
-  const [{ product, error }, { rows: categories }, pendingReviews] = await Promise.all([getProductDetail(id), listCategories(), countPendingReviews(id)]);
+async function loadDrawer(id: string, withReviews: boolean) {
+  const [{ product, error }, { rows: categories }, pendingReviews, reviews] = await Promise.all([
+    getProductDetail(id),
+    listCategories(),
+    countPendingReviews(id),
+    withReviews ? listProductReviews(id) : Promise.resolve(null),
+  ]);
   if (error || !product) return null;
-  return { product, categories, pendingReviews };
+  return { product, categories, pendingReviews, reviews };
 }
 
 function BackLink() {
