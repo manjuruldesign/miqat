@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { DrawerFooter } from "@/components/admin/route-drawer";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Trash } from "@/lib/iconsax";
@@ -120,6 +121,17 @@ export function OrderForm(p: Props) {
     });
 
   const pickable = p.variants.filter((v) => !lines.some((l) => l.variantId === v.id));
+
+  const submitButton = (
+    <Button type="button" disabled={pending || lines.length === 0} onClick={submit}>
+      {pending ? "Saving…" : p.mode === "create" ? "Create order" : "Save changes"}
+    </Button>
+  );
+  const cancelLink = (
+    <Link href={p.mode === "create" ? "/admin/orders" : `/admin/orders/${p.orderId}`} className={buttonVariants({ variant: "secondary" })}>
+      Cancel
+    </Link>
+  );
 
   return (
     <div className="@container">
@@ -258,10 +270,18 @@ export function OrderForm(p: Props) {
             </label>
           )}
           {error && <p role="alert" className="text-[length:var(--text-sm)] text-[var(--color-error-500)]">{error}</p>}
-          <Button type="button" disabled={pending || lines.length === 0} onClick={submit}>
-            {pending ? "Saving…" : p.mode === "create" ? "Create order" : "Save changes"}
-          </Button>
-          <Link href={p.mode === "create" ? "/admin/orders" : `/admin/orders/${p.orderId}`} className={buttonVariants({ variant: "secondary" })}>Cancel</Link>
+          <DrawerFooter
+            inline={
+              <>
+                {submitButton}
+                {cancelLink}
+              </>
+            }
+          >
+            <span className="mr-auto text-[length:var(--text-md)] font-medium tabular-nums text-[var(--color-text-primary)]">Total {bdt(total)}</span>
+            {cancelLink}
+            {submitButton}
+          </DrawerFooter>
         </section>
       </aside>
     </div>

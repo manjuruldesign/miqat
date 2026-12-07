@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { DrawerFooter } from "@/components/admin/route-drawer";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/ui/input";
@@ -73,6 +74,7 @@ export function EntryForm({
   const [v, setV] = React.useState(initial);
   const [error, setError] = React.useState<string | null>(null);
   const [pending, startTransition] = React.useTransition();
+  const formId = React.useId();
   const [uploading, setUploading] = React.useState(false);
   const set = <K extends keyof EntryFormInitial>(k: K, val: EntryFormInitial[K]) => setV((p) => ({ ...p, [k]: val }));
 
@@ -146,8 +148,23 @@ export function EntryForm({
     tax_payment: "e.g. Trade license renewal 2026–27",
   };
 
+  const actions = (
+    <>
+      <p className="mr-auto max-w-[420px] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
+        Posted transactions can&apos;t be edited. You can reverse them later with a reason.
+      </p>
+      <Button type="button" variant="secondary" size="small" disabled={pending || uploading} onClick={() => submit(false)}>
+        Save as draft
+      </Button>
+      <Button type="submit" form={formId} size="small" disabled={pending || uploading || !(amount > 0)}>
+        {pending ? "Saving…" : "Post transaction"}
+      </Button>
+    </>
+  );
+
   return (
     <form
+      id={formId}
       className="flex flex-col gap-[var(--spacing-2xl)]"
       onSubmit={(e) => {
         e.preventDefault();
@@ -322,17 +339,15 @@ export function EntryForm({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-end gap-[var(--spacing-md)] border-t border-[var(--color-border-subtle)] pt-[var(--spacing-xl)]">
-        <p className="mr-auto max-w-[420px] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-          Posted transactions can&apos;t be edited. You can reverse them later with a reason.
-        </p>
-        <Button type="button" variant="secondary" size="small" disabled={pending || uploading} onClick={() => submit(false)}>
-          Save as draft
-        </Button>
-        <Button type="submit" size="small" disabled={pending || uploading || !(amount > 0)}>
-          {pending ? "Saving…" : "Post transaction"}
-        </Button>
-      </div>
+      <DrawerFooter
+        inline={
+          <div className="flex flex-wrap items-center justify-end gap-[var(--spacing-md)] border-t border-[var(--color-border-subtle)] pt-[var(--spacing-xl)]">
+            {actions}
+          </div>
+        }
+      >
+        {actions}
+      </DrawerFooter>
     </form>
   );
 }

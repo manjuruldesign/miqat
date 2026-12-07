@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { DrawerFooter } from "@/components/admin/route-drawer";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Danger, InfoCircle, Lock, ReceiptEdit } from "@/lib/iconsax";
@@ -100,6 +101,7 @@ export function CustomerForm({
 }) {
   const router = useRouter();
   const [pending, start] = React.useTransition();
+  const formId = React.useId();
   const [form, setForm] = React.useState<CustomerFormInput>({
     full_name: initial?.full_name ?? "",
     phone: initial?.phone ?? "",
@@ -153,6 +155,7 @@ export function CustomerForm({
   return (
     <div className="@container">
     <form
+      id={formId}
       onSubmit={(e) => {
         e.preventDefault();
         submit(false);
@@ -297,14 +300,14 @@ export function CustomerForm({
         </aside>
       </div>
       {inDrawer && (
-        <div className="flex justify-end gap-[var(--spacing-md)]">
+        <DrawerFooter>
           <Button type="button" variant="secondary" onClick={() => router.push(backHref)}>
             Cancel
           </Button>
-          <Button type="submit" disabled={pending}>
+          <Button type="submit" form={formId} disabled={pending}>
             {pending ? "Saving…" : "Save customer"}
           </Button>
-        </div>
+        </DrawerFooter>
       )}
     </form>
     </div>

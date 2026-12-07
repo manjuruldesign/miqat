@@ -1,8 +1,27 @@
 "use client";
 
 import * as React from "react";
-import { XClose } from "@/components/ui/x-close";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
+import { XClose } from "@/components/ui/x-close";
+
+const FooterContext = React.createContext<HTMLElement | null>(null);
+
+/** True inside a RouteDrawer. */
+export function useInDrawer() {
+  return React.useContext(FooterContext) !== null;
+}
+
+/**
+ * A form's action buttons. Inside a RouteDrawer they move to the drawer's sticky footer
+ * (submit buttons need `form={formId}` since they leave the <form> element). On a normal
+ * page `inline` is rendered where the component sits (defaults to `children`).
+ */
+export function DrawerFooter({ children, inline }: { children: React.ReactNode; inline?: React.ReactNode }) {
+  const el = React.useContext(FooterContext);
+  if (el) return createPortal(children, el);
+  return <>{inline ?? children}</>;
+}
 
 /**
  * Side drawer for an "Add new" route (e.g. /admin/orders/new). The page renders the list behind it,
@@ -23,6 +42,7 @@ export function RouteDrawer({
   const router = useRouter();
   const panelRef = React.useRef<HTMLDivElement>(null);
   const titleId = React.useId();
+  const [footer, setFooter] = React.useState<HTMLElement | null>(null);
   const close = React.useCallback(
     () => router.push(closeHref, { scroll: false }),
     [router, closeHref],
@@ -82,9 +102,13 @@ export function RouteDrawer({
           </div>
           <XClose onClick={close} />
         </header>
-        <div className="@container min-h-0 flex-1 overflow-y-auto bg-[var(--color-bg-secondary)] px-[var(--spacing-2xl)] py-[var(--spacing-xl)]">
-          {children}
+        <div className="@container min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[var(--color-bg-secondary)] px-[var(--spacing-2xl)] py-[var(--spacing-xl)]">
+          {footer ? <FooterContext.Provider value={footer}>{children}</FooterContext.Provider> : null}
         </div>
+        <footer
+          ref={setFooter}
+          className="flex shrink-0 flex-wrap items-center justify-end gap-[var(--spacing-md)] border-t border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-[var(--spacing-2xl)] py-[var(--spacing-lg)] empty:hidden sm:rounded-b-[var(--radius-3xl)]"
+        />
       </div>
     </div>
   );

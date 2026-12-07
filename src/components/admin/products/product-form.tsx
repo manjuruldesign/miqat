@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { DrawerFooter } from "@/components/admin/route-drawer";
 import { useRouter } from "next/navigation";
 import { Add, Trash } from "@/lib/iconsax";
 import { Button } from "@/components/ui/button";
@@ -71,6 +72,7 @@ export function ProductForm({
 }) {
   const router = useRouter();
   const [pending, startTransition] = React.useTransition();
+  const formId = React.useId();
 
   const [name, setName] = React.useState(product?.name ?? "");
   const [slug, setSlug] = React.useState(product?.slug ?? "");
@@ -172,8 +174,19 @@ export function ProductForm({
     });
   }
 
+  const actions = (
+    <>
+      <Button type="button" variant="secondary" onClick={() => router.push("/admin/products")}>
+        Cancel
+      </Button>
+      <Button type="submit" form={formId} disabled={pending}>
+        {pending ? "Saving…" : mode === "create" ? "Create product" : "Save changes"}
+      </Button>
+    </>
+  );
+
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-[var(--spacing-2xl)]">
+    <form id={formId} onSubmit={handleSubmit} className="flex flex-col gap-[var(--spacing-2xl)]">
       {formError && (
         <div className="rounded-[var(--radius-2xl)] border border-[var(--color-error-300)] bg-[var(--color-error-50)] px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[length:var(--text-sm)] text-[var(--color-error-600)]">
           {formError}
@@ -478,14 +491,7 @@ export function ProductForm({
         />
       </section>
 
-      <div className="flex items-center justify-end gap-[var(--spacing-md)]">
-        <Button type="button" variant="secondary" onClick={() => router.push("/admin/products")}>
-          Cancel
-        </Button>
-        <Button type="submit" disabled={pending}>
-          {pending ? "Saving…" : mode === "create" ? "Create product" : "Save changes"}
-        </Button>
-      </div>
+      <DrawerFooter inline={<div className="flex items-center justify-end gap-[var(--spacing-md)]">{actions}</div>}>{actions}</DrawerFooter>
     </form>
   );
 }
