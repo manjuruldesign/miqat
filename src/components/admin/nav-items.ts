@@ -27,7 +27,7 @@ export const FINANCE_NAV: NavItem = {
     { label: "Cash flow", href: "/admin/finance/cash-flow", icon: Wallet },
     { label: "Business intelligence", href: "/admin/finance/intelligence", icon: Graph },
     { label: "Tax & compliance", href: "/admin/finance/tax", icon: ShieldTick },
-    { label: "Financial reports", href: "/admin/finance/reports", icon: DocumentText, disabled: true },
+    { label: "Financial reports", href: "/admin/finance/reports", icon: DocumentText },
   ],
 };
 
