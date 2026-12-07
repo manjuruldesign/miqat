@@ -73,8 +73,8 @@ export function ProductForm({
   defaultCategoryId?: string;
   /** Where Cancel goes (the list the drawer sits on). */
   cancelHref?: string;
-  /** Where to go after saving. Defaults to the product's page. */
-  savedHref?: (id: string) => string;
+  /** Where to go after saving (a plain URL, so server pages can pass it). Defaults to the product's page. */
+  savedHref?: string;
 }) {
   const router = useRouter();
   const [pending, startTransition] = React.useTransition();
@@ -175,7 +175,7 @@ export function ProductForm({
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
-      router.push(savedHref ? savedHref(result.id) : `/admin/products/${result.id}`, { scroll: false });
+      router.push(savedHref ?? `/admin/products/${result.id}`, { scroll: false });
       router.refresh();
     });
   }

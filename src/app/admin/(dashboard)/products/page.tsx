@@ -297,7 +297,7 @@ async function CategoryList({ sp, cards }: { sp: Sp; cards: CategoryCard[] }) {
                 product={drawer.product}
                 categories={drawer.categories}
                 cancelHref={closeHref}
-                savedHref={() => closeHref}
+                savedHref={closeHref}
               />
             )}
           </div>
