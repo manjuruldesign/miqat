@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { XClose } from "@/components/ui/x-close";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/ui/input";
@@ -10,7 +11,7 @@ import { DateField } from "@/components/ui/date-picker";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Alert } from "@/components/ui/alert";
-import { Add, CloseCircle, DocumentUpload, Trash, TickCircle } from "@/lib/iconsax";
+import { Add, DocumentUpload, Trash, TickCircle} from "@/lib/iconsax";
 import {
   addTaxAdjustment,
   addTaxDocument,
@@ -122,9 +123,7 @@ function Modal({ title, children, onClose, footer }: { title: string; children: 
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="flex max-h-[90vh] w-full max-w-[560px] flex-col gap-[var(--spacing-lg)] overflow-y-auto rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-2xl)]">
         <div className="flex items-start justify-between gap-3">
           <h2 className="text-[length:var(--text-lg)] font-medium">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-[var(--color-text-tertiary)]">
-            <CloseCircle size={22} color="currentColor" />
-          </button>
+          <XClose onClick={onClose} />
         </div>
         {children}
         {footer ? <div className="flex justify-end gap-2">{footer}</div> : null}

@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { XClose } from "@/components/ui/x-close";
 import { useRouter } from "next/navigation";
-import { Add, CloseCircle, Eye, EyeSlash } from "@/lib/iconsax";
+import { Add, Eye, EyeSlash} from "@/lib/iconsax";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -117,7 +118,7 @@ export function StaffManager({ staff, meId, isAdmin }: { staff: StaffRow[]; meId
                 <h2 className="text-[length:var(--text-lg)] font-medium">Add staff</h2>
                 <p className="mt-0.5 text-[length:var(--text-sm)] text-[var(--color-text-tertiary)]">They need a MIQAT account first — ask them to sign up at miqat.bd, then add their email here.</p>
               </div>
-              <button type="button" aria-label="Close" onClick={() => setAdding(false)} className="text-[var(--color-text-tertiary)]"><CloseCircle size={24} color="currentColor" /></button>
+              <XClose onClick={() => setAdding(false)} />
             </div>
             <div className="flex flex-1 flex-col gap-[var(--spacing-lg)] overflow-y-auto p-[var(--spacing-xl)]">
               {error && <p role="alert" className="text-[length:var(--text-sm)] text-[var(--color-error-500)]">{error}</p>}

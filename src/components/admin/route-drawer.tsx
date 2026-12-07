@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { XClose } from "@/components/ui/x-close";
 import { useRouter } from "next/navigation";
-import { CloseCircle } from "@/lib/iconsax";
 
 /**
  * Side drawer for an "Add new" route (e.g. /admin/orders/new). The page renders the list behind it,
@@ -80,14 +80,7 @@ export function RouteDrawer({
               </p>
             ) : null}
           </div>
-          <button
-            type="button"
-            onClick={close}
-            aria-label="Close"
-            className="flex size-12 shrink-0 items-center justify-center rounded-full border border-[var(--color-border-default)] text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-tertiary)] hover:text-[var(--color-text-primary)]"
-          >
-            <CloseCircle size={24} color="currentColor" />
-          </button>
+          <XClose onClick={close} />
         </header>
         <div className="@container min-h-0 flex-1 overflow-y-auto bg-[var(--color-bg-secondary)] px-[var(--spacing-2xl)] py-[var(--spacing-xl)]">
           {children}

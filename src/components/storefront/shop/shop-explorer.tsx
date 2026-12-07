@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { XClose } from "@/components/ui/x-close";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowDown2, ArrowLeft2, ArrowRight2, Bag, CloseCircle, Filter, Heart } from "@/lib/iconsax";
+import { ArrowDown2, ArrowLeft2, ArrowRight2, Bag, Filter, Heart} from "@/lib/iconsax";
 import { CATEGORY_LABEL, MOMENTS, type Moment, type ShopProduct } from "@/lib/storefront/shop-catalog";
 import { isViewerSignedIn, toggleWishlist, useBag } from "@/components/storefront/bag-store";
 
@@ -562,9 +563,7 @@ export function ShopExplorer({
           <div className="absolute inset-y-0 right-0 flex w-[min(360px,92vw)] flex-col bg-white shadow-xl">
             <div className="flex items-center justify-between border-b border-[#e1e4ea] px-5 py-3">
               <span className="text-lg font-medium leading-7 text-[#181b25]">Filters</span>
-              <button type="button" onClick={() => setDrawer(false)} aria-label="Close filters" className="text-[#525866]">
-                <CloseCircle size={24} variant="Linear" color="currentColor" />
-              </button>
+              <XClose label="Close filters" onClick={() => setDrawer(false)} />
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto">{filters}</div>
             <div className="flex gap-2.5 border-t border-[#e1e4ea] p-4">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { XClose } from "@/components/ui/x-close";
 import { createPortal } from "react-dom";
 import { StarIcon, StarRating } from "@/components/ui/star-rating";
 
@@ -18,16 +19,7 @@ export function StarPath({ on, size = 32 }: { on: boolean; size?: number }) {
 
 export function CloseButton({ onClick, className = "" }: { onClick: () => void; className?: string }) {
   return (
-    <button
-      type="button"
-      aria-label="Close"
-      onClick={onClick}
-      className={`flex size-9 shrink-0 items-center justify-center rounded-full bg-[#f5f7fa] text-[#181b25] transition-colors hover:bg-[#e1e4ea] ${className}`}
-    >
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
-        <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    </button>
+    <XClose onClick={onClick} className={className} />
   );
 }
 

@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { XClose } from "@/components/ui/x-close";
 import { useRouter } from "next/navigation";
-import { ArrowDown2, ArrowUp, CloseCircle, DocumentUpload, Edit2, SearchNormal1, Trash } from "@/lib/iconsax";
+import { ArrowDown2, ArrowUp, DocumentUpload, Edit2, SearchNormal1, Trash} from "@/lib/iconsax";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { createClient } from "@/lib/supabase/client";
@@ -230,7 +231,7 @@ export function MediaPicker({ media, onPick, onClose }: { media: MediaOption[]; 
       <div role="dialog" aria-modal="true" aria-label="Choose an image" onClick={(e) => e.stopPropagation()} className="flex max-h-[86vh] w-full max-w-[760px] flex-col gap-[var(--spacing-lg)] rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)]">
         <div className="flex items-center justify-between">
           <h2 className="text-[length:var(--text-lg)] font-medium">Choose an image</h2>
-          <button type="button" aria-label="Close" onClick={onClose} className="text-[var(--color-text-tertiary)]"><CloseCircle size={24} color="currentColor" /></button>
+          <XClose onClick={onClose} />
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex h-14 flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-5">

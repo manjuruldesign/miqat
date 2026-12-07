@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { XClose } from "@/components/ui/x-close";
 import { useRouter } from "next/navigation";
-import { CloseCircle } from "@/lib/iconsax";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { saveSegmentRules } from "@/lib/customers/actions";
@@ -60,9 +60,7 @@ export function SegmentRulesEditor({ rules }: { rules: SegmentRules }) {
                 <h2 className="text-[length:var(--text-lg)] font-medium">Edit segment rules</h2>
                 <p className="mt-0.5 text-[length:var(--text-sm)] text-[var(--color-text-tertiary)]">Checked in priority order. A customer gets the first segment they match.</p>
               </div>
-              <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="text-[var(--color-text-tertiary)]">
-                <CloseCircle size={24} color="currentColor" />
-              </button>
+              <XClose onClick={() => setOpen(false)} />
             </div>
             <div className="flex flex-1 flex-col gap-[var(--spacing-xl)] overflow-y-auto p-[var(--spacing-xl)]">
               {error && <p role="alert" className="text-[length:var(--text-sm)] text-[var(--color-error-500)]">{error}</p>}

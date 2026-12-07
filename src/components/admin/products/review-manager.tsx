@@ -1,10 +1,11 @@
 "use client";
 
 import { StarIcon, StarRating } from "@/components/ui/star-rating";
+import { XClose } from "@/components/ui/x-close";
 import { DateField } from "@/components/ui/date-picker";
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Add, CloseCircle } from "@/lib/iconsax";
+import { Add} from "@/lib/iconsax";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -313,9 +314,7 @@ function AddReviewDialog({
               verified website purchase.
             </p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]">
-            <CloseCircle size={24} color="currentColor" />
-          </button>
+          <XClose onClick={onClose} />
         </div>
 
         {formError && <p role="alert" className="text-[length:var(--text-sm)] text-[var(--color-error-500)]">{formError}</p>}

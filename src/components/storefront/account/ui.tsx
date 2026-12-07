@@ -1,9 +1,10 @@
 "use client";
 
 import { Input, type InputProps } from "@/components/ui/input";
+import { XClose } from "@/components/ui/x-close";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { ArrowDown2, CloseCircle, TickCircle } from "@/lib/iconsax";
+import { ArrowDown2, TickCircle} from "@/lib/iconsax";
 
 /* ------------------------------------------------------------------ */
 /* Buttons                                                             */
@@ -236,14 +237,7 @@ export function Modal({
         tabIndex={-1}
         className={`relative w-full max-w-[480px] animate-[modalIn_180ms_ease-out] overflow-hidden rounded-3xl bg-white shadow-[0px_24px_56px_0px_rgba(26,5,15,0.25)] outline-none ${className}`}
       >
-        <button
-          type="button"
-          aria-label="Close"
-          onClick={onClose}
-          className={`absolute z-10 text-[#717784] transition-colors hover:text-[#181b25] ${closeOffset}`}
-        >
-          <CloseCircle size={24} variant="Linear" />
-        </button>
+        <XClose onClick={onClose} className={`absolute z-10 ${closeOffset}`} />
         {children}
       </div>
     </div>,

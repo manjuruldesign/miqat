@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { XClose } from "@/components/ui/x-close";
 import { cn } from "@/lib/cn";
-import { InfoCircle, Danger, TickCircle, Star1, Export, Add } from "@/lib/iconsax";
+import { InfoCircle, Danger, TickCircle, Star1, Export } from "@/lib/iconsax";
 
 type SvgIconProps = React.SVGProps<SVGSVGElement>;
 
@@ -20,9 +21,6 @@ const StarIcon = (props: SvgIconProps) => (
 );
 const ExportIcon = (props: SvgIconProps) => (
   <Export variant="Linear" {...(props as Record<string, unknown>)} />
-);
-const CloseIcon = ({ className, ...props }: SvgIconProps) => (
-  <Add variant="Linear" className={cn("rotate-45", className)} {...(props as Record<string, unknown>)} />
 );
 
 /**
@@ -199,14 +197,7 @@ export function Alert({
           <ActionLink action={primaryAction} className={actionTextClass} />
         )}
         {showDismiss && (
-          <button
-            type="button"
-            onClick={onDismiss}
-            aria-label="Dismiss"
-            className="shrink-0 text-[var(--color-neutral-500)] hover:text-[var(--color-neutral-900)]"
-          >
-            <CloseIcon className="size-4" />
-          </button>
+          <XClose label="Dismiss" onClick={onDismiss} className="-my-1.5 -mr-1.5" />
         )}
       </div>
     );
@@ -246,14 +237,7 @@ export function Alert({
         )}
       </div>
       {showDismiss && (
-        <button
-          type="button"
-          onClick={onDismiss}
-          aria-label="Dismiss"
-          className="shrink-0 text-[var(--color-neutral-500)] hover:text-[var(--color-neutral-900)]"
-        >
-          <CloseIcon className="size-5" />
-        </button>
+        <XClose label="Dismiss" onClick={onDismiss} className="-mt-1.5 -mr-1.5" />
       )}
     </div>
   );

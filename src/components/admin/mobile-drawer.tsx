@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Add, Logout } from "@/lib/iconsax";
+import { XClose } from "@/components/ui/x-close";
+import { Logout } from "@/lib/iconsax";
 import { PRIMARY_NAV, SECONDARY_NAV, navForRole, withNavBadges } from "@/components/admin/nav-items";
 import { AdminNavButton, AdminNavGroup, AdminNavLink, isNavActive } from "@/components/admin/admin-nav-item";
 import { AdminBrand } from "@/components/admin/sidebar";
@@ -31,14 +32,7 @@ export function MobileDrawer({
       <div className="relative flex h-full w-64 max-w-[85vw] flex-col gap-[var(--spacing-3xl)] overflow-y-auto bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] py-[var(--spacing-3xl)] shadow-[var(--shadow-2xl)]">
         <div className="relative">
           <AdminBrand onNavigate={onClose} />
-          <button
-            type="button"
-            onClick={onClose}
-            className="absolute right-0 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-bg-primary)] text-[var(--color-icon-secondary)] hover:bg-[var(--color-bg-tertiary)]"
-            aria-label="Close navigation menu"
-          >
-            <Add size={16} variant="Linear" className="rotate-45" />
-          </button>
+          <XClose onClick={onClose} label="Close navigation menu" className="absolute right-0 top-1/2 -translate-y-1/2" />
         </div>
         <nav aria-label="Admin" className="flex w-full flex-col gap-[var(--spacing-xs)]">
           {nav.map((item) => (

@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { XClose } from "@/components/ui/x-close";
 import { useRouter } from "next/navigation";
-import { Add, CloseCircle, Edit2, Trash } from "@/lib/iconsax";
+import { Add, Edit2, Trash} from "@/lib/iconsax";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -51,9 +52,7 @@ function Drawer({ title, subtitle, onClose, children, footer }: {
             <h2 className="text-[length:var(--text-lg)] font-medium text-[var(--color-text-primary)]">{title}</h2>
             {subtitle && <p className="mt-0.5 text-[length:var(--text-sm)] text-[var(--color-text-tertiary)]">{subtitle}</p>}
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]">
-            <CloseCircle size={24} color="currentColor" />
-          </button>
+          <XClose onClick={onClose} />
         </div>
         <div className="flex flex-1 flex-col gap-[var(--spacing-lg)] overflow-y-auto p-[var(--spacing-xl)]">{children}</div>
         <div className="flex justify-end gap-[var(--spacing-md)] border-t border-[var(--color-border-default)] p-[var(--spacing-xl)]">{footer}</div>

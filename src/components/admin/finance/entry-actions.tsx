@@ -1,11 +1,12 @@
 "use client";
 
 import * as React from "react";
+import { XClose } from "@/components/ui/x-close";
 import { useRouter } from "next/navigation";
 import { Button, LinkButton } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Alert } from "@/components/ui/alert";
-import { CloseCircle, Edit2, Refresh2, Trash } from "@/lib/iconsax";
+import { Edit2, Refresh2, Trash} from "@/lib/iconsax";
 import { deleteDraft, reverseEntry } from "@/lib/finance/actions";
 
 function Modal({ title, children, onClose, footer }: { title: string; children: React.ReactNode; onClose: () => void; footer: React.ReactNode }) {
@@ -25,9 +26,7 @@ function Modal({ title, children, onClose, footer }: { title: string; children: 
       >
         <div className="flex items-start justify-between gap-3">
           <h2 className="text-[length:var(--text-lg)] font-medium">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-[var(--color-text-tertiary)]">
-            <CloseCircle size={22} color="currentColor" />
-          </button>
+          <XClose onClick={onClose} />
         </div>
         {children}
         <div className="flex justify-end gap-2">{footer}</div>

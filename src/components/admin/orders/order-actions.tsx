@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { XClose } from "@/components/ui/x-close";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CloseCircle } from "@/lib/iconsax";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -48,7 +48,7 @@ function Modal({ title, children, onClose, footer }: { title: string; children: 
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="flex max-h-[90vh] w-full max-w-[520px] flex-col gap-[var(--spacing-lg)] overflow-y-auto rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-2xl)]">
         <div className="flex items-start justify-between gap-3">
           <h2 className="text-[length:var(--text-lg)] font-medium">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-[var(--color-text-tertiary)]"><CloseCircle size={22} color="currentColor" /></button>
+          <XClose onClick={onClose} />
         </div>
         {children}
         <div className="flex justify-end gap-2">{footer}</div>

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { XClose } from "@/components/ui/x-close";
 import Link from "next/link";
-import { Add } from "@/lib/iconsax";
 
 const DISMISS_KEY = "miqat_announcement_dismissed";
 
@@ -83,14 +83,7 @@ export function AnnouncementBanner({ badge, text, link }: { badge: string; text:
           ) : (
             <p className="text-xs tracking-[-0.1px] text-white sm:text-sm">{text}</p>
           )}
-          <button
-            type="button"
-            onClick={handleDismiss}
-            aria-label="Dismiss announcement"
-            className="absolute right-4 flex size-5 shrink-0 items-center justify-center text-white/70 transition-colors hover:text-white"
-          >
-            <Add variant="Linear" size={18} color="currentColor" className="rotate-45" />
-          </button>
+          <XClose tone="inverse" label="Dismiss announcement" onClick={handleDismiss} className="absolute right-2" />
         </div>
       </div>
     </div>

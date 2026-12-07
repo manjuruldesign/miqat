@@ -1,12 +1,13 @@
 "use client";
 
 import { StorePhone, useStoreConfig } from "@/components/storefront/store-config";
+import { XClose } from "@/components/ui/x-close";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight2, Award, Bag, CloseCircle, HambergerMenu, Headphone, Heart, User } from "@/lib/iconsax";
+import { ArrowRight2, Award, Bag, HambergerMenu, Headphone, Heart, User} from "@/lib/iconsax";
 import type { ListingCategory } from "@/lib/storefront/listing";
 
 
@@ -63,9 +64,7 @@ export function MobileNav({ categories = [] }: { categories?: ListingCategory[] 
             <nav className="absolute inset-y-0 right-0 flex w-[min(360px,88vw)] animate-[drawerIn_200ms_ease-out] flex-col overflow-y-auto bg-white shadow-[0px_24px_56px_0px_rgba(26,5,15,0.25)]">
               <div className="flex items-center justify-between border-b border-[#f3f3f4] px-5 py-4">
                 <p className="text-base font-medium text-[#181b25]">Menu</p>
-                <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="text-[#717784] hover:text-[#181b25]">
-                  <CloseCircle size={24} variant="Linear" />
-                </button>
+                <XClose label="Close menu" onClick={() => setOpen(false)} />
               </div>
 
               <div className="flex flex-col px-3 py-3">
