@@ -88,17 +88,20 @@ export function isNavActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Sub-item inside an expandable section: same row and icon size, slightly tighter vertical padding. */
+/**
+ * Sub-navigation (Finance). Tree layout: a 1px guide line runs under the parent icon's centre,
+ * children start at the parent label's x. Active child: tertiary fill, primary text, brand icon,
+ * and a 2px brand marker on the guide line.
+ */
+const SUB_ROW =
+  "relative flex w-full items-center gap-[var(--spacing-md)] rounded-[var(--radius-xl)] py-[10px] pl-[44px] pr-[var(--spacing-xl)] text-left text-[length:var(--text-sm)] font-medium leading-[var(--leading-sm)] tracking-[-0.1px] transition-colors";
+
 function AdminNavSubLink({ item, active, onNavigate }: { item: NavItem; active: boolean; onNavigate?: () => void }) {
   const Icon = item.icon;
   if (item.disabled) {
     return (
-      <span
-        className={cn(ROW, "cursor-not-allowed py-[10px] text-[var(--color-text-disabled)]")}
-        aria-disabled="true"
-        title="Coming in a later phase"
-      >
-        <Icon variant="Bulk" size={20} color="currentColor" className="shrink-0" />
+      <span className={cn(SUB_ROW, "cursor-not-allowed text-[var(--color-text-disabled)]")} aria-disabled="true" title="Coming in a later phase">
+        <Icon variant="Linear" size={20} color="currentColor" className="shrink-0" />
         <span className="min-w-0 flex-1 truncate">{item.label}</span>
         <span className="shrink-0 text-[length:var(--text-xs)] leading-[var(--leading-xs)] font-normal">Soon</span>
       </span>
@@ -109,9 +112,23 @@ function AdminNavSubLink({ item, active, onNavigate }: { item: NavItem; active: 
       href={item.href}
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
-      className={cn(ROW, "py-[10px]", active ? ROW_ACTIVE : ROW_DEFAULT)}
+      title={item.label}
+      className={cn(
+        SUB_ROW,
+        active
+          ? "bg-[var(--color-bg-tertiary)] text-[var(--color-text-primary)]"
+          : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-tertiary)] hover:text-[var(--color-text-primary)]"
+      )}
     >
-      <Icon variant="Bulk" size={20} color="currentColor" className="shrink-0" />
+      {active ? (
+        <span aria-hidden className="absolute top-1/2 left-[25px] h-4 w-[2px] -translate-y-1/2 rounded-[var(--radius-full)] bg-[var(--color-brand-bg)]" />
+      ) : null}
+      <Icon
+        variant={active ? "Bulk" : "Linear"}
+        size={20}
+        color="currentColor"
+        className={cn("shrink-0", active && "text-[var(--color-brand-text)]")}
+      />
       <span className="min-w-0 flex-1 truncate">{item.label}</span>
     </Link>
   );
@@ -156,7 +173,8 @@ export function AdminNavGroup({
         <ArrowDown2 size={16} color="currentColor" className={cn("shrink-0 transition-transform", open && "rotate-180")} />
       </button>
       {open ? (
-        <div id={id} className="flex flex-col gap-[var(--spacing-xxs)]">
+        <div id={id} className="relative flex flex-col gap-[var(--spacing-xxs)]">
+          <span aria-hidden className="pointer-events-none absolute top-[var(--spacing-xs)] bottom-[var(--spacing-xs)] left-[25.5px] w-px bg-[var(--color-border-default)]" />
           {children.map((c) => (
             <AdminNavSubLink key={c.href} item={c} active={c.href === activeHref} onNavigate={onNavigate} />
           ))}
