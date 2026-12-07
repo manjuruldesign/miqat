@@ -1,4 +1,4 @@
--- Pending: not yet applied to Supabase (approval prompt timed out on 2026-12-07).
+-- Applied to Supabase project lrqlktevdtlmdnrkynkh on 2026-12-07 (migration finance_tax). Kept here for reference.
 -- MIQAT Finance — Phase 2: tax and compliance.
 -- No tax rate is seeded. Rules are entered by the owner (ideally from their accountant) with
 -- effective dates and a source, so the system never claims a rate it can't stand behind.
