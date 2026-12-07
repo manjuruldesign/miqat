@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Add, Archive } from "@/lib/iconsax";
+import { ListBody, ListPagination, paginate } from "@/components/admin/list-frame";
 import { listBatches, listSuppliers, listVariantOptions } from "@/lib/inventory/queries";
 import { LinkButton } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
@@ -11,7 +12,7 @@ import { formatBDT } from "@/lib/dashboard/format";
 export default async function AdminInventoryPage({
   searchParams,
 }: {
-  searchParams: Promise<{ variant?: string; supplier?: string; low?: string }>;
+  searchParams: Promise<{ variant?: string; supplier?: string; low?: string; page?: string }>;
 }) {
   const params = await searchParams;
   const variantId = params.variant ?? "all";
@@ -26,6 +27,16 @@ export default async function AdminInventoryPage({
 
   const hasFilters = variantId !== "all" || supplierId !== "all" || lowStockOnly;
   const totalStockValue = rows.reduce((sum, r) => sum + r.stockValue, 0);
+  const { page, pages, total, rows: shown } = paginate(rows, params.page);
+  const pageHref = (n: number) => {
+    const q = new URLSearchParams();
+    if (variantId !== "all") q.set("variant", variantId);
+    if (supplierId !== "all") q.set("supplier", supplierId);
+    if (lowStockOnly) q.set("low", "1");
+    if (n > 1) q.set("page", String(n));
+    const str = q.toString();
+    return `/admin/inventory${str ? `?${str}` : ""}`;
+  };
 
   return (
     <div className="flex flex-col gap-[var(--spacing-2xl)]">
@@ -82,78 +93,83 @@ export default async function AdminInventoryPage({
         )}
       </form>
 
-      {error ? (
-        <EmptyState icon={Archive} title="Couldn't load inventory" description={error} />
-      ) : rows.length === 0 ? (
-        <EmptyState
-          icon={Archive}
-          title={hasFilters ? "No batches match these filters" : "No inventory yet"}
-          description={
-            hasFilters
-              ? "Try a different variant or supplier, or clear the filters."
-              : "Receive your first batch of stock to start tracking inventory."
-          }
-          actionLabel={hasFilters ? undefined : "Receive stock"}
-          actionHref={hasFilters ? undefined : "/admin/inventory/new"}
-        />
-      ) : (
-        <div className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b border-[var(--color-border-default)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
-                <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Variant</th>
-                <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Supplier</th>
-                <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Purchased</th>
-                <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Remaining</th>
-                <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Damaged</th>
-                <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Landed cost</th>
-                <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Stock value</th>
-                <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Date</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((b) => (
-                <tr
-                  key={b.id}
-                  className="border-b border-[var(--color-border-default)] text-[length:var(--text-sm)] text-[var(--color-text-primary)] last:border-b-0 hover:bg-[var(--color-bg-secondary)]"
-                >
-                  <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)]">
-                    <Link href={`/admin/inventory/${b.id}`} className="font-medium hover:text-[var(--color-brand-text)]">
-                      {b.productName}
-                      {b.variantLabel ? ` — ${b.variantLabel}` : ""}
-                    </Link>
-                    <div className="text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">{b.skuCode}</div>
-                  </td>
-                  <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                    {b.supplierName ?? "—"}
-                  </td>
-                  <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                    {b.purchaseQuantity}
-                  </td>
-                  <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)]">
-                    <span className="flex items-center gap-2">
-                      {b.remainingQuantity}
-                      {b.lowStock && <Badge tone="warning">Low stock</Badge>}
-                    </span>
-                  </td>
-                  <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                    {b.damagedQuantity}
-                  </td>
-                  <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                    {formatBDT(b.landedUnitCost)}
-                  </td>
-                  <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                    {formatBDT(b.stockValue)}
-                  </td>
-                  <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                    {new Date(b.purchaseDate).toLocaleDateString()}
-                  </td>
+      <section className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
+        <ListBody empty={Boolean(error) || rows.length === 0}>
+        {error ? (
+          <EmptyState icon={Archive} title="Couldn't load inventory" description={error} />
+        ) : rows.length === 0 ? (
+          <EmptyState
+            icon={Archive}
+            title={hasFilters ? "No batches match these filters" : "No inventory yet"}
+            description={
+              hasFilters
+                ? "Try a different variant or supplier, or clear the filters."
+                : "Receive your first batch of stock to start tracking inventory."
+            }
+            actionLabel={hasFilters ? undefined : "Receive stock"}
+            actionHref={hasFilters ? undefined : "/admin/inventory/new"}
+          />
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left">
+              <thead>
+                <tr className="border-b border-[var(--color-border-default)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
+                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Variant</th>
+                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Supplier</th>
+                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Purchased</th>
+                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Remaining</th>
+                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Damaged</th>
+                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Landed cost</th>
+                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Stock value</th>
+                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Date</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+              </thead>
+              <tbody>
+                {shown.map((b) => (
+                  <tr
+                    key={b.id}
+                    className="border-b border-[var(--color-border-default)] text-[length:var(--text-sm)] text-[var(--color-text-primary)] last:border-b-0 hover:bg-[var(--color-bg-secondary)]"
+                  >
+                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)]">
+                      <Link href={`/admin/inventory/${b.id}`} className="font-medium hover:text-[var(--color-brand-text)]">
+                        {b.productName}
+                        {b.variantLabel ? ` — ${b.variantLabel}` : ""}
+                      </Link>
+                      <div className="text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">{b.skuCode}</div>
+                    </td>
+                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
+                      {b.supplierName ?? "—"}
+                    </td>
+                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
+                      {b.purchaseQuantity}
+                    </td>
+                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)]">
+                      <span className="flex items-center gap-2">
+                        {b.remainingQuantity}
+                        {b.lowStock && <Badge tone="warning">Low stock</Badge>}
+                      </span>
+                    </td>
+                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
+                      {b.damagedQuantity}
+                    </td>
+                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
+                      {formatBDT(b.landedUnitCost)}
+                    </td>
+                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
+                      {formatBDT(b.stockValue)}
+                    </td>
+                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
+                      {new Date(b.purchaseDate).toLocaleDateString()}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        </ListBody>
+        <ListPagination page={page} pages={pages} total={total} noun="batch" hrefFor={pageHref} />
+      </section>
     </div>
   );
 }

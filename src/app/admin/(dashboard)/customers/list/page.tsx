@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Profile2User, SearchNormal1 } from "@/lib/iconsax";
+import { LIST_PAGE_SIZE, ListBody, ListPagination } from "@/components/admin/list-frame";
 import { loadCustomerBook, requestNow, type CustomerRow } from "@/lib/customers/queries";
 import { SEGMENT_LABEL, SOURCE_LABEL, phoneKey, type CustomerSource, type Segment } from "@/lib/customers/types";
 import { LinkButton, buttonVariants } from "@/components/ui/button";
@@ -7,7 +8,7 @@ import { EmptyState } from "@/components/admin/empty-state";
 import { CARD, CustomersHeader, Initials, SegmentBadge, bdt, shortDate } from "@/components/admin/customers/ui";
 import { cn } from "@/lib/cn";
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = LIST_PAGE_SIZE;
 
 type Sort = "last_order" | "spent" | "orders" | "newest" | "name";
 const SORTS: { value: Sort; label: string }[] = [
@@ -149,98 +150,87 @@ export default async function CustomersListPage({
           )}
         </form>
 
-        {error ? (
-          <EmptyState icon={Profile2User} title="Couldn't load customers" description={error} />
-        ) : shown.length === 0 ? (
-          <EmptyState
-            icon={Profile2User}
-            title={hasFilters ? "No customers match" : "No customers yet"}
-            description={
-              hasFilters
-                ? "Try the full phone number, a different spelling, or clear the filters."
-                : "Website customers appear after checkout. Add phone or social customers yourself."
-            }
-            actionLabel={hasFilters ? undefined : "Add customer"}
-            actionHref={hasFilters ? undefined : "/admin/customers/new"}
-          />
-        ) : (
-          <>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[900px] text-left">
-                <thead className="bg-[var(--color-bg-secondary)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
-                  <tr>
-                    <th className="px-[var(--spacing-xl)] py-3 font-medium">Customer</th>
-                    <th className="px-3 py-3 font-medium">Email</th>
-                    <th className="px-3 py-3 text-right font-medium">Orders</th>
-                    <th className="px-3 py-3 text-right font-medium">Net spent</th>
-                    <th className="px-3 py-3 font-medium">Last order</th>
-                    <th className="px-3 py-3 font-medium">Segment</th>
-                    <th className="px-[var(--spacing-xl)] py-3 font-medium">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="text-[length:var(--text-sm)] text-[var(--color-text-primary)]">
-                  {shown.map((r) => (
-                    <tr key={r.id} className="border-t border-[var(--color-border-default)] hover:bg-[var(--color-bg-secondary)]">
-                      <td className="px-[var(--spacing-xl)] py-3">
-                        <Link href={`/admin/customers/${r.id}`} className="flex items-center gap-3">
-                          <Initials name={r.name} />
-                          <span className="flex flex-col">
-                            <span className="font-medium hover:text-[var(--color-brand-text)]">{r.name}</span>
-                            <span className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                              {[r.phone ?? "No phone", r.district, r.source !== "website" ? `via ${SOURCE_LABEL[r.source]}` : null]
-                                .filter(Boolean)
-                                .join(" · ")}
-                            </span>
-                          </span>
-                        </Link>
-                      </td>
-                      <td className="max-w-[220px] truncate px-3 py-3 text-[var(--color-text-secondary)]">{r.email ?? "—"}</td>
-                      <td className="px-3 py-3 text-right">{r.orderCount}</td>
-                      <td className="px-3 py-3 text-right font-medium">{bdt(r.netSpent)}</td>
-                      <td className="px-3 py-3 text-[var(--color-text-secondary)]">{shortDate(r.lastOrderAt)}</td>
-                      <td className="px-3 py-3">
-                        <SegmentBadge segment={r.segment} />
-                      </td>
-                      <td className="px-[var(--spacing-xl)] py-3">
-                        {r.possibleDuplicate ? (
-                          <Link
-                            href="/admin/customers/duplicates"
-                            className="rounded-full bg-[var(--color-warning-100)] px-2 py-0.5 text-[length:var(--text-xs)] font-medium text-[var(--color-warning-800)]"
-                          >
-                            Duplicate?
-                          </Link>
-                        ) : (
-                          <span className="rounded-full bg-[var(--color-success-100)] px-2 py-0.5 text-[length:var(--text-xs)] font-medium text-[var(--color-success-900)]">
-                            Active
-                          </span>
-                        )}
-                      </td>
+        <ListBody empty={Boolean(error) || shown.length === 0}>
+          {error ? (
+            <EmptyState icon={Profile2User} title="Couldn't load customers" description={error} />
+          ) : shown.length === 0 ? (
+            <EmptyState
+              icon={Profile2User}
+              title={hasFilters ? "No customers match" : "No customers yet"}
+              description={
+                hasFilters
+                  ? "Try the full phone number, a different spelling, or clear the filters."
+                  : "Website customers appear after checkout. Add phone or social customers yourself."
+              }
+              actionLabel={hasFilters ? undefined : "Add customer"}
+              actionHref={hasFilters ? undefined : "/admin/customers/new"}
+            />
+          ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[900px] text-left">
+                  <thead className="bg-[var(--color-bg-secondary)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
+                    <tr>
+                      <th className="px-[var(--spacing-xl)] py-3 font-medium">Customer</th>
+                      <th className="px-3 py-3 font-medium">Email</th>
+                      <th className="px-3 py-3 text-right font-medium">Orders</th>
+                      <th className="px-3 py-3 text-right font-medium">Net spent</th>
+                      <th className="px-3 py-3 font-medium">Last order</th>
+                      <th className="px-3 py-3 font-medium">Segment</th>
+                      <th className="px-[var(--spacing-xl)] py-3 font-medium">Status</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border-default)] px-[var(--spacing-xl)] py-3">
-              <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length} · Net
-                spent = delivered orders minus refunds. Cancelled and returned orders aren&apos;t counted.
-              </p>
-              {pages > 1 && (
-                <div className="flex gap-2">
-                  <LinkButton href={href({ page: page - 1 })} variant="secondary" size="xsmall" aria-disabled={page === 1} className={cn(page === 1 && "pointer-events-none opacity-40")}>
-                    Previous
-                  </LinkButton>
-                  <span className="flex items-center px-2 text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-                    {page} / {pages}
-                  </span>
-                  <LinkButton href={href({ page: page + 1 })} size="xsmall" aria-disabled={page === pages} className={cn(page === pages && "pointer-events-none opacity-40")}>
-                    Next
-                  </LinkButton>
-                </div>
-              )}
-            </div>
-          </>
-        )}
+                  </thead>
+                  <tbody className="text-[length:var(--text-sm)] text-[var(--color-text-primary)]">
+                    {shown.map((r) => (
+                      <tr key={r.id} className="border-t border-[var(--color-border-default)] hover:bg-[var(--color-bg-secondary)]">
+                        <td className="px-[var(--spacing-xl)] py-3">
+                          <Link href={`/admin/customers/${r.id}`} className="flex items-center gap-3">
+                            <Initials name={r.name} />
+                            <span className="flex flex-col">
+                              <span className="font-medium hover:text-[var(--color-brand-text)]">{r.name}</span>
+                              <span className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
+                                {[r.phone ?? "No phone", r.district, r.source !== "website" ? `via ${SOURCE_LABEL[r.source]}` : null]
+                                  .filter(Boolean)
+                                  .join(" · ")}
+                              </span>
+                            </span>
+                          </Link>
+                        </td>
+                        <td className="max-w-[220px] truncate px-3 py-3 text-[var(--color-text-secondary)]">{r.email ?? "—"}</td>
+                        <td className="px-3 py-3 text-right">{r.orderCount}</td>
+                        <td className="px-3 py-3 text-right font-medium">{bdt(r.netSpent)}</td>
+                        <td className="px-3 py-3 text-[var(--color-text-secondary)]">{shortDate(r.lastOrderAt)}</td>
+                        <td className="px-3 py-3">
+                          <SegmentBadge segment={r.segment} />
+                        </td>
+                        <td className="px-[var(--spacing-xl)] py-3">
+                          {r.possibleDuplicate ? (
+                            <Link
+                              href="/admin/customers/duplicates"
+                              className="rounded-full bg-[var(--color-warning-100)] px-2 py-0.5 text-[length:var(--text-xs)] font-medium text-[var(--color-warning-800)]"
+                            >
+                              Duplicate?
+                            </Link>
+                          ) : (
+                            <span className="rounded-full bg-[var(--color-success-100)] px-2 py-0.5 text-[length:var(--text-xs)] font-medium text-[var(--color-success-900)]">
+                              Active
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+          )}
+        </ListBody>
+        <ListPagination
+          page={page}
+          pages={pages}
+          total={filtered.length}
+          noun="customer"
+          hrefFor={(n) => href({ page: n })}
+          extra={filtered.length ? " · Net spent = delivered orders minus refunds. Cancelled and returned orders aren't counted." : null}
+        />
       </div>
     </div>
   );

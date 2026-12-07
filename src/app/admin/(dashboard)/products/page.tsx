@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Add, SearchNormal1, Box1 } from "@/lib/iconsax";
+import { ListBody, ListPagination, paginate } from "@/components/admin/list-frame";
 import { countProductsByCategory, listCategories, listProducts, type ProductStatus } from "@/lib/catalog/queries";
 import { cn } from "@/lib/cn";
 import { LinkButton } from "@/components/ui/button";
@@ -24,7 +25,7 @@ function priceRange(min: number | null, max: number | null) {
 export default async function AdminProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string; category?: string }>;
+  searchParams: Promise<{ q?: string; status?: string; category?: string; page?: string }>;
 }) {
   const params = await searchParams;
   const search = (params.q ?? "").trim();
@@ -54,6 +55,16 @@ export default async function AdminProductsPage({
       : { rows: [], error: null };
 
   const hasFilters = Boolean(search) || status !== "all";
+  const { page, pages, total, rows: shown } = paginate(rows, params.page);
+  const pageHref = (n: number) => {
+    const q = new URLSearchParams();
+    if (params.category) q.set("category", params.category);
+    else if (activeTab) q.set("category", activeTab.key);
+    if (search) q.set("q", search);
+    if (status !== "all") q.set("status", status);
+    if (n > 1) q.set("page", String(n));
+    return `/admin/products?${q.toString()}`;
+  };
   const scopeKey = searchingAll ? "all" : activeTab?.key;
 
   function tabHref(key: string) {
@@ -178,79 +189,84 @@ export default async function AdminProductsPage({
         </p>
       ) : null}
 
-      {error ? (
-        <EmptyState
-          icon={Box1}
-          title="Couldn't load products"
-          description={error}
-        />
-      ) : rows.length === 0 ? (
-        <EmptyState
-          icon={Box1}
-          title={
-            hasFilters
-              ? "No products match these filters"
-              : activeTab
-                ? `No products in ${activeTab.label} yet`
-                : "No products yet"
-          }
-          description={
-            hasFilters
-              ? "Try a different search term or clear the filters."
-              : "Add a product to this category to see it here."
-          }
-          actionLabel={hasFilters ? undefined : "Add product"}
-          actionHref={hasFilters ? undefined : activeTab && activeTab.id !== "none" ? `/admin/products/new?category=${activeTab.key}` : "/admin/products/new"}
-        />
-      ) : (
-        <div className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b border-[var(--color-border-default)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
-                <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Product</th>
-                {searchingAll ? <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Category</th> : null}
-                <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Status</th>
-                <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Variants</th>
-                <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Price</th>
-                <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Stock</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((p) => (
-                <tr
-                  key={p.id}
-                  className="border-b border-[var(--color-border-default)] text-[length:var(--text-sm)] text-[var(--color-text-primary)] last:border-b-0 hover:bg-[var(--color-bg-secondary)]"
-                >
-                  <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)]">
-                    <Link href={`/admin/products/${p.id}`} className="font-medium hover:text-[var(--color-brand-text)]">
-                      {p.name}
-                    </Link>
-                  </td>
-                  {searchingAll ? (
-                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                      {p.categoryName ?? "—"}
-                    </td>
-                  ) : null}
-                  <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)]">
-                    <Badge tone={STATUS_TONE[p.status]} className="capitalize">
-                      {p.status}
-                    </Badge>
-                  </td>
-                  <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                    {p.activeVariantCount}/{p.variantCount} active
-                  </td>
-                  <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                    {priceRange(p.minPrice, p.maxPrice)}
-                  </td>
-                  <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                    {p.stockOnHand}
-                  </td>
+      <section className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
+        <ListBody empty={Boolean(error) || rows.length === 0}>
+        {error ? (
+          <EmptyState
+            icon={Box1}
+            title="Couldn't load products"
+            description={error}
+          />
+        ) : rows.length === 0 ? (
+          <EmptyState
+            icon={Box1}
+            title={
+              hasFilters
+                ? "No products match these filters"
+                : activeTab
+                  ? `No products in ${activeTab.label} yet`
+                  : "No products yet"
+            }
+            description={
+              hasFilters
+                ? "Try a different search term or clear the filters."
+                : "Add a product to this category to see it here."
+            }
+            actionLabel={hasFilters ? undefined : "Add product"}
+            actionHref={hasFilters ? undefined : activeTab && activeTab.id !== "none" ? `/admin/products/new?category=${activeTab.key}` : "/admin/products/new"}
+          />
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left">
+              <thead>
+                <tr className="border-b border-[var(--color-border-default)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
+                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Product</th>
+                  {searchingAll ? <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Category</th> : null}
+                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Status</th>
+                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Variants</th>
+                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Price</th>
+                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Stock</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+              </thead>
+              <tbody>
+                {shown.map((p) => (
+                  <tr
+                    key={p.id}
+                    className="border-b border-[var(--color-border-default)] text-[length:var(--text-sm)] text-[var(--color-text-primary)] last:border-b-0 hover:bg-[var(--color-bg-secondary)]"
+                  >
+                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)]">
+                      <Link href={`/admin/products/${p.id}`} className="font-medium hover:text-[var(--color-brand-text)]">
+                        {p.name}
+                      </Link>
+                    </td>
+                    {searchingAll ? (
+                      <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
+                        {p.categoryName ?? "—"}
+                      </td>
+                    ) : null}
+                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)]">
+                      <Badge tone={STATUS_TONE[p.status]} className="capitalize">
+                        {p.status}
+                      </Badge>
+                    </td>
+                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
+                      {p.activeVariantCount}/{p.variantCount} active
+                    </td>
+                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
+                      {priceRange(p.minPrice, p.maxPrice)}
+                    </td>
+                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
+                      {p.stockOnHand}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        </ListBody>
+        <ListPagination page={page} pages={pages} total={total} noun="product" hrefFor={pageHref} />
+      </section>
     </div>
   );
 }

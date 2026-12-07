@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Add, MoneySend, DocumentText } from "@/lib/iconsax";
+import { ListBody, ListPagination } from "@/components/admin/list-frame";
 import { LinkButton } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/admin/empty-state";
 import { PeriodFilter } from "@/components/admin/finance/period-filter";
 import { ShareBars } from "@/components/admin/finance/charts";
-import { CardTitle, FCARD, MetricTile, PageHeader, TableShell, TD, TH, TR } from "@/components/admin/finance/ui";
-import { getExpenseBreakdown, getFinanceSettings, listEntries } from "@/lib/finance/queries";
+import { CardTitle, FCARD, MetricTile, PageHeader, TD, TH, TR } from "@/components/admin/finance/ui";
+import { ENTRY_PAGE_SIZE, getExpenseBreakdown, getFinanceSettings, listEntries } from "@/lib/finance/queries";
 import { EXPENSE_GROUP_LABEL, KIND_LABEL, entryNumber, formatTaka, type EntryKind, type FinGroup } from "@/lib/finance/types";
 import { fmtDate, resolvePeriod } from "@/lib/finance/period";
 
@@ -33,6 +34,14 @@ export default async function ExpensesPage({
     getExpenseBreakdown(period.from, period.to),
     listEntries({ expensesOnly: true, group: group === "all" ? undefined : group, from: period.from, to: period.to, page: Math.max(1, Number(params.page) || 1) }),
   ]);
+  const page = Math.max(1, Number(params.page) || 1);
+  const pages = Math.max(1, Math.ceil(list.total / ENTRY_PAGE_SIZE));
+  const pageHref = (n: number) => {
+    const q = new URLSearchParams(Object.entries(params).filter(([k, v]) => v && k !== "page") as [string, string][]);
+    if (n > 1) q.set("page", String(n));
+    const str = q.toString();
+    return `/admin/finance/expenses${str ? `?${str}` : ""}`;
+  };
   const shown = group === "all" ? breakdown : breakdown.filter((b) => b.group === group);
   const byGroup = (["cogs", "operating", "financial", "government", "other", "tax"] as Exclude<FinGroup, "sales">[]).map((g) => ({
     g,
@@ -70,62 +79,58 @@ export default async function ExpensesPage({
 
         <section className="flex flex-col gap-[var(--spacing-md)] xl:col-span-2">
           <CardTitle>Recorded expenses</CardTitle>
-          {list.rows.length === 0 ? (
-            <EmptyState
-              icon={MoneySend}
-              title="No expenses recorded in this period"
-              description="Add ad spend, packaging, courier bills, software and other running costs so profit is accurate."
-              actionLabel="Add expense"
-              actionHref="/admin/finance/transactions/new?kind=expense&back=/admin/finance/expenses"
-            />
-          ) : (
-            <TableShell>
-              <thead>
-                <tr className="border-b border-[var(--color-border-default)]">
-                  <th className={TH}>Expense</th>
-                  <th className={TH}>Date</th>
-                  <th className={TH}>Category</th>
-                  <th className={`${TH} text-right`}>Amount</th>
-                  <th className={TH}>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {list.rows.map((r) => (
-                  <tr key={r.id} className={TR}>
-                    <td className={TD}>
-                      <Link href={`/admin/finance/transactions/${r.id}`} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
-                        {r.title}
-                      </Link>
-                      <span className="mt-0.5 flex items-center gap-[var(--spacing-xs)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                        {entryNumber(r.entryNo)} · {KIND_LABEL[r.kind as EntryKind]}
-                        {r.counterparty ? ` · ${r.counterparty}` : ""}
-                        {r.hasAttachment ? <DocumentText size={12} color="currentColor" aria-label="Has receipt" /> : null}
-                      </span>
-                    </td>
-                    <td className={`${TD} whitespace-nowrap`}>{fmtDate(r.date)}</td>
-                    <td className={`${TD} max-w-[220px] truncate`}>{r.accounts.join(", ")}</td>
-                    <td className={`${TD} text-right tabular-nums text-[var(--color-text-primary)]`}>{formatTaka(r.amount)}</td>
-                    <td className={TD}>
-                      {r.status === "draft" ? <Badge tone="neutral">Draft</Badge> : r.reversed ? <Badge tone="warning">Reversed</Badge> : <Badge tone="success">Posted</Badge>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableShell>
-          )}
-          {list.total > list.rows.length ? (
-            <TextLinkMore href={`/admin/finance/transactions?from=${period.from}&to=${period.to}`} count={list.total} />
-          ) : null}
+          <div className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
+            <ListBody empty={list.rows.length === 0}>
+              {list.rows.length === 0 ? (
+                <EmptyState
+                  icon={MoneySend}
+                  title="No expenses recorded in this period"
+                  description="Add ad spend, packaging, courier bills, software and other running costs so profit is accurate."
+                  actionLabel="Add expense"
+                  actionHref="/admin/finance/transactions/new?kind=expense&back=/admin/finance/expenses"
+                />
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[640px] text-left">
+                  <thead>
+                    <tr className="border-b border-[var(--color-border-default)]">
+                      <th className={TH}>Expense</th>
+                      <th className={TH}>Date</th>
+                      <th className={TH}>Category</th>
+                      <th className={`${TH} text-right`}>Amount</th>
+                      <th className={TH}>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {list.rows.map((r) => (
+                      <tr key={r.id} className={TR}>
+                        <td className={TD}>
+                          <Link href={`/admin/finance/transactions/${r.id}`} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
+                            {r.title}
+                          </Link>
+                          <span className="mt-0.5 flex items-center gap-[var(--spacing-xs)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
+                            {entryNumber(r.entryNo)} · {KIND_LABEL[r.kind as EntryKind]}
+                            {r.counterparty ? ` · ${r.counterparty}` : ""}
+                            {r.hasAttachment ? <DocumentText size={12} color="currentColor" aria-label="Has receipt" /> : null}
+                          </span>
+                        </td>
+                        <td className={`${TD} whitespace-nowrap`}>{fmtDate(r.date)}</td>
+                        <td className={`${TD} max-w-[220px] truncate`}>{r.accounts.join(", ")}</td>
+                        <td className={`${TD} text-right tabular-nums text-[var(--color-text-primary)]`}>{formatTaka(r.amount)}</td>
+                        <td className={TD}>
+                          {r.status === "draft" ? <Badge tone="neutral">Draft</Badge> : r.reversed ? <Badge tone="warning">Reversed</Badge> : <Badge tone="success">Posted</Badge>}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  </table>
+                </div>
+              )}
+            </ListBody>
+            <ListPagination page={page} pages={pages} total={list.total} size={ENTRY_PAGE_SIZE} noun="expense" hrefFor={pageHref} />
+          </div>
         </section>
       </div>
     </div>
-  );
-}
-
-function TextLinkMore({ href, count }: { href: string; count: number }) {
-  return (
-    <Link href={href} className="text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)] hover:underline">
-      See all {count} in Transactions
-    </Link>
   );
 }

@@ -609,7 +609,8 @@ export interface EntryListRow {
   hasAttachment: boolean;
 }
 
-export const ENTRY_PAGE_SIZE = 25;
+/** Matches the admin list standard (components/admin/list-frame: 8 rows a page). */
+export const ENTRY_PAGE_SIZE = 8;
 
 export async function listEntries(f: EntryListFilters) {
   const db = await createClient();

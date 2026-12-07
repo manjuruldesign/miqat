@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { Add, ReceiptText } from "@/lib/iconsax";
+import { ListBody, ListPagination, paginate } from "@/components/admin/list-frame";
 import { OrdersToolbar } from "@/components/admin/orders/orders-toolbar";
 import { listOrders } from "@/lib/orders/queries";
 import { CHANNEL_LABEL, ORDER_STATUS, PAYMENT_STATUS, type OrderChannel, type OrderStatus, type PaymentStatus } from "@/lib/orders/types";
 import { buttonVariants } from "@/components/ui/button";
 import { EmptyState } from "@/components/admin/empty-state";
 import { OrdersTable } from "@/components/admin/orders/orders-table";
-import { cn } from "@/lib/cn";
 
-const PAGE_SIZE = 25;
 const TABS: (OrderStatus | "all")[] = ["all", "pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "returned"];
 type Sp = { tab?: string; q?: string; payment?: string; channel?: string; from?: string; to?: string; sort?: string; page?: string };
 
@@ -30,9 +29,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
     from: from ? `${from}T00:00:00+06:00` : undefined,
     to: to ? `${to}T23:59:59+06:00` : undefined,
   });
-  const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
-  const page = Math.min(pages, Math.max(1, Number(sp.page) || 1));
-  const shown = rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const { page, pages, rows: shown } = paginate(rows, sp.page);
   const filtered = Boolean(sp.q || from || to || payment !== "all" || channel !== "all");
 
   const href = (patch: Partial<Sp>) => {
@@ -95,33 +92,22 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           </div>
         )}
 
-        {error ? (
-          <EmptyState icon={ReceiptText} title="Couldn't load orders" description={error} />
-        ) : shown.length === 0 ? (
-          <EmptyState
-            icon={ReceiptText}
-            title={filtered || tab !== "all" ? "No orders match" : "No orders yet"}
-            description={filtered || tab !== "all" ? "Try another search, status or filter." : "Website orders appear here. Take phone or social orders with Create order."}
-            actionLabel={filtered || tab !== "all" ? undefined : "Create order"}
-            actionHref={filtered || tab !== "all" ? undefined : "/admin/orders/new"}
-          />
-        ) : (
-          <>
+        <ListBody empty={Boolean(error) || shown.length === 0}>
+          {error ? (
+            <EmptyState icon={ReceiptText} title="Couldn't load orders" description={error} />
+          ) : shown.length === 0 ? (
+            <EmptyState
+              icon={ReceiptText}
+              title={filtered || tab !== "all" ? "No orders match" : "No orders yet"}
+              description={filtered || tab !== "all" ? "Try another search, status or filter." : "Website orders appear here. Take phone or social orders with Create order."}
+              actionLabel={filtered || tab !== "all" ? undefined : "Create order"}
+              actionHref={filtered || tab !== "all" ? undefined : "/admin/orders/new"}
+            />
+          ) : (
             <OrdersTable rows={shown} />
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border-default)] px-[var(--spacing-xl)] py-3">
-              <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, rows.length)} of {rows.length}
-              </p>
-              {pages > 1 && (
-                <div className="flex items-center gap-2">
-                  <Link href={href({ page: String(page - 1) })} aria-disabled={page === 1} className={cn(buttonVariants({ variant: "secondary", size: "xsmall" }), page === 1 && "pointer-events-none opacity-40")}>Previous</Link>
-                  <span className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">{page} / {pages}</span>
-                  <Link href={href({ page: String(page + 1) })} aria-disabled={page === pages} className={cn(buttonVariants({ size: "xsmall" }), page === pages && "pointer-events-none opacity-40")}>Next</Link>
-                </div>
-              )}
-            </div>
-          </>
-        )}
+          )}
+        </ListBody>
+        <ListPagination page={page} pages={pages} total={rows.length} noun="order" hrefFor={(n) => href({ page: String(n) })} />
       </section>
     </div>
   );

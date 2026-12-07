@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Add, ReceiptText, SearchNormal1, DocumentText } from "@/lib/iconsax";
+import { ListBody, ListPagination } from "@/components/admin/list-frame";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { FormDateField } from "@/components/ui/date-picker";
 import { Badge } from "@/components/ui/badge";
 import { LinkButton } from "@/components/ui/button";
 import { EmptyState } from "@/components/admin/empty-state";
-import { PageHeader, TableShell, TD, TH, TR } from "@/components/admin/finance/ui";
+import { PageHeader, TD, TH, TR } from "@/components/admin/finance/ui";
 import { ENTRY_PAGE_SIZE, getAccounts, listEntries, type EntryListFilters } from "@/lib/finance/queries";
 import { KIND_LABEL, entryNumber, formatTaka, type EntryKind } from "@/lib/finance/types";
 import { fmtDate } from "@/lib/finance/period";
@@ -110,86 +111,74 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
         ) : null}
       </form>
 
-      {error ? (
-        <EmptyState icon={ReceiptText} title="Couldn't load transactions" description={error} />
-      ) : rows.length === 0 ? (
-        <EmptyState
-          icon={ReceiptText}
-          title={hasFilters ? "No transactions match these filters" : "No transactions yet"}
-          description={hasFilters ? "Try a different search or clear the filters." : "Delivered orders and stock receipts appear here automatically. Record expenses and payments yourself."}
-          actionLabel={hasFilters ? undefined : "Record transaction"}
-          actionHref={hasFilters ? undefined : "/admin/finance/transactions/new"}
-        />
-      ) : (
-        <>
-          <TableShell>
-            <thead>
-              <tr className="border-b border-[var(--color-border-default)]">
-                <th className={TH}>Transaction</th>
-                <th className={TH}>Date</th>
-                <th className={TH}>Type</th>
-                <th className={TH}>Accounts</th>
-                <th className={`${TH} text-right`}>Amount</th>
-                <th className={TH}>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.id} className={TR}>
-                  <td className={TD}>
-                    <Link href={`/admin/finance/transactions/${r.id}`} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
-                      {r.title}
-                    </Link>
-                    <span className="mt-0.5 flex items-center gap-[var(--spacing-xs)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                      {entryNumber(r.entryNo)}
-                      {r.counterparty ? ` · ${r.counterparty}` : ""}
-                      {r.reference ? ` · ${r.reference}` : ""}
-                      {r.hasAttachment ? <DocumentText size={12} color="currentColor" aria-label="Has receipt" /> : null}
-                    </span>
-                  </td>
-                  <td className={`${TD} whitespace-nowrap`}>{fmtDate(r.date)}</td>
-                  <td className={TD}>
-                    {KIND_LABEL[r.kind as EntryKind]}
-                    {r.sourceType !== "manual" ? <span className="block text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Automatic</span> : null}
-                  </td>
-                  <td className={`${TD} max-w-[240px] truncate`} title={r.accounts.join(", ")}>
-                    {r.accounts.join(", ")}
-                  </td>
-                  <td className={`${TD} text-right tabular-nums text-[var(--color-text-primary)]`}>{formatTaka(r.amount)}</td>
-                  <td className={TD}>
-                    {r.status === "draft" ? (
-                      <Badge tone="neutral">Draft</Badge>
-                    ) : r.reversed ? (
-                      <Badge tone="warning">Reversed</Badge>
-                    ) : r.isReversal ? (
-                      <Badge tone="neutral">Reversal</Badge>
-                    ) : (
-                      <Badge tone="success">Posted</Badge>
-                    )}
-                  </td>
+      <section className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
+        <ListBody empty={Boolean(error) || rows.length === 0}>
+        {error ? (
+          <EmptyState icon={ReceiptText} title="Couldn't load transactions" description={error} />
+        ) : rows.length === 0 ? (
+          <EmptyState
+            icon={ReceiptText}
+            title={hasFilters ? "No transactions match these filters" : "No transactions yet"}
+            description={hasFilters ? "Try a different search or clear the filters." : "Delivered orders and stock receipts appear here automatically. Record expenses and payments yourself."}
+            actionLabel={hasFilters ? undefined : "Record transaction"}
+            actionHref={hasFilters ? undefined : "/admin/finance/transactions/new"}
+          />
+        ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[720px] text-left">
+              <thead>
+                <tr className="border-b border-[var(--color-border-default)]">
+                  <th className={TH}>Transaction</th>
+                  <th className={TH}>Date</th>
+                  <th className={TH}>Type</th>
+                  <th className={TH}>Accounts</th>
+                  <th className={`${TH} text-right`}>Amount</th>
+                  <th className={TH}>Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </TableShell>
-          <div className="flex items-center justify-between text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-            <span>
-              {total} transaction{total === 1 ? "" : "s"} · page {filters.page} of {pages}
-            </span>
-            <div className="flex gap-[var(--spacing-md)]">
-              {filters.page! > 1 ? (
-                <LinkButton href={pageHref(filters.page! - 1)} variant="secondary" size="xsmall">
-                  Previous
-                </LinkButton>
-              ) : null}
-              {filters.page! < pages ? (
-                <LinkButton href={pageHref(filters.page! + 1)} variant="secondary" size="xsmall">
-                  Next
-                </LinkButton>
-              ) : null}
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.id} className={TR}>
+                    <td className={TD}>
+                      <Link href={`/admin/finance/transactions/${r.id}`} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
+                        {r.title}
+                      </Link>
+                      <span className="mt-0.5 flex items-center gap-[var(--spacing-xs)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
+                        {entryNumber(r.entryNo)}
+                        {r.counterparty ? ` · ${r.counterparty}` : ""}
+                        {r.reference ? ` · ${r.reference}` : ""}
+                        {r.hasAttachment ? <DocumentText size={12} color="currentColor" aria-label="Has receipt" /> : null}
+                      </span>
+                    </td>
+                    <td className={`${TD} whitespace-nowrap`}>{fmtDate(r.date)}</td>
+                    <td className={TD}>
+                      {KIND_LABEL[r.kind as EntryKind]}
+                      {r.sourceType !== "manual" ? <span className="block text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Automatic</span> : null}
+                    </td>
+                    <td className={`${TD} max-w-[240px] truncate`} title={r.accounts.join(", ")}>
+                      {r.accounts.join(", ")}
+                    </td>
+                    <td className={`${TD} text-right tabular-nums text-[var(--color-text-primary)]`}>{formatTaka(r.amount)}</td>
+                    <td className={TD}>
+                      {r.status === "draft" ? (
+                        <Badge tone="neutral">Draft</Badge>
+                      ) : r.reversed ? (
+                        <Badge tone="warning">Reversed</Badge>
+                      ) : r.isReversal ? (
+                        <Badge tone="neutral">Reversal</Badge>
+                      ) : (
+                        <Badge tone="success">Posted</Badge>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+              </table>
             </div>
-          </div>
-        </>
-      )}
+          )}
+        </ListBody>
+        <ListPagination page={filters.page!} pages={pages} total={total} size={ENTRY_PAGE_SIZE} noun="transaction" hrefFor={pageHref} />
+      </section>
     </div>
   );
 }
