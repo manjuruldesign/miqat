@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { getStoreConfigCached } from "@/lib/settings/store";
+import { sharingImageFor } from "@/lib/content/store";
 import { StoreConfigProvider } from "@/components/storefront/store-config";
 
 // Google Sans Flex — variable font (ROND, opsz, slnt, wdth, wght axes),
@@ -14,10 +15,23 @@ const googleSansFlex = localFont({
   weight: "100 900",
 });
 
-export const metadata: Metadata = {
-  title: "MIQAT — Islamic Lifestyle, Thoughtfully Curated.",
-  description: "MIQAT is a Bangladesh-based Islamic lifestyle brand.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const img = await sharingImageFor();
+  return {
+    metadataBase: new URL("https://miqat.bd"),
+    title: "MIQAT — Islamic Lifestyle, Thoughtfully Curated.",
+    description: "MIQAT is a Bangladesh-based Islamic lifestyle brand.",
+    // Default link-preview image from Content → Social sharing. No og:title here, so pages
+    // without their own sharing tags fall back to their <title>.
+    openGraph: {
+      type: "website",
+      siteName: "MIQAT",
+      locale: "en_BD",
+      images: img ? [{ url: img.image_url, alt: img.image_alt }] : undefined,
+    },
+    twitter: { card: img ? "summary_large_image" : "summary", images: img ? [img.image_url] : undefined },
+  };
+}
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const storeConfig = await getStoreConfigCached();

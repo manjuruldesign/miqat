@@ -32,13 +32,14 @@ export async function getContentState<K extends ContentKey>(key: K): Promise<Con
 }
 
 export async function getAllContentStates() {
-  const [homepage, announcement, banners, seo] = await Promise.all([
+  const [homepage, announcement, banners, seo, sharing] = await Promise.all([
     getContentState("homepage"),
     getContentState("announcement"),
     getContentState("banners"),
     getContentState("seo"),
+    getContentState("sharing"),
   ]);
-  return { homepage, announcement, banners, seo };
+  return { homepage, announcement, banners, seo, sharing };
 }
 
 export interface MediaFile {

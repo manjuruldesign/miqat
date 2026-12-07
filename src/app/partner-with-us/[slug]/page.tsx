@@ -1,4 +1,5 @@
 import { getCategoriesCached } from "@/lib/storefront/cached";
+import { sharingMeta } from "@/lib/content/store";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PARTNER_PAGES, getPartnerPage } from "@/lib/storefront/partners";
@@ -15,7 +16,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = getPartnerPage((await params).slug);
   if (!page) return {};
-  return { title: `${page.metaTitle} — MIQAT`, description: page.description };
+  const title = `${page.metaTitle} — MIQAT`;
+  return { title, description: page.description, ...(await sharingMeta(`/partner-with-us/${(await params).slug}`, { title, description: page.description })) };
 }
 
 export default async function Page({ params, searchParams }: Props) {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
-export type ContentTab = "overview" | "homepage" | "banners" | "pages" | "media";
+export type ContentTab = "overview" | "homepage" | "banners" | "pages" | "sharing" | "media";
 
 export function ContentHeader({
   title,
@@ -21,6 +21,7 @@ export function ContentHeader({
     { key: "homepage", label: "Homepage", href: "/admin/content/homepage" },
     { key: "banners", label: "Banners", href: "/admin/content/banners" },
     { key: "pages", label: "Pages & SEO", href: "/admin/content/pages" },
+    { key: "sharing", label: "Social sharing", href: "/admin/content/sharing" },
     { key: "media", label: "Media", href: "/admin/content/media" },
   ];
   return (

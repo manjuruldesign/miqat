@@ -1,4 +1,5 @@
 import { getCategoriesCached, getProductCached, getRelatedCached, getReviewsCached } from "@/lib/storefront/cached";
+import { sharingImageFor } from "@/lib/content/store";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = product.seoTitle ?? `${product.name} — MIQAT`;
   const description =
     product.seoDescription ?? product.subtitle ?? PRODUCT_CONTENT[slug]?.subtitle ?? product.description ?? undefined;
-  const ogImage = product.ogImageUrl ?? productImages(slug, product.images)[0] ?? null;
+  const ogImage = product.ogImageUrl ?? productImages(slug, product.images)[0] ?? (await sharingImageFor())?.image_url ?? null;
   return {
     // Admin titles are used as-is (they usually already end in "| MIQAT").
     title: product.seoTitle ? { absolute: product.seoTitle } : title,
@@ -35,6 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `/product/${slug}` },
     openGraph: {
       type: "website",
+      siteName: "MIQAT",
+      locale: "en_BD",
       title,
       description,
       url: `/product/${slug}`,

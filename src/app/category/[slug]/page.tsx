@@ -1,4 +1,5 @@
 import { getCategoriesCached, getShopCatalogCached } from "@/lib/storefront/cached";
+import { sharingImageFor, sharingMeta } from "@/lib/content/store";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -13,7 +14,8 @@ type Params = { sort?: string; page?: string; moment?: string; offer?: string };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  return { title: `${CATEGORY_LABEL[slug] ?? "Shop"} — MIQAT` };
+  const title = `${CATEGORY_LABEL[slug] ?? "Shop"} — MIQAT`;
+  return { title, ...(await sharingMeta(`/category/${slug}`, { title }, await sharingImageFor("/search"))) };
 }
 
 /** Category pages share the search & filter layout, with the category pre-selected. */

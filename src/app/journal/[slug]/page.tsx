@@ -1,4 +1,5 @@
 import { getCategoriesCached, getProductCached } from "@/lib/storefront/cached";
+import { sharingImageFor, sharingMeta } from "@/lib/content/store";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ALL_ARTICLES, getArticle, getRelatedArticles, hasDetail } from "@/lib/storefront/about";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${article.title} — MIQAT journal`,
     description: article.dek ?? article.excerpt,
-    openGraph: { title: article.title, description: article.dek ?? article.excerpt, type: "article" },
+    ...(await sharingMeta(`/journal/${slug}`, { title: article.title, description: article.dek ?? article.excerpt }, await sharingImageFor("/journal"))),
   };
 }
 

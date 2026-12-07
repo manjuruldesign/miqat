@@ -68,11 +68,26 @@ export interface PageSeo {
 }
 export type SeoContent = Record<string, PageSeo>;
 
+/** Link-preview image (Open Graph) used when a page is shared on Facebook, WhatsApp, Messenger, X, LinkedIn… */
+export interface SharingImage {
+  image_url: string;
+  image_alt: string;
+}
+export interface SharingContent extends SharingImage {
+  /** Optional per-page overrides, keyed by SITE_PAGES path. */
+  pages: Record<string, SharingImage>;
+}
+/** Recommended by Facebook/LinkedIn; WhatsApp and X crop to the same 1.91:1 shape. */
+export const OG_IMAGE = { width: 1200, height: 630, minWidth: 600, minHeight: 315 } as const;
+/** JPG and PNG are the only formats every major app previews reliably. */
+export const isOgFormat = (url: string) => /\.(jpe?g|png)$/i.test(url.split(/[?#]/)[0]);
+
 export interface ContentMap {
   homepage: HomepageContent;
   announcement: AnnouncementContent;
   banners: BannersContent;
   seo: SeoContent;
+  sharing: SharingContent;
 }
 export type ContentKey = keyof ContentMap;
 
@@ -136,6 +151,7 @@ export const DEFAULT_CONTENT: ContentMap = {
     },
   },
   seo: {},
+  sharing: { image_url: "", image_alt: "", pages: {} },
 };
 
 /** Storefront pages whose search title/description can be set from Content → Pages & SEO. */

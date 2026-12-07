@@ -14,6 +14,8 @@ import {
   type ContentMap,
   type HomepageContent,
   type SeoContent,
+  type SharingContent,
+  isOgFormat,
 } from "@/lib/content/types";
 
 export type ContentResult = { success: true } | { success: false; error: string; fieldErrors?: Record<string, string> };
@@ -75,10 +77,25 @@ function validate(key: ContentKey, value: unknown): Record<string, string> {
       if (s.description.length > 170) e[`${path}.description`] = "Keep descriptions to 170 characters.";
     }
   }
+  if (key === "sharing") {
+    const v = value as SharingContent;
+    const check = (img: { image_url: string; image_alt: string }, prefix: string) => {
+      if (!img.image_url) return;
+      if (!okImage(img.image_url)) e[`${prefix}image_url`] = "Pick an image from the media library.";
+      else if (!isOgFormat(img.image_url)) e[`${prefix}image_url`] = "Use a JPG or PNG. Facebook and WhatsApp don't always show WebP or AVIF.";
+      if (!img.image_alt.trim()) e[`${prefix}image_alt`] = "Describe the image for screen readers.";
+      if (img.image_alt.length > 160) e[`${prefix}image_alt`] = "Keep it under 160 characters.";
+    };
+    check(v, "");
+    for (const [path, img] of Object.entries(v.pages ?? {})) {
+      if (!SITE_PAGES.some((p) => p.path === path)) e[`pages.${path}`] = "Unknown page.";
+      check(img, `pages.${path}.`);
+    }
+  }
   return e;
 }
 
-const LABEL: Record<ContentKey, string> = { homepage: "Homepage", announcement: "Announcement bar", banners: "Banners", seo: "Page SEO" };
+const LABEL: Record<ContentKey, string> = { homepage: "Homepage", announcement: "Announcement bar", banners: "Banners", seo: "Page SEO", sharing: "Social sharing" };
 
 /** Save as draft (only staff see it) or publish (goes live). Every change is logged. */
 export async function saveContent<K extends ContentKey>(key: K, value: ContentMap[K], publish: boolean): Promise<ContentResult> {

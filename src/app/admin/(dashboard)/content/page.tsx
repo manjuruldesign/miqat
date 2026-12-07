@@ -32,6 +32,7 @@ export default async function ContentOverviewPage() {
   const seoMissing = SITE_PAGES.filter((p) => !(live.seo[p.path]?.description?.trim() || p.defaultDescription));
   const unused = media.files.filter((f) => f.bucket === "site-media" && !usage.get(f.url)?.length);
   const attention = [
+    ...(!states.sharing.live.image_url ? [{ title: "No social sharing image", detail: "Shared links show without a picture", href: "/admin/content/sharing", action: "Add" }] : []),
     ...(seoMissing.length ? [{ title: `${seoMissing.length} page${seoMissing.length === 1 ? "" : "s"} without a meta description`, detail: seoMissing.map((p) => p.name).join(", "), href: "/admin/content/pages", action: "Review" }] : []),
     ...(ended.length ? [{ title: `${ended.length} banner${ended.length === 1 ? "" : "s"} past the end date`, detail: ended.map((e) => e.name).join(", "), href: "/admin/content/banners", action: "Update" }] : []),
     ...(drafts.length ? [{ title: `${drafts.length} unpublished draft${drafts.length === 1 ? "" : "s"}`, detail: drafts.join(", "), href: `/admin/content/${drafts[0] === "seo" ? "pages" : drafts[0] === "announcement" ? "banners" : drafts[0]}`, action: "Open" }] : []),
@@ -42,7 +43,7 @@ export default async function ContentOverviewPage() {
     <div className="flex flex-col gap-[var(--spacing-xl)]">
       <ContentHeader
         title="Content"
-        subtitle="Website content for miqat.bd · homepage, banners, page SEO and images"
+        subtitle="Website content for miqat.bd · homepage, banners, page SEO, social sharing and images"
         active="overview"
         counts={{ media: media.files.length }}
         actions={
