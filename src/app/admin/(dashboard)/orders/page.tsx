@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { FormDateField } from "@/components/ui/date-picker";
-import { Add, ReceiptText, SearchNormal1 } from "@/lib/iconsax";
+import { Add, ReceiptText } from "@/lib/iconsax";
+import { OrdersToolbar } from "@/components/admin/orders/orders-toolbar";
 import { listOrders } from "@/lib/orders/queries";
 import { CHANNEL_LABEL, ORDER_STATUS, PAYMENT_STATUS, type OrderChannel, type OrderStatus, type PaymentStatus } from "@/lib/orders/types";
 import { buttonVariants } from "@/components/ui/button";
@@ -43,7 +43,6 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
     return `/admin/orders${s ? `?${s}` : ""}`;
   };
   const exportHref = `/admin/orders/export?${new URLSearchParams(Object.entries({ tab, payment, channel, q: sp.q ?? "", from, to }).filter(([, v]) => v && v !== "all") as [string, string][])}`;
-  const field = "h-14 rounded-full border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-4 text-[length:var(--text-sm)] outline-none focus:border-[var(--color-brand-500)]";
 
   return (
     <div className="flex flex-col gap-[var(--spacing-xl)]">
@@ -62,49 +61,39 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
         </div>
       </div>
 
-      <nav aria-label="Order status" className="flex gap-1 overflow-x-auto rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] px-[var(--spacing-xl)]">
-        {TABS.map((t) => (
-          <Link
-            key={t}
-            href={href({ tab: t, page: "1" })}
-            aria-current={tab === t ? "page" : undefined}
-            className={cn(
-              "-mb-px flex shrink-0 items-center gap-2 border-b-2 px-[var(--spacing-lg)] py-[var(--spacing-lg)] text-[length:var(--text-sm)] font-medium",
-              tab === t ? "border-[var(--color-brand-bg)] text-[var(--color-brand-text)]" : "border-transparent hover:text-[var(--color-brand-text)]"
-            )}
-          >
-            {t === "all" ? "All" : ORDER_STATUS[t].label}
-            {(counts[t] ?? 0) > 0 && <span className="rounded-full bg-[var(--color-neutral-100)] px-1.5 text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">{counts[t]}</span>}
-          </Link>
-        ))}
-      </nav>
-
       <section className="flex flex-col rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
-        <form method="get" className="flex flex-wrap items-end gap-[var(--spacing-md)] p-[var(--spacing-xl)]">
-          {tab !== "all" && <input type="hidden" name="tab" value={tab} />}
-          <label className="flex h-14 min-w-[220px] flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4">
-            <SearchNormal1 size={16} color="currentColor" className="text-[var(--color-text-tertiary)]" />
-            <input name="q" defaultValue={sp.q ?? ""} placeholder="Order ID, customer or phone" aria-label="Search orders" className="w-full bg-transparent text-[length:var(--text-sm)] outline-none" />
-          </label>
-          <FormDateField name="from" defaultValue={from} aria-label="From" placeholder="From date" size="sm" clearable containerClassName="w-[168px]" />
-          <FormDateField name="to" defaultValue={to} aria-label="To" placeholder="To date" size="sm" clearable containerClassName="w-[168px]" />
-          <select name="payment" defaultValue={payment} aria-label="Payment" className={field}>
-            <option value="all">Payment: All</option>
-            {(Object.keys(PAYMENT_STATUS) as PaymentStatus[]).map((p) => <option key={p} value={p}>{PAYMENT_STATUS[p].label}</option>)}
-          </select>
-          <select name="channel" defaultValue={channel} aria-label="Channel" className={field}>
-            <option value="all">Channel: All</option>
-            {(Object.keys(CHANNEL_LABEL) as OrderChannel[]).map((c) => <option key={c} value={c}>{CHANNEL_LABEL[c]}</option>)}
-          </select>
-          <select name="sort" defaultValue={sort} aria-label="Sort" className={field}>
-            <option value="newest">Sort: Newest first</option>
-            <option value="oldest">Oldest first</option>
-            <option value="total_high">Total: high to low</option>
-            <option value="total_low">Total: low to high</option>
-          </select>
-          <button type="submit" className={cn(field, "font-medium hover:bg-[var(--color-bg-secondary)]")}>Apply</button>
-          {filtered && <Link href={tab === "all" ? "/admin/orders" : `/admin/orders?tab=${tab}`} className="pb-2.5 text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)]">Clear</Link>}
-        </form>
+        <OrdersToolbar
+          key={JSON.stringify(sp)}
+          current={{ tab, q: sp.q ?? "", from, to, payment, channel, sort }}
+          statusOptions={TABS.map((t) => ({
+            value: t,
+            label: `${t === "all" ? "All statuses" : ORDER_STATUS[t].label}${counts[t] ? ` (${counts[t]})` : ""}`,
+          }))}
+          paymentOptions={[{ value: "all", label: "All payments" }, ...(Object.keys(PAYMENT_STATUS) as PaymentStatus[]).map((p) => ({ value: p, label: PAYMENT_STATUS[p].label }))]}
+          channelOptions={[{ value: "all", label: "All channels" }, ...(Object.keys(CHANNEL_LABEL) as OrderChannel[]).map((c) => ({ value: c, label: CHANNEL_LABEL[c] }))]}
+          sortOptions={[
+            { value: "newest", label: "Newest first" },
+            { value: "oldest", label: "Oldest first" },
+            { value: "total_high", label: "Total: high to low" },
+            { value: "total_low", label: "Total: low to high" },
+          ]}
+        />
+        {filtered && (
+          <div className="-mt-[var(--spacing-md)] flex flex-wrap items-center gap-2 px-[var(--spacing-xl)] pb-[var(--spacing-lg)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
+            {[
+              sp.q && `“${sp.q}”`,
+              from && `From ${from}`,
+              to && `To ${to}`,
+              payment !== "all" && PAYMENT_STATUS[payment].label,
+              channel !== "all" && CHANNEL_LABEL[channel],
+            ]
+              .filter(Boolean)
+              .map((t) => (
+                <span key={String(t)} className="rounded-full bg-[var(--color-bg-tertiary)] px-2.5 py-1">{t}</span>
+              ))}
+            <Link href={tab === "all" ? "/admin/orders" : `/admin/orders?tab=${tab}`} className="font-medium text-[var(--color-brand-text)] hover:underline">Clear all</Link>
+          </div>
+        )}
 
         {error ? (
           <EmptyState icon={ReceiptText} title="Couldn't load orders" description={error} />
@@ -112,7 +101,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           <EmptyState
             icon={ReceiptText}
             title={filtered || tab !== "all" ? "No orders match" : "No orders yet"}
-            description={filtered || tab !== "all" ? "Try another search, date or tab." : "Website orders appear here. Take phone or social orders with Create order."}
+            description={filtered || tab !== "all" ? "Try another search, status or filter." : "Website orders appear here. Take phone or social orders with Create order."}
             actionLabel={filtered || tab !== "all" ? undefined : "Create order"}
             actionHref={filtered || tab !== "all" ? undefined : "/admin/orders/new"}
           />
