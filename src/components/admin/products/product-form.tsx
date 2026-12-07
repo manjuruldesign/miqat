@@ -63,12 +63,18 @@ export function ProductForm({
   product,
   categories,
   defaultCategoryId,
+  cancelHref = "/admin/products",
+  savedHref,
 }: {
   mode: "create" | "edit";
   product?: ProductDetail;
   categories: Tables<"categories">[];
   /** Preselected category when adding from a category tab. */
   defaultCategoryId?: string;
+  /** Where Cancel goes (the list the drawer sits on). */
+  cancelHref?: string;
+  /** Where to go after saving. Defaults to the product's page. */
+  savedHref?: (id: string) => string;
 }) {
   const router = useRouter();
   const [pending, startTransition] = React.useTransition();
@@ -169,14 +175,14 @@ export function ProductForm({
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
-      router.push(`/admin/products/${result.id}`);
+      router.push(savedHref ? savedHref(result.id) : `/admin/products/${result.id}`, { scroll: false });
       router.refresh();
     });
   }
 
   const actions = (
     <>
-      <Button type="button" variant="secondary" onClick={() => router.push("/admin/products")}>
+      <Button type="button" variant="secondary" onClick={() => router.push(cancelHref, { scroll: false })}>
         Cancel
       </Button>
       <Button type="submit" form={formId} disabled={pending}>

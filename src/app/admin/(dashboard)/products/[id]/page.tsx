@@ -1,31 +1,14 @@
-import { notFound } from "next/navigation";
-import { countPendingReviews, getProductDetail, listCategories } from "@/lib/catalog/queries";
-import { ProductTabs } from "@/components/admin/products/product-tabs";
-import { ProductForm } from "@/components/admin/products/product-form";
+import { notFound, redirect } from "next/navigation";
+import { getProductDetail, listCategories } from "@/lib/catalog/queries";
 
-export default async function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
+/**
+ * Product details open in a drawer over their category's list. Old links to
+ * /admin/products/[id] (orders, notifications, after creating a product) land there.
+ */
+export default async function ProductDetailRedirect({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-
-  const [{ product, error }, { rows: categories }, pendingReviews] = await Promise.all([
-    getProductDetail(id),
-    listCategories(),
-    countPendingReviews(id),
-  ]);
-
+  const [{ product, error }, { rows: categories }] = await Promise.all([getProductDetail(id), listCategories()]);
   if (error || !product) notFound();
-
-  return (
-    <div className="flex flex-col gap-[var(--spacing-2xl)]">
-      <div>
-        <h1 className="text-[length:var(--text-display-xs)] font-medium leading-[var(--leading-display-xs)] text-[var(--color-text-primary)]">
-          {product.name}
-        </h1>
-        <p className="mt-1 text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-          /{product.slug}
-        </p>
-      </div>
-      <ProductTabs productId={product.id} active="details" pendingReviews={pendingReviews} />
-      <ProductForm mode="edit" product={product} categories={categories} />
-    </div>
-  );
+  const slug = categories.find((c) => c.id === product.category_id)?.slug ?? "uncategorised";
+  redirect(`/admin/products?category=${encodeURIComponent(slug)}&product=${product.id}`);
 }

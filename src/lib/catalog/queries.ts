@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { productImages } from "@/lib/storefront/product-content";
 import type { Tables } from "@/lib/supabase/database.types";
 
 export type ProductStatus = "draft" | "active" | "archived";
@@ -10,6 +11,9 @@ export interface ProductListRow {
   slug: string;
   status: ProductStatus;
   categoryName: string | null;
+  categoryId: string | null;
+  /** First product photo (database first, then the storefront's bundled images). */
+  imageUrl: string | null;
   variantCount: number;
   activeVariantCount: number;
   minPrice: number | null;
@@ -37,8 +41,9 @@ export async function listProducts(filters: ProductListFilters = {}): Promise<{
   let query = supabase
     .from("products")
     .select(
-      `id, name, slug, status,
+      `id, name, slug, status, category_id,
        categories ( name ),
+       product_images ( url, sort_order ),
        product_variants ( id, selling_price, is_active,
          inventory_batches ( remaining_quantity ) )`
     )
@@ -64,7 +69,9 @@ export async function listProducts(filters: ProductListFilters = {}): Promise<{
     name: string;
     slug: string;
     status: string;
+    category_id: string | null;
     categories: { name: string } | { name: string }[] | null;
+    product_images: { url: string; sort_order: number }[] | null;
     product_variants: {
       id: string;
       selling_price: number;
@@ -88,6 +95,12 @@ export async function listProducts(filters: ProductListFilters = {}): Promise<{
       slug: p.slug,
       status: p.status as ProductStatus,
       categoryName: category?.name ?? null,
+      categoryId: p.category_id,
+      imageUrl:
+        productImages(
+          p.slug,
+          [...(p.product_images ?? [])].sort((a, b) => a.sort_order - b.sort_order).map((i) => i.url)
+        )[0] ?? null,
       variantCount: variants.length,
       activeVariantCount: variants.filter((v) => v.is_active).length,
       minPrice: prices.length ? Math.min(...prices) : null,
@@ -100,6 +113,48 @@ export async function listProducts(filters: ProductListFilters = {}): Promise<{
 }
 
 /** Product count per category id ("none" for uncategorised), across all statuses. */
+export interface CategoryCard {
+  id: string;
+  slug: string;
+  name: string;
+  hidden: boolean;
+  products: number;
+  active: number;
+  drafts: number;
+  outOfStock: number;
+  stock: number;
+  minPrice: number | null;
+  maxPrice: number | null;
+  images: string[];
+}
+
+/** One card per category (storefront menu order) plus "Uncategorised" when needed. */
+export async function getCategoryCards(): Promise<{ cards: CategoryCard[]; error: string | null }> {
+  const [{ rows, error }, { rows: categories, error: catError }] = await Promise.all([listProducts(), listCategories()]);
+  if (error || catError) return { cards: [], error: error ?? catError };
+  const build = (id: string, slug: string, name: string, hidden: boolean): CategoryCard => {
+    const items = rows.filter((r) => (id === "none" ? r.categoryId === null : r.categoryId === id));
+    const prices = items.flatMap((r) => [r.minPrice, r.maxPrice]).filter((n): n is number => n !== null);
+    return {
+      id,
+      slug,
+      name,
+      hidden,
+      products: items.length,
+      active: items.filter((r) => r.status === "active").length,
+      drafts: items.filter((r) => r.status === "draft").length,
+      outOfStock: items.filter((r) => r.status === "active" && r.stockOnHand <= 0).length,
+      stock: items.reduce((t, r) => t + r.stockOnHand, 0),
+      minPrice: prices.length ? Math.min(...prices) : null,
+      maxPrice: prices.length ? Math.max(...prices) : null,
+      images: items.map((r) => r.imageUrl).filter((u): u is string => Boolean(u)).slice(0, 3),
+    };
+  };
+  const cards = categories.map((c) => build(c.id, c.slug, c.name, !c.show_in_menu));
+  if (rows.some((r) => r.categoryId === null)) cards.push(build("none", "uncategorised", "Uncategorised", false));
+  return { cards, error: null };
+}
+
 export async function countProductsByCategory(): Promise<Record<string, number>> {
   const supabase = await createClient();
   const { data } = await supabase.from("products").select("category_id");

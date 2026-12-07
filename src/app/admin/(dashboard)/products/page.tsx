@@ -1,272 +1,298 @@
 import Link from "next/link";
-import { Add, SearchNormal1, Box1 } from "@/lib/iconsax";
+import { Add, ArrowLeft2, ArrowRight2, Box1, SearchNormal1 } from "@/lib/iconsax";
 import { ListBody, ListPagination, paginate } from "@/components/admin/list-frame";
-import { countProductsByCategory, listCategories, listProducts, type ProductStatus } from "@/lib/catalog/queries";
+import {
+  countPendingReviews,
+  getCategoryCards,
+  getProductDetail,
+  listCategories,
+  listProducts,
+  type CategoryCard,
+  type ProductStatus,
+} from "@/lib/catalog/queries";
 import { cn } from "@/lib/cn";
 import { LinkButton } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { EmptyState } from "@/components/admin/empty-state";
-import { formatBDT } from "@/lib/dashboard/format";
+import { RouteDrawer } from "@/components/admin/route-drawer";
+import { ProductForm } from "@/components/admin/products/product-form";
+import { ProductsToolbar } from "@/components/admin/products/products-toolbar";
+import { CategoryCardView, priceRange } from "@/components/admin/products/category-card";
 
-const STATUS_TONE: Record<ProductStatus, BadgeTone> = {
-  draft: "neutral",
-  active: "success",
-  archived: "warning",
-};
+export const metadata = { title: "Products" };
 
-function priceRange(min: number | null, max: number | null) {
-  if (min === null || max === null) return "—";
-  if (min === max) return formatBDT(min);
-  return `${formatBDT(min)} – ${formatBDT(max)}`;
+const STATUS_TONE: Record<ProductStatus, BadgeTone> = { draft: "neutral", active: "success", archived: "warning" };
+const STATUS_LABEL: Record<ProductStatus, string> = { draft: "Draft", active: "Active", archived: "Archived" };
+const STATUSES: ProductStatus[] = ["active", "draft", "archived"];
+
+type Sp = { q?: string; status?: string; category?: string; page?: string; product?: string };
+
+function listHref(category: string, sp: Pick<Sp, "q" | "status" | "page">, extra: Record<string, string> = {}) {
+  const p = new URLSearchParams({ category });
+  if (sp.q) p.set("q", sp.q);
+  if (sp.status && sp.status !== "all") p.set("status", sp.status);
+  if (sp.page && sp.page !== "1") p.set("page", sp.page);
+  for (const [k, v] of Object.entries(extra)) p.set(k, v);
+  return `/admin/products?${p.toString()}`;
 }
 
-export default async function AdminProductsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ q?: string; status?: string; category?: string; page?: string }>;
-}) {
-  const params = await searchParams;
-  const search = (params.q ?? "").trim();
-  const status = (params.status as ProductStatus | "all") ?? "all";
+export default async function AdminProductsPage({ searchParams }: { searchParams: Promise<Sp> }) {
+  const sp = await searchParams;
+  const { cards, error } = await getCategoryCards();
 
-  const [{ rows: categories }, counts] = await Promise.all([listCategories(), countProductsByCategory()]);
+  // Search from the cards view looks across every category.
+  if (!sp.category && sp.q?.trim()) return <CategoryList sp={{ ...sp, category: "all" }} cards={cards} />;
+  if (sp.category) return <CategoryList sp={sp} cards={cards} />;
 
-  // One category at a time. Tabs follow the storefront menu order; uncategorised products get their own tab.
-  type Tab = { key: string; id: string; label: string; count: number; hidden: boolean };
-  const tabs: Tab[] = categories.map((c) => ({
-    key: c.slug,
-    id: c.id,
-    label: c.name,
-    count: counts[c.id] ?? 0,
-    hidden: !c.show_in_menu,
-  }));
-  if (counts.none) tabs.push({ key: "uncategorised", id: "none", label: "Uncategorised", count: counts.none, hidden: false });
-
-  // "all" is only allowed while searching, so the full catalogue never loads at once.
-  const searchingAll = params.category === "all" && Boolean(search);
-  const activeTab =
-    tabs.find((t) => t.key === params.category || t.id === params.category) ?? tabs.find((t) => t.count > 0) ?? tabs[0] ?? null;
-
-  const { rows, error } =
-    activeTab || searchingAll
-      ? await listProducts({ search, status, categoryId: searchingAll ? "all" : activeTab!.id })
-      : { rows: [], error: null };
-
-  const hasFilters = Boolean(search) || status !== "all";
-  const { page, pages, total, rows: shown } = paginate(rows, params.page);
-  const pageHref = (n: number) => {
-    const q = new URLSearchParams();
-    if (params.category) q.set("category", params.category);
-    else if (activeTab) q.set("category", activeTab.key);
-    if (search) q.set("q", search);
-    if (status !== "all") q.set("status", status);
-    if (n > 1) q.set("page", String(n));
-    return `/admin/products?${q.toString()}`;
-  };
-  const scopeKey = searchingAll ? "all" : activeTab?.key;
-
-  function tabHref(key: string) {
-    const q = new URLSearchParams({ category: key });
-    if (status !== "all") q.set("status", status);
-    return `/admin/products?${q.toString()}`;
-  }
-
+  const totalProducts = cards.reduce((t, c) => t + c.products, 0);
   return (
-    <div className="flex flex-col gap-[var(--spacing-2xl)]">
-      <div className="flex flex-wrap items-center justify-between gap-[var(--spacing-lg)]">
+    <div className="flex flex-col gap-[var(--spacing-xl)]">
+      <div className="flex flex-wrap items-start justify-between gap-[var(--spacing-lg)]">
         <div>
-          <h1 className="text-[length:var(--text-display-xs)] font-medium leading-[var(--leading-display-xs)] text-[var(--color-text-primary)]">
-            Products
-          </h1>
+          <h1 className="text-[length:var(--text-display-xs)] font-medium leading-[var(--leading-display-xs)]">Products</h1>
           <p className="mt-1 text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-            Manage your catalog, variants, and pricing.
+            {totalProducts} product{totalProducts === 1 ? "" : "s"} across {cards.length} categor{cards.length === 1 ? "y" : "ies"}. Open a category to manage its products.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex gap-[var(--spacing-md)]">
           <LinkButton href="/admin/products/categories" size="small" variant="secondary">
             Categories
           </LinkButton>
-          <LinkButton href={activeTab && activeTab.id !== "none" ? `/admin/products/new?category=${activeTab.key}` : "/admin/products/new"} size="small">
-            <Add size={18} color="currentColor" />
-            Add product
+          <LinkButton href="/admin/products/new" size="small">
+            <Add size={18} color="currentColor" /> Add product
           </LinkButton>
         </div>
       </div>
 
-      {tabs.length > 0 ? (
-        <nav aria-label="Product categories" className="-mx-1 flex gap-[var(--spacing-xs)] overflow-x-auto px-1 pb-1">
-          {tabs.map((t) => {
-            const active = !searchingAll && t.key === activeTab?.key;
-            return (
-              <Link
-                key={t.key}
-                href={tabHref(t.key)}
-                aria-current={active ? "page" : undefined}
-                title={t.hidden ? "Hidden from the storefront menu" : undefined}
-                className={cn(
-                  "flex shrink-0 items-center gap-[var(--spacing-md)] whitespace-nowrap rounded-[var(--radius-full)] px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[length:var(--text-sm)] font-medium leading-[var(--leading-sm)] tracking-[-0.1px] transition-colors",
-                  active
-                    ? "bg-[var(--color-brand-50)] text-[var(--color-brand-text)]"
-                    : "bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-tertiary)] hover:text-[var(--color-text-primary)]",
-                  t.count === 0 && !active && "text-[var(--color-text-tertiary)]"
-                )}
-              >
-                {t.label}
-                <span
-                  className={cn(
-                    "rounded-[var(--radius-full)] px-[6px] py-[var(--spacing-xxs)] text-[length:var(--text-xs)] leading-[var(--leading-xs)]",
-                    active
-                      ? "bg-[var(--color-brand-bg)] text-[var(--color-brand-on-brand)]"
-                      : "bg-[var(--color-bg-tertiary)] text-[var(--color-text-secondary)]"
-                  )}
-                >
-                  {t.count}
-                </span>
-                {t.hidden ? <span className="sr-only">(hidden from menu)</span> : null}
-              </Link>
-            );
-          })}
-        </nav>
-      ) : null}
-
-      <form className="flex flex-wrap items-center gap-[var(--spacing-md)]" method="get">
-        {scopeKey ? <input type="hidden" name="category" value={scopeKey} /> : null}
-        <Input
-          name="q"
-          defaultValue={search}
-          placeholder={searchingAll || !activeTab ? "Search all products" : `Search in ${activeTab.label}`}
-          leadingIcon={<SearchNormal1 size={18} color="currentColor" />}
-          containerClassName="w-full max-w-[280px]"
-        />
-        <Select
-          name="status"
-          defaultValue={status}
-          containerClassName="w-[160px]"
-          options={[
-            { value: "all", label: "All statuses" },
-            { value: "draft", label: "Draft" },
-            { value: "active", label: "Active" },
-            { value: "archived", label: "Archived" },
-          ]}
-        />
-        <button
-          type="submit"
-          className="h-12 whitespace-nowrap rounded-[var(--radius-full)] border border-[var(--color-border-default)] px-[var(--spacing-xl)] text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-bg-secondary)]"
-        >
-          Apply
-        </button>
-        {hasFilters && (
-          <LinkButton href={activeTab ? tabHref(activeTab.key) : "/admin/products"} variant="tertiary" size="xsmall">
-            Clear filters
-          </LinkButton>
-        )}
+      <form method="get" role="search" className="flex rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)]">
+        <label className="flex h-[var(--control-height)] flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4 focus-within:border-[var(--color-brand-500)]">
+          <SearchNormal1 size={16} color="currentColor" className="text-[var(--color-text-tertiary)]" />
+          <input name="q" placeholder="Search all products by name" aria-label="Search all products" className="w-full bg-transparent text-[length:var(--text-sm)] outline-none" />
+        </label>
       </form>
 
-      {search ? (
-        <p className="-mt-[var(--spacing-md)] text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-          {searchingAll ? (
-            <>
-              Showing matches for &ldquo;{search}&rdquo; across all categories.{" "}
-              {activeTab ? (
-                <Link href={tabHref(activeTab.key)} className="font-medium text-[var(--color-brand-text)] hover:underline">
-                  Back to {activeTab.label}
-                </Link>
-              ) : null}
-            </>
-          ) : activeTab ? (
-            <>
-              Showing matches in {activeTab.label}.{" "}
-              <Link
-                href={`/admin/products?${new URLSearchParams({ category: "all", q: search, ...(status !== "all" ? { status } : {}) }).toString()}`}
-                className="font-medium text-[var(--color-brand-text)] hover:underline"
-              >
-                Search all categories
-              </Link>
-            </>
-          ) : null}
-        </p>
-      ) : null}
-
-      <section className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
-        <ListBody empty={Boolean(error) || rows.length === 0}>
-        {error ? (
-          <EmptyState
-            icon={Box1}
-            title="Couldn't load products"
-            description={error}
-          />
-        ) : rows.length === 0 ? (
-          <EmptyState
-            icon={Box1}
-            title={
-              hasFilters
-                ? "No products match these filters"
-                : activeTab
-                  ? `No products in ${activeTab.label} yet`
-                  : "No products yet"
-            }
-            description={
-              hasFilters
-                ? "Try a different search term or clear the filters."
-                : "Add a product to this category to see it here."
-            }
-            actionLabel={hasFilters ? undefined : "Add product"}
-            actionHref={hasFilters ? undefined : activeTab && activeTab.id !== "none" ? `/admin/products/new?category=${activeTab.key}` : "/admin/products/new"}
-          />
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left">
-              <thead>
-                <tr className="border-b border-[var(--color-border-default)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
-                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Product</th>
-                  {searchingAll ? <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Category</th> : null}
-                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Status</th>
-                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Variants</th>
-                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Price</th>
-                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Stock</th>
-                </tr>
-              </thead>
-              <tbody>
-                {shown.map((p) => (
-                  <tr
-                    key={p.id}
-                    className="border-b border-[var(--color-border-default)] text-[length:var(--text-sm)] text-[var(--color-text-primary)] last:border-b-0 hover:bg-[var(--color-bg-secondary)]"
-                  >
-                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)]">
-                      <Link href={`/admin/products/${p.id}`} className="font-medium hover:text-[var(--color-brand-text)]">
-                        {p.name}
-                      </Link>
-                    </td>
-                    {searchingAll ? (
-                      <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                        {p.categoryName ?? "—"}
-                      </td>
-                    ) : null}
-                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)]">
-                      <Badge tone={STATUS_TONE[p.status]} className="capitalize">
-                        {p.status}
-                      </Badge>
-                    </td>
-                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                      {p.activeVariantCount}/{p.variantCount} active
-                    </td>
-                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                      {priceRange(p.minPrice, p.maxPrice)}
-                    </td>
-                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                      {p.stockOnHand}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-        </ListBody>
-        <ListPagination page={page} pages={pages} total={total} noun="product" hrefFor={pageHref} />
-      </section>
+      {error ? (
+        <section className="rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
+          <EmptyState icon={Box1} title="Couldn't load products" description={error} />
+        </section>
+      ) : cards.length === 0 ? (
+        <section className="rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
+          <EmptyState icon={Box1} title="No categories yet" description="Create a category first, then add products to it." actionLabel="Manage categories" actionHref="/admin/products/categories" />
+        </section>
+      ) : (
+        <ul className="grid grid-cols-1 gap-[var(--spacing-lg)] sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+          {cards.map((c) => (
+            <li key={c.id}>
+              <CategoryCardView card={c} />
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
+  );
+}
+
+async function CategoryList({ sp, cards }: { sp: Sp; cards: CategoryCard[] }) {
+  const searchingAll = sp.category === "all";
+  const card = searchingAll ? null : cards.find((c) => c.slug === sp.category || c.id === sp.category) ?? null;
+  const status = (STATUSES.includes(sp.status as ProductStatus) ? sp.status : "all") as ProductStatus | "all";
+  const q = (sp.q ?? "").trim();
+
+  if (!searchingAll && !card) {
+    return (
+      <div className="flex flex-col gap-[var(--spacing-xl)]">
+        <BackLink />
+        <section className="rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
+          <EmptyState icon={Box1} title="Category not found" description="It may have been renamed or removed." actionLabel="All categories" actionHref="/admin/products" />
+        </section>
+      </div>
+    );
+  }
+
+  const categoryKey = searchingAll ? "all" : card!.slug;
+  const [{ rows: all, error }, drawer] = await Promise.all([
+    listProducts({ search: q, categoryId: searchingAll ? "all" : card!.id }),
+    sp.product ? loadDrawer(sp.product) : Promise.resolve(null),
+  ]);
+  const rows = status === "all" ? all : all.filter((r) => r.status === status);
+  const { page, pages, total, rows: shown } = paginate(rows, sp.page);
+  const statusCount = (s: ProductStatus) => all.filter((r) => r.status === s).length;
+  const base = { q, status, page: String(page) };
+  const title = searchingAll ? `Results for “${q}”` : card!.name;
+  const closeHref = listHref(categoryKey, base);
+  const addHref = card && card.id !== "none" ? `/admin/products/new?category=${card.slug}` : "/admin/products/new";
+
+  return (
+    <div className="flex flex-col gap-[var(--spacing-xl)]">
+      <BackLink />
+      <div className="flex flex-wrap items-start justify-between gap-[var(--spacing-lg)]">
+        <div>
+          <h1 className="text-[length:var(--text-display-xs)] font-medium leading-[var(--leading-display-xs)]">{title}</h1>
+          <p className="mt-1 text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
+            {searchingAll
+              ? `${all.length} product${all.length === 1 ? "" : "s"} across all categories`
+              : `${card!.products} product${card!.products === 1 ? "" : "s"} · ${card!.active} active · ${card!.stock} units in stock`}
+          </p>
+        </div>
+        <div className="flex gap-[var(--spacing-md)]">
+          <LinkButton href="/admin/products/categories" size="small" variant="secondary">
+            Categories
+          </LinkButton>
+          <LinkButton href={addHref} size="small">
+            <Add size={18} color="currentColor" /> Add product
+          </LinkButton>
+        </div>
+      </div>
+
+      <section className="flex flex-col overflow-hidden rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
+        <ProductsToolbar
+          key={`${categoryKey}|${q}|${status}`}
+          category={categoryKey}
+          q={q}
+          status={status}
+          placeholder={searchingAll ? "Search all products" : `Search in ${card!.name}`}
+          statusOptions={[
+            { value: "all", label: `All statuses (${all.length})` },
+            ...STATUSES.map((s) => ({ value: s, label: `${STATUS_LABEL[s]} (${statusCount(s)})` })),
+          ]}
+        />
+        <ListBody empty={Boolean(error) || shown.length === 0}>
+          {error ? (
+            <EmptyState icon={Box1} title="Couldn't load products" description={error} />
+          ) : shown.length === 0 ? (
+            <EmptyState
+              icon={Box1}
+              title={q || status !== "all" ? "No products match" : `No products in ${card?.name ?? "this category"} yet`}
+              description={q || status !== "all" ? "Try another search or status." : "Add the first product to this category."}
+              actionLabel={q || status !== "all" ? undefined : "Add product"}
+              actionHref={q || status !== "all" ? undefined : addHref}
+            />
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[760px] table-fixed text-left">
+                <colgroup>
+                  <col />
+                  {searchingAll ? <col className="w-[160px]" /> : null}
+                  <col className="w-[120px]" />
+                  <col className="w-[120px]" />
+                  <col className="w-[160px]" />
+                  <col className="w-[110px]" />
+                  <col className="w-[56px]" />
+                </colgroup>
+                <thead className="bg-[var(--color-bg-secondary)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
+                  <tr>
+                    <th className="px-[var(--spacing-xl)] py-3 font-medium">Product</th>
+                    {searchingAll ? <th className="px-3 py-3 font-medium">Category</th> : null}
+                    <th className="px-3 py-3 font-medium">Status</th>
+                    <th className="px-3 py-3 font-medium">Variants</th>
+                    <th className="px-3 py-3 text-right font-medium">Price</th>
+                    <th className="px-3 py-3 text-right font-medium">Stock</th>
+                    <th className="pr-[var(--spacing-xl)]" />
+                  </tr>
+                </thead>
+                <tbody className="text-[length:var(--text-sm)]">
+                  {shown.map((p) => {
+                    const open = sp.product === p.id;
+                    return (
+                      <tr
+                        key={p.id}
+                        className={cn(
+                          "relative border-t border-[var(--color-border-default)] hover:bg-[var(--color-bg-secondary)]",
+                          open && "bg-[var(--color-brand-50)]/60"
+                        )}
+                      >
+                        <td className="px-[var(--spacing-xl)] py-3">
+                          <Link
+                            href={listHref(categoryKey, base, { product: p.id })}
+                            scroll={false}
+                            className="flex items-center gap-3 after:absolute after:inset-0 after:content-['']"
+                          >
+                            <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-bg-tertiary)] text-[var(--color-text-tertiary)]">
+                              {p.imageUrl ? (
+                                // eslint-disable-next-line @next/next/no-img-element -- admin thumbnail
+                                <img src={p.imageUrl} alt="" loading="lazy" className="h-full w-full object-cover" />
+                              ) : (
+                                <Box1 size={18} variant="Bulk" color="currentColor" />
+                              )}
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block truncate font-medium text-[var(--color-text-primary)]">{p.name}</span>
+                              <span className="block truncate text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">/{p.slug}</span>
+                            </span>
+                          </Link>
+                        </td>
+                        {searchingAll ? <td className="truncate px-3 py-3 text-[var(--color-text-secondary)]">{p.categoryName ?? "Uncategorised"}</td> : null}
+                        <td className="px-3 py-3">
+                          <Badge tone={STATUS_TONE[p.status]}>{STATUS_LABEL[p.status]}</Badge>
+                        </td>
+                        <td className="px-3 py-3 text-[var(--color-text-secondary)]">
+                          {p.activeVariantCount}/{p.variantCount} active
+                        </td>
+                        <td className="px-3 py-3 text-right tabular-nums text-[var(--color-text-primary)]">{priceRange(p.minPrice, p.maxPrice)}</td>
+                        <td className={cn("px-3 py-3 text-right tabular-nums", p.stockOnHand <= 0 ? "text-[var(--color-error-500)]" : "text-[var(--color-text-primary)]")}>
+                          {p.stockOnHand}
+                        </td>
+                        <td className="pr-[var(--spacing-xl)] text-right text-[var(--color-text-tertiary)]">
+                          <ArrowRight2 size={16} color="currentColor" className="inline" />
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </ListBody>
+        <ListPagination page={page} pages={pages} total={total} noun="product" hrefFor={(n) => listHref(categoryKey, { ...base, page: String(n) })} />
+      </section>
+
+      {drawer ? (
+        <RouteDrawer title={drawer.product.name} description={`/${drawer.product.slug}`} closeHref={closeHref}>
+          <div className="flex flex-col gap-[var(--spacing-lg)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-2xl)] bg-[var(--color-bg-primary)] px-[var(--spacing-lg)] py-[var(--spacing-md)] text-[length:var(--text-sm)]">
+              <span className="text-[var(--color-text-secondary)]">
+                Reviews
+                {drawer.pendingReviews ? (
+                  <>
+                    {" · "}
+                    <span className="font-medium text-[var(--color-warning-700)]">{drawer.pendingReviews} pending</span>
+                  </>
+                ) : null}
+              </span>
+              <span className="flex gap-[var(--spacing-lg)]">
+                <Link href={`/admin/products/${drawer.product.id}/reviews`} className="font-medium text-[var(--color-brand-text)] hover:underline">
+                  Manage reviews
+                </Link>
+                <Link href={`/product/${drawer.product.slug}`} target="_blank" className="font-medium text-[var(--color-brand-text)] hover:underline">
+                  View on site
+                </Link>
+              </span>
+            </div>
+            <ProductForm
+              key={drawer.product.id}
+              mode="edit"
+              product={drawer.product}
+              categories={drawer.categories}
+              cancelHref={closeHref}
+              savedHref={() => closeHref}
+            />
+          </div>
+        </RouteDrawer>
+      ) : null}
+    </div>
+  );
+}
+
+async function loadDrawer(id: string) {
+  const [{ product, error }, { rows: categories }, pendingReviews] = await Promise.all([getProductDetail(id), listCategories(), countPendingReviews(id)]);
+  if (error || !product) return null;
+  return { product, categories, pendingReviews };
+}
+
+function BackLink() {
+  return (
+    <Link href="/admin/products" className="flex w-fit items-center gap-1 text-[length:var(--text-sm)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]">
+      <ArrowLeft2 size={16} color="currentColor" /> All categories
+    </Link>
   );
 }
