@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { ArrowDown2, ArrowUp2 } from "@/lib/iconsax";
 import { Toggle } from "@/components/admin/settings/settings-form";
 import { saveCategoryMenu } from "@/lib/catalog/category-menu-actions";
+import { DrawerFooter, useInDrawer } from "@/components/admin/route-drawer";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 
 export interface ManagerRow {
@@ -32,6 +34,12 @@ export function CategoryMenuManager({ initial }: { initial: ManagerRow[] }) {
   const [notice, setNotice] = React.useState<string | null>(null);
 
   const dirty = snapshot(rows) !== saved;
+  const inDrawer = useInDrawer();
+  const discard = () => {
+    setRows(savedRows);
+    setError(null);
+    setFieldErrors({});
+  };
   const visible = rows.filter((r) => r.showInMenu);
   const emptyShown = visible.filter((r) => r.liveProducts === 0);
 
@@ -120,7 +128,7 @@ export function CategoryMenuManager({ initial }: { initial: ManagerRow[] }) {
               <div className="flex min-w-[160px] flex-1 flex-col gap-0.5">
                 <span className="text-[length:var(--text-sm)] font-medium">{r.name}</span>
                 <span className="flex flex-wrap items-center gap-2 text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                  <Link href={`/admin/products?category=${r.id}`} className="hover:underline">
+                  <Link href={`/admin/products?category=${r.slug}`} className="hover:underline">
                     {r.liveProducts} live{r.totalProducts > r.liveProducts ? ` · ${r.totalProducts - r.liveProducts} draft or archived` : ""}
                   </Link>
                   {r.liveProducts === 0 && (
@@ -154,11 +162,23 @@ export function CategoryMenuManager({ initial }: { initial: ManagerRow[] }) {
         {notice && !dirty && <p role="status" className="text-[length:var(--text-sm)] text-[var(--color-success-700,#1f7a4d)]">{notice}</p>}
       </section>
 
-      {dirty && (
+      {inDrawer ? (
+        <DrawerFooter>
+          <span className="mr-auto text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">{dirty ? "You have unsaved changes" : "No changes yet"}</span>
+          <Button type="button" variant="secondary" disabled={!dirty || pending} onClick={discard}>
+            Discard
+          </Button>
+          <Button type="button" disabled={!dirty || pending} onClick={save}>
+            {pending ? "Saving…" : "Save order"}
+          </Button>
+        </DrawerFooter>
+      ) : null}
+
+      {!inDrawer && dirty && (
         <div className="sticky bottom-4 z-20 mx-auto flex w-full max-w-[640px] items-center justify-between gap-3 rounded-full bg-[#181b25] py-2 pl-5 pr-2 text-white shadow-lg">
           <span className="text-[length:var(--text-sm)]">You have unsaved changes</span>
           <span className="flex gap-2">
-            <button type="button" onClick={() => { setRows(savedRows); setError(null); setFieldErrors({}); }} className="h-12 whitespace-nowrap rounded-full px-5 text-[length:var(--text-sm)] font-medium hover:bg-white/10">
+            <button type="button" onClick={discard} className="h-12 whitespace-nowrap rounded-full px-5 text-[length:var(--text-sm)] font-medium hover:bg-white/10">
               Discard
             </button>
             <button type="button" disabled={pending} onClick={save} className="h-12 whitespace-nowrap rounded-full bg-white px-5 text-[length:var(--text-sm)] font-medium text-[#181b25] disabled:opacity-60">

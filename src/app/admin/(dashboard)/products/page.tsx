@@ -18,6 +18,8 @@ import { EmptyState } from "@/components/admin/empty-state";
 import { RouteDrawer } from "@/components/admin/route-drawer";
 import { ProductForm } from "@/components/admin/products/product-form";
 import { ReviewManager } from "@/components/admin/products/review-manager";
+import { listCategoryMenu } from "@/lib/catalog/category-menu";
+import { CategoryMenuManager } from "@/components/admin/products/category-menu-manager";
 import { NewCategoryForm } from "@/components/admin/products/new-category-form";
 import { ProductsToolbar } from "@/components/admin/products/products-toolbar";
 import { CategoryCardView, priceRange } from "@/components/admin/products/category-card";
@@ -28,7 +30,7 @@ const STATUS_TONE: Record<ProductStatus, BadgeTone> = { draft: "neutral", active
 const STATUS_LABEL: Record<ProductStatus, string> = { draft: "Draft", active: "Active", archived: "Archived" };
 const STATUSES: ProductStatus[] = ["active", "draft", "archived"];
 
-type Sp = { create?: string; q?: string; status?: string; category?: string; page?: string; product?: string; tab?: string };
+type Sp = { create?: string; reorder?: string; q?: string; status?: string; category?: string; page?: string; product?: string; tab?: string };
 
 function listHref(category: string, sp: Pick<Sp, "q" | "status" | "page">, extra: Record<string, string> = {}) {
   const p = new URLSearchParams({ category });
@@ -57,7 +59,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
           </p>
         </div>
         <div className="flex gap-[var(--spacing-md)]">
-          <LinkButton href="/admin/products/categories" size="small" variant="secondary">
+          <LinkButton href="/admin/products?reorder=1" scroll={false} size="small" variant="secondary">
             Reorder categories
           </LinkButton>
           <LinkButton href="/admin/products?create=category" scroll={false} size="small">
@@ -84,6 +86,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
         </ul>
       )}
 
+      {sp.reorder ? <ReorderDrawer /> : null}
       {sp.create === "category" ? (
         <RouteDrawer title="Add new category" description="Group related products. You'll add products to it next." closeHref="/admin/products">
           <NewCategoryForm cancelHref="/admin/products" />
@@ -136,7 +139,7 @@ async function CategoryList({ sp, cards }: { sp: Sp; cards: CategoryCard[] }) {
           </p>
         </div>
         <div className="flex gap-[var(--spacing-md)]">
-          <LinkButton href="/admin/products/categories" size="small" variant="secondary">
+          <LinkButton href="/admin/products?reorder=1" size="small" variant="secondary">
             Reorder categories
           </LinkButton>
           <LinkButton href={addHref} size="small">
@@ -322,5 +325,26 @@ function BackLink() {
     <Link href="/admin/products" className="flex w-fit items-center gap-1 text-[length:var(--text-sm)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]">
       <ArrowLeft2 size={16} color="currentColor" /> All categories
     </Link>
+  );
+}
+
+async function ReorderDrawer() {
+  const { rows, error } = await listCategoryMenu();
+  return (
+    <RouteDrawer
+      title="Reorder categories"
+      description="Choose which categories appear in the store menu, what they're called and in what order."
+      closeHref="/admin/products"
+    >
+      <div className="flex flex-col gap-[var(--spacing-lg)]">
+        {error ? (
+          <p role="alert" className="rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)] text-[var(--color-error-500)]">
+            Couldn&apos;t load categories: {error}
+          </p>
+        ) : (
+          <CategoryMenuManager initial={rows} />
+        )}
+      </div>
+    </RouteDrawer>
   );
 }
