@@ -1,5 +1,5 @@
 import type { Icon } from "iconsax-react";
-import { Archive, Chart, I3Dcube, Home2, MenuBoard, ReceiptText, Setting2, Profile2User } from "@/lib/iconsax";
+import { Archive, Chart, DocumentText, I3Dcube, Home2, MenuBoard, MoneySend, ReceiptText, Receipt21, Setting2, ShieldTick, Profile2User, TrendUp, Wallet } from "@/lib/iconsax";
 
 export interface NavItem {
   label: string;
@@ -21,12 +21,12 @@ export const FINANCE_NAV: NavItem = {
   ownerOnly: true,
   children: [
     { label: "Financial overview", href: "/admin/finance", icon: Chart },
-    { label: "Transactions", href: "/admin/finance/transactions", icon: Chart },
-    { label: "Expenses", href: "/admin/finance/expenses", icon: Chart },
-    { label: "Profit & loss", href: "/admin/finance/profit-loss", icon: Chart },
-    { label: "Cash flow", href: "/admin/finance/cash-flow", icon: Chart },
-    { label: "Tax & compliance", href: "/admin/finance/tax", icon: Chart, disabled: true },
-    { label: "Financial reports", href: "/admin/finance/reports", icon: Chart, disabled: true },
+    { label: "Transactions", href: "/admin/finance/transactions", icon: Receipt21 },
+    { label: "Expenses", href: "/admin/finance/expenses", icon: MoneySend },
+    { label: "Profit & loss", href: "/admin/finance/profit-loss", icon: TrendUp },
+    { label: "Cash flow", href: "/admin/finance/cash-flow", icon: Wallet },
+    { label: "Tax & compliance", href: "/admin/finance/tax", icon: ShieldTick, disabled: true },
+    { label: "Financial reports", href: "/admin/finance/reports", icon: DocumentText, disabled: true },
   ],
 };
 

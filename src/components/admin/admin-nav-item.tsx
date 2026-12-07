@@ -88,15 +88,17 @@ export function isNavActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Sub-item inside an expandable section: same row, indented to the parent label, no icon. */
+/** Sub-item inside an expandable section: same row and icon size, slightly tighter vertical padding. */
 function AdminNavSubLink({ item, active, onNavigate }: { item: NavItem; active: boolean; onNavigate?: () => void }) {
+  const Icon = item.icon;
   if (item.disabled) {
     return (
       <span
-        className={cn(ROW, "cursor-not-allowed py-[10px] pl-[44px] text-[var(--color-text-disabled)]")}
+        className={cn(ROW, "cursor-not-allowed py-[10px] text-[var(--color-text-disabled)]")}
         aria-disabled="true"
         title="Coming in a later phase"
       >
+        <Icon variant="Bulk" size={20} color="currentColor" className="shrink-0" />
         <span className="min-w-0 flex-1 truncate">{item.label}</span>
         <span className="shrink-0 text-[length:var(--text-xs)] leading-[var(--leading-xs)] font-normal">Soon</span>
       </span>
@@ -107,8 +109,9 @@ function AdminNavSubLink({ item, active, onNavigate }: { item: NavItem; active: 
       href={item.href}
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
-      className={cn(ROW, "py-[10px] pl-[44px]", active ? ROW_ACTIVE : ROW_DEFAULT)}
+      className={cn(ROW, "py-[10px]", active ? ROW_ACTIVE : ROW_DEFAULT)}
     >
+      <Icon variant="Bulk" size={20} color="currentColor" className="shrink-0" />
       <span className="min-w-0 flex-1 truncate">{item.label}</span>
     </Link>
   );

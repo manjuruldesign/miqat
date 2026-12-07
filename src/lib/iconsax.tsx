@@ -143,3 +143,6 @@ export const Receipt21 = withDefaultColor(Iconsax.Receipt21, "Receipt21");
 export const Graph = withDefaultColor(Iconsax.Graph, "Graph");
 export const Box2 = withDefaultColor(Iconsax.Box2, "Box2");
 export const ArchiveBook = withDefaultColor(Iconsax.ArchiveBook, "ArchiveBook");
+export const Building4 = withDefaultColor(Iconsax.Building4, "Building4");
+export const Calculator = withDefaultColor(Iconsax.Calculator, "Calculator");
+export const Note = withDefaultColor(Iconsax.Note, "Note");
