@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getAccounts } from "@/lib/finance/queries";
-import { isMoneyAccount, toPaisa, fromPaisa, MANUAL_KINDS, KIND_LABEL, UNPAID, OWNER_PAID, type ManualKind, type LedgerLineInput } from "@/lib/finance/types";
+import { isMoneyAccount, toPaisa, fromPaisa, MANUAL_KINDS, KIND_LABEL, UNPAID, OWNER_PAID, normaliseSettings, type FinanceSettings, type ManualKind, type LedgerLineInput } from "@/lib/finance/types";
 import type { Json } from "@/lib/supabase/database.types";
 import { TAX_PAYMENT_TARGETS } from "@/lib/finance/tax";
 
@@ -50,6 +50,8 @@ export interface EntryFormInput {
   attachmentPath?: string;
   /** Income tax payments: the tax year they count towards, e.g. 2026-27. */
   taxYear?: string;
+  /** Attribute the cost to a campaign. */
+  campaignId?: string;
   post: boolean;
 }
 
@@ -149,6 +151,7 @@ export async function saveEntry(input: EntryFormInput): Promise<Result<{ id: str
     notes: input.notes?.trim() ?? "",
     attachment_url: input.attachmentPath ?? "",
     tax_year: input.kind === "tax_payment" ? (input.taxYear ?? "") : "",
+    campaign_id: input.campaignId ?? "",
   };
   const { data, error: e } = await supabase.rpc("fin_save_entry", {
     p_id: input.id ?? null,
@@ -245,16 +248,23 @@ export async function recordOpeningBalance(input: { accountId: string; amount: n
   return { success: true };
 }
 
-export async function saveFinanceSettings(input: { minCashReserve: number; fiscalYearStartMonth: number; marketingCapPct: number | null }): Promise<Result> {
+export async function saveFinanceSettings(input: Partial<FinanceSettings>): Promise<Result> {
   const { supabase, uid, error } = await owner();
   if (!uid) return { success: false, error: error! };
-  if (!(input.minCashReserve >= 0)) return { success: false, error: "Minimum cash reserve can't be negative." };
-  if (!(input.fiscalYearStartMonth >= 1 && input.fiscalYearStartMonth <= 12)) return { success: false, error: "Choose a fiscal year start month." };
-  if (input.marketingCapPct !== null && !(input.marketingCapPct > 0 && input.marketingCapPct <= 100))
-    return { success: false, error: "Marketing limit must be between 1% and 100%, or empty." };
+  const v = normaliseSettings(input);
+  for (const k of ["marketingCapPct", "maxReturnRatePct", "maxCancellationRatePct", "maxCodRejectionRatePct", "minProductMarginPct"] as const) {
+    const x = v[k];
+    if (x !== null && !(x > 0 && x <= 100)) return { success: false, error: "Percentage limits must be between 1% and 100%, or empty." };
+  }
+  for (const k of ["maxInventoryInvestment", "maxMonthlyWithdrawals", "missingReceiptAbove"] as const) {
+    const x = v[k];
+    if (x !== null && x < 0) return { success: false, error: "Amounts can't be negative." };
+  }
+  if ([v.founderRewardPct, v.reinvestmentPct, v.reservePct].some((x) => x < 0) || Math.round((v.founderRewardPct + v.reinvestmentPct + v.reservePct) * 100) !== 10000)
+    return { success: false, error: "Profit allocation percentages must add up to 100%." };
   const { error: e } = await supabase.from("app_settings").upsert({
     key: "finance",
-    value: input as unknown as Json,
+    value: v as unknown as Json,
     updated_by: uid,
     updated_at: new Date().toISOString(),
   });

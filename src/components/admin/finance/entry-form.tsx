@@ -43,6 +43,7 @@ export interface EntryFormInitial {
   attachmentPath: string;
   attachmentName: string;
   taxYear: string;
+  campaignId: string;
 }
 
 const TAX_CODES = TAX_PAYMENT_TARGETS.map((t) => t.code).concat("8500", "7530");
@@ -56,6 +57,7 @@ export function EntryForm({
   returnTo,
   vatRegistered = false,
   taxYears = [],
+  campaigns = [],
 }: {
   initial: EntryFormInitial;
   accounts: FinAccount[];
@@ -65,6 +67,7 @@ export function EntryForm({
   vatRegistered?: boolean;
   /** Recent tax years, newest first, for income tax payments. */
   taxYears?: string[];
+  campaigns?: { id: string; code: string; name: string }[];
 }) {
   const router = useRouter();
   const [v, setV] = React.useState(initial);
@@ -121,6 +124,7 @@ export function EntryForm({
       notes: v.notes,
       attachmentPath: v.attachmentPath || undefined,
       taxYear: k === "tax_payment" && taxTarget?.needsYear ? v.taxYear || taxYears[0] : undefined,
+      campaignId: (k === "expense" || k === "cod_settlement") && v.campaignId ? v.campaignId : undefined,
       post,
     };
     startTransition(async () => {
@@ -268,6 +272,16 @@ export function EntryForm({
             onChange={(e) => set("counterparty", e.target.value)}
             maxLength={120}
             placeholder={k === "tax_payment" ? "e.g. NBR, City Corporation" : "e.g. Meta, Bata Packaging"}
+          />
+        ) : null}
+
+        {(k === "expense" || k === "cod_settlement") && campaigns.length ? (
+          <Select
+            label="Campaign"
+            value={v.campaignId}
+            onChange={(e) => set("campaignId", e.target.value)}
+            options={[{ value: "", label: "Not linked to a campaign" }, ...campaigns.map((c) => ({ value: c.id, label: `${c.code} · ${c.name}` }))]}
+            hint="Counts this cost in the campaign's profitability."
           />
         ) : null}
 

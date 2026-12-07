@@ -1101,6 +1101,7 @@ export type Database = {
           kind: string
           title: string
           tax_year: string | null
+          campaign_id: string | null
           entry_date: string
           status: string
           amount: number
@@ -1128,6 +1129,7 @@ export type Database = {
           kind: string
           title: string
           tax_year?: string | null
+          campaign_id?: string | null
           entry_date?: string
           status?: string
           amount?: number
@@ -1154,6 +1156,7 @@ export type Database = {
           kind?: string
           title?: string
           tax_year?: string | null
+          campaign_id?: string | null
           entry_date?: string
           status?: string
           amount?: number
@@ -1452,6 +1455,258 @@ export type Database = {
           notes?: string | null
           uploaded_by?: string | null
           created_at?: string
+        }
+        Relationships: []
+      }
+      fin_campaigns: {
+        Row: {
+          id: string
+          code: string
+          name: string
+          start_date: string
+          end_date: string
+          product_ids: string[]
+          category_ids: string[]
+          notes: string | null
+          created_by: string | null
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          code: string
+          name: string
+          start_date: string
+          end_date: string
+          product_ids?: string[]
+          category_ids?: string[]
+          notes?: string | null
+          created_by?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          code?: string
+          name?: string
+          start_date?: string
+          end_date?: string
+          product_ids?: string[]
+          category_ids?: string[]
+          notes?: string | null
+          created_by?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      fin_planned_items: {
+        Row: {
+          id: string
+          title: string
+          direction: string
+          category: string
+          amount: number
+          expected_date: string
+          recurrence: string
+          status: string
+          notes: string | null
+          created_by: string | null
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          title: string
+          direction: string
+          category: string
+          amount: number
+          expected_date: string
+          recurrence?: string
+          status?: string
+          notes?: string | null
+          created_by?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          title?: string
+          direction?: string
+          category?: string
+          amount?: number
+          expected_date?: string
+          recurrence?: string
+          status?: string
+          notes?: string | null
+          created_by?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      fin_budgets: {
+        Row: {
+          id: string
+          month: string
+          area: string
+          amount: number
+          created_by: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          month: string
+          area: string
+          amount: number
+          created_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          month?: string
+          area?: string
+          amount?: number
+          created_by?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      fin_targets: {
+        Row: {
+          id: string
+          month: string
+          metric: string
+          target: number
+          created_by: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          month: string
+          metric: string
+          target: number
+          created_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          month?: string
+          metric?: string
+          target?: number
+          created_by?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      fin_profit_allocations: {
+        Row: {
+          id: string
+          label: string
+          basis: string
+          period_from: string | null
+          period_to: string | null
+          campaign_id: string | null
+          net_profit: number
+          founder_reward: number
+          reinvestment: number
+          reserve: number
+          payout_entry_id: string | null
+          notes: string | null
+          created_by: string | null
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          label: string
+          basis: string
+          period_from?: string | null
+          period_to?: string | null
+          campaign_id?: string | null
+          net_profit: number
+          founder_reward?: number
+          reinvestment?: number
+          reserve?: number
+          payout_entry_id?: string | null
+          notes?: string | null
+          created_by?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          label?: string
+          basis?: string
+          period_from?: string | null
+          period_to?: string | null
+          campaign_id?: string | null
+          net_profit?: number
+          founder_reward?: number
+          reinvestment?: number
+          reserve?: number
+          payout_entry_id?: string | null
+          notes?: string | null
+          created_by?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      fin_risk_alerts: {
+        Row: {
+          id: string
+          key: string
+          category: string
+          severity: string
+          title: string
+          description: string
+          impact: number | null
+          recommendation: string
+          action_href: string | null
+          data: Json
+          status: string
+          auto_resolved: boolean
+          first_detected_at: string
+          last_detected_at: string
+          resolved_at: string | null
+          resolved_by: string | null
+          resolution_note: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          key: string
+          category: string
+          severity: string
+          title: string
+          description: string
+          impact?: number | null
+          recommendation: string
+          action_href?: string | null
+          data?: Json
+          status?: string
+          auto_resolved?: boolean
+          first_detected_at?: string
+          last_detected_at?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          resolution_note?: string | null
+        }
+        Update: {
+          id?: string
+          key?: string
+          category?: string
+          severity?: string
+          title?: string
+          description?: string
+          impact?: number | null
+          recommendation?: string
+          action_href?: string | null
+          data?: Json
+          status?: string
+          auto_resolved?: boolean
+          first_detected_at?: string
+          last_detected_at?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          resolution_note?: string | null
         }
         Relationships: []
       }

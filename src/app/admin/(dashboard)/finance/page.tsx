@@ -147,7 +147,10 @@ export default async function FinanceOverviewPage({
             </h2>
             <Badge tone={health.status === "healthy" ? "success" : health.status === "attention" ? "warning" : "error"}>{health.label}</Badge>
           </div>
-          <span className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Based on today&apos;s ledger and your thresholds in settings</span>
+          <span className="flex items-center gap-[var(--spacing-lg)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
+            Based on today&apos;s ledger and your thresholds in settings
+            <TextLink href="/admin/finance/intelligence">Risk register</TextLink>
+          </span>
         </div>
         {alerts.length === 0 ? (
           <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">No financial alerts right now.</p>

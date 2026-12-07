@@ -142,13 +142,74 @@ export interface FinanceSettings {
   minCashReserve: number;
   fiscalYearStartMonth: number; // 1-12
   marketingCapPct: number | null; // % of net sales
+  // Risk thresholds (null = check off)
+  maxInventoryInvestment: number | null;
+  maxReturnRatePct: number | null;
+  maxCancellationRatePct: number | null;
+  maxCodRejectionRatePct: number | null;
+  minProductMarginPct: number | null;
+  maxMonthlyWithdrawals: number | null;
+  missingReceiptAbove: number | null;
+  // Planning assumptions (editable; used only for forecasts and risk ages)
+  codSettlementDays: number;
+  supplierTermsDays: number;
+  slowMovingDays: number;
+  deadStockDays: number;
+  // Profit allocation defaults (% of net profit)
+  founderRewardPct: number;
+  reinvestmentPct: number;
+  reservePct: number;
 }
 
 export const DEFAULT_FINANCE_SETTINGS: FinanceSettings = {
   minCashReserve: 0,
   fiscalYearStartMonth: 7,
   marketingCapPct: null,
+  maxInventoryInvestment: null,
+  maxReturnRatePct: null,
+  maxCancellationRatePct: null,
+  maxCodRejectionRatePct: null,
+  minProductMarginPct: null,
+  maxMonthlyWithdrawals: null,
+  missingReceiptAbove: null,
+  codSettlementDays: 7,
+  supplierTermsDays: 30,
+  slowMovingDays: 60,
+  deadStockDays: 120,
+  founderRewardPct: 0,
+  reinvestmentPct: 100,
+  reservePct: 0,
 };
+
+export const NULLABLE_SETTING_KEYS = [
+  "marketingCapPct",
+  "maxInventoryInvestment",
+  "maxReturnRatePct",
+  "maxCancellationRatePct",
+  "maxCodRejectionRatePct",
+  "minProductMarginPct",
+  "maxMonthlyWithdrawals",
+  "missingReceiptAbove",
+] as const;
 
 export const PNL_BASIS =
   "Accrual basis: sales and their product cost count when an order is delivered; returns and refunds when recorded; expenses on their transaction date. Drafts are excluded.";
+
+/** Fills defaults and clamps values. Shared by the reader and the save action. */
+export function normaliseSettings(v: Partial<Record<keyof FinanceSettings, unknown>>): FinanceSettings {
+  const d = DEFAULT_FINANCE_SETTINGS;
+  const num = (x: unknown, fallback: number) => (x === null || x === undefined || x === "" || !Number.isFinite(Number(x)) ? fallback : Number(x));
+  const opt = (x: unknown) => (x === null || x === undefined || x === "" || !Number.isFinite(Number(x)) ? null : Number(x));
+  const out = { ...d } as FinanceSettings;
+  out.minCashReserve = Math.max(0, num(v.minCashReserve, d.minCashReserve));
+  out.fiscalYearStartMonth = Math.min(12, Math.max(1, Math.round(num(v.fiscalYearStartMonth, d.fiscalYearStartMonth))));
+  for (const k of NULLABLE_SETTING_KEYS) out[k] = opt(v[k]);
+  out.codSettlementDays = Math.max(0, Math.round(num(v.codSettlementDays, d.codSettlementDays)));
+  out.supplierTermsDays = Math.max(0, Math.round(num(v.supplierTermsDays, d.supplierTermsDays)));
+  out.slowMovingDays = Math.max(1, Math.round(num(v.slowMovingDays, d.slowMovingDays)));
+  out.deadStockDays = Math.max(1, Math.round(num(v.deadStockDays, d.deadStockDays)));
+  out.founderRewardPct = num(v.founderRewardPct, d.founderRewardPct);
+  out.reinvestmentPct = num(v.reinvestmentPct, d.reinvestmentPct);
+  out.reservePct = num(v.reservePct, d.reservePct);
+  return out;
+}

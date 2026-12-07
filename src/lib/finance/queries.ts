@@ -1,7 +1,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import {
-  DEFAULT_FINANCE_SETTINGS,
+  normaliseSettings,
   isMoneyAccount,
   toPaisa,
   fromPaisa,
@@ -23,12 +23,7 @@ export async function financeAccess(): Promise<{ allowed: boolean; supabase: DB 
 export async function getFinanceSettings(supabase?: DB): Promise<FinanceSettings> {
   const db = supabase ?? (await createClient());
   const { data } = await db.from("app_settings").select("value").eq("key", "finance").maybeSingle();
-  const v = (data?.value ?? {}) as Partial<FinanceSettings>;
-  return {
-    minCashReserve: Number(v.minCashReserve ?? DEFAULT_FINANCE_SETTINGS.minCashReserve) || 0,
-    fiscalYearStartMonth: Math.min(12, Math.max(1, Number(v.fiscalYearStartMonth ?? 7) || 7)),
-    marketingCapPct: v.marketingCapPct === null || v.marketingCapPct === undefined ? null : Number(v.marketingCapPct),
-  };
+  return normaliseSettings((data?.value ?? {}) as Partial<FinanceSettings>);
 }
 
 export async function getAccounts(supabase?: DB): Promise<FinAccount[]> {
@@ -751,4 +746,19 @@ export async function countPartialOrders() {
   const db = await createClient();
   const { count } = await db.from("orders").select("id", { count: "exact", head: true }).eq("payment_status", "partial");
   return count ?? 0;
+}
+
+/** Posted ledger lines for a date range (for analysis modules). */
+export async function getLedgerLines(opts: { from?: string; to?: string } = {}): Promise<{ lines: Line[]; accounts: FinAccount[] }> {
+  const db = await createClient();
+  const [lines, accounts] = await Promise.all([loadLines(db, opts), getAccounts(db)]);
+  return { lines, accounts };
+}
+
+export { computePnl };
+
+export async function listCampaignOptions() {
+  const db = await createClient();
+  const { data } = await db.from("fin_campaigns").select("id, code, name").order("start_date", { ascending: false });
+  return data ?? [];
 }
