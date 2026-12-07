@@ -89,7 +89,7 @@ export function buildAlerts(input: {
       title: `${formatTaka(today.pendingCod)} in COD is still with couriers`,
       description: "Cash collected on delivered COD orders that hasn't been settled to your account.",
       impact: today.pendingCod,
-      action: { label: "Record COD settlement", href: "/admin/finance/transactions/new?kind=cod_settlement" },
+      action: { label: "Record COD settlement", href: "/admin/finance/cod" },
       source: "COD clearing account balance.",
     });
   }

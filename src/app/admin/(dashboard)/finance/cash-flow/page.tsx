@@ -29,7 +29,7 @@ export default async function CashFlowPage({ searchParams }: { searchParams: Pro
         description={period.label}
         basis="Actual money in and out of your bank, cash, bKash, Nagad and gateway accounts. Transfers between your own accounts are excluded. COD with couriers isn't cash until it's settled."
         actions={
-          <LinkButton href="/admin/finance/transactions/new?kind=cod_settlement" size="small">
+          <LinkButton href="/admin/finance/cod" size="small">
             <Add size={18} color="currentColor" />
             Record COD settlement
           </LinkButton>

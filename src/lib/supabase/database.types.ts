@@ -1741,6 +1741,47 @@ export type Database = {
           { foreignKeyName: "fin_entry_lines_account_id_fkey"; columns: ["account_id"]; isOneToOne: false; referencedRelation: "fin_accounts"; referencedColumns: ["id"] }
         ]
       }
+      fin_stock_baseline: {
+        Row: { batch_id: string; units: number; offset_amount: number; created_at: string }
+        ComputedFields: never
+        Insert: { batch_id: string; units: number; offset_amount?: number; created_at?: string }
+        Update: { batch_id?: string; units?: number; offset_amount?: number; created_at?: string }
+        Relationships: []
+      }
+      fin_cod_settlements: {
+        Row: {
+          id: string
+          courier: string
+          settled_on: string
+          reference: string | null
+          deposit_account_id: string
+          collected: number
+          fee: number
+          written_off: number
+          received: number
+          notes: string | null
+          entry_id: string
+          created_by: string | null
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: never
+        Update: never
+        Relationships: [
+          { foreignKeyName: "fin_cod_settlements_entry_id_fkey"; columns: ["entry_id"]; isOneToOne: true; referencedRelation: "fin_entries"; referencedColumns: ["id"] },
+          { foreignKeyName: "fin_cod_settlements_deposit_account_id_fkey"; columns: ["deposit_account_id"]; isOneToOne: false; referencedRelation: "fin_accounts"; referencedColumns: ["id"] }
+        ]
+      }
+      fin_cod_settlement_lines: {
+        Row: { id: string; settlement_id: string; order_id: string; expected: number; collected: number; written_off: number }
+        ComputedFields: never
+        Insert: never
+        Update: never
+        Relationships: [
+          { foreignKeyName: "fin_cod_settlement_lines_settlement_id_fkey"; columns: ["settlement_id"]; isOneToOne: false; referencedRelation: "fin_cod_settlements"; referencedColumns: ["id"] },
+          { foreignKeyName: "fin_cod_settlement_lines_order_id_fkey"; columns: ["order_id"]; isOneToOne: false; referencedRelation: "orders"; referencedColumns: ["id"] }
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -1801,6 +1842,23 @@ export type Database = {
       fin_save_entry: { Args: { p_id: string | null; p_header: Json; p_lines: Json; p_post: boolean }; Returns: string }
       fin_reverse_entry: { Args: { p_id: string; p_reason: string }; Returns: string }
       fin_sync_vat_return: { Args: { p_id: string }; Returns: undefined }
+      fin_record_cod_settlement: { Args: { p: Json }; Returns: string }
+      fin_cod_orders: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          order_id: string
+          order_no: number
+          courier: string | null
+          tracking_number: string | null
+          customer_name: string | null
+          total: number
+          collected: number
+          written_off: number
+          outstanding: number
+          delivered_on: string
+          payment_status: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never

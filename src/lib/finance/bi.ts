@@ -676,7 +676,7 @@ export async function detectRisks(): Promise<DetectedRisk[]> {
       description: `${fmt(oldCod.reduce((s, c) => s + c.amount, 0))} collected by couriers is older than your ${settings.codSettlementDays}-day settlement assumption (oldest ${Math.max(...oldCod.map((c) => c.ageDays))} days).`,
       impact: oldCod.reduce((s, c) => s + c.amount, 0),
       recommendation: "Ask the courier for a payout statement and record the settlement.",
-      actionHref: "/admin/finance/transactions/new?kind=cod_settlement",
+      actionHref: "/admin/finance/cod",
       data: { items: oldCod.length },
     });
   const withdrawals30 = fromPaisa(monthLines.lines.filter((l) => monthLines.accounts.find((a) => a.id === l.accountId)?.code === "3100").reduce((s, l) => s + l.net, 0));

@@ -103,6 +103,22 @@ export function AdjustBatchForm({ batch }: { batch: BatchDetail }) {
             error={fieldErrors.damaged_quantity}
           />
         </div>
+        {(() => {
+          const lost = batch.remainingQuantity - remainingQuantity;
+          const dmg = damagedQuantity - batch.damagedQuantity;
+          const parts: string[] = [];
+          if (dmg !== 0) parts.push(`${dmg > 0 ? "Writes off" : "Restores"} ${formatBDT(Math.abs(dmg) * batch.landedUnitCost)} as damaged stock.`);
+          const unexplained = lost - dmg;
+          if (unexplained !== 0)
+            parts.push(
+              `${unexplained > 0 ? `${unexplained} unit${unexplained === 1 ? "" : "s"} missing` : `${-unexplained} unit${unexplained === -1 ? "" : "s"} found`} · ${formatBDT(Math.abs(unexplained) * batch.landedUnitCost)} posted to stock count adjustments in Finance.`
+            );
+          return parts.length ? (
+            <p className="rounded-[var(--radius-2xl)] bg-[var(--color-bg-secondary)] px-[var(--spacing-lg)] py-[var(--spacing-md)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
+              {parts.join(" ")}
+            </p>
+          ) : null;
+        })()}
         <Textarea
           label="Notes"
           placeholder="What changed, and why"
