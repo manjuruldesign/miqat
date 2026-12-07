@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Add, ArrowLeft2, ArrowRight2, Box1, SearchNormal1 } from "@/lib/iconsax";
+import { Add, ArrowLeft2, ArrowRight2, Box1 } from "@/lib/iconsax";
 import { ListBody, ListPagination, paginate } from "@/components/admin/list-frame";
 import {
   countPendingReviews,
@@ -18,6 +18,7 @@ import { EmptyState } from "@/components/admin/empty-state";
 import { RouteDrawer } from "@/components/admin/route-drawer";
 import { ProductForm } from "@/components/admin/products/product-form";
 import { ReviewManager } from "@/components/admin/products/review-manager";
+import { NewCategoryForm } from "@/components/admin/products/new-category-form";
 import { ProductsToolbar } from "@/components/admin/products/products-toolbar";
 import { CategoryCardView, priceRange } from "@/components/admin/products/category-card";
 
@@ -27,7 +28,7 @@ const STATUS_TONE: Record<ProductStatus, BadgeTone> = { draft: "neutral", active
 const STATUS_LABEL: Record<ProductStatus, string> = { draft: "Draft", active: "Active", archived: "Archived" };
 const STATUSES: ProductStatus[] = ["active", "draft", "archived"];
 
-type Sp = { q?: string; status?: string; category?: string; page?: string; product?: string; tab?: string };
+type Sp = { create?: string; q?: string; status?: string; category?: string; page?: string; product?: string; tab?: string };
 
 function listHref(category: string, sp: Pick<Sp, "q" | "status" | "page">, extra: Record<string, string> = {}) {
   const p = new URLSearchParams({ category });
@@ -46,32 +47,24 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
   if (!sp.category && sp.q?.trim()) return <CategoryList sp={{ ...sp, category: "all" }} cards={cards} />;
   if (sp.category) return <CategoryList sp={sp} cards={cards} />;
 
-  const totalProducts = cards.reduce((t, c) => t + c.products, 0);
   return (
     <div className="flex flex-col gap-[var(--spacing-xl)]">
       <div className="flex flex-wrap items-start justify-between gap-[var(--spacing-lg)]">
         <div>
           <h1 className="text-[length:var(--text-display-xs)] font-medium leading-[var(--leading-display-xs)]">Products</h1>
-          <p className="mt-1 text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-            {totalProducts} product{totalProducts === 1 ? "" : "s"} across {cards.length} categor{cards.length === 1 ? "y" : "ies"}. Open a category to manage its products.
+          <p className="mt-1 max-w-[640px] text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
+            Your catalogue, organised the way customers browse it. Open a category to add, edit, price and stock its products.
           </p>
         </div>
         <div className="flex gap-[var(--spacing-md)]">
           <LinkButton href="/admin/products/categories" size="small" variant="secondary">
-            Categories
+            Reorder categories
           </LinkButton>
-          <LinkButton href="/admin/products/new" size="small">
-            <Add size={18} color="currentColor" /> Add product
+          <LinkButton href="/admin/products?create=category" scroll={false} size="small">
+            <Add size={18} color="currentColor" /> Add new category
           </LinkButton>
         </div>
       </div>
-
-      <form method="get" role="search" className="flex rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)]">
-        <label className="flex h-[var(--control-height)] flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4 focus-within:border-[var(--color-brand-500)]">
-          <SearchNormal1 size={16} color="currentColor" className="text-[var(--color-text-tertiary)]" />
-          <input name="q" placeholder="Search all products by name" aria-label="Search all products" className="w-full bg-transparent text-[length:var(--text-sm)] outline-none" />
-        </label>
-      </form>
 
       {error ? (
         <section className="rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
@@ -79,7 +72,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
         </section>
       ) : cards.length === 0 ? (
         <section className="rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
-          <EmptyState icon={Box1} title="No categories yet" description="Create a category first, then add products to it." actionLabel="Manage categories" actionHref="/admin/products/categories" />
+          <EmptyState icon={Box1} title="No categories yet" description="Create your first category, then add products to it." actionLabel="Add new category" actionHref="/admin/products?create=category" />
         </section>
       ) : (
         <ul className="grid grid-cols-1 gap-[var(--spacing-lg)] sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
@@ -90,6 +83,12 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
           ))}
         </ul>
       )}
+
+      {sp.create === "category" ? (
+        <RouteDrawer title="Add new category" description="Group related products. You'll add products to it next." closeHref="/admin/products">
+          <NewCategoryForm cancelHref="/admin/products" />
+        </RouteDrawer>
+      ) : null}
     </div>
   );
 }
@@ -138,7 +137,7 @@ async function CategoryList({ sp, cards }: { sp: Sp; cards: CategoryCard[] }) {
         </div>
         <div className="flex gap-[var(--spacing-md)]">
           <LinkButton href="/admin/products/categories" size="small" variant="secondary">
-            Categories
+            Reorder categories
           </LinkButton>
           <LinkButton href={addHref} size="small">
             <Add size={18} color="currentColor" /> Add product

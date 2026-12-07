@@ -60,3 +60,63 @@ export async function saveCategoryMenu(rows: CategoryMenuInput[]): Promise<Categ
   revalidatePath("/", "layout");
   return { success: true };
 }
+
+export interface NewCategoryInput {
+  name: string;
+  slug: string;
+  description: string;
+  showInMenu: boolean;
+}
+
+export type NewCategoryResult = { success: true; slug: string } | { success: false; error: string; fieldErrors?: Record<string, string> };
+
+const slugify = (v: string) =>
+  v
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
+
+/** Create a category at the end of the menu order. It starts hidden from the store menu unless asked. */
+export async function createCategory(input: NewCategoryInput): Promise<NewCategoryResult> {
+  const name = input.name.trim();
+  const slug = slugify(input.slug || input.name);
+  const description = input.description.trim();
+  const fieldErrors: Record<string, string> = {};
+  if (name.length < 2) fieldErrors.name = "Give the category a name.";
+  if (name.length > 40) fieldErrors.name = "Keep the name to 40 characters.";
+  if (!slug) fieldErrors.slug = "Use letters or numbers for the web address.";
+  if (description.length > 300) fieldErrors.description = "Keep the description to 300 characters.";
+  if (Object.keys(fieldErrors).length) return { success: false, error: "Please fix the highlighted fields.", fieldErrors };
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { success: false, error: "Your session has expired — sign in again." };
+
+  const { data: existing } = await supabase.from("categories").select("slug, name, sort_order");
+  if ((existing ?? []).some((c) => c.slug === slug))
+    return { success: false, error: "Please fix the highlighted fields.", fieldErrors: { slug: "Another category already uses this web address." } };
+  if ((existing ?? []).some((c) => c.name.trim().toLowerCase() === name.toLowerCase()))
+    return { success: false, error: "Please fix the highlighted fields.", fieldErrors: { name: "A category with this name already exists." } };
+  const sortOrder = Math.max(-1, ...(existing ?? []).map((c) => c.sort_order)) + 1;
+
+  const { error } = await supabase
+    .from("categories")
+    .insert({ name, slug, description: description || null, show_in_menu: input.showInMenu, sort_order: sortOrder });
+  if (error) return { success: false, error: error.message };
+
+  await supabase.from("admin_activity").insert({
+    area: "categories",
+    action: `Created category ${name}${input.showInMenu ? " (shown in the store menu)" : ""}`.slice(0, 200),
+    sensitive: false,
+    actor_id: user.id,
+  });
+  revalidateTag(SETTINGS_TAG, "max");
+  revalidateTag("catalog", "max");
+  revalidatePath("/admin/products", "layout");
+  if (input.showInMenu) revalidatePath("/", "layout");
+  return { success: true, slug };
+}
