@@ -32,10 +32,10 @@ export const buttonVariants = cva(
           "bg-[var(--color-error-500)] text-[var(--color-neutral-0)] shadow-[0px_1px_2px_0px_rgba(13,13,18,0.06)] hover:bg-[var(--color-error-600)]",
       },
       size: {
-        big: "h-14 px-[var(--spacing-2xl)] text-[length:var(--text-md)] leading-[var(--leading-md)]",
-        medium: "h-14 px-[var(--spacing-xl)] text-[length:var(--text-md)] leading-[var(--leading-md)]",
-        small: "h-14 px-[var(--spacing-xl)] text-[length:var(--text-sm)] leading-[var(--leading-sm)]",
-        xsmall: "h-14 px-[var(--spacing-lg)] text-[length:var(--text-sm)] leading-[var(--leading-sm)]",
+        big: "h-[var(--control-height)] px-[var(--spacing-2xl)] text-[length:var(--text-md)] leading-[var(--leading-md)]",
+        medium: "h-[var(--control-height)] px-[var(--spacing-xl)] text-[length:var(--text-md)] leading-[var(--leading-md)]",
+        small: "h-[var(--control-height)] px-[var(--spacing-xl)] text-[length:var(--text-sm)] leading-[var(--leading-sm)]",
+        xsmall: "h-[var(--control-height)] px-[var(--spacing-lg)] text-[length:var(--text-sm)] leading-[var(--leading-sm)]",
       },
       iconOnly: {
         true: "aspect-square px-0",

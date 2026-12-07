@@ -204,7 +204,7 @@ export function CustomerForm({
             </span>
           </p>
           <div className="flex flex-wrap gap-2">
-            <Link href={`/admin/customers/${duplicate.id}`} className={cn("inline-flex h-14 items-center rounded-full bg-[var(--color-brand-bg)] px-5 text-[length:var(--text-sm)] font-medium text-white")}>
+            <Link href={`/admin/customers/${duplicate.id}`} className={cn("inline-flex h-12 items-center rounded-full bg-[var(--color-brand-bg)] px-5 text-[length:var(--text-sm)] font-medium text-white")}>
               Open {duplicate.name}
             </Link>
             <Button type="button" variant="secondary" size="small" disabled={pending} onClick={() => submit(true)}>

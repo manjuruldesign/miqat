@@ -75,11 +75,11 @@ export function MediaLibrary({ files }: { files: MediaItem[] }) {
       {msg && <p role={msg.ok ? "status" : "alert"} className={cn("rounded-[var(--radius-2xl)] px-4 py-3 text-[length:var(--text-sm)]", msg.ok ? "bg-[var(--color-success-50)] text-[var(--color-success-800)]" : "bg-[var(--color-error-50)] text-[var(--color-error-600)]")}>{msg.text}</p>}
       <section className={CCARD}>
         <div className="flex flex-wrap items-center gap-2">
-          <label className="flex h-14 min-w-[220px] flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4">
+          <label className="flex h-12 min-w-[220px] flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4">
             <SearchNormal1 size={16} color="currentColor" className="text-[var(--color-text-tertiary)]" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by file name" className="w-full bg-transparent text-[length:var(--text-sm)] outline-none" aria-label="Search media" />
           </label>
-          <select value={folder} onChange={(e) => setFolder(e.target.value as typeof folder)} aria-label="Folder" className="h-14 rounded-full border border-[var(--color-border-default)] bg-transparent px-5 text-[length:var(--text-sm)]">
+          <select value={folder} onChange={(e) => setFolder(e.target.value as typeof folder)} aria-label="Folder" className="h-12 rounded-full border border-[var(--color-border-default)] bg-transparent px-5 text-[length:var(--text-sm)]">
             <option value="all">All images</option>
             <option value="site-media">Banners & pages</option>
             <option value="product-images">Product photos</option>

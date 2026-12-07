@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Checkbox } from "@/components/ui/checkbox";
 import { XClose } from "@/components/ui/x-close";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -32,30 +33,10 @@ const CATEGORY_ORDER = ["islamic-books", "watches", "foods", "panjabi-clothing",
 
 /* ---------------------------------------------------------------- pieces */
 
-function Checkbox({ checked }: { checked: boolean }) {
-  return (
-    <span
-      aria-hidden
-      className={`flex size-4 shrink-0 items-center justify-center rounded-[4px] transition-colors ${
-        checked ? "bg-[#89122e]" : "border border-[#e1e4ea] bg-white"
-      }`}
-    >
-      {checked && (
-        <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-          <path d="M1 4l2.5 2.5L9 1" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      )}
-    </span>
-  );
-}
-
 function CheckRow({ label, count, checked, onChange }: { label: string; count: number; checked: boolean; onChange: () => void }) {
   return (
     <label className="flex w-full cursor-pointer items-center gap-2.5 tracking-[-0.1px]">
-      <input type="checkbox" checked={checked} onChange={onChange} className="peer sr-only" />
-      <span className="rounded-[4px] peer-focus-visible:ring-2 peer-focus-visible:ring-[#89122e]/40">
-        <Checkbox checked={checked} />
-      </span>
+      <Checkbox size="sm" checked={checked} onChange={onChange} />
       <span className={`min-w-0 flex-1 text-sm leading-5 ${checked ? "text-[#181b25]" : "text-[#525866]"}`}>{label}</span>
       <span className="text-xs font-medium leading-4 text-[#717784]">{count}</span>
     </label>

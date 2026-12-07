@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Checkbox } from "@/components/ui/checkbox";
 import Link from "next/link";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ArrowDown2, ArrowRight2, Box, CloseCircle, TickCircle } from "@/lib/iconsax";
@@ -256,14 +257,7 @@ export function PartnerForm({ kind, request }: { kind: PartnerKind; request?: st
       case "checkbox":
         return (
           <label className="flex cursor-pointer items-center gap-3 text-base leading-6 text-[#181b25]">
-            <input
-              id={id(f.name)}
-              type="checkbox"
-              checked={Boolean(val)}
-              onChange={(e) => setField(f.name, e.target.checked)}
-              className="size-5 shrink-0 cursor-pointer accent-[#89122e]"
-              {...aria(f.name)}
-            />
+            <Checkbox id={id(f.name)} checked={Boolean(val)} onChange={(e) => setField(f.name, e.target.checked)} {...aria(f.name)} />
             <span>
               {f.href ? (
                 <>

@@ -91,7 +91,7 @@ export function OrdersToolbar({
           go({ q: q.trim() });
         }}
       >
-        <label className="flex h-14 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4 focus-within:border-[var(--color-brand-500)]">
+        <label className="flex h-12 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4 focus-within:border-[var(--color-brand-500)]">
           <SearchNormal1 size={16} color="currentColor" className="text-[var(--color-text-tertiary)]" />
           <input
             value={q}

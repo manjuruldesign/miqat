@@ -10,7 +10,7 @@ export function shiftMonth(month: string, n: number) {
 
 /** Previous / next month switcher for monthly planning pages. */
 export function MonthNav({ month, base }: { month: string; base: string }) {
-  const btn = "flex size-14 items-center justify-center rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-tertiary)]";
+  const btn = "flex size-12 items-center justify-center rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-tertiary)]";
   return (
     <div className="flex items-center gap-[var(--spacing-md)]">
       <Link href={`${base}?month=${shiftMonth(month, -1)}`} className={btn} aria-label="Previous month">

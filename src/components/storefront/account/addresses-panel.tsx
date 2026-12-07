@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Add, Building, Home, Location } from "@/lib/iconsax";
 import { DEMO_ADDRESSES, type SavedAddress } from "@/lib/storefront/account";
 import { Button, FieldLabel, Modal, SelectInput, TextInput, usePersistentState, useToast } from "./ui";
@@ -153,12 +154,7 @@ export function AddressesPanel() {
               <TextInput value={editing.line} onChange={(e) => set("line")(e.target.value)} placeholder="House, road, block" />
             </label>
             <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[#181b25]">
-              <input
-                type="checkbox"
-                checked={editing.isDefault}
-                onChange={(e) => set("isDefault")(e.target.checked)}
-                className="size-4 accent-[#89122e]"
-              />
+              <Checkbox checked={editing.isDefault} onChange={(e) => set("isDefault")(e.target.checked)} />
               Use as my default delivery address
             </label>
             <div className="flex gap-3 border-t border-[#f2f5f8] pt-5">

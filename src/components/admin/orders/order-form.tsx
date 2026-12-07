@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Checkbox } from "@/components/ui/checkbox";
 import { DrawerFooter } from "@/components/admin/route-drawer";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -235,7 +236,7 @@ export function OrderForm(p: Props) {
             <Select label="Payment method" value={method} onChange={(e) => setMethod(e.target.value)} options={p.paymentMethods} error={fe.payment_method} />
             {method !== "cod" && (
               <label className="flex items-start gap-2 text-[length:var(--text-sm)]">
-                <input type="checkbox" checked={paid} onChange={(e) => setPaid(e.target.checked)} className="mt-1 accent-[var(--color-brand-bg)]" />
+                <Checkbox checked={paid} onChange={(e) => setPaid(e.target.checked)} className="mt-0.5" />
                 <span>Payment already received<span className="block text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Only tick this once the money is in your account.</span></span>
               </label>
             )}
@@ -258,14 +259,14 @@ export function OrderForm(p: Props) {
             <div className="flex justify-between"><dt className="text-[var(--color-text-secondary)]">Delivery</dt><dd>{bdt(Number.isFinite(feeNum) ? feeNum : 0)}</dd></div>
             <div className="flex items-center justify-between gap-3">
               <dt className="text-[var(--color-text-secondary)]">Discount</dt>
-              <dd><input aria-label="Discount (৳)" type="number" min={0} value={discount} onChange={(e) => setDiscount(e.target.value)} className="h-14 w-28 rounded-full border border-[var(--color-border-default)] px-3 text-right outline-none focus:border-[var(--color-brand-500)]" /></dd>
+              <dd><input aria-label="Discount (৳)" type="number" min={0} value={discount} onChange={(e) => setDiscount(e.target.value)} className="h-12 w-28 rounded-full border border-[var(--color-border-default)] px-3 text-right outline-none focus:border-[var(--color-brand-500)]" /></dd>
             </div>
             {fe.discount && <p className="text-[length:var(--text-xs)] text-[var(--color-error-500)]">{fe.discount}</p>}
             <div className="mt-1 flex justify-between border-t border-[var(--color-border-default)] pt-3 text-[length:var(--text-md)] font-medium"><dt>Total</dt><dd>{bdt(total)}</dd></div>
           </dl>
           {p.mode === "create" && (
             <label className="flex items-start gap-2 text-[length:var(--text-sm)]">
-              <input type="checkbox" checked={confirmNow} onChange={(e) => setConfirmNow(e.target.checked)} className="mt-1 accent-[var(--color-brand-bg)]" />
+              <Checkbox checked={confirmNow} onChange={(e) => setConfirmNow(e.target.checked)} className="mt-0.5" />
               <span>Confirm now and reserve stock<span className="block text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Leave unticked to keep it pending until you&apos;ve called the customer.</span></span>
             </label>
           )}

@@ -82,7 +82,7 @@ function FileField({ label, value, name, onChange, hint }: { label: string; valu
           </Button>
         </div>
       ) : (
-        <label className="flex h-14 cursor-pointer items-center justify-center gap-[var(--spacing-md)] rounded-[var(--radius-full)] border border-dashed border-[var(--color-border-strong)] text-[length:var(--text-sm)] font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)]">
+        <label className="flex h-12 cursor-pointer items-center justify-center gap-[var(--spacing-md)] rounded-[var(--radius-full)] border border-dashed border-[var(--color-border-strong)] text-[length:var(--text-sm)] font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)]">
           <DocumentUpload size={18} color="currentColor" />
           {busy ? "Uploading…" : "Upload a photo or PDF (up to 10 MB)"}
           <input

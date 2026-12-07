@@ -8,7 +8,7 @@ import { InfoCircle } from "@/lib/iconsax";
  * MIQAT text input — Figma "Text Input" (53:3013).
  *
  * Variants
- *  - Height: 56px for every size, matching buttons across the admin and storefront.
+ *  - Height: var(--control-height) for every size (56px storefront, 48px admin), matching buttons.
  *  - size  "lg" (Large, default): px 24 (phone: px 20) · "sm" (Small): px 16
  *  - phone: Bangladesh flag + "+880" prefix before the number (MIQAT only ships in Bangladesh,
  *           so the country is fixed and the prefix is not a menu)
@@ -92,7 +92,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         <div
           className={cn(
             "flex w-full items-center gap-2 rounded-[var(--radius-full)] border bg-[var(--color-neutral-00,#fff)] transition-[border-color,box-shadow]",
-            "h-14", size === "lg" ? (phone ? "px-5" : "px-6") : "px-4",
+            "h-[var(--control-height)]", size === "lg" ? (phone ? "px-5" : "px-6") : "px-4",
             error || invalid
               ? "border-[var(--color-error-300)] shadow-focus-error"
               : "border-[var(--color-neutral-200)] focus-within:border-[var(--color-brand-500)] focus-within:shadow-focus-brand",

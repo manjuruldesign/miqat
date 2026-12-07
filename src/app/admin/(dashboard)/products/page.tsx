@@ -142,7 +142,7 @@ export default async function AdminProductsPage({
         />
         <button
           type="submit"
-          className="h-14 whitespace-nowrap rounded-[var(--radius-full)] border border-[var(--color-border-default)] px-[var(--spacing-xl)] text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-bg-secondary)]"
+          className="h-12 whitespace-nowrap rounded-[var(--radius-full)] border border-[var(--color-border-default)] px-[var(--spacing-xl)] text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-bg-secondary)]"
         >
           Apply
         </button>

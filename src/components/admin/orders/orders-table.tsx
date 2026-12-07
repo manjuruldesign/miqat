@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Checkbox } from "@/components/ui/checkbox";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { More, TickCircle } from "@/lib/iconsax";
@@ -64,9 +65,9 @@ export function OrdersTable({ rows }: { rows: OrderListRow[] }) {
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-2xl)] bg-[#181b25] px-4 py-2.5 text-white">
           <span className="text-[length:var(--text-sm)]">{selected.size} selected{pendingSelected.length !== selected.size ? ` · ${pendingSelected.length} pending` : ""}</span>
           <span className="flex gap-2">
-            <button type="button" onClick={() => setSelected(new Set())} className="h-14 whitespace-nowrap rounded-full px-4 text-[length:var(--text-sm)] hover:bg-white/10">Clear</button>
-            <a href={`/admin/orders/export?ids=${[...selected].join(",")}`} download className="inline-flex h-14 whitespace-nowrap items-center rounded-full px-4 text-[length:var(--text-sm)] hover:bg-white/10">Export selected</a>
-            <button type="button" disabled={!pendingSelected.length} onClick={() => setConfirming(true)} className="h-14 whitespace-nowrap rounded-full bg-white px-5 text-[length:var(--text-sm)] font-medium text-[#181b25] disabled:opacity-40">
+            <button type="button" onClick={() => setSelected(new Set())} className="h-12 whitespace-nowrap rounded-full px-4 text-[length:var(--text-sm)] hover:bg-white/10">Clear</button>
+            <a href={`/admin/orders/export?ids=${[...selected].join(",")}`} download className="inline-flex h-12 whitespace-nowrap items-center rounded-full px-4 text-[length:var(--text-sm)] hover:bg-white/10">Export selected</a>
+            <button type="button" disabled={!pendingSelected.length} onClick={() => setConfirming(true)} className="h-12 whitespace-nowrap rounded-full bg-white px-5 text-[length:var(--text-sm)] font-medium text-[#181b25] disabled:opacity-40">
               Confirm {pendingSelected.length || ""} pending
             </button>
           </span>
@@ -78,7 +79,7 @@ export function OrdersTable({ rows }: { rows: OrderListRow[] }) {
           <thead className="bg-[var(--color-bg-secondary)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
             <tr>
               <th className="w-10 pl-[var(--spacing-xl)]">
-                <input type="checkbox" aria-label="Select all on this page" checked={allOnPage} onChange={() => setSelected(allOnPage ? new Set() : new Set(rows.map((r) => r.id)))} className="accent-[var(--color-brand-bg)]" />
+                <Checkbox aria-label="Select all on this page" checked={allOnPage} indeterminate={!allOnPage && rows.some((r) => selected.has(r.id))} onChange={() => setSelected(allOnPage ? new Set() : new Set(rows.map((r) => r.id)))} />
               </th>
               <th className="px-3 py-3 font-medium">Order · date</th>
               <th className="px-3 py-3 font-medium">Customer</th>
@@ -94,7 +95,7 @@ export function OrdersTable({ rows }: { rows: OrderListRow[] }) {
             {rows.map((r) => (
               <tr key={r.id} className={cn("border-t border-[var(--color-border-default)] hover:bg-[var(--color-bg-secondary)]", selected.has(r.id) && "bg-[var(--color-brand-50)]/50")}>
                 <td className="pl-[var(--spacing-xl)]">
-                  <input type="checkbox" aria-label={`Select ${orderNumber(r.orderNo, r.id)}`} checked={selected.has(r.id)} onChange={() => toggle(r.id)} className="accent-[var(--color-brand-bg)]" />
+                  <Checkbox aria-label={`Select ${orderNumber(r.orderNo, r.id)}`} checked={selected.has(r.id)} onChange={() => toggle(r.id)} />
                 </td>
                 <td className="px-3 py-3">
                   <Link href={`/admin/orders/${r.id}`} className="font-medium hover:text-[var(--color-brand-text)]">#{orderNumber(r.orderNo, r.id)}</Link>

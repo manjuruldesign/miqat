@@ -29,16 +29,16 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
     <>
       <PageTitle title="Activity log" subtitle="Who changed what in Settings and Content, and when." />
       <form method="get" className={cn(SCARD, "flex-row flex-wrap items-center")}>
-        <label className="flex h-14 min-w-[220px] flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4">
+        <label className="flex h-12 min-w-[220px] flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4">
           <SearchNormal1 size={18} color="currentColor" className="text-[var(--color-text-tertiary)]" />
           <input name="q" defaultValue={q} placeholder="Search changes" aria-label="Search changes" className="w-full bg-transparent text-[length:var(--text-sm)] outline-none" />
         </label>
-        <select name="area" defaultValue={area} aria-label="Area" className="h-14 rounded-full border border-[var(--color-border-default)] bg-transparent px-5 text-[length:var(--text-sm)]">
+        <select name="area" defaultValue={area} aria-label="Area" className="h-12 rounded-full border border-[var(--color-border-default)] bg-transparent px-5 text-[length:var(--text-sm)]">
           {AREAS.map(([v, l]) => (
             <option key={v} value={v}>{l}</option>
           ))}
         </select>
-        <button type="submit" className="h-14 whitespace-nowrap rounded-full border border-[var(--color-border-default)] px-5 text-[length:var(--text-sm)] font-medium hover:bg-[var(--color-bg-secondary)]">Apply</button>
+        <button type="submit" className="h-12 whitespace-nowrap rounded-full border border-[var(--color-border-default)] px-5 text-[length:var(--text-sm)] font-medium hover:bg-[var(--color-bg-secondary)]">Apply</button>
         {(q || area !== "all") && <Link href="/admin/settings/activity" className="text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)]">Clear</Link>}
       </form>
       {error ? (

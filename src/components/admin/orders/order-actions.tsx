@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Checkbox } from "@/components/ui/checkbox";
 import { XClose } from "@/components/ui/x-close";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -185,7 +186,7 @@ export function OrderActionBar(p: Props) {
           <Select label="Why did it come back?" value={reason} placeholder="Choose a reason" onChange={(e) => setReason(e.target.value)} options={RETURN_REASONS.map((r) => ({ value: r, label: r }))} />
           <Textarea label="Details (optional)" rows={2} value={detail} onChange={(e) => setDetail(e.target.value)} maxLength={500} />
           <label className="flex items-start gap-2 text-[length:var(--text-sm)]">
-            <input type="checkbox" checked={restock} onChange={(e) => setRestock(e.target.checked)} className="mt-1 accent-[var(--color-brand-bg)]" />
+            <Checkbox checked={restock} onChange={(e) => setRestock(e.target.checked)} className="mt-0.5" />
             <span>Items are in sellable condition — put them back in stock<span className="block text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Untick for damaged items; they stay written off.</span></span>
           </label>
           {error && <p role="alert" className="text-[length:var(--text-sm)] text-[var(--color-error-500)]">{error}</p>}
@@ -261,7 +262,7 @@ export function OrderActionBar(p: Props) {
         >
           {p.paymentMethod === "cod" && p.payment !== "paid" ? (
             <label className="flex items-start gap-2 text-[length:var(--text-sm)]">
-              <input type="checkbox" checked={cod} onChange={(e) => setCod(e.target.checked)} className="mt-1 accent-[var(--color-brand-bg)]" />
+              <Checkbox checked={cod} onChange={(e) => setCod(e.target.checked)} className="mt-0.5" />
               <span>The courier collected {bdt(p.total)} cash — mark the order paid<span className="block text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Untick if the courier hasn&apos;t settled yet; mark paid later.</span></span>
             </label>
           ) : (
@@ -289,7 +290,7 @@ export function OrderNoteBox({ id }: { id: string }) {
           placeholder="Write a note for the team…"
           maxLength={1000}
           aria-label="Internal note"
-          className="h-14 flex-1 rounded-full border border-[var(--color-border-default)] px-5 text-[length:var(--text-sm)] outline-none focus:border-[var(--color-brand-500)]"
+          className="h-12 flex-1 rounded-full border border-[var(--color-border-default)] px-5 text-[length:var(--text-sm)] outline-none focus:border-[var(--color-brand-500)]"
         />
         <Button type="button" size="small" variant="secondary" disabled={!text.trim() || pending} onClick={() => start(async () => { const r = await addOrderNote(id, text); if (!r.success) setError(r.error); else { setText(""); router.refresh(); } })}>Add</Button>
       </div>

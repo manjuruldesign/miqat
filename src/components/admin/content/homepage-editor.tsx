@@ -54,7 +54,7 @@ export function HomepageEditor({
         active="homepage"
         actions={
           <>
-            <Link href="/" target="_blank" className="inline-flex h-14 whitespace-nowrap items-center rounded-full border border-[var(--color-border-default)] px-[var(--spacing-xl)] text-[length:var(--text-md)] font-medium hover:bg-[var(--color-bg-secondary)]">
+            <Link href="/" target="_blank" className="inline-flex h-12 whitespace-nowrap items-center rounded-full border border-[var(--color-border-default)] px-[var(--spacing-xl)] text-[length:var(--text-md)] font-medium hover:bg-[var(--color-bg-secondary)]">
               View live homepage
             </Link>
             <PublishActions ed={ed} label="homepage" />

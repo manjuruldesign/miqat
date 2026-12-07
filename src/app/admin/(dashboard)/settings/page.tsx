@@ -57,7 +57,7 @@ export default async function SettingsOverviewPage() {
               </p>
             </div>
           </div>
-          <Link href="/admin/settings/preferences" className="inline-flex h-14 whitespace-nowrap items-center rounded-full border border-[var(--color-border-default)] px-4 text-[length:var(--text-sm)] font-medium hover:bg-[var(--color-bg-secondary)]">
+          <Link href="/admin/settings/preferences" className="inline-flex h-12 whitespace-nowrap items-center rounded-full border border-[var(--color-border-default)] px-4 text-[length:var(--text-sm)] font-medium hover:bg-[var(--color-bg-secondary)]">
             Your preferences
           </Link>
         </section>
@@ -71,7 +71,7 @@ export default async function SettingsOverviewPage() {
             <p className="text-[length:var(--text-sm)] text-[var(--color-warning-800)]">Orders still work: customers choose a method, staff confirm by phone and book couriers manually.</p>
           </div>
         </div>
-        <Link href="/admin/settings/integrations" className="inline-flex h-14 whitespace-nowrap shrink-0 items-center rounded-full bg-white px-5 text-[length:var(--text-sm)] font-medium">Review</Link>
+        <Link href="/admin/settings/integrations" className="inline-flex h-12 whitespace-nowrap shrink-0 items-center rounded-full bg-white px-5 text-[length:var(--text-sm)] font-medium">Review</Link>
       </section>
 
       <section className={SCARD}>

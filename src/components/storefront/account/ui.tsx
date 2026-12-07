@@ -1,6 +1,7 @@
 "use client";
 
 import { Input, type InputProps } from "@/components/ui/input";
+import { Toggle as UiToggle } from "@/components/ui/toggle";
 import { XClose } from "@/components/ui/x-close";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -34,7 +35,7 @@ export function Button({ variant = "secondary", size = "sm", block, className = 
 }
 
 /* ------------------------------------------------------------------ */
-/* Toggle (44×24)                                                      */
+/* Toggle — shared Figma toggle (components/ui/toggle)                 */
 /* ------------------------------------------------------------------ */
 
 export function Toggle({
@@ -46,24 +47,7 @@ export function Toggle({
   onChange: (next: boolean) => void;
   label: string;
 }) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
-      onClick={() => onChange(!checked)}
-      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_#f9d4cc] ${
-        checked ? "bg-[#89122e]" : "bg-[#e1e4ea]"
-      }`}
-    >
-      <span
-        className={`absolute top-0.5 size-5 rounded-full bg-white shadow-[0px_1px_3px_0px_rgba(16,24,40,0.15)] transition-[left] duration-200 ${
-          checked ? "left-[22px]" : "left-0.5"
-        }`}
-      />
-    </button>
-  );
+  return <UiToggle checked={checked} onCheckedChange={onChange} aria-label={label} />;
 }
 
 /* ------------------------------------------------------------------ */

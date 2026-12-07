@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Checkbox } from "@/components/ui/checkbox";
 import Link from "next/link";
 import { Add, InfoCircle, Trash } from "@/lib/iconsax";
 import { Button } from "@/components/ui/button";
@@ -187,7 +188,7 @@ export function DeliveryForm({ initial, readOnly }: { initial: DeliverySettings;
               </div>
               <Input label="Areas covered" value={z.areas} placeholder="e.g. Savar, Gazipur, Narayanganj" onChange={(e) => setZone(i, { areas: e.target.value })} disabled={readOnly} maxLength={160} hint="For staff reference" />
               <label className="flex items-center gap-2 text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-                <input type="checkbox" checked={z.free_eligible} disabled={readOnly} onChange={(e) => setZone(i, { free_eligible: e.target.checked })} className="accent-[var(--color-brand-bg)]" />
+                <Checkbox checked={z.free_eligible} disabled={readOnly} onChange={(e) => setZone(i, { free_eligible: e.target.checked })} />
                 Free delivery applies in this zone
               </label>
             </div>

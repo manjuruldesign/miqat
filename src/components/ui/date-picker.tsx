@@ -257,7 +257,7 @@ export function DatePickerPanel({ value, min, max, onApply, onCancel, className,
         <button
           type="button"
           onClick={onCancel}
-          className="flex items-center justify-center rounded-full border border-[var(--color-neutral-200,#e1e4ea)] bg-white h-14 whitespace-nowrap px-5 text-[16px] font-medium leading-6 tracking-[-0.1px] text-[var(--color-neutral-900,#181b25)] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] hover:bg-[var(--color-bg-secondary,#f5f7fa)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]"
+          className="flex items-center justify-center rounded-full border border-[var(--color-neutral-200,#e1e4ea)] bg-white h-[var(--control-height)] whitespace-nowrap px-5 text-[16px] font-medium leading-6 tracking-[-0.1px] text-[var(--color-neutral-900,#181b25)] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] hover:bg-[var(--color-bg-secondary,#f5f7fa)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]"
         >
           Cancel
         </button>
@@ -265,7 +265,7 @@ export function DatePickerPanel({ value, min, max, onApply, onCancel, className,
           type="button"
           disabled={!draft}
           onClick={() => draft && onApply(toYMD(draft))}
-          className="flex items-center justify-center gap-2 rounded-full bg-[var(--color-brand-bg,#89122e)] h-14 whitespace-nowrap px-5 text-[16px] font-medium leading-6 tracking-[-0.1px] text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3),inset_0px_0px_6px_2px_rgba(0,0,0,0.04)] hover:bg-[var(--color-brand-bg-hover)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] focus-visible:ring-offset-2"
+          className="flex items-center justify-center gap-2 rounded-full bg-[var(--color-brand-bg,#89122e)] h-[var(--control-height)] whitespace-nowrap px-5 text-[16px] font-medium leading-6 tracking-[-0.1px] text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3),inset_0px_0px_6px_2px_rgba(0,0,0,0.04)] hover:bg-[var(--color-brand-bg-hover)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] focus-visible:ring-offset-2"
         >
           Apply
           <ArrowRight size={20} color="currentColor" variant="Linear" />
@@ -339,7 +339,7 @@ export interface DateFieldProps {
   disabled?: boolean;
   /** Show a clear (×) button when a date is set. */
   clearable?: boolean;
-  /** "md" matches Input/Select (pill, 56px); "sm" matches 40px filter bars. */
+  /** "md" matches Input/Select (pill, var(--control-height)); "sm" uses smaller text and padding. */
   size?: "md" | "sm";
   containerClassName?: string;
   triggerClassName?: string;
@@ -401,7 +401,7 @@ export function DateField({
           }}
           className={cn(
             "flex w-full items-center gap-2 rounded-[var(--radius-full)] border bg-white text-left transition-shadow disabled:cursor-not-allowed disabled:opacity-50",
-            size === "md" ? "h-14 px-6 text-[length:var(--text-md)] leading-[var(--leading-md)]" : "h-14 px-4 text-[length:var(--text-sm)]",
+            size === "md" ? "h-[var(--control-height)] px-6 text-[length:var(--text-md)] leading-[var(--leading-md)]" : "h-[var(--control-height)] px-4 text-[length:var(--text-sm)]",
             error
               ? "border-[var(--color-error-300)] shadow-focus-error"
               : open
@@ -504,7 +504,7 @@ export function DateTimeField({ label, value, onChange, hint, error, min, defaul
           value={time}
           disabled={!date}
           onChange={(e) => onChange(partsToIso(date, e.target.value))}
-          className="h-14 w-[124px] shrink-0 rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-white px-4 text-[length:var(--text-md)] text-[var(--color-neutral-900)] outline-none focus:border-[var(--color-brand-500)] focus:shadow-focus-brand disabled:cursor-not-allowed disabled:opacity-50"
+          className="h-[var(--control-height)] w-[124px] shrink-0 rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-white px-4 text-[length:var(--text-md)] text-[var(--color-neutral-900)] outline-none focus:border-[var(--color-brand-500)] focus:shadow-focus-brand disabled:cursor-not-allowed disabled:opacity-50"
         />
       </div>
       {(error ?? hint) && <p className={cn("text-[length:var(--text-sm)]", error ? "text-[var(--color-error-500)]" : "text-[var(--color-text-tertiary)]")}>{error ?? hint}</p>}

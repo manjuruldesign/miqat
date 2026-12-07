@@ -20,7 +20,7 @@ export default async function TaxDocumentsPage({ searchParams }: { searchParams:
         <form method="get" className="flex flex-wrap items-center gap-[var(--spacing-md)]">
           <Select name="type" aria-label="Type" defaultValue={p.type ?? "all"} containerClassName="w-[240px]" options={[{ value: "all", label: "All types" }, ...Object.entries(DOC_TYPE_LABEL).map(([value, label]) => ({ value, label }))]} />
           <Select name="year" aria-label="Tax year" defaultValue={year} containerClassName="w-[180px]" options={[{ value: "all", label: "All years" }, ...years.map((y) => ({ value: y, label: taxYearLabel(y) }))]} />
-          <button type="submit" className="h-14 whitespace-nowrap rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+          <button type="submit" className="h-12 whitespace-nowrap rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
             Apply
           </button>
         </form>

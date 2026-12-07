@@ -1,12 +1,12 @@
 "use client";
 
 import * as React from "react";
+import { Toggle as UiToggle } from "@/components/ui/toggle";
 import { useRouter } from "next/navigation";
 import { Lock } from "@/lib/iconsax";
 import { Button } from "@/components/ui/button";
 import { saveSettings } from "@/lib/settings/actions";
 import type { SettingsKey, SettingsMap } from "@/lib/settings/types";
-import { cn } from "@/lib/cn";
 
 
 export function CardHeading({ title, hint, action }: { title: string; hint?: string; action?: React.ReactNode }) {
@@ -33,6 +33,7 @@ export function PageTitle({ title, subtitle, action }: { title: string; subtitle
   );
 }
 
+/** Settings switch — the shared Figma toggle (components/ui/toggle). */
 export function Toggle({
   checked,
   onChange,
@@ -44,22 +45,7 @@ export function Toggle({
   label: string;
   disabled?: boolean;
 }) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
-      disabled={disabled}
-      onClick={() => onChange(!checked)}
-      className={cn(
-        "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-        checked ? "bg-[var(--color-brand-bg)]" : "bg-[var(--color-neutral-200)]"
-      )}
-    >
-      <span className={cn("inline-block size-5 rounded-full bg-white shadow transition-transform", checked ? "translate-x-[22px]" : "translate-x-0.5")} />
-    </button>
-  );
+  return <UiToggle checked={checked} onCheckedChange={onChange} aria-label={label} disabled={disabled} />;
 }
 
 export function ToggleRow({
@@ -178,10 +164,10 @@ export function UnsavedBar({ form, readOnly }: { form: { dirty: boolean; pending
     <div className="sticky bottom-4 z-20 mx-auto flex w-full max-w-[640px] items-center justify-between gap-3 rounded-full bg-[#181b25] py-2 pl-5 pr-2 text-white shadow-lg">
       <span className="text-[length:var(--text-sm)]">You have unsaved changes</span>
       <span className="flex gap-2">
-        <button type="button" onClick={form.discard} className="h-14 whitespace-nowrap rounded-full px-5 text-[length:var(--text-sm)] font-medium hover:bg-white/10">
+        <button type="button" onClick={form.discard} className="h-12 whitespace-nowrap rounded-full px-5 text-[length:var(--text-sm)] font-medium hover:bg-white/10">
           Discard
         </button>
-        <button type="button" disabled={form.pending} onClick={form.save} className="h-14 whitespace-nowrap rounded-full bg-white px-5 text-[length:var(--text-sm)] font-medium text-[#181b25]">
+        <button type="button" disabled={form.pending} onClick={form.save} className="h-12 whitespace-nowrap rounded-full bg-white px-5 text-[length:var(--text-sm)] font-medium text-[#181b25]">
           {form.pending ? "Saving…" : "Save"}
         </button>
       </span>

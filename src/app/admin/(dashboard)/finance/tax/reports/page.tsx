@@ -19,7 +19,7 @@ export default async function TaxReportsPage({ searchParams }: { searchParams: P
       <form method="get" className="flex flex-wrap items-center gap-[var(--spacing-md)]">
         <Select name="year" aria-label="Tax year" defaultValue={r.year} containerClassName="w-[160px]" options={r.years.map((y) => ({ value: y, label: taxYearLabel(y) }))} />
         <Select name="scope" aria-label="Period" defaultValue={r.scope.value} containerClassName="w-[300px]" options={r.scopes.map((s) => ({ value: s.value, label: s.label }))} />
-        <button type="submit" className="h-14 whitespace-nowrap rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+        <button type="submit" className="h-12 whitespace-nowrap rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
           Apply
         </button>
         <a href={`/admin/finance/tax/reports/export?${q}`} download className={`${buttonVariants({ size: "small", variant: "secondary" })} ml-auto`}>

@@ -1,6 +1,7 @@
 "use client";
 
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
 import Image from "next/image";
 import { UserAvatar } from "../user-avatar";
 import Link from "next/link";
@@ -721,7 +722,7 @@ function WriteReview({ product, onClose }: { product: ReviewProduct; onClose: ()
       <div className="h-px w-full bg-[#f2f5f8]" />
       <div className="flex flex-wrap items-center gap-3 px-7 py-[18px]">
         <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25]">
-          <input type="checkbox" checked={showName} onChange={(e) => setShowName(e.target.checked)} className="size-5 accent-[#89122e]" />
+          <Checkbox checked={showName} onChange={(e) => setShowName(e.target.checked)} />
           {ctx ? `Show my name as “${ctx.displayName}”` : "Show my name"}
         </label>
         <button type="button" onClick={onClose} className={`${btnSecondary} !flex-none !px-4 !py-3`}>

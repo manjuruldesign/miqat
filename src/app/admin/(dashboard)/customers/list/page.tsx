@@ -106,7 +106,7 @@ export default async function CustomersListPage({
 
       <div className={cn(CARD, "flex flex-col")}>
         <form method="get" className="flex flex-wrap items-center gap-[var(--spacing-md)] p-[var(--spacing-xl)]">
-          <label className="flex h-14 min-w-[240px] flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4 focus-within:border-[var(--color-brand-500)]">
+          <label className="flex h-12 min-w-[240px] flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-4 focus-within:border-[var(--color-brand-500)]">
             <SearchNormal1 size={18} color="currentColor" className="text-[var(--color-text-tertiary)]" />
             <input
               name="q"

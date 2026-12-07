@@ -130,6 +130,8 @@
   --radius-3xl: 20px;
   --radius-4xl: 24px;
   --radius-full: 9999px;
+  /* Height of buttons, inputs and selects. Storefront 56px; the admin panel overrides to 48px (.admin-ui). */
+  --control-height: 3.5rem;
 
   /* ---- Spacing scale (px) ---- */
   --spacing-none: 0px;
@@ -479,4 +481,9 @@ body {
 @keyframes drawerIn {
   from { transform: translateX(100%); }
   to { transform: translateX(0); }
+}
+
+/* Admin panel: standard 48px controls (buttons, inputs, selects, date fields). */
+.admin-ui {
+  --control-height: 3rem;
 }

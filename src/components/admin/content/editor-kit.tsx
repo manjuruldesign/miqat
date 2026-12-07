@@ -234,7 +234,7 @@ export function MediaPicker({ media, onPick, onClose }: { media: MediaOption[]; 
           <XClose onClick={onClose} />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <label className="flex h-14 flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-5">
+          <label className="flex h-12 flex-1 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-5">
             <SearchNormal1 size={16} color="currentColor" className="text-[var(--color-text-tertiary)]" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by file name" className="w-full bg-transparent text-[length:var(--text-sm)] outline-none" />
           </label>
@@ -332,7 +332,7 @@ export function OrderedPicker({
       </ol>
       {selected.length < max && (
         <div className="relative">
-          <label className="flex h-14 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-5">
+          <label className="flex h-12 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-5">
             <SearchNormal1 size={16} color="currentColor" className="text-[var(--color-text-tertiary)]" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search to add…" className="w-full bg-transparent text-[length:var(--text-sm)] outline-none" />
           </label>
