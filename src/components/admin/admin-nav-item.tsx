@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
+import { ArrowDown2 } from "@/lib/iconsax";
 import type { NavItem } from "@/components/admin/nav-items";
 
 /**
@@ -85,4 +86,79 @@ export function AdminNavButton({
 export function isNavActive(pathname: string, href: string) {
   if (href === "/admin") return pathname === "/admin";
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** Sub-item inside an expandable section: same row, indented to the parent label, no icon. */
+function AdminNavSubLink({ item, active, onNavigate }: { item: NavItem; active: boolean; onNavigate?: () => void }) {
+  if (item.disabled) {
+    return (
+      <span
+        className={cn(ROW, "cursor-not-allowed py-[10px] pl-[44px] text-[var(--color-text-disabled)]")}
+        aria-disabled="true"
+        title="Coming in a later phase"
+      >
+        <span className="min-w-0 flex-1 truncate">{item.label}</span>
+        <span className="shrink-0 text-[length:var(--text-xs)] leading-[var(--leading-xs)] font-normal">Soon</span>
+      </span>
+    );
+  }
+  return (
+    <Link
+      href={item.href}
+      onClick={onNavigate}
+      aria-current={active ? "page" : undefined}
+      className={cn(ROW, "py-[10px] pl-[44px]", active ? ROW_ACTIVE : ROW_DEFAULT)}
+    >
+      <span className="min-w-0 flex-1 truncate">{item.label}</span>
+    </Link>
+  );
+}
+
+/** Expandable section (Finance). Opens automatically while you're inside it. */
+export function AdminNavGroup({
+  item,
+  pathname,
+  onNavigate,
+}: {
+  item: NavItem;
+  pathname: string;
+  onNavigate?: () => void;
+}) {
+  const inside = pathname === item.href || pathname.startsWith(`${item.href}/`);
+  const [open, setOpen] = React.useState(inside);
+  const [wasInside, setWasInside] = React.useState(inside);
+  if (inside !== wasInside) {
+    setWasInside(inside);
+    if (inside) setOpen(true);
+  }
+  const Icon = item.icon;
+  const children = item.children ?? [];
+  // The most specific child wins, so "Financial overview" isn't active on every finance page.
+  const activeHref = children
+    .filter((c) => !c.disabled && (pathname === c.href || pathname.startsWith(`${c.href}/`)))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const id = `nav-group-${item.href.replace(/\W+/g, "-")}`;
+
+  return (
+    <div className="flex flex-col gap-[var(--spacing-xs)]">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls={id}
+        className={cn(ROW, inside && !open ? ROW_ACTIVE : ROW_DEFAULT, inside && open && "text-[var(--color-text-primary)]")}
+      >
+        <Icon variant="Bulk" size={20} color="currentColor" className="shrink-0" />
+        <span className="min-w-0 flex-1 truncate">{item.label}</span>
+        <ArrowDown2 size={16} color="currentColor" className={cn("shrink-0 transition-transform", open && "rotate-180")} />
+      </button>
+      {open ? (
+        <div id={id} className="flex flex-col gap-[var(--spacing-xxs)]">
+          {children.map((c) => (
+            <AdminNavSubLink key={c.href} item={c} active={c.href === activeHref} onNavigate={onNavigate} />
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
 }

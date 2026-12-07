@@ -2,8 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { Add, Logout } from "@/lib/iconsax";
-import { PRIMARY_NAV, SECONDARY_NAV, withNavBadges } from "@/components/admin/nav-items";
-import { AdminNavButton, AdminNavLink, isNavActive } from "@/components/admin/admin-nav-item";
+import { PRIMARY_NAV, SECONDARY_NAV, navForRole, withNavBadges } from "@/components/admin/nav-items";
+import { AdminNavButton, AdminNavGroup, AdminNavLink, isNavActive } from "@/components/admin/admin-nav-item";
 import { AdminBrand } from "@/components/admin/sidebar";
 import type { NavBadgeCounts } from "@/components/admin/admin-shell";
 
@@ -13,14 +13,16 @@ export function MobileDrawer({
   onClose,
   onLogoutClick,
   navBadges,
+  isOwner,
 }: {
   open: boolean;
   onClose: () => void;
   onLogoutClick: () => void;
   navBadges?: NavBadgeCounts;
+  isOwner: boolean;
 }) {
   const pathname = usePathname();
-  const nav = [...withNavBadges(PRIMARY_NAV, navBadges), ...SECONDARY_NAV];
+  const nav = [...navForRole(withNavBadges(PRIMARY_NAV, navBadges), isOwner), ...SECONDARY_NAV];
   if (!open) return null;
 
   return (
@@ -40,7 +42,11 @@ export function MobileDrawer({
         </div>
         <nav aria-label="Admin" className="flex w-full flex-col gap-[var(--spacing-xs)]">
           {nav.map((item) => (
+            item.children ? (
+            <AdminNavGroup key={item.href} item={item} pathname={pathname} onNavigate={onClose} />
+          ) : (
             <AdminNavLink key={item.href} item={item} active={isNavActive(pathname, item.href)} onNavigate={onClose} />
+          )
           ))}
         </nav>
         <div className="min-h-0 flex-1" aria-hidden />

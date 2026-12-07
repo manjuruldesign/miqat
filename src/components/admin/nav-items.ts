@@ -1,5 +1,5 @@
 import type { Icon } from "iconsax-react";
-import { Archive, I3Dcube, Home2, MenuBoard, ReceiptText, Setting2, Profile2User } from "@/lib/iconsax";
+import { Archive, Chart, I3Dcube, Home2, MenuBoard, ReceiptText, Setting2, Profile2User } from "@/lib/iconsax";
 
 export interface NavItem {
   label: string;
@@ -8,7 +8,27 @@ export interface NavItem {
   /** Items that don't have a real page yet — rendered as visually matching but explicitly disabled. */
   disabled?: boolean;
   badgeCount?: number;
+  /** Expandable section (e.g. Finance). The parent row toggles; children navigate. */
+  children?: NavItem[];
+  /** Only shown to the owner (admin role). */
+  ownerOnly?: boolean;
 }
+
+export const FINANCE_NAV: NavItem = {
+  label: "Finance",
+  href: "/admin/finance",
+  icon: Chart,
+  ownerOnly: true,
+  children: [
+    { label: "Financial overview", href: "/admin/finance", icon: Chart },
+    { label: "Transactions", href: "/admin/finance/transactions", icon: Chart },
+    { label: "Expenses", href: "/admin/finance/expenses", icon: Chart },
+    { label: "Profit & loss", href: "/admin/finance/profit-loss", icon: Chart },
+    { label: "Cash flow", href: "/admin/finance/cash-flow", icon: Chart },
+    { label: "Tax & compliance", href: "/admin/finance/tax", icon: Chart, disabled: true },
+    { label: "Financial reports", href: "/admin/finance/reports", icon: Chart, disabled: true },
+  ],
+};
 
 export const PRIMARY_NAV: NavItem[] = [
   { label: "Overview", href: "/admin", icon: Home2 },
@@ -16,8 +36,14 @@ export const PRIMARY_NAV: NavItem[] = [
   { label: "Products", href: "/admin/products", icon: I3Dcube },
   { label: "Inventory", href: "/admin/inventory", icon: Archive },
   { label: "Customers", href: "/admin/customers", icon: Profile2User },
+  FINANCE_NAV,
   { label: "Content", href: "/admin/content", icon: MenuBoard },
 ];
+
+/** Drops owner-only sections for staff. */
+export function navForRole(items: NavItem[], isOwner: boolean): NavItem[] {
+  return isOwner ? items : items.filter((i) => !i.ownerOnly);
+}
 
 export const SECONDARY_NAV: NavItem[] = [
   { label: "Settings", href: "/admin/settings", icon: Setting2 },

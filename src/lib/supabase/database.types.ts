@@ -1051,6 +1051,165 @@ export type Database = {
         }
         Relationships: []
       }
+      fin_accounts: {
+        Row: {
+          id: string
+          code: string
+          name: string
+          type: string
+          subtype: string
+          fin_group: string | null
+          description: string | null
+          is_system: boolean
+          is_active: boolean
+          sort_order: number
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          code: string
+          name: string
+          type: string
+          subtype: string
+          fin_group?: string | null
+          description?: string | null
+          is_system?: boolean
+          is_active?: boolean
+          sort_order?: number
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          code?: string
+          name?: string
+          type?: string
+          subtype?: string
+          fin_group?: string | null
+          description?: string | null
+          is_system?: boolean
+          is_active?: boolean
+          sort_order?: number
+          created_at?: string
+        }
+        Relationships: []
+      }
+      fin_entries: {
+        Row: {
+          id: string
+          entry_no: number
+          kind: string
+          title: string
+          entry_date: string
+          status: string
+          amount: number
+          source_type: string
+          source_id: string | null
+          order_id: string | null
+          supplier_id: string | null
+          customer_id: string | null
+          counterparty: string | null
+          payment_method: string | null
+          reference: string | null
+          notes: string | null
+          attachment_url: string | null
+          reverses_entry_id: string | null
+          reversal_reason: string | null
+          created_by: string | null
+          posted_by: string | null
+          posted_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          kind: string
+          title: string
+          entry_date?: string
+          status?: string
+          amount?: number
+          source_type?: string
+          source_id?: string | null
+          order_id?: string | null
+          supplier_id?: string | null
+          customer_id?: string | null
+          counterparty?: string | null
+          payment_method?: string | null
+          reference?: string | null
+          notes?: string | null
+          attachment_url?: string | null
+          reverses_entry_id?: string | null
+          reversal_reason?: string | null
+          created_by?: string | null
+          posted_by?: string | null
+          posted_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          kind?: string
+          title?: string
+          entry_date?: string
+          status?: string
+          amount?: number
+          source_type?: string
+          source_id?: string | null
+          order_id?: string | null
+          supplier_id?: string | null
+          customer_id?: string | null
+          counterparty?: string | null
+          payment_method?: string | null
+          reference?: string | null
+          notes?: string | null
+          attachment_url?: string | null
+          reverses_entry_id?: string | null
+          reversal_reason?: string | null
+          created_by?: string | null
+          posted_by?: string | null
+          posted_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          { foreignKeyName: "fin_entries_order_id_fkey"; columns: ["order_id"]; isOneToOne: false; referencedRelation: "orders"; referencedColumns: ["id"] },
+          { foreignKeyName: "fin_entries_supplier_id_fkey"; columns: ["supplier_id"]; isOneToOne: false; referencedRelation: "suppliers"; referencedColumns: ["id"] },
+          { foreignKeyName: "fin_entries_customer_id_fkey"; columns: ["customer_id"]; isOneToOne: false; referencedRelation: "customers"; referencedColumns: ["id"] },
+          { foreignKeyName: "fin_entries_reverses_entry_id_fkey"; columns: ["reverses_entry_id"]; isOneToOne: true; referencedRelation: "fin_entries"; referencedColumns: ["id"] }
+        ]
+      }
+      fin_entry_lines: {
+        Row: {
+          id: string
+          entry_id: string
+          account_id: string
+          debit: number
+          credit: number
+          memo: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          entry_id: string
+          account_id: string
+          debit?: number
+          credit?: number
+          memo?: string | null
+        }
+        Update: {
+          id?: string
+          entry_id?: string
+          account_id?: string
+          debit?: number
+          credit?: number
+          memo?: string | null
+        }
+        Relationships: [
+          { foreignKeyName: "fin_entry_lines_entry_id_fkey"; columns: ["entry_id"]; isOneToOne: false; referencedRelation: "fin_entries"; referencedColumns: ["id"] },
+          { foreignKeyName: "fin_entry_lines_account_id_fkey"; columns: ["account_id"]; isOneToOne: false; referencedRelation: "fin_accounts"; referencedColumns: ["id"] }
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -1108,6 +1267,8 @@ export type Database = {
       confirm_order_stock: { Args: { p_order_id: string }; Returns: undefined }
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       release_order_stock: { Args: { p_order_id: string }; Returns: undefined }
+      fin_save_entry: { Args: { p_id: string | null; p_header: Json; p_lines: Json; p_post: boolean }; Returns: string }
+      fin_reverse_entry: { Args: { p_id: string; p_reason: string }; Returns: string }
     }
     Enums: {
       [_ in never]: never

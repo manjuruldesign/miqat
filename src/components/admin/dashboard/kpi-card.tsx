@@ -10,9 +10,11 @@ export interface KpiCardProps {
   value?: string;
   deltaPct?: number | null;
   deltaLabel?: string;
+  /** For costs and liabilities a fall is good news, so the delta pill flips colour. */
+  goodWhenDown?: boolean;
 }
 
-export function KpiCard({ label, icon: Icon, state, value, deltaPct, deltaLabel }: KpiCardProps) {
+export function KpiCard({ label, icon: Icon, state, value, deltaPct, deltaLabel, goodWhenDown }: KpiCardProps) {
   return (
     <div className="flex flex-1 items-start justify-between gap-[var(--spacing-lg)] self-stretch rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-2xl)]">
       <div className="flex h-full flex-col items-start justify-between gap-[var(--spacing-md)]">
@@ -48,7 +50,7 @@ export function KpiCard({ label, icon: Icon, state, value, deltaPct, deltaLabel 
           <span
             className={cn(
               "inline-flex w-fit items-center gap-1 rounded-[var(--radius-full)] px-[var(--spacing-md)] py-[var(--spacing-xxs)] text-[length:var(--text-xs)] font-medium leading-[var(--leading-xs)]",
-              deltaPct >= 0
+              deltaPct >= 0 !== Boolean(goodWhenDown)
                 ? "bg-[var(--color-success-100)] text-[var(--color-success-900)]"
                 : "bg-[var(--color-status-error-bg-subtle)] text-[var(--color-status-error-text)]"
             )}

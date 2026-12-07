@@ -1,0 +1,131 @@
+import Link from "next/link";
+import { Add, MoneySend, DocumentText } from "@/lib/iconsax";
+import { LinkButton } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { EmptyState } from "@/components/admin/empty-state";
+import { PeriodFilter } from "@/components/admin/finance/period-filter";
+import { ShareBars } from "@/components/admin/finance/charts";
+import { CardTitle, FCARD, MetricTile, PageHeader, TableShell, TD, TH, TR } from "@/components/admin/finance/ui";
+import { getExpenseBreakdown, getFinanceSettings, listEntries } from "@/lib/finance/queries";
+import { EXPENSE_GROUP_LABEL, KIND_LABEL, entryNumber, formatTaka, type EntryKind, type FinGroup } from "@/lib/finance/types";
+import { fmtDate, resolvePeriod } from "@/lib/finance/period";
+
+const GROUP_OPTIONS = [
+  { value: "all", label: "All categories" },
+  { value: "operating", label: EXPENSE_GROUP_LABEL.operating },
+  { value: "financial", label: EXPENSE_GROUP_LABEL.financial },
+  { value: "government", label: EXPENSE_GROUP_LABEL.government },
+  { value: "cogs", label: EXPENSE_GROUP_LABEL.cogs },
+  { value: "other", label: EXPENSE_GROUP_LABEL.other },
+  { value: "tax", label: EXPENSE_GROUP_LABEL.tax },
+];
+
+export default async function ExpensesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ period?: string; from?: string; to?: string; group?: string; page?: string }>;
+}) {
+  const params = await searchParams;
+  const settings = await getFinanceSettings();
+  const period = resolvePeriod(params, settings.fiscalYearStartMonth);
+  const group = GROUP_OPTIONS.some((g) => g.value === params.group) ? params.group! : "all";
+  const [breakdown, list] = await Promise.all([
+    getExpenseBreakdown(period.from, period.to),
+    listEntries({ expensesOnly: true, group: group === "all" ? undefined : group, from: period.from, to: period.to, page: Math.max(1, Number(params.page) || 1) }),
+  ]);
+  const shown = group === "all" ? breakdown : breakdown.filter((b) => b.group === group);
+  const byGroup = (["cogs", "operating", "financial", "government", "other", "tax"] as Exclude<FinGroup, "sales">[]).map((g) => ({
+    g,
+    total: breakdown.filter((b) => b.group === g).reduce((s, b) => s + b.amount, 0),
+  }));
+
+  return (
+    <div className="flex flex-col gap-[var(--spacing-2xl)]">
+      <PageHeader
+        title="Expenses"
+        description={period.label}
+        basis="Cost of goods sold comes from delivered orders automatically. Everything else is recorded here."
+        actions={
+          <LinkButton href="/admin/finance/transactions/new?kind=expense&back=/admin/finance/expenses" size="small">
+            <Add size={18} color="currentColor" />
+            Add expense
+          </LinkButton>
+        }
+      />
+      <PeriodFilter period={period.key} from={period.from} to={period.to} extra={{ name: "group", value: group, label: "Category", options: GROUP_OPTIONS }} />
+
+      <div className="grid grid-cols-2 gap-[var(--spacing-md)] md:grid-cols-3 xl:grid-cols-6">
+        {byGroup.map(({ g, total }) => (
+          <Link key={g} href={`/admin/finance/expenses?${new URLSearchParams({ period: period.key, from: period.from, to: period.to, group: g })}`} className="rounded-[var(--radius-2xl)] bg-[var(--color-bg-primary)] hover:shadow-[var(--shadow-sm)]">
+            <MetricTile label={EXPENSE_GROUP_LABEL[g]} value={formatTaka(total)} />
+          </Link>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 gap-[var(--spacing-lg)] xl:grid-cols-3">
+        <section className={FCARD}>
+          <CardTitle>By category</CardTitle>
+          <ShareBars emptyText="No expenses in this period." rows={shown.map((b) => ({ label: b.name, amount: b.amount }))} />
+        </section>
+
+        <section className="flex flex-col gap-[var(--spacing-md)] xl:col-span-2">
+          <CardTitle>Recorded expenses</CardTitle>
+          {list.rows.length === 0 ? (
+            <EmptyState
+              icon={MoneySend}
+              title="No expenses recorded in this period"
+              description="Add ad spend, packaging, courier bills, software and other running costs so profit is accurate."
+              actionLabel="Add expense"
+              actionHref="/admin/finance/transactions/new?kind=expense&back=/admin/finance/expenses"
+            />
+          ) : (
+            <TableShell>
+              <thead>
+                <tr className="border-b border-[var(--color-border-default)]">
+                  <th className={TH}>Expense</th>
+                  <th className={TH}>Date</th>
+                  <th className={TH}>Category</th>
+                  <th className={`${TH} text-right`}>Amount</th>
+                  <th className={TH}>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {list.rows.map((r) => (
+                  <tr key={r.id} className={TR}>
+                    <td className={TD}>
+                      <Link href={`/admin/finance/transactions/${r.id}`} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
+                        {r.title}
+                      </Link>
+                      <span className="mt-0.5 flex items-center gap-[var(--spacing-xs)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
+                        {entryNumber(r.entryNo)} · {KIND_LABEL[r.kind as EntryKind]}
+                        {r.counterparty ? ` · ${r.counterparty}` : ""}
+                        {r.hasAttachment ? <DocumentText size={12} color="currentColor" aria-label="Has receipt" /> : null}
+                      </span>
+                    </td>
+                    <td className={`${TD} whitespace-nowrap`}>{fmtDate(r.date)}</td>
+                    <td className={`${TD} max-w-[220px] truncate`}>{r.accounts.join(", ")}</td>
+                    <td className={`${TD} text-right tabular-nums text-[var(--color-text-primary)]`}>{formatTaka(r.amount)}</td>
+                    <td className={TD}>
+                      {r.status === "draft" ? <Badge tone="neutral">Draft</Badge> : r.reversed ? <Badge tone="warning">Reversed</Badge> : <Badge tone="success">Posted</Badge>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </TableShell>
+          )}
+          {list.total > list.rows.length ? (
+            <TextLinkMore href={`/admin/finance/transactions?from=${period.from}&to=${period.to}`} count={list.total} />
+          ) : null}
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function TextLinkMore({ href, count }: { href: string; count: number }) {
+  return (
+    <Link href={href} className="text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)] hover:underline">
+      See all {count} in Transactions
+    </Link>
+  );
+}

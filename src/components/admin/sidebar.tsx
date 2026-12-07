@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logout } from "@/lib/iconsax";
-import { PRIMARY_NAV, SECONDARY_NAV, withNavBadges } from "@/components/admin/nav-items";
-import { AdminNavButton, AdminNavLink, isNavActive } from "@/components/admin/admin-nav-item";
+import { PRIMARY_NAV, SECONDARY_NAV, navForRole, withNavBadges } from "@/components/admin/nav-items";
+import { AdminNavButton, AdminNavGroup, AdminNavLink, isNavActive } from "@/components/admin/admin-nav-item";
 import type { NavBadgeCounts } from "@/components/admin/admin-shell";
 
 /** Admin brand row — Figma 4208:81440. The asset is the exported 224×40 brand frame, used as-is. */
@@ -21,12 +21,14 @@ export function AdminBrand({ onNavigate }: { onNavigate?: () => void }) {
 export function Sidebar({
   onLogoutClick,
   navBadges,
+  isOwner,
 }: {
   onLogoutClick: () => void;
   navBadges?: NavBadgeCounts;
+  isOwner: boolean;
 }) {
   const pathname = usePathname();
-  const nav = [...withNavBadges(PRIMARY_NAV, navBadges), ...SECONDARY_NAV];
+  const nav = [...navForRole(withNavBadges(PRIMARY_NAV, navBadges), isOwner), ...SECONDARY_NAV];
 
   return (
     <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col gap-[var(--spacing-3xl)] overflow-y-auto bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] py-[var(--spacing-3xl)] lg:flex">
@@ -34,7 +36,11 @@ export function Sidebar({
 
       <nav aria-label="Admin" className="flex w-full flex-col gap-[var(--spacing-xs)]">
         {nav.map((item) => (
-          <AdminNavLink key={item.href} item={item} active={isNavActive(pathname, item.href)} />
+          item.children ? (
+            <AdminNavGroup key={item.href} item={item} pathname={pathname} />
+          ) : (
+            <AdminNavLink key={item.href} item={item} active={isNavActive(pathname, item.href)} />
+          )
         ))}
       </nav>
 
