@@ -3,7 +3,13 @@ import { EXPENSE_GROUP_LABEL } from "@/lib/finance/types";
 import type { Pnl } from "@/lib/finance/queries";
 
 /** The P&L in the structure the owner asked for. Shared by the page and the print view. */
-export function PnlStatement({ cur, prev, curLabel, prevLabel }: { cur: Pnl; prev: Pnl; curLabel: string; prevLabel: string }) {
+export interface Provision {
+  current: number | null;
+  previous: number | null;
+  note: string;
+}
+
+export function PnlStatement({ cur, prev, curLabel, prevLabel, provision }: { cur: Pnl; prev: Pnl; curLabel: string; prevLabel: string; provision?: Provision }) {
   const prevRow = (code: string, rows: { code: string; amount: number }[]) => rows.find((r) => r.code === code)?.amount ?? 0;
   const prevGroup = (g: string) => prev.opexGroups.find((x) => x.group === g);
 
@@ -47,14 +53,21 @@ export function PnlStatement({ cur, prev, curLabel, prevLabel }: { cur: Pnl; pre
       ))}
       <StatementLine label="Other income and expenses" amount={cur.otherIncome - cur.otherExpenses} previous={prev.otherIncome - prev.otherExpenses} level="subtotal" />
       <StatementLine label="Profit before tax" amount={cur.profitBeforeTax} previous={prev.profitBeforeTax} level="subtotal" />
-      <StatementLine
-        label="Income tax"
-        amount={cur.incomeTax}
-        previous={prev.incomeTax}
-        deduct
-        note="Tax actually paid in the period. Estimated provision comes with Tax & compliance."
-      />
-      <StatementLine label="Net profit after tax" amount={cur.netProfit} previous={prev.netProfit} level="total" />
+      <StatementLine label="Income tax (confirmed)" amount={cur.incomeTax} previous={prev.incomeTax} deduct note="Final tax recorded from a filed return or assessment" />
+      <StatementLine label="Net profit after confirmed tax" amount={cur.netProfit} previous={prev.netProfit} level="subtotal" />
+      {provision && provision.current !== null ? (
+        <>
+          <StatementLine label="Estimated income tax provision" amount={provision.current} previous={provision.previous ?? 0} deduct note={provision.note} />
+          <StatementLine
+            label="Estimated net profit after tax"
+            amount={cur.netProfit - provision.current}
+            previous={prev.netProfit - (provision.previous ?? 0)}
+            level="total"
+          />
+        </>
+      ) : (
+        <StatementLine label="Net profit after tax" amount={cur.netProfit} previous={prev.netProfit} level="total" note={provision ? provision.note : undefined} />
+      )}
     </div>
   );
 }

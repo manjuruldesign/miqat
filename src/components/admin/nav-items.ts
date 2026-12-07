@@ -25,7 +25,7 @@ export const FINANCE_NAV: NavItem = {
     { label: "Expenses", href: "/admin/finance/expenses", icon: MoneySend },
     { label: "Profit & loss", href: "/admin/finance/profit-loss", icon: TrendUp },
     { label: "Cash flow", href: "/admin/finance/cash-flow", icon: Wallet },
-    { label: "Tax & compliance", href: "/admin/finance/tax", icon: ShieldTick, disabled: true },
+    { label: "Tax & compliance", href: "/admin/finance/tax", icon: ShieldTick },
     { label: "Financial reports", href: "/admin/finance/reports", icon: DocumentText, disabled: true },
   ],
 };

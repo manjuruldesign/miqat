@@ -61,7 +61,15 @@ export default async function TransactionDetailPage({ params }: { params: Promis
 
       {e.source_type !== "manual" ? (
         <p className="rounded-[var(--radius-2xl)] bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-          This entry follows its {e.source_type === "order" ? "order" : "stock batch"}. To correct it, change the {e.source_type === "order" ? "order (status, payment or refund)" : "batch"} and the ledger adjusts itself with a new entry.
+          {e.source_type === "vat_return" ? (
+            <>
+              This entry follows its <Link href="/admin/finance/tax/vat" className="text-[var(--color-brand-text)] hover:underline">VAT return</Link>. Edit the return and the ledger posts the difference.
+            </>
+          ) : (
+            <>
+              This entry follows its {e.source_type === "order" ? "order" : "stock batch"}. To correct it, change the {e.source_type === "order" ? "order (status, payment or refund)" : "batch"} and the ledger adjusts itself with a new entry.
+            </>
+          )}
         </p>
       ) : null}
       {reversal ? (

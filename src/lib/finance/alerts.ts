@@ -30,6 +30,7 @@ export function buildAlerts(input: {
   stockValuation: number;
   drafts: number;
   partialOrders: number;
+  compliance?: { id: string; title: string; due_date: string; overdue: boolean; daysLeft: number }[];
 }): FinanceAlert[] {
   const { today, current, previous, settings } = input;
   const out: FinanceAlert[] = [];
@@ -117,6 +118,18 @@ export function buildAlerts(input: {
       impact: null,
       action: { label: "See expenses", href: "/admin/finance/expenses?group=operating" },
       source: "Marketing, Facebook ads and content production ÷ net sales.",
+    });
+  }
+
+  for (const c of input.compliance ?? []) {
+    out.push({
+      id: `compliance-${c.id}`,
+      severity: c.overdue ? "high" : c.daysLeft <= 7 ? "medium" : "low",
+      title: c.overdue ? `Overdue: ${c.title}` : `${c.title} due ${c.daysLeft === 0 ? "today" : `in ${c.daysLeft} days`}`,
+      description: `Due ${c.due_date}. Mark it done in the compliance calendar once it's handled.`,
+      impact: null,
+      action: { label: "Open calendar", href: "/admin/finance/tax/calendar" },
+      source: "Compliance calendar dates you entered.",
     });
   }
 

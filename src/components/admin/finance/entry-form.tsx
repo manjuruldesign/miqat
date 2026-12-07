@@ -24,6 +24,7 @@ import {
   type ManualKind,
 } from "@/lib/finance/types";
 import { COURIERS } from "@/lib/orders/types";
+import { TAX_PAYMENT_TARGETS } from "@/lib/finance/tax";
 
 export interface EntryFormInitial {
   id?: string;
@@ -41,9 +42,10 @@ export interface EntryFormInitial {
   notes: string;
   attachmentPath: string;
   attachmentName: string;
+  taxYear: string;
 }
 
-const TAX_CODES = ["8500", "7520", "7500"];
+const TAX_CODES = TAX_PAYMENT_TARGETS.map((t) => t.code).concat("8500", "7530");
 const MAX_FILE = 10 * 1024 * 1024;
 
 export function EntryForm({
@@ -52,12 +54,17 @@ export function EntryForm({
   suppliers,
   lockKind,
   returnTo,
+  vatRegistered = false,
+  taxYears = [],
 }: {
   initial: EntryFormInitial;
   accounts: FinAccount[];
   suppliers: { id: string; name: string }[];
   lockKind?: boolean;
   returnTo?: string;
+  vatRegistered?: boolean;
+  /** Recent tax years, newest first, for income tax payments. */
+  taxYears?: string[];
 }) {
   const router = useRouter();
   const [v, setV] = React.useState(initial);
@@ -74,7 +81,11 @@ export function EntryForm({
   const groupedExpenseOpts = (["operating", "financial", "government", "cogs", "other"] as const).flatMap((g) =>
     expenseCats.filter((a) => a.fin_group === g).map((a) => ({ value: a.id, label: `${a.name} · ${EXPENSE_GROUP_LABEL[g]}` }))
   );
-  const taxOpts = accounts.filter((a) => TAX_CODES.includes(a.code)).map((a) => ({ value: a.id, label: a.name }));
+  const taxOpts = TAX_PAYMENT_TARGETS.filter((t) => (t.vatOnly ? vatRegistered : t.nonVatOnly ? !vatRegistered : true)).flatMap((t) => {
+    const a = accounts.find((x) => x.code === t.code);
+    return a ? [{ value: a.id, label: t.label }] : [];
+  });
+  const taxTarget = TAX_PAYMENT_TARGETS.find((t) => t.code === accounts.find((a) => a.id === v.categoryId)?.code);
 
   const amount = Number(v.amount || 0);
   const fee = Number(v.fee || 0);
@@ -109,6 +120,7 @@ export function EntryForm({
       reference: v.reference,
       notes: v.notes,
       attachmentPath: v.attachmentPath || undefined,
+      taxYear: k === "tax_payment" && taxTarget?.needsYear ? v.taxYear || taxYears[0] : undefined,
       post,
     };
     startTransition(async () => {
@@ -190,6 +202,16 @@ export function EntryForm({
         ) : null}
         {k === "tax_payment" ? (
           <Select label="Paid for" required value={v.categoryId} onChange={(e) => set("categoryId", e.target.value)} placeholder="Choose what it was for" options={taxOpts} />
+        ) : null}
+        {k === "tax_payment" && taxTarget?.needsYear ? (
+          <Select
+            label="Tax year"
+            required
+            value={v.taxYear || taxYears[0] || ""}
+            onChange={(e) => set("taxYear", e.target.value)}
+            options={taxYears.map((y) => ({ value: y, label: y.replace("-", "–") }))}
+            hint="The income year this payment counts towards."
+          />
         ) : null}
         {k === "supplier_payment" ? (
           <Select

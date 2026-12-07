@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getAccounts } from "@/lib/finance/queries";
 import { isMoneyAccount, toPaisa, fromPaisa, MANUAL_KINDS, KIND_LABEL, UNPAID, OWNER_PAID, type ManualKind, type LedgerLineInput } from "@/lib/finance/types";
 import type { Json } from "@/lib/supabase/database.types";
+import { TAX_PAYMENT_TARGETS } from "@/lib/finance/tax";
 
 type Result<T = undefined> = { success: true; data?: T } | { success: false; error: string };
 
@@ -47,6 +48,8 @@ export interface EntryFormInput {
   reference?: string;
   notes?: string;
   attachmentPath?: string;
+  /** Income tax payments: the tax year they count towards, e.g. 2026-27. */
+  taxYear?: string;
   post: boolean;
 }
 
@@ -77,7 +80,9 @@ async function buildLines(input: EntryFormInput): Promise<{ lines: LedgerLineInp
     }
     case "tax_payment": {
       const cat = input.categoryId && byId.get(input.categoryId);
-      if (!cat || !["8500", "7520", "7500"].includes(cat.code)) return { error: "Choose what the payment was for." };
+      const target = cat ? TAX_PAYMENT_TARGETS.find((t) => t.code === cat.code) : undefined;
+      if (!cat || !target) return { error: "Choose what the payment was for." };
+      if (target.needsYear && !/^\d{4}-\d{2}$/.test(input.taxYear ?? "")) return { error: "Choose the tax year this payment is for." };
       const from = source(input.fromAccountId, false);
       if (typeof from !== "string") return from;
       return { lines: [{ account_id: cat.id, debit: amt, credit: 0 }, { account_id: from, debit: 0, credit: amt }] };
@@ -143,6 +148,7 @@ export async function saveEntry(input: EntryFormInput): Promise<Result<{ id: str
     reference: input.reference?.trim() ?? "",
     notes: input.notes?.trim() ?? "",
     attachment_url: input.attachmentPath ?? "",
+    tax_year: input.kind === "tax_payment" ? (input.taxYear ?? "") : "",
   };
   const { data, error: e } = await supabase.rpc("fin_save_entry", {
     p_id: input.id ?? null,

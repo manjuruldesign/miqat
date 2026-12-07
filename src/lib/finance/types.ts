@@ -66,6 +66,8 @@ export type EntryKind =
   | "order_sync"
   | "stock_sync"
   | "opening_balance"
+  | "tax_assessment"
+  | "vat_return"
   | "adjustment"
   | "reversal";
 
@@ -81,6 +83,8 @@ export const KIND_LABEL: Record<EntryKind, string> = {
   order_sync: "Sales (from orders)",
   stock_sync: "Stock purchase",
   opening_balance: "Opening balance",
+  tax_assessment: "Confirmed income tax",
+  vat_return: "VAT return",
   adjustment: "Adjustment",
   reversal: "Reversal",
 };
@@ -93,7 +97,7 @@ export const KIND_HINT: Record<ManualKind, string> = {
   owner_capital: "Money you put into the business.",
   owner_withdrawal: "Money you take out for yourself. Not an expense.",
   other_income: "Income that isn't an order, such as a refund from a supplier.",
-  tax_payment: "Income tax, VAT or government fees paid.",
+  tax_payment: "Advance income tax, tax due after assessment, VAT or government fees.",
 };
 
 /** Special "paid from" choices that aren't money accounts. */

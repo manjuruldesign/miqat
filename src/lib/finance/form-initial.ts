@@ -19,6 +19,7 @@ export function blankInitial(kind?: string): EntryFormInitial {
     notes: "",
     attachmentPath: "",
     attachmentName: "",
+    taxYear: "",
   };
 }
 
@@ -36,6 +37,7 @@ export function initialFromEntry(
     reference: string | null;
     notes: string | null;
     attachment_url: string | null;
+    tax_year?: string | null;
   },
   lines: Line[],
   accounts: FinAccount[]
@@ -47,7 +49,7 @@ export function initialFromEntry(
   const asSource = (id?: string) => (!id ? "" : code(id) === "2900" ? UNPAID : code(id) === "3000" ? OWNER_PAID : id);
   const money = (ls: Line[]) => ls.find((l) => byId.get(l.account_id) && isMoneyAccount(byId.get(l.account_id)!))?.account_id ?? "";
   const kind = e.kind as ManualKind;
-  const base = { ...blankInitial(kind), id: e.id, title: e.title, date: e.entry_date, supplierId: e.supplier_id ?? "", counterparty: e.counterparty ?? "", reference: e.reference ?? "", notes: e.notes ?? "", attachmentPath: e.attachment_url ?? "" };
+  const base = { ...blankInitial(kind), id: e.id, title: e.title, date: e.entry_date, supplierId: e.supplier_id ?? "", counterparty: e.counterparty ?? "", reference: e.reference ?? "", notes: e.notes ?? "", attachmentPath: e.attachment_url ?? "", taxYear: e.tax_year ?? "" };
   const total = debits.reduce((s, l) => s + Number(l.debit), 0);
 
   switch (kind) {

@@ -1100,6 +1100,7 @@ export type Database = {
           entry_no: number
           kind: string
           title: string
+          tax_year: string | null
           entry_date: string
           status: string
           amount: number
@@ -1126,6 +1127,7 @@ export type Database = {
           id?: string
           kind: string
           title: string
+          tax_year?: string | null
           entry_date?: string
           status?: string
           amount?: number
@@ -1151,6 +1153,7 @@ export type Database = {
           id?: string
           kind?: string
           title?: string
+          tax_year?: string | null
           entry_date?: string
           status?: string
           amount?: number
@@ -1178,6 +1181,279 @@ export type Database = {
           { foreignKeyName: "fin_entries_customer_id_fkey"; columns: ["customer_id"]; isOneToOne: false; referencedRelation: "customers"; referencedColumns: ["id"] },
           { foreignKeyName: "fin_entries_reverses_entry_id_fkey"; columns: ["reverses_entry_id"]; isOneToOne: true; referencedRelation: "fin_entries"; referencedColumns: ["id"] }
         ]
+      }
+      fin_tax_rules: {
+        Row: {
+          id: string
+          kind: string
+          name: string
+          effective_from: string
+          effective_to: string | null
+          method: string | null
+          slabs: Json | null
+          flat_rate: number | null
+          minimum_tax: number | null
+          vat_rate: number | null
+          category_id: string | null
+          prices_include_vat: boolean
+          source: string | null
+          reviewed_by_accountant: boolean
+          notes: string | null
+          created_by: string | null
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          kind: string
+          name: string
+          effective_from: string
+          effective_to?: string | null
+          method?: string | null
+          slabs?: Json | null
+          flat_rate?: number | null
+          minimum_tax?: number | null
+          vat_rate?: number | null
+          category_id?: string | null
+          prices_include_vat?: boolean
+          source?: string | null
+          reviewed_by_accountant?: boolean
+          notes?: string | null
+          created_by?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          kind?: string
+          name?: string
+          effective_from?: string
+          effective_to?: string | null
+          method?: string | null
+          slabs?: Json | null
+          flat_rate?: number | null
+          minimum_tax?: number | null
+          vat_rate?: number | null
+          category_id?: string | null
+          prices_include_vat?: boolean
+          source?: string | null
+          reviewed_by_accountant?: boolean
+          notes?: string | null
+          created_by?: string | null
+          created_at?: string
+        }
+        Relationships: [
+          { foreignKeyName: "fin_tax_rules_category_id_fkey"; columns: ["category_id"]; isOneToOne: false; referencedRelation: "categories"; referencedColumns: ["id"] }
+        ]
+      }
+      fin_tax_adjustments: {
+        Row: {
+          id: string
+          tax_year: string
+          description: string
+          amount: number
+          reviewed_by_accountant: boolean
+          notes: string | null
+          created_by: string | null
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          tax_year: string
+          description: string
+          amount: number
+          reviewed_by_accountant?: boolean
+          notes?: string | null
+          created_by?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          tax_year?: string
+          description?: string
+          amount?: number
+          reviewed_by_accountant?: boolean
+          notes?: string | null
+          created_by?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      fin_tds_records: {
+        Row: {
+          id: string
+          tax_year: string
+          deducted_on: string
+          deducted_by: string
+          description: string | null
+          amount: number
+          certificate_path: string | null
+          certificate_received: boolean
+          created_by: string | null
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          tax_year: string
+          deducted_on: string
+          deducted_by: string
+          description?: string | null
+          amount: number
+          certificate_path?: string | null
+          certificate_received?: boolean
+          created_by?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          tax_year?: string
+          deducted_on?: string
+          deducted_by?: string
+          description?: string | null
+          amount?: number
+          certificate_path?: string | null
+          certificate_received?: boolean
+          created_by?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      fin_vat_returns: {
+        Row: {
+          id: string
+          period_month: string
+          output_vat: number
+          input_vat: number
+          adjustments: number
+          payable: number
+          status: string
+          filed_on: string | null
+          reference: string | null
+          document_path: string | null
+          payment_entry_id: string | null
+          notes: string | null
+          created_by: string | null
+          created_at: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          period_month: string
+          output_vat?: number
+          input_vat?: number
+          adjustments?: number
+          status?: string
+          filed_on?: string | null
+          reference?: string | null
+          document_path?: string | null
+          payment_entry_id?: string | null
+          notes?: string | null
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          period_month?: string
+          output_vat?: number
+          input_vat?: number
+          adjustments?: number
+          status?: string
+          filed_on?: string | null
+          reference?: string | null
+          document_path?: string | null
+          payment_entry_id?: string | null
+          notes?: string | null
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      fin_compliance_items: {
+        Row: {
+          id: string
+          title: string
+          kind: string
+          due_date: string
+          recurrence: string
+          remind_days: number
+          status: string
+          completed_on: string | null
+          notes: string | null
+          created_by: string | null
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          title: string
+          kind: string
+          due_date: string
+          recurrence?: string
+          remind_days?: number
+          status?: string
+          completed_on?: string | null
+          notes?: string | null
+          created_by?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          title?: string
+          kind?: string
+          due_date?: string
+          recurrence?: string
+          remind_days?: number
+          status?: string
+          completed_on?: string | null
+          notes?: string | null
+          created_by?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      fin_tax_documents: {
+        Row: {
+          id: string
+          doc_type: string
+          title: string
+          tax_year: string | null
+          doc_date: string | null
+          file_path: string
+          file_name: string | null
+          notes: string | null
+          uploaded_by: string | null
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          doc_type: string
+          title: string
+          tax_year?: string | null
+          doc_date?: string | null
+          file_path: string
+          file_name?: string | null
+          notes?: string | null
+          uploaded_by?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          doc_type?: string
+          title?: string
+          tax_year?: string | null
+          doc_date?: string | null
+          file_path?: string
+          file_name?: string | null
+          notes?: string | null
+          uploaded_by?: string | null
+          created_at?: string
+        }
+        Relationships: []
       }
       fin_entry_lines: {
         Row: {
@@ -1269,6 +1545,7 @@ export type Database = {
       release_order_stock: { Args: { p_order_id: string }; Returns: undefined }
       fin_save_entry: { Args: { p_id: string | null; p_header: Json; p_lines: Json; p_post: boolean }; Returns: string }
       fin_reverse_entry: { Args: { p_id: string; p_reason: string }; Returns: string }
+      fin_sync_vat_return: { Args: { p_id: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never

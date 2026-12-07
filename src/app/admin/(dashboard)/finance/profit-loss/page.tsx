@@ -4,6 +4,7 @@ import { PeriodFilter } from "@/components/admin/finance/period-filter";
 import { PnlStatement } from "@/components/admin/finance/pnl-statement";
 import { CardTitle, FCARD, MetricTile, PageHeader } from "@/components/admin/finance/ui";
 import { getFinanceSettings, getProfitAndLoss } from "@/lib/finance/queries";
+import { estimateProvision } from "@/lib/finance/tax-queries";
 import { PNL_BASIS as BASIS, formatTaka, pct } from "@/lib/finance/types";
 import { resolvePeriod } from "@/lib/finance/period";
 
@@ -12,6 +13,11 @@ export default async function ProfitLossPage({ searchParams }: { searchParams: P
   const settings = await getFinanceSettings();
   const period = resolvePeriod(params, settings.fiscalYearStartMonth);
   const { current: cur, previous: prev } = await getProfitAndLoss(period.from, period.to, period.prevFrom, period.prevTo);
+  const [pc, pp] = await Promise.all([
+    estimateProvision(period.to, cur.profitBeforeTax, cur.incomeTax),
+    estimateProvision(period.prevTo, prev.profitBeforeTax, prev.incomeTax),
+  ]);
+  const provision = { current: pc.amount, previous: pp.amount, note: pc.note };
   const q = new URLSearchParams({ period: period.key, from: period.from, to: period.to }).toString();
   const m = cur.metrics;
 
@@ -52,7 +58,7 @@ export default async function ProfitLossPage({ searchParams }: { searchParams: P
 
       <section className={FCARD}>
         <CardTitle>Statement</CardTitle>
-        <PnlStatement cur={cur} prev={prev} curLabel="This period" prevLabel={period.prevLabel} />
+        <PnlStatement cur={cur} prev={prev} curLabel="This period" prevLabel={period.prevLabel} provision={provision} />
       </section>
     </div>
   );

@@ -1,17 +1,20 @@
 import { EntryForm } from "@/components/admin/finance/entry-form";
+import { getTaxProfile } from "@/lib/finance/tax-queries";
+import { recentTaxYears } from "@/lib/finance/tax";
+import { dhakaToday } from "@/lib/finance/period";
 import { FCARD, PageHeader } from "@/components/admin/finance/ui";
-import { getAccounts, listSuppliers } from "@/lib/finance/queries";
+import { getFinanceSettings, getAccounts, listSuppliers } from "@/lib/finance/queries";
 import { blankInitial } from "@/lib/finance/form-initial";
 
 export default async function NewTransactionPage({ searchParams }: { searchParams: Promise<{ kind?: string; back?: string }> }) {
   const { kind, back } = await searchParams;
-  const [accounts, suppliers] = await Promise.all([getAccounts(), listSuppliers()]);
+  const [accounts, suppliers, taxProfile, settings] = await Promise.all([getAccounts(), listSuppliers(), getTaxProfile(), getFinanceSettings()]);
   const returnTo = back && back.startsWith("/admin/finance") ? back : undefined;
   return (
     <div className="flex flex-col gap-[var(--spacing-2xl)]">
       <PageHeader title="Record transaction" description="Expenses, supplier payments, COD payouts, transfers and owner money. Sales post automatically from orders." />
       <section className={FCARD}>
-        <EntryForm initial={blankInitial(kind)} accounts={accounts} suppliers={suppliers} returnTo={returnTo} />
+        <EntryForm initial={blankInitial(kind)} accounts={accounts} suppliers={suppliers} vatRegistered={taxProfile.vatStatus === "vat_registered"} taxYears={recentTaxYears(dhakaToday(), settings.fiscalYearStartMonth)} returnTo={returnTo} />
       </section>
     </div>
   );

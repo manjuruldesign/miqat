@@ -216,6 +216,13 @@ function computePnl(lines: Line[], accounts: FinAccount[]): Pnl {
   };
 }
 
+/** P&L for one period only. */
+export async function getPnl(from: string, to: string): Promise<Pnl> {
+  const db = await createClient();
+  const [accounts, lines] = await Promise.all([getAccounts(db), loadLines(db, { from, to })]);
+  return computePnl(lines, accounts);
+}
+
 export async function getProfitAndLoss(from: string, to: string, prevFrom: string, prevTo: string) {
   const db = await createClient();
   const [accounts, cur, prev] = await Promise.all([

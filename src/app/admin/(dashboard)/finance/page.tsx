@@ -18,6 +18,8 @@ import {
   getProfitSeries,
 } from "@/lib/finance/queries";
 import { buildAlerts, healthFrom, type Severity } from "@/lib/finance/alerts";
+import { complianceDue, getIncomeTaxSummary } from "@/lib/finance/tax-queries";
+import { taxYearLabel } from "@/lib/finance/tax";
 import { changePct, formatTaka, EXPENSE_GROUP_LABEL } from "@/lib/finance/types";
 import { defaultGranularity, dhakaToday, resolvePeriod, type Granularity } from "@/lib/finance/period";
 import {
@@ -56,7 +58,7 @@ export default async function FinanceOverviewPage({
   const asOf = period.to > today ? today : period.to;
   const group = (GROUPS.some((g) => g.value === params.group) ? params.group : defaultGranularity(period.from, period.to)) as Granularity;
 
-  const [pnl, positions, todayPositions, series, breakdown, cash, stock, drafts, partial] = await Promise.all([
+  const [pnl, positions, todayPositions, series, breakdown, cash, stock, drafts, partial, tax, due] = await Promise.all([
     getProfitAndLoss(period.from, period.to, period.prevFrom, period.prevTo),
     getPositions(asOf, period.prevTo),
     asOf === today ? null : getPositions(today, today),
@@ -66,6 +68,8 @@ export default async function FinanceOverviewPage({
     getInventoryValuation(),
     countDrafts(),
     countPartialOrders(),
+    getIncomeTaxSummary(),
+    complianceDue(),
   ]);
   const cur = pnl.current;
   const prev = pnl.previous;
@@ -83,6 +87,7 @@ export default async function FinanceOverviewPage({
     stockValuation: stock.totals.unsold,
     drafts,
     partialOrders: partial,
+    compliance: due,
   });
   const health = healthFrom(alerts);
 
@@ -181,9 +186,16 @@ export default async function FinanceOverviewPage({
             />
           </Link>
         ))}
-        <div className="flex rounded-[var(--radius-3xl)]">
-          <KpiCard label="Estimated tax liability" icon={Chart} state="success" value="Not set up" deltaPct={null} deltaLabel="Tax & compliance comes in phase 2" />
-        </div>
+        <Link href="/admin/finance/tax/income" className="flex rounded-[var(--radius-3xl)] outline-none transition-shadow hover:shadow-[var(--shadow-sm)] focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]">
+          <KpiCard
+            label="Estimated tax liability"
+            icon={Chart}
+            state="success"
+            value={tax.remaining === null ? "Add tax rules" : formatTaka(Math.max(0, tax.remaining))}
+            deltaPct={null}
+            deltaLabel={tax.remaining === null ? "No income tax rule yet" : `Estimate, ${taxYearLabel(tax.taxYear)} to date`}
+          />
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 gap-[var(--spacing-lg)] xl:grid-cols-2">

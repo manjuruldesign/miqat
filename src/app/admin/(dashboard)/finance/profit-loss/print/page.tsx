@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PrintButton } from "@/components/admin/orders/print-button";
 import { PnlStatement } from "@/components/admin/finance/pnl-statement";
 import { getFinanceSettings, getProfitAndLoss } from "@/lib/finance/queries";
+import { estimateProvision } from "@/lib/finance/tax-queries";
 import { PNL_BASIS, formatTaka, pct } from "@/lib/finance/types";
 import { resolvePeriod } from "@/lib/finance/period";
 import { orderFormOptions } from "@/lib/orders/form-options";
@@ -24,6 +25,10 @@ export default async function PnlPrintPage({ searchParams }: { searchParams: Pro
   const [{ current: cur, previous: prev }, { business }] = await Promise.all([
     getProfitAndLoss(period.from, period.to, period.prevFrom, period.prevTo),
     orderFormOptions(),
+  ]);
+  const [pc, pp] = await Promise.all([
+    estimateProvision(period.to, cur.profitBeforeTax, cur.incomeTax),
+    estimateProvision(period.prevTo, prev.profitBeforeTax, prev.incomeTax),
   ]);
   const q = new URLSearchParams({ period: period.key, from: period.from, to: period.to }).toString();
 
@@ -49,7 +54,7 @@ export default async function PnlPrintPage({ searchParams }: { searchParams: Pro
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/miqat-logo.svg" alt={business.name || "MIQAT"} className="h-10 w-auto" />
         </header>
-        <PnlStatement cur={cur} prev={prev} curLabel="This period" prevLabel="Previous" />
+        <PnlStatement cur={cur} prev={prev} curLabel="This period" prevLabel="Previous" provision={{ current: pc.amount, previous: pp.amount, note: pc.note }} />
         <dl className="grid grid-cols-2 gap-[var(--spacing-md)] border-t border-[var(--color-border-subtle)] pt-[var(--spacing-lg)] text-[length:var(--text-xs)] sm:grid-cols-4">
           {[
             ["Gross margin", pct(cur.metrics.grossMargin)],
