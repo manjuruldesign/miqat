@@ -1,4 +1,4 @@
--- Pending: not yet applied (approval prompt timed out on 2026-12-07). Run manually or retry.
+-- Applied to Supabase project lrqlktevdtlmdnrkynkh on 2026-12-07 (migration finance_bi). Kept here for reference.
 -- MIQAT Finance — Phase 3: business intelligence.
 
 -- Campaigns, so expenses and orders can be attributed.
