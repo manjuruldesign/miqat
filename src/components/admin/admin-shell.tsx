@@ -26,7 +26,7 @@ export function AdminShell({
 
   // Figma 4208:81438: linear, top to bottom, #FFF9FB 0% → #FDF1F4 100%, pinned to the viewport so long pages keep the full fade.
   return (
-    <div className="admin-ui flex min-h-screen bg-gradient-to-b from-[#fff9fb] from-0% to-[#fdf1f4] to-100% bg-fixed">
+    <div className="admin-ui flex min-h-screen bg-[#F7F7F5]">
       <Sidebar onLogoutClick={() => setLogoutOpen(true)} navBadges={navBadges} isOwner={user.role === "admin"} />
 
       <div className="flex min-h-screen w-full min-w-0 flex-col">

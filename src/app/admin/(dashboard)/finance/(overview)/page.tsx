@@ -146,7 +146,7 @@ export default async function FinanceOverviewPage({
   return (
     <div className="flex flex-col gap-[var(--spacing-2xl)]">
       <PageHeader
-        title="Financial overview"
+        title="Overview"
         description={period.label}
         basis="Accrual basis: an order counts as a sale when it's delivered. Cash flow shows money actually received and paid."
         actions={

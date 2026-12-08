@@ -23,7 +23,7 @@ export const FINANCE_NAV: NavItem = {
   ownerOnly: true,
   children: [
     {
-      label: "Financial overview",
+      label: "Overview",
       href: "/admin/finance",
       icon: Chart,
       match: ["/admin/finance/profit-loss", "/admin/finance/cash-flow", "/admin/finance/intelligence", "/admin/finance/reports", "/admin/finance/accounts", "/admin/finance/settings", "/admin/finance/inventory"],

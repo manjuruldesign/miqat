@@ -13,7 +13,7 @@ const TABS = [
 export default function FinanceOverviewSection({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-[var(--spacing-xl)]">
-      <SectionTabs label="Financial overview" tabs={TABS} />
+      <SectionTabs label="Overview" tabs={TABS} />
       {children}
     </div>
   );

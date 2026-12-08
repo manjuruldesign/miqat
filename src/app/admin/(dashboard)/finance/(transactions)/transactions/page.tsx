@@ -1,13 +1,11 @@
 import Link from "next/link";
-import { Add, ReceiptText, SearchNormal1, DocumentText } from "@/lib/iconsax";
+import { Add, ReceiptText, DocumentText } from "@/lib/iconsax";
 import { ListBody, ListPagination } from "@/components/admin/list-frame";
-import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
-import { FormDateField } from "@/components/ui/date-picker";
+import { ListToolbar } from "@/components/admin/list-toolbar";
 import { Badge } from "@/components/ui/badge";
 import { LinkButton } from "@/components/ui/button";
 import { EmptyState } from "@/components/admin/empty-state";
-import { PageHeader, TD, TH, TR } from "@/components/admin/finance/ui";
+import { TD, TH, TR } from "@/components/admin/finance/ui";
 import { ENTRY_PAGE_SIZE, getAccounts, listEntries, type EntryListFilters } from "@/lib/finance/queries";
 import { KIND_LABEL, entryNumber, formatTaka, type EntryKind } from "@/lib/finance/types";
 import { fmtDate } from "@/lib/finance/period";
@@ -36,82 +34,83 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
     return `/admin/finance/transactions?${q.toString()}`;
   };
 
-  return (
-    <div className="flex flex-col gap-[var(--spacing-2xl)]">
-      <PageHeader
-        title="Transactions"
-        description="Every money movement in one ledger. Sales and stock purchases post here automatically from Orders and Inventory."
-        actions={
-          <LinkButton href="/admin/finance/transactions/new" size="small">
-            <Add size={18} color="currentColor" />
-            Record transaction
-          </LinkButton>
-        }
-      />
+  const params: Record<string, string> = {
+    q: p.q ?? "",
+    status: filters.status ?? "all",
+    kind: filters.kind ?? "all",
+    account: filters.accountId ?? "all",
+    from: filters.from ?? "",
+    to: filters.to ?? "",
+    sort: filters.sort ?? "date_desc",
+  };
+  const chips = [
+    p.q && `“${p.q}”`,
+    filters.kind !== "all" && KIND_LABEL[filters.kind as EntryKind],
+    filters.accountId !== "all" && accounts.find((a) => a.id === filters.accountId)?.name,
+    filters.from && `From ${filters.from}`,
+    filters.to && `To ${filters.to}`,
+  ].filter(Boolean) as string[];
 
-      <form method="get" className="flex flex-wrap items-end gap-[var(--spacing-md)]">
-        <Input
-          name="q"
-          defaultValue={p.q}
-          placeholder="Search title, reference, TXN no."
-          leadingIcon={<SearchNormal1 size={18} color="currentColor" />}
-          containerClassName="w-full max-w-[280px]"
-          aria-label="Search transactions"
-        />
-        <Select
-          name="kind"
-          aria-label="Type"
-          defaultValue={filters.kind}
-          containerClassName="w-[200px]"
-          options={[{ value: "all", label: "All types" }, ...Object.entries(KIND_LABEL).map(([value, label]) => ({ value, label }))]}
-        />
-        <Select
-          name="account"
-          aria-label="Account"
-          defaultValue={filters.accountId}
-          containerClassName="w-[220px]"
-          options={[{ value: "all", label: "All accounts" }, ...accounts.map((a) => ({ value: a.id, label: a.name }))]}
-        />
-        <Select
-          name="status"
-          aria-label="Status"
-          defaultValue={filters.status}
-          containerClassName="w-[160px]"
-          options={[
+  return (
+    <div className="flex flex-col gap-[var(--spacing-xl)]">
+      <div className="flex flex-wrap items-start justify-between gap-[var(--spacing-lg)]">
+        <div>
+          <h1 className="text-[length:var(--text-display-xs)] font-medium leading-[var(--leading-display-xs)] text-[var(--color-text-primary)]">Transactions</h1>
+          <p className="mt-1 text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
+            {total} transaction{total === 1 ? "" : "s"}
+            {hasFilters ? " match" : ""} · every money movement
+          </p>
+        </div>
+        <LinkButton href="/admin/finance/transactions/new" size="small">
+          <Add size={18} color="currentColor" />
+          Record transaction
+        </LinkButton>
+      </div>
+
+      <section className="flex flex-col overflow-hidden rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
+        <ListToolbar
+          key={JSON.stringify(params)}
+          basePath="/admin/finance/transactions"
+          params={params}
+          searchPlaceholder="Title, reference or TXN number"
+          statusKey="status"
+          statusOptions={[
             { value: "all", label: "All statuses" },
             { value: "posted", label: "Posted" },
             { value: "draft", label: "Draft" },
             { value: "reversed", label: "Reversed" },
           ]}
-        />
-        <FormDateField name="from" defaultValue={filters.from} placeholder="From" containerClassName="w-[170px]" aria-label="From date" />
-        <FormDateField name="to" defaultValue={filters.to} placeholder="To" containerClassName="w-[170px]" aria-label="To date" />
-        <Select
-          name="sort"
-          aria-label="Sort"
-          defaultValue={filters.sort}
-          containerClassName="w-[190px]"
-          options={[
-            { value: "date_desc", label: "Newest first" },
-            { value: "date_asc", label: "Oldest first" },
-            { value: "amount_desc", label: "Largest amount" },
-            { value: "amount_asc", label: "Smallest amount" },
+          filters={[
+            { key: "from", label: "From", type: "date" },
+            { key: "to", label: "To", type: "date" },
+            { key: "kind", label: "Type", type: "select", defaultValue: "all", options: [{ value: "all", label: "All types" }, ...Object.entries(KIND_LABEL).map(([value, label]) => ({ value, label }))] },
+            { key: "account", label: "Account", type: "select", defaultValue: "all", options: [{ value: "all", label: "All accounts" }, ...accounts.map((a) => ({ value: a.id, label: a.name }))] },
+            {
+              key: "sort",
+              label: "Sort by",
+              type: "select",
+              defaultValue: "date_desc",
+              options: [
+                { value: "date_desc", label: "Newest first" },
+                { value: "date_asc", label: "Oldest first" },
+                { value: "amount_desc", label: "Largest amount" },
+                { value: "amount_asc", label: "Smallest amount" },
+              ],
+            },
           ]}
         />
-        <button
-          type="submit"
-          className="h-12 whitespace-nowrap rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-bg-secondary)]"
-        >
-          Apply
-        </button>
-        {hasFilters ? (
-          <LinkButton href="/admin/finance/transactions" variant="tertiary" size="xsmall">
-            Clear filters
-          </LinkButton>
+        {chips.length ? (
+          <div className="-mt-[var(--spacing-md)] flex flex-wrap items-center gap-2 px-[var(--spacing-xl)] pb-[var(--spacing-lg)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
+            {chips.map((t) => (
+              <span key={t} className="rounded-full bg-[var(--color-bg-tertiary)] px-2.5 py-1">
+                {t}
+              </span>
+            ))}
+            <Link href={filters.status === "all" ? "/admin/finance/transactions" : `/admin/finance/transactions?status=${filters.status}`} className="font-medium text-[var(--color-brand-text)] hover:underline">
+              Clear all
+            </Link>
+          </div>
         ) : null}
-      </form>
-
-      <section className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
         <ListBody empty={Boolean(error) || rows.length === 0}>
         {error ? (
           <EmptyState icon={ReceiptText} title="Couldn't load transactions" description={error} />
