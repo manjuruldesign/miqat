@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Calendar, Chart, Crown1, Profile2User, Refresh2, User, Wallet } from "@/lib/iconsax";
+import { Calendar, Chart, Profile2User, Wallet } from "@/lib/iconsax";
 import { ListBody, ListPagination, paginate } from "@/components/admin/list-frame";
 import { ListToolbar } from "@/components/admin/list-toolbar";
 import { getCustomerDetail, loadCustomerBook, requestNow, type CustomerRow } from "@/lib/customers/queries";
@@ -71,11 +71,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   const buyers = active.filter((r) => r.completedOrders > 0);
   const revenue = buyers.reduce((s, r) => s + r.netSpent, 0);
   const thisMonth = active.filter((r) => now - new Date(r.createdAt).getTime() <= 30 * DAY).length;
-  const newCount = active.filter((r) => r.firstOrderAt && now - new Date(r.firstOrderAt).getTime() <= 30 * DAY).length;
   const activeRecent = active.filter((r) => r.lastOrderAt && now - new Date(r.lastOrderAt).getTime() <= 120 * DAY).length;
-  const bySeg = (s: Segment) => active.filter((r) => r.segment === s);
-  const vip = bySeg("vip");
-  const vipRevenue = vip.reduce((s, r) => s + r.netSpent, 0);
   const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
 
   // List: search, channel and join dates narrow the set; the segment dropdown counts within it.
@@ -119,27 +115,12 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
       />
 
       {!error && active.length > 0 ? (
-      <div className="grid grid-cols-2 gap-[var(--spacing-md)] lg:grid-cols-4">
-        <StatCard icon={Profile2User} label="Total customers" value={active.length} caption={`+${thisMonth} this month`} />
-        <StatCard icon={User} label="New · 30 days" value={newCount} caption="First order in the last 30 days" />
-        <StatCard
-          icon={Refresh2}
-          label="Returning"
-          value={bySeg("returning").length}
-          caption={`${pct(bySeg("returning").length, buyers.length)}% of customers who bought`}
-        />
-        <StatCard icon={Calendar} label="Active · 120 days" value={activeRecent} caption="Ordered in the last 120 days" />
-        <StatCard icon={Wallet} label="Customer revenue (net)" value={bdt(revenue)} caption="Delivered, after refunds" />
-        <StatCard icon={Chart} label="Avg. lifetime value" value={bdt(buyers.length ? revenue / buyers.length : 0)} caption="Per customer who bought" />
-        <StatCard icon={Crown1} label="VIP" value={vip.length} caption={`${pct(vipRevenue, revenue)}% of revenue`} />
-        <StatCard
-          label="Possible duplicates"
-          value={duplicatePairs.length}
-          dot={duplicatePairs.length > 0}
-          href={duplicatePairs.length ? "/admin/customers/duplicates" : undefined}
-          hrefLabel="Review"
-        />
-      </div>
+        <div className="grid grid-cols-2 gap-[var(--spacing-md)] lg:grid-cols-4">
+          <StatCard icon={Profile2User} label="Total customers" value={active.length} caption={`+${thisMonth} this month`} />
+          <StatCard icon={Calendar} label="Active · 120 days" value={activeRecent} caption={`${pct(activeRecent, active.length)}% of customers`} />
+          <StatCard icon={Wallet} label="Customer revenue (net)" value={bdt(revenue)} caption="Delivered, after refunds" />
+          <StatCard icon={Chart} label="Avg. lifetime value" value={bdt(buyers.length ? revenue / buyers.length : 0)} caption="Per customer who bought" />
+        </div>
       ) : null}
 
       <section className="flex flex-col overflow-hidden rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Icon } from "iconsax-react";
 import { cn } from "@/lib/cn";
 import { SEGMENT_LABEL, type Segment } from "@/lib/customers/types";
+import { CustomersViewSelect } from "@/components/admin/customers/view-select";
 
 export const CARD = "rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]";
 export const H1 =
@@ -15,7 +16,7 @@ export const dateTime = (iso: string) =>
 
 export type CustomersTab = "overview" | "list" | "segments" | "duplicates" | "archived";
 
-/** Page title, subtitle, actions and the Overview · Customers · Segments · Duplicates · Archived tabs. */
+/** Page title, subtitle, a view dropdown (All customers · Segments · Duplicates · Archived) and actions. */
 export function CustomersHeader({
   title,
   subtitle,
@@ -29,43 +30,23 @@ export function CustomersHeader({
   active: CustomersTab;
   counts: { customers: number; duplicates: number; archived: number };
 }) {
-  const tabs: { key: CustomersTab; label: string; href: string; count?: number }[] = [
-    { key: "list", label: "All customers", href: "/admin/customers", count: counts.customers },
-    { key: "segments", label: "Segments", href: "/admin/customers/segments" },
-    { key: "duplicates", label: "Duplicates", href: "/admin/customers/duplicates", count: counts.duplicates },
-    { key: "archived", label: "Archived", href: "/admin/customers/archived", count: counts.archived },
+  const withCount = (label: string, n: number) => (n > 0 ? `${label} (${n})` : label);
+  const views = [
+    { value: "list", label: withCount("All customers", counts.customers), href: "/admin/customers" },
+    { value: "segments", label: "Segments", href: "/admin/customers/segments" },
+    { value: "duplicates", label: withCount("Duplicates", counts.duplicates), href: "/admin/customers/duplicates" },
+    { value: "archived", label: withCount("Archived", counts.archived), href: "/admin/customers/archived" },
   ];
   return (
-    <div className="flex flex-col gap-[var(--spacing-xl)]">
-      <div className="flex flex-wrap items-start justify-between gap-[var(--spacing-lg)]">
-        <div>
-          <h1 className={H1}>{title}</h1>
-          <p className="mt-1 text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">{subtitle}</p>
-        </div>
-        {actions && <div className="flex flex-wrap gap-[var(--spacing-md)]">{actions}</div>}
+    <div className="flex flex-wrap items-start justify-between gap-[var(--spacing-lg)]">
+      <div>
+        <h1 className={H1}>{title}</h1>
+        <p className="mt-1 text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">{subtitle}</p>
       </div>
-      <nav aria-label="Customers sections" className={cn(CARD, "flex gap-1 overflow-x-auto px-[var(--spacing-xl)]")}>
-        {tabs.map((t) => (
-          <Link
-            key={t.key}
-            href={t.href}
-            aria-current={active === t.key ? "page" : undefined}
-            className={cn(
-              "-mb-px flex shrink-0 items-center gap-2 border-b-2 px-[var(--spacing-lg)] py-[var(--spacing-lg)] text-[length:var(--text-sm)] font-medium transition-colors",
-              active === t.key
-                ? "border-[var(--color-brand-bg)] text-[var(--color-brand-text)]"
-                : "border-transparent text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]"
-            )}
-          >
-            {t.label}
-            {t.count !== undefined && t.count > 0 && (
-              <span className="rounded-full bg-[var(--color-neutral-100)] px-1.5 text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
-                {t.count}
-              </span>
-            )}
-          </Link>
-        ))}
-      </nav>
+      <div className="flex flex-wrap items-center gap-[var(--spacing-md)]">
+        <CustomersViewSelect value={active === "overview" ? "list" : active} options={views} />
+        {actions}
+      </div>
     </div>
   );
 }
