@@ -4,6 +4,7 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import { Bag, ArrowDown2 } from "@/lib/iconsax";
+import { ProductThumb } from "@/components/admin/product-thumb";
 import { Skeleton } from "@/components/admin/dashboard/skeleton";
 import { PanelErrorState } from "@/components/admin/dashboard/panel-error-state";
 import type { PanelState } from "@/components/admin/dashboard/sales-trend-chart";
@@ -32,7 +33,7 @@ export function RecentOrdersPanel({
   onShowLast7Days: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-[var(--spacing-xl)] rounded-[var(--radius-2xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)] shadow-[var(--shadow-xs)]">
+    <div className="flex flex-col gap-[var(--spacing-xl)] rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)] shadow-[var(--shadow-xs)]">
       <div className="flex items-center justify-between">
         <h3 className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">Recent orders</h3>
         <Link
@@ -86,7 +87,12 @@ export function RecentOrdersPanel({
               <tbody>
                 {state.data.rows.map((order) => (
                   <tr key={order.id} className="border-b border-[var(--color-border-subtle)] last:border-b-0">
-                    <td className="py-[var(--spacing-lg)] text-[var(--color-text-primary)]">{order.customerName}</td>
+                    <td className="py-[var(--spacing-md)] text-[var(--color-text-primary)]">
+                      <span className="flex items-center gap-3">
+                        <ProductThumb src={order.imageUrl} />
+                        {order.customerName}
+                      </span>
+                    </td>
                     <td className="py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">{order.itemCount}</td>
                     <td className="py-[var(--spacing-lg)] font-medium text-[var(--color-text-primary)]">
                       {formatBDT(order.total)}

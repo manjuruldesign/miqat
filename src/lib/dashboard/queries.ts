@@ -1,4 +1,5 @@
 import "server-only";
+import { productPhoto } from "@/lib/catalog/photo";
 import { createClient } from "@/lib/supabase/server";
 import {
   formatBDT,
@@ -235,7 +236,7 @@ export async function getRecentOrders(
     const { data, error, count } = await supabase
       .from("orders")
       .select(
-        "id, status, payment_status, total, placed_at, customers(full_name), order_items(count)",
+        "id, status, payment_status, total, placed_at, customers(full_name), order_items(id, product_variants(products(slug, product_images(url, sort_order))))",
         { count: "exact" }
       )
       .gte("placed_at", from)
@@ -248,11 +249,13 @@ export async function getRecentOrders(
 
     const rows: RecentOrderRow[] = data.map((o) => {
       const customer = o.customers as unknown as { full_name: string } | null;
-      const itemsAgg = o.order_items as unknown as { count: number }[] | null;
+      type It = { product_variants: { products: { slug: string; product_images: { url: string; sort_order: number }[] | null } | null } | null };
+      const items = (o.order_items as unknown as It[] | null) ?? [];
       return {
         id: o.id,
         customerName: customer?.full_name ?? "Guest",
-        itemCount: itemsAgg?.[0]?.count ?? 0,
+        itemCount: items.length,
+        imageUrl: productPhoto(items[0]?.product_variants?.products ?? null),
         total: Number(o.total),
         status: o.status as OrderStatus,
         paymentStatus: o.payment_status,

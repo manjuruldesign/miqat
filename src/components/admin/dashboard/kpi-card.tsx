@@ -1,5 +1,3 @@
-import { cn } from "@/lib/cn";
-import { ArrowUp } from "@/lib/iconsax";
 import type { Icon } from "iconsax-react";
 import { Skeleton } from "@/components/admin/dashboard/skeleton";
 
@@ -14,7 +12,8 @@ export interface KpiCardProps {
   goodWhenDown?: boolean;
 }
 
-export function KpiCard({ label, icon: Icon, state, value, deltaPct, deltaLabel, goodWhenDown }: KpiCardProps) {
+// deltaPct, deltaLabel and goodWhenDown are still accepted so callers needn't change; cards no longer show comparisons.
+export function KpiCard({ label, icon: Icon, state, value }: KpiCardProps) {
   return (
     <div className="flex min-h-[148px] flex-1 flex-col justify-between gap-[var(--spacing-2xl)] self-stretch rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-2xl)]">
       <div className="flex items-start justify-between gap-[var(--spacing-md)]">
@@ -24,40 +23,13 @@ export function KpiCard({ label, icon: Icon, state, value, deltaPct, deltaLabel,
         </span>
       </div>
 
-      <div className="flex items-end justify-between gap-[var(--spacing-md)]">
-        {state === "loading" ? (
-          <Skeleton className="h-9 w-28" />
-        ) : state === "error" ? (
-          <span className="text-[length:var(--text-display-xs)] leading-[var(--leading-display-xs)] text-[var(--color-text-disabled)]">—</span>
-        ) : (
-          <span className="text-[length:var(--text-display-xs)] leading-[var(--leading-display-xs)] tabular-nums text-[var(--color-text-primary)]">{value}</span>
-        )}
-        <div className="flex shrink-0 flex-col items-end gap-[var(--spacing-xxs)]">
-          {state === "loading" ? (
-            <Skeleton className="h-4 w-16 rounded-full" />
-          ) : state === "error" ? (
-            <span className="text-[length:var(--text-xs)] text-[var(--color-error-600)]">Couldn&apos;t load</span>
-          ) : (
-            <>
-              {deltaPct === null || deltaPct === undefined ? null : (
-                <span
-                  className={cn(
-                    "inline-flex w-fit items-center gap-1 rounded-[var(--radius-full)] px-[var(--spacing-sm)] py-[1px] text-[length:var(--text-xs)] font-medium leading-[var(--leading-xs)]",
-                    deltaPct >= 0 !== Boolean(goodWhenDown)
-                      ? "bg-[var(--color-success-100)] text-[var(--color-success-900)]"
-                      : "bg-[var(--color-status-error-bg-subtle)] text-[var(--color-status-error-text)]"
-                  )}
-                >
-                  <ArrowUp size={12} color="currentColor" className={cn(deltaPct < 0 && "rotate-180")} />
-                  {deltaPct >= 0 ? "+" : ""}
-                  {deltaPct.toFixed(1)}%
-                </span>
-              )}
-              {deltaLabel ? <span className="text-right text-[length:var(--text-xs)] leading-[var(--leading-xs)] text-[var(--color-text-tertiary)]">{deltaLabel}</span> : null}
-            </>
-          )}
-        </div>
-      </div>
+      {state === "loading" ? (
+        <Skeleton className="h-9 w-28" />
+      ) : state === "error" ? (
+        <span className="text-[30px] leading-[38px] text-[var(--color-text-disabled)]">—</span>
+      ) : (
+        <span className="text-[30px] leading-[38px] tabular-nums text-[var(--color-text-primary)]">{value}</span>
+      )}
     </div>
   );
 }

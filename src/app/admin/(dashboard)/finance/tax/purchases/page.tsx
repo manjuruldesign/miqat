@@ -47,7 +47,7 @@ export default async function PurchaseVatPage({
         <MetricTile label="Needs attention" value={String(all.filter((r) => r.status === "not_assessed" || r.status === "pending").length)} hint="Not assessed or not verified" />
       </div>
 
-      <section className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
+      <section className="overflow-hidden rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
         <ListBody empty={list.length === 0}>
           {list.length === 0 ? (
             <EmptyState icon={Box1} title="No purchases in this period" description="Received stock shows here." />

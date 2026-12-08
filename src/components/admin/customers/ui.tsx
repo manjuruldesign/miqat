@@ -55,7 +55,6 @@ export function StatCard({
   icon: IconComp,
   label,
   value,
-  caption,
   href,
   hrefLabel,
   dot,
@@ -82,9 +81,8 @@ export function StatCard({
         ) : null}
       </div>
       <div className="flex items-end justify-between gap-[var(--spacing-md)]">
-        <span className="text-[length:var(--text-display-xs)] leading-[var(--leading-display-xs)] text-[var(--color-text-primary)]">{value}</span>
+        <span className="text-[30px] leading-[38px] text-[var(--color-text-primary)]">{value}</span>
         <span className="flex flex-col items-end gap-0.5 text-right">
-          {caption && <span className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{caption}</span>}
           {href && hrefLabel && (
             <Link href={href} className="text-[length:var(--text-xs)] font-medium text-[var(--color-warning-700)] hover:underline">
               {hrefLabel}

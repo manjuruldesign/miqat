@@ -55,7 +55,7 @@ export default async function OnlinePaymentsPage({ searchParams }: { searchParam
         <MetricTile label="Net to settle" value={formatTaka(sum(paid, (p) => Number(p.store_amount ?? p.paid_amount ?? p.amount) - Number(p.refunded_amount)))} hint="After fees and refunds" />
         <MetricTile label="Needs review" value={String(review)} hint="Flagged or amount mismatch" />
       </div>
-      <section className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
+      <section className="overflow-hidden rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
         <ListBody empty={all.length === 0}>
           {all.length === 0 ? (
             <EmptyState icon={Card} title="No online payments in this period" description="Payments customers make through SSLCommerz show here." />

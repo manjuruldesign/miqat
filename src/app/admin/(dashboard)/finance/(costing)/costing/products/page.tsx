@@ -60,7 +60,7 @@ export default async function CostingPage({ searchParams }: { searchParams: Prom
   return (
     <div className="flex flex-col gap-[var(--spacing-xl)]">
       {!data.hasDefaults ? (
-        <section className="rounded-[var(--radius-2xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)] text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
+        <section className="rounded-[var(--radius-2xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)] text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
           Order costs (packaging, delivery, COD and gateway fees, marketing, returns) aren&apos;t set yet, so estimates only include the landed cost.{" "}
           <Link href="/admin/finance/costing?view=order-costs" className="font-medium text-[var(--color-brand-text)] hover:underline">
             Set your default order costs

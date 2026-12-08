@@ -43,7 +43,7 @@ export default async function SalesVatPage({ searchParams }: { searchParams: Pro
         <MetricTile label="Orders" value={String(all.length)} />
         <MetricTile label="Orders without a VAT rule" value={String(uncovered)} hint={uncovered ? "Add a rule in Tax rules" : "Every order covered"} />
       </div>
-      <section className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
+      <section className="overflow-hidden rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
         <ListBody empty={all.length === 0}>
           {all.length === 0 ? (
             <EmptyState icon={ReceiptText} title="No delivered sales in this period" description="Shows once orders are delivered." />

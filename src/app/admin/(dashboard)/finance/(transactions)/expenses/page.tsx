@@ -91,7 +91,7 @@ export default async function ExpensesPage({
           <CardTitle action={category ? <Link href={clearCategory} className="text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)] hover:underline">Show all expenses</Link> : undefined}>
             {category ? category.label : "Recorded expenses"}
           </CardTitle>
-          <div className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
+          <div className="overflow-hidden rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
             <ListBody empty={list.rows.length === 0}>
               {list.rows.length === 0 ? (
                 <EmptyState

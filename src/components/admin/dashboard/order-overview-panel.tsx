@@ -22,7 +22,7 @@ export function OrderOverviewPanel({
   onRetry: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-[var(--spacing-xl)] rounded-[var(--radius-2xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)] shadow-[var(--shadow-xs)]">
+    <div className="flex flex-col gap-[var(--spacing-xl)] rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)] shadow-[var(--shadow-xs)]">
       <h3 className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">Order overview</h3>
 
       {state.status === "loading" ? (

@@ -55,6 +55,7 @@ export interface RecentOrderRow {
   id: string;
   customerName: string;
   itemCount: number;
+  imageUrl?: string | null;
   total: number;
   status: OrderStatus;
   paymentStatus: string;

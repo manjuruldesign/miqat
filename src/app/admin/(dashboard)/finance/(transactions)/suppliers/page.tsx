@@ -39,7 +39,7 @@ export default async function SupplierFinancePage({ searchParams }: { searchPara
         <MetricTile label="Outstanding" value={formatTaka(sum("outstanding"))} hint="Owed to suppliers" />
         <MetricTile label="Advances" value={formatTaka(sum("advance"))} hint="Paid ahead of stock" />
       </div>
-      <section className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
+      <section className="overflow-hidden rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
         <ListBody empty={all.length === 0}>
           {all.length === 0 ? (
             <EmptyState icon={Profile2User} title="No suppliers yet" description="Add a supplier when you receive stock in Inventory." actionLabel="Receive stock" actionHref="/admin/inventory/new" />

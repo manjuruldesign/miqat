@@ -84,10 +84,10 @@ export function StatementLine({
   );
 }
 
-/** Info card: label top left, optional icon top right, value bottom left, short note bottom right. */
-export function MetricTile({ label, value, hint, icon: Icon }: { label: string; value: string; hint?: string; icon?: import("@/lib/iconsax").Icon }) {
+/** Info card: label top left, optional icon top right, value bottom left. `hint` is accepted but not shown. */
+export function MetricTile({ label, value, icon: Icon }: { label: string; value: string; hint?: string; icon?: import("@/lib/iconsax").Icon }) {
   return (
-    <div className="flex h-full min-h-[132px] flex-col justify-between gap-[var(--spacing-xl)] rounded-[var(--radius-3xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)]">
+    <div className="flex h-full min-h-[132px] flex-col justify-between gap-[var(--spacing-xl)] rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)]">
       <div className="flex items-start justify-between gap-[var(--spacing-md)]">
         <span className="text-[length:var(--text-sm)] font-medium leading-[var(--leading-sm)] text-[var(--color-text-secondary)]">{label}</span>
         {Icon ? (
@@ -96,17 +96,14 @@ export function MetricTile({ label, value, hint, icon: Icon }: { label: string; 
           </span>
         ) : null}
       </div>
-      <div className="flex items-end justify-between gap-[var(--spacing-md)]">
-        <span className="text-[length:var(--text-xl)] font-medium leading-[var(--leading-xl)] tabular-nums text-[var(--color-text-primary)]">{value}</span>
-        {hint ? <span className="text-right text-[length:var(--text-xs)] leading-[var(--leading-xs)] text-[var(--color-text-tertiary)]">{hint}</span> : null}
-      </div>
+      <span className="text-[30px] leading-[38px] tabular-nums text-[var(--color-text-primary)]">{value}</span>
     </div>
   );
 }
 
 export function TableShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
+    <div className="overflow-x-auto rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
       <table className="w-full min-w-[720px] text-left">{children}</table>
     </div>
   );
