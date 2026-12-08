@@ -6,6 +6,7 @@ import { RouteDrawer } from "@/components/admin/route-drawer";
 import { AdjustBatchForm } from "@/components/admin/inventory/adjust-batch-form";
 import { getBatchDetail, listBatches, listSuppliers, listVariantOptions, type BatchRow } from "@/lib/inventory/queries";
 import { LinkButton } from "@/components/ui/button";
+import { ProductThumb } from "@/components/admin/product-thumb";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/admin/empty-state";
 import { formatBDT } from "@/lib/dashboard/format";
@@ -122,9 +123,10 @@ export default async function AdminInventoryPage({ searchParams }: { searchParam
             />
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[900px] table-fixed text-left">
+              <table className="w-full min-w-[1000px] table-fixed text-left">
                 <colgroup>
                   <col />
+                  <col className="w-[110px]" />
                   <col className="w-[150px]" />
                   <col className="w-[110px]" />
                   <col className="w-[150px]" />
@@ -135,7 +137,8 @@ export default async function AdminInventoryPage({ searchParams }: { searchParam
                 </colgroup>
                 <thead className="bg-[var(--color-bg-secondary)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
                   <tr>
-                    <th className="px-[var(--spacing-xl)] py-3 font-medium">Batch · received</th>
+                    <th className="px-[var(--spacing-xl)] py-3 font-medium">Product</th>
+                    <th className="px-3 py-3 font-medium">Received</th>
                     <th className="px-3 py-3 font-medium">Supplier</th>
                     <th className="px-3 py-3 text-right font-medium">Purchased</th>
                     <th className="px-3 py-3 font-medium">Remaining</th>
@@ -155,16 +158,15 @@ export default async function AdminInventoryPage({ searchParams }: { searchParam
                       )}
                     >
                       <td className="px-[var(--spacing-xl)] py-3">
-                        <Link href={href({ batch: b.id })} scroll={false} className="block after:absolute after:inset-0 after:content-['']">
-                          <span className="block truncate font-medium text-[var(--color-text-primary)]">
+                        <Link href={href({ batch: b.id })} scroll={false} className="flex items-center gap-3 after:absolute after:inset-0 after:content-['']">
+                          <ProductThumb src={b.imageUrl} />
+                          <span className="truncate font-medium text-[var(--color-text-primary)]">
                             {b.productName}
                             {b.variantLabel ? ` · ${b.variantLabel}` : ""}
                           </span>
-                          <span className="block truncate text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                            {b.skuCode} · {fmtDate(b.purchaseDate)}
-                          </span>
                         </Link>
                       </td>
+                      <td className="whitespace-nowrap px-3 py-3 text-[var(--color-text-secondary)]">{fmtDate(b.purchaseDate)}</td>
                       <td className="truncate px-3 py-3 text-[var(--color-text-secondary)]">{b.supplierName ?? "—"}</td>
                       <td className="px-3 py-3 text-right tabular-nums text-[var(--color-text-secondary)]">{b.purchaseQuantity}</td>
                       <td className="px-3 py-3">

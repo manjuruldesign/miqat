@@ -41,10 +41,7 @@ export default async function ArchivedCustomersPage({ searchParams }: { searchPa
                       <td className="px-[var(--spacing-xl)] py-3">
                         <Link href={`/admin/customers/${r.id}?tab=activity`} className="flex items-center gap-3">
                           <Initials name={r.name} />
-                          <span className="flex flex-col">
-                            <span className="font-medium hover:text-[var(--color-brand-text)]">{r.name}</span>
-                            <span className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{r.code}</span>
-                          </span>
+                          <span className="font-medium hover:text-[var(--color-brand-text)]">{r.name}</span>
                         </Link>
                       </td>
                       <td className="px-3 py-3 text-right">{r.orderCount}</td>

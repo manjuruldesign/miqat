@@ -3,11 +3,12 @@
 import * as React from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import Link from "next/link";
+import { ProductThumb } from "@/components/admin/product-thumb";
 import { useRouter } from "next/navigation";
 import { More, TickCircle } from "@/lib/iconsax";
 import { Button } from "@/components/ui/button";
 import { bulkConfirm } from "@/lib/orders/actions";
-import { CHANNEL_LABEL, FULFILLMENT_STATUS, ORDER_STATUS, PAYMENT_METHOD_LABEL, PAYMENT_STATUS, orderNumber } from "@/lib/orders/types";
+import { FULFILLMENT_STATUS, ORDER_STATUS, PAYMENT_STATUS, orderNumber } from "@/lib/orders/types";
 import type { OrderListRow } from "@/lib/orders/queries";
 import { Pill, bdt } from "@/components/admin/orders/ui";
 import { cn } from "@/lib/cn";
@@ -81,7 +82,8 @@ export function OrdersTable({ rows }: { rows: OrderListRow[] }) {
               <th className="w-10 pl-[var(--spacing-xl)]">
                 <Checkbox aria-label="Select all on this page" checked={allOnPage} indeterminate={!allOnPage && rows.some((r) => selected.has(r.id))} onChange={() => setSelected(allOnPage ? new Set() : new Set(rows.map((r) => r.id)))} />
               </th>
-              <th className="px-3 py-3 font-medium">Order · date</th>
+              <th className="px-3 py-3 font-medium">Order</th>
+              <th className="px-3 py-3 font-medium">Date</th>
               <th className="px-3 py-3 font-medium">Customer</th>
               <th className="px-3 py-3 text-right font-medium">Items</th>
               <th className="px-3 py-3 text-right font-medium">Total</th>
@@ -98,11 +100,13 @@ export function OrdersTable({ rows }: { rows: OrderListRow[] }) {
                   <Checkbox aria-label={`Select ${orderNumber(r.orderNo, r.id)}`} checked={selected.has(r.id)} onChange={() => toggle(r.id)} />
                 </td>
                 <td className="px-3 py-3">
-                  <Link href={`/admin/orders/${r.id}`} className="font-medium hover:text-[var(--color-brand-text)]">#{orderNumber(r.orderNo, r.id)}</Link>
-                  <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                    {new Date(r.placedAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
-                    {r.channel !== "website" ? ` · ${CHANNEL_LABEL[r.channel]}` : ""}
-                  </p>
+                  <Link href={`/admin/orders/${r.id}`} className="flex items-center gap-3 font-medium hover:text-[var(--color-brand-text)]">
+                    <ProductThumb src={r.imageUrl} />
+                    #{orderNumber(r.orderNo, r.id)}
+                  </Link>
+                </td>
+                <td className="whitespace-nowrap px-3 py-3 text-[var(--color-text-secondary)]">
+                  {new Date(r.placedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
                 </td>
                 <td className="px-3 py-3">
                   {r.customerId ? (
@@ -110,13 +114,11 @@ export function OrdersTable({ rows }: { rows: OrderListRow[] }) {
                   ) : (
                     <span className="font-medium">{r.customerName ?? "Guest"}</span>
                   )}
-                  <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{[r.place, r.customerPhone].filter(Boolean).join(" · ")}</p>
                 </td>
                 <td className="px-3 py-3 text-right">{r.itemCount}</td>
                 <td className="px-3 py-3 text-right font-medium">{bdt(r.total)}</td>
                 <td className="px-3 py-3">
                   <Pill tone={PAYMENT_STATUS[r.paymentStatus].tone}>{PAYMENT_STATUS[r.paymentStatus].label}</Pill>
-                  <p className="mt-0.5 text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{PAYMENT_METHOD_LABEL[r.paymentMethod ?? ""] ?? r.paymentMethod ?? "—"}</p>
                 </td>
                 <td className="px-3 py-3"><Pill tone={ORDER_STATUS[r.status].tone} dot>{ORDER_STATUS[r.status].label}</Pill></td>
                 <td className="px-3 py-3"><Pill tone={FULFILLMENT_STATUS[r.fulfillmentStatus].tone}>{FULFILLMENT_STATUS[r.fulfillmentStatus].label}</Pill></td>

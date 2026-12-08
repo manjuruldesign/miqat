@@ -1,3 +1,4 @@
+import { ProductThumb } from "@/components/admin/product-thumb";
 import Link from "next/link";
 import { Box1 } from "@/lib/iconsax";
 import { Badge } from "@/components/ui/badge";
@@ -117,14 +118,13 @@ export default async function CostingPage({ searchParams }: { searchParams: Prom
                     return (
                       <tr key={r.variantId} className={TR}>
                         <td className={TD}>
-                          <Link href={keep({ variant: r.variantId })} scroll={false} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
-                            {r.product}
+                          <Link href={keep({ variant: r.variantId })} scroll={false} className="flex items-center gap-3 font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
+                            <ProductThumb src={r.imageUrl} />
+                            <span>
+                              {r.product}
+                              {r.label ? ` · ${r.label}` : ""}
+                            </span>
                           </Link>
-                          <div className="flex items-center gap-[var(--spacing-xs)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                            {r.sku}
-                            {r.label ? ` · ${r.label}` : ""}
-                            {r.customProfile ? <Badge tone="brand">Own costs</Badge> : null}
-                          </div>
                         </td>
                         <td className={`${TD} text-right tabular-nums`}>{r.price > 0 ? formatTaka(r.price) : "—"}</td>
                         <td className={`${TD} text-right tabular-nums`}>{has ? formatTaka(r.landed.total) : "Not received"}</td>
@@ -240,7 +240,6 @@ async function VariantCost({ row, unitsPerOrder, profile }: { row: ProductCostRo
                       <Link href={`/admin/inventory?batch=${b.id}`} className="text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
                         {fmtDate(b.date)}
                       </Link>
-                      <div className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{b.supplier ?? "No supplier"}</div>
                     </td>
                     <td className={`${TD} text-right tabular-nums`}>
                       {b.remaining}/{b.qty}

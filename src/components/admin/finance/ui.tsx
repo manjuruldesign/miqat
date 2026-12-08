@@ -84,12 +84,22 @@ export function StatementLine({
   );
 }
 
-export function MetricTile({ label, value, hint }: { label: string; value: string; hint?: string }) {
+/** Info card: label top left, optional icon top right, value bottom left, short note bottom right. */
+export function MetricTile({ label, value, hint, icon: Icon }: { label: string; value: string; hint?: string; icon?: import("@/lib/iconsax").Icon }) {
   return (
-    <div className="flex flex-col gap-[var(--spacing-xxs)] rounded-[var(--radius-2xl)] border border-[var(--color-border-subtle)] p-[var(--spacing-lg)]">
-      <span className="text-[length:var(--text-xs)] font-medium leading-[var(--leading-xs)] text-[var(--color-text-secondary)]">{label}</span>
-      <span className="text-[length:var(--text-lg)] font-medium leading-[var(--leading-lg)] tabular-nums text-[var(--color-text-primary)]">{value}</span>
-      {hint ? <span className="text-[length:var(--text-xxs)] leading-[var(--leading-xxs)] text-[var(--color-text-tertiary)]">{hint}</span> : null}
+    <div className="flex h-full min-h-[132px] flex-col justify-between gap-[var(--spacing-xl)] rounded-[var(--radius-3xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)]">
+      <div className="flex items-start justify-between gap-[var(--spacing-md)]">
+        <span className="text-[length:var(--text-sm)] font-medium leading-[var(--leading-sm)] text-[var(--color-text-secondary)]">{label}</span>
+        {Icon ? (
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-full)] border border-[var(--color-neutral-200)] text-[var(--color-brand-500)] shadow-[0px_1px_2px_rgba(16,24,40,0.06)]">
+            <Icon size={18} color="currentColor" variant="Bold" />
+          </span>
+        ) : null}
+      </div>
+      <div className="flex items-end justify-between gap-[var(--spacing-md)]">
+        <span className="text-[length:var(--text-xl)] font-medium leading-[var(--leading-xl)] tabular-nums text-[var(--color-text-primary)]">{value}</span>
+        {hint ? <span className="text-right text-[length:var(--text-xs)] leading-[var(--leading-xs)] text-[var(--color-text-tertiary)]">{hint}</span> : null}
+      </div>
     </div>
   );
 }

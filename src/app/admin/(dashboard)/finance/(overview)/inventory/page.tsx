@@ -1,3 +1,4 @@
+import { ProductThumb } from "@/components/admin/product-thumb";
 import Link from "next/link";
 import { Box1 } from "@/lib/iconsax";
 import { Badge } from "@/components/ui/badge";
@@ -59,14 +60,14 @@ export default async function InventoryValuePage() {
             {rows.map((r) => (
               <tr key={r.variantId} className={TR}>
                 <td className={TD}>
-                  <Link href={`/admin/inventory?variant=${r.variantId}`} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
-                    {r.product}
+                  <Link href={`/admin/inventory?variant=${r.variantId}`} className="flex items-center gap-3 font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
+                    <ProductThumb src={r.imageUrl} />
+                    <span>
+                      {r.product}
+                      {r.label ? ` · ${r.label}` : ""}
+                    </span>
+                    {r.lowStock ? <Badge tone="warning">Low</Badge> : null}
                   </Link>
-                  <span className="mt-0.5 flex items-center gap-[var(--spacing-xs)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                    {r.sku}
-                    {r.label ? ` · ${r.label}` : ""}
-                    {r.lowStock ? <Badge tone="warning">Low stock</Badge> : null}
-                  </span>
                 </td>
                 <td className={`${TD} text-right tabular-nums`}>{formatTaka(Math.round(r.avgLandedCost * 100) / 100)}</td>
                 <td className={`${TD} text-right tabular-nums`}>{formatTaka(r.sellingPrice)}</td>
@@ -74,7 +75,6 @@ export default async function InventoryValuePage() {
                 <td className={`${TD} text-right tabular-nums`}>{r.soldQty}</td>
                 <td className={`${TD} text-right tabular-nums`}>
                   {r.availableQty}
-                  {r.reservedQty ? <span className="block text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">+{r.reservedQty} reserved</span> : null}
                 </td>
                 <td className={`${TD} text-right tabular-nums text-[var(--color-text-primary)]`}>{formatTaka(r.availableValue + r.reservedValue)}</td>
                 <td className={`${TD} text-right tabular-nums`}>{r.damagedQty ? `${r.damagedQty} · ${formatTaka(r.damagedValue)}` : "—"}</td>

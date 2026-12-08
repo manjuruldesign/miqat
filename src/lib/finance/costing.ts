@@ -1,3 +1,4 @@
+import { productPhoto } from "@/lib/catalog/photo";
 import { createClient } from "@/lib/supabase/server";
 import { computePricing, EMPTY_PROFILE, type CostProfile, type PricingResult } from "@/lib/finance/pricing";
 import { getTaxProfile, listVatRules } from "@/lib/finance/tax-queries";
@@ -47,6 +48,7 @@ export interface ProductCostRow {
   variantId: string;
   productId: string;
   product: string;
+  imageUrl: string | null;
   sku: string;
   label: string | null;
   price: number;
@@ -65,7 +67,7 @@ export interface ProductCostRow {
 export async function getProductCosts(filter?: { variantIds?: string[]; productId?: string }) {
   const db = await createClient();
   const today = dhakaToday();
-  let vq = db.from("product_variants").select("id, sku_code, variant_label, selling_price, product_id, products!inner(name, category_id)");
+  let vq = db.from("product_variants").select("id, sku_code, variant_label, selling_price, product_id, products!inner(name, category_id, slug, product_images(url, sort_order))");
   if (filter?.variantIds) vq = vq.in("id", filter.variantIds);
   if (filter?.productId) vq = vq.eq("product_id", filter.productId);
   const [{ data: variants }, { data: batches }, { data: sold }, profiles, taxProfile, rules] = await Promise.all([
@@ -128,6 +130,7 @@ export async function getProductCosts(filter?: { variantIds?: string[]; productI
       variantId: id,
       productId: String(v.product_id),
       product: String(p.name ?? "Unknown product"),
+      imageUrl: productPhoto(p as { slug: string; product_images: { url: string; sort_order: number }[] | null }),
       sku: String(v.sku_code ?? "—"),
       label: (v.variant_label as string | null) ?? null,
       price,

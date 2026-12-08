@@ -158,6 +158,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                   <thead className="bg-[var(--color-bg-secondary)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
                     <tr>
                       <th className="px-[var(--spacing-xl)] py-3 font-medium">Customer</th>
+                      <th className="px-3 py-3 font-medium">Phone</th>
                       <th className="px-3 py-3 font-medium">Email</th>
                       <th className="px-3 py-3 text-right font-medium">Orders</th>
                       <th className="px-3 py-3 text-right font-medium">Net spent</th>
@@ -172,16 +173,10 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                         <td className="px-[var(--spacing-xl)] py-3">
                           <Link href={href({ customer: r.id })} scroll={false} className="flex items-center gap-3 after:absolute after:inset-0 after:content-['']">
                             <Initials name={r.name} />
-                            <span className="flex flex-col">
-                              <span className="font-medium hover:text-[var(--color-brand-text)]">{r.name}</span>
-                              <span className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                                {[r.phone ?? "No phone", r.district, r.source !== "website" ? `via ${SOURCE_LABEL[r.source]}` : null]
-                                  .filter(Boolean)
-                                  .join(" · ")}
-                              </span>
-                            </span>
+                            <span className="font-medium hover:text-[var(--color-brand-text)]">{r.name}</span>
                           </Link>
                         </td>
+                        <td className="whitespace-nowrap px-3 py-3 text-[var(--color-text-secondary)]">{r.phone ?? "—"}</td>
                         <td className="max-w-[220px] truncate px-3 py-3 text-[var(--color-text-secondary)]">{r.email ?? "—"}</td>
                         <td className="px-3 py-3 text-right">{r.orderCount}</td>
                         <td className="px-3 py-3 text-right font-medium">{bdt(r.netSpent)}</td>

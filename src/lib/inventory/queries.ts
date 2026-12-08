@@ -1,3 +1,4 @@
+import { productPhoto } from "@/lib/catalog/photo";
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import type { Tables } from "@/lib/supabase/database.types";
@@ -23,6 +24,7 @@ export interface BatchRow {
   stockValue: number;
   reorderThreshold: number;
   lowStock: boolean;
+  imageUrl: string | null;
 }
 
 type BatchQueryRow = {
@@ -37,7 +39,7 @@ type BatchQueryRow = {
     sku_code: string;
     variant_label: string | null;
     reorder_threshold: number;
-    products: { name: string } | { name: string }[] | null;
+    products: { name: string; slug: string; product_images: { url: string; sort_order: number }[] | null } | { name: string; slug: string; product_images: { url: string; sort_order: number }[] | null }[] | null;
   } | null;
   suppliers: { name: string } | { name: string }[] | null;
 };
@@ -63,7 +65,7 @@ export async function listBatches(filters: BatchListFilters = {}): Promise<{
     .from("inventory_batches")
     .select(
       `id, purchase_date, purchase_quantity, remaining_quantity, damaged_quantity, landed_unit_cost, variant_id,
-       product_variants ( sku_code, variant_label, reorder_threshold, products ( name ) ),
+       product_variants ( sku_code, variant_label, reorder_threshold, products ( name, slug, product_images ( url, sort_order ) ) ),
        suppliers ( name )`
     )
     .order("purchase_date", { ascending: false });
@@ -100,6 +102,7 @@ export async function listBatches(filters: BatchListFilters = {}): Promise<{
       stockValue: b.remaining_quantity * landedUnitCost,
       reorderThreshold,
       lowStock: b.remaining_quantity <= reorderThreshold,
+      imageUrl: productPhoto(product),
     };
   });
 

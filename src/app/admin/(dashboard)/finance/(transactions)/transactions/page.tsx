@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Add, ReceiptText, DocumentText } from "@/lib/iconsax";
+import { Add, ReceiptText } from "@/lib/iconsax";
 import { ListBody, ListPagination } from "@/components/admin/list-frame";
 import { ListToolbar } from "@/components/admin/list-toolbar";
 import { Badge } from "@/components/ui/badge";
@@ -7,7 +7,7 @@ import { LinkButton } from "@/components/ui/button";
 import { EmptyState } from "@/components/admin/empty-state";
 import { TD, TH, TR } from "@/components/admin/finance/ui";
 import { ENTRY_PAGE_SIZE, getAccounts, listEntries, type EntryListFilters } from "@/lib/finance/queries";
-import { KIND_LABEL, entryNumber, formatTaka, type EntryKind } from "@/lib/finance/types";
+import { KIND_LABEL, formatTaka, type EntryKind } from "@/lib/finance/types";
 import { fmtDate } from "@/lib/finance/period";
 
 type SP = { q?: string; kind?: string; account?: string; status?: string; from?: string; to?: string; sort?: string; page?: string };
@@ -142,23 +142,16 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
                       <Link href={`/admin/finance/transactions/${r.id}`} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
                         {r.title}
                       </Link>
-                      <span className="mt-0.5 flex items-center gap-[var(--spacing-xs)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                        {entryNumber(r.entryNo)}
-                        {r.counterparty ? ` · ${r.counterparty}` : ""}
-                        {r.reference ? ` · ${r.reference}` : ""}
-                        {r.hasAttachment ? <DocumentText size={12} color="currentColor" aria-label="Has receipt" /> : null}
-                      </span>
                     </td>
                     <td className={`${TD} whitespace-nowrap`}>{fmtDate(r.date)}</td>
                     <td className={TD}>
-                      {KIND_LABEL[r.kind as EntryKind]}
                       {r.source ? (
-                        <Link href={r.source.href} className="block text-[length:var(--text-xs)] text-[var(--color-brand-text)] hover:underline">
-                          {r.source.label}
+                        <Link href={r.source.href} className="hover:text-[var(--color-brand-text)]">
+                          {KIND_LABEL[r.kind as EntryKind]}
                         </Link>
-                      ) : r.sourceType !== "manual" ? (
-                        <span className="block text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Automatic</span>
-                      ) : null}
+                      ) : (
+                        KIND_LABEL[r.kind as EntryKind]
+                      )}
                     </td>
                     <td className={`${TD} max-w-[240px] truncate`} title={r.accounts.join(", ")}>
                       {r.accounts.join(", ")}

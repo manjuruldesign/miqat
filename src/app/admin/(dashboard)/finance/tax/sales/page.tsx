@@ -69,7 +69,6 @@ export default async function SalesVatPage({ searchParams }: { searchParams: Pro
                           <Link href={`/admin/orders/${r.orderId}`} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
                             {o ? `#${o.no}` : r.orderId.slice(0, 8)}
                           </Link>
-                          <div className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{o?.customer ?? "—"}</div>
                         </td>
                         <td className={`${TD} whitespace-nowrap`}>{fmtDate(r.date)}</td>
                         <td className={`${TD} text-right tabular-nums`}>{formatTaka(r.sales)}</td>

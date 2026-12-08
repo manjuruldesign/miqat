@@ -69,28 +69,28 @@ export function StatCard({
   dot?: boolean;
 }) {
   return (
-    <div className={cn(CARD, "flex min-h-[124px] flex-col justify-between gap-[var(--spacing-md)] p-[var(--spacing-xl)]")}>
+    <div className={cn(CARD, "flex min-h-[148px] flex-col justify-between gap-[var(--spacing-2xl)] p-[var(--spacing-2xl)]")}>
       <div className="flex items-start justify-between gap-2">
-        {IconComp ? (
-          <span className="flex size-8 items-center justify-center rounded-full border border-[var(--color-neutral-200)] text-[var(--color-brand-500)]">
-            <IconComp size={16} color="currentColor" variant="Bold" />
-          </span>
-        ) : (
-          <span className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">{label}</span>
-        )}
-        {caption && <span className="text-right text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{caption}</span>}
-        {dot && <span className="mt-1 size-2 rounded-full bg-[var(--color-warning-500)]" aria-hidden />}
-      </div>
-      <div className="flex flex-col gap-0.5">
-        {IconComp && <span className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">{label}</span>}
-        <span className="text-[length:var(--text-display-xs)] leading-[var(--leading-display-xs)] text-[var(--color-text-primary)]">
-          {value}
+        <span className="flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-[var(--color-text-secondary)]">
+          {label}
+          {dot && <span className="size-2 rounded-full bg-[var(--color-warning-500)]" aria-hidden />}
         </span>
-        {href && hrefLabel && (
-          <Link href={href} className="mt-1 text-[length:var(--text-xs)] font-medium text-[var(--color-warning-700)] hover:underline">
-            {hrefLabel}
-          </Link>
-        )}
+        {IconComp ? (
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--color-neutral-200)] text-[var(--color-brand-500)] shadow-[0px_1px_2px_rgba(16,24,40,0.06)]">
+            <IconComp size={20} color="currentColor" variant="Bold" />
+          </span>
+        ) : null}
+      </div>
+      <div className="flex items-end justify-between gap-[var(--spacing-md)]">
+        <span className="text-[length:var(--text-display-xs)] leading-[var(--leading-display-xs)] text-[var(--color-text-primary)]">{value}</span>
+        <span className="flex flex-col items-end gap-0.5 text-right">
+          {caption && <span className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{caption}</span>}
+          {href && hrefLabel && (
+            <Link href={href} className="text-[length:var(--text-xs)] font-medium text-[var(--color-warning-700)] hover:underline">
+              {hrefLabel}
+            </Link>
+          )}
+        </span>
       </div>
     </div>
   );

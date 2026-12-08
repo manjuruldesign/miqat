@@ -1,3 +1,4 @@
+import { productImages } from "@/lib/storefront/product-content";
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { customerCode } from "@/lib/customers/types";
@@ -35,7 +36,18 @@ export interface OrderListRow {
   itemCount: number;
   total: number;
   placedAt: string;
+  /** Photo of the first product in the order. */
+  imageUrl: string | null;
 }
+
+type ItemImg = { product_variants: { products: { slug: string; product_images: { url: string; sort_order: number }[] | null } | null } | null };
+const firstImage = (items: ItemImg[] | null) => {
+  for (const it of items ?? []) {
+    const p = one(one(it.product_variants as unknown as ItemImg["product_variants"])?.products as unknown as { slug: string; product_images: { url: string; sort_order: number }[] | null } | null);
+    if (p) return productImages(p.slug, [...(p.product_images ?? [])].sort((a, b) => a.sort_order - b.sort_order).map((i) => i.url))[0] ?? null;
+  }
+  return null;
+};
 
 const placeOf = (addr: string | null) => {
   if (!addr) return null;
@@ -49,7 +61,7 @@ export async function listOrders(f: OrderListFilters = {}): Promise<{ rows: Orde
   let query = supabase
     .from("orders")
     .select(
-      "id, order_no, status, payment_status, payment_method, fulfillment_status, shipment_status, channel, total, placed_at, shipping_address, customer_id, customers ( full_name, phone ), order_items ( quantity )"
+      "id, order_no, status, payment_status, payment_method, fulfillment_status, shipment_status, channel, total, placed_at, shipping_address, customer_id, customers ( full_name, phone ), order_items ( quantity, product_variants ( products ( slug, product_images ( url, sort_order ) ) ) )"
     )
     .order("placed_at", { ascending: false })
     .limit(2000);
@@ -76,6 +88,7 @@ export async function listOrders(f: OrderListFilters = {}): Promise<{ rows: Orde
       itemCount: ((o.order_items ?? []) as { quantity: number }[]).reduce((s, i) => s + i.quantity, 0),
       total: Number(o.total),
       placedAt: o.placed_at,
+      imageUrl: firstImage(o.order_items as unknown as ItemImg[]),
     };
   });
 

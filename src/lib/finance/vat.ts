@@ -1,4 +1,5 @@
 import "server-only";
+import { productPhoto } from "@/lib/catalog/photo";
 import { createClient } from "@/lib/supabase/server";
 import { getAccountBalances } from "@/lib/finance/queries";
 import { listTaxPayments, listVatReturns, listVatRules, outputVatByOrder } from "@/lib/finance/tax-queries";
@@ -27,6 +28,7 @@ export interface PurchaseVatRow {
   supplier: string | null;
   supplierBin: string | null;
   product: string;
+  imageUrl: string | null;
   sku: string;
   categoryId: string | null;
   qty: number;
@@ -55,7 +57,7 @@ export async function listPurchaseVat(from?: string, to?: string): Promise<Purch
   const db = await createClient();
   let bq = db
     .from("inventory_batches")
-    .select("id, purchase_date, purchase_quantity, supplier_unit_cost, supplier_id, suppliers(name, bin), product_variants(sku_code, products(name, category_id))")
+    .select("id, purchase_date, purchase_quantity, supplier_unit_cost, supplier_id, suppliers(name, bin), product_variants(sku_code, products(name, category_id, slug, product_images(url, sort_order)))")
     .order("purchase_date", { ascending: false });
   if (from) bq = bq.gte("purchase_date", from);
   if (to) bq = bq.lte("purchase_date", to);
@@ -97,6 +99,7 @@ export async function listPurchaseVat(from?: string, to?: string): Promise<Purch
       supplier: (s?.name as string | null) ?? null,
       supplierBin: bin,
       product: String(p?.name ?? "Unknown product"),
+      imageUrl: productPhoto(p as { slug: string; product_images: { url: string; sort_order: number }[] | null } | null),
       sku: String(v?.sku_code ?? "—"),
       categoryId: cat,
       qty: n(b.purchase_quantity),

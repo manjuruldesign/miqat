@@ -1,3 +1,4 @@
+import { ProductThumb } from "@/components/admin/product-thumb";
 import Link from "next/link";
 import { Box1 } from "@/lib/iconsax";
 import { Badge } from "@/components/ui/badge";
@@ -74,16 +75,16 @@ export default async function PurchaseVatPage({
                         <Link href={href({ batch: r.batchId })} scroll={false} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
                           {r.ref}
                         </Link>
-                        <div className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                          {fmtDate(r.date)}
-                          {r.invoiceNo ? ` · Inv ${r.invoiceNo}` : ""}
-                        </div>
                       </td>
                       <td className={TD}>
                         {r.supplier ?? "—"}
-                        <div className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{r.supplierBin ? `BIN ${r.supplierBin}` : "No BIN"}</div>
                       </td>
-                      <td className={`${TD} max-w-[200px] truncate`}>{r.product}</td>
+                      <td className={TD}>
+                        <span className="flex items-center gap-3">
+                          <ProductThumb src={r.imageUrl} />
+                          <span className="max-w-[180px] truncate">{r.product}</span>
+                        </span>
+                      </td>
                       <td className={`${TD} text-right tabular-nums`}>{formatTaka(r.purchaseAmount)}</td>
                       <td className={`${TD} text-right tabular-nums`}>{formatTaka(r.taxableAmount)}</td>
                       <td className={`${TD} text-right tabular-nums`}>{r.vatRate}%</td>

@@ -145,7 +145,6 @@ export default async function CodReconciliationPage({ searchParams }: { searchPa
                   <td className={TD}>{fmtDate(s.settledOn)}</td>
                   <td className={`${TD} text-[var(--color-text-primary)]`}>
                     {s.courier}
-                    {s.reference ? <span className="block text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{s.reference}</span> : null}
                   </td>
                   <td className={`${TD} text-right tabular-nums`}>{s.orders}</td>
                   <td className={`${TD} text-right tabular-nums`}>{formatTaka(s.collected)}</td>

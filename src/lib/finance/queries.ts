@@ -1,4 +1,5 @@
 import "server-only";
+import { productPhoto } from "@/lib/catalog/photo";
 import { createClient } from "@/lib/supabase/server";
 import {
   normaliseSettings,
@@ -479,6 +480,7 @@ export async function getExpenseBreakdown(from: string, to: string) {
 
 export interface InventoryValuationRow {
   variantId: string;
+  imageUrl: string | null;
   sku: string;
   product: string;
   label: string | null;
@@ -506,14 +508,14 @@ export async function getInventoryValuation() {
   const [{ data: batches }, { data: allocs }, { data: soldItems }] = await Promise.all([
     db
       .from("inventory_batches")
-      .select("id, variant_id, purchase_quantity, remaining_quantity, damaged_quantity, landed_unit_cost, product_variants(sku_code, variant_label, selling_price, reorder_threshold, products(name))"),
+      .select("id, variant_id, purchase_quantity, remaining_quantity, damaged_quantity, landed_unit_cost, product_variants(sku_code, variant_label, selling_price, reorder_threshold, products(name, slug, product_images(url, sort_order)))"),
     db.from("inventory_allocations").select("batch_id, quantity, order_items(order_id, variant_id, orders(status))"),
     db.from("order_items").select("variant_id, quantity, unit_price, unit_cost_at_sale, orders!inner(status, updated_at)").eq("orders.status", "delivered"),
   ]);
 
   const rows = new Map<string, InventoryValuationRow>();
   const landedByBatch = new Map<string, number>();
-  type V = { sku_code: string; variant_label: string | null; selling_price: number; reorder_threshold: number; products: { name: string } | { name: string }[] | null };
+  type V = { sku_code: string; variant_label: string | null; selling_price: number; reorder_threshold: number; products: { name: string; slug: string; product_images: { url: string; sort_order: number }[] | null } | { name: string; slug: string; product_images: { url: string; sort_order: number }[] | null }[] | null };
   for (const b of batches ?? []) {
     const v = (Array.isArray(b.product_variants) ? b.product_variants[0] : b.product_variants) as V | null;
     const p = Array.isArray(v?.products) ? v?.products[0] : v?.products;
@@ -525,6 +527,7 @@ export async function getInventoryValuation() {
         variantId: b.variant_id,
         sku: v?.sku_code ?? "—",
         product: p?.name ?? "Unknown product",
+        imageUrl: productPhoto(p),
         label: v?.variant_label ?? null,
         sellingPrice: Number(v?.selling_price ?? 0),
         avgLandedCost: 0,

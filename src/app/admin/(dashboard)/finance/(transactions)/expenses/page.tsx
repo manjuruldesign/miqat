@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Add, MoneySend, DocumentText } from "@/lib/iconsax";
+import { Add, MoneySend } from "@/lib/iconsax";
 import { ListBody, ListPagination } from "@/components/admin/list-frame";
 import { LinkButton } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -9,7 +9,7 @@ import { ShareBars } from "@/components/admin/finance/charts";
 import { CardTitle, FCARD, MetricTile, PageHeader, TD, TH, TR } from "@/components/admin/finance/ui";
 import { ENTRY_PAGE_SIZE, getAccounts, getExpenseBreakdown, getFinanceSettings, listEntries } from "@/lib/finance/queries";
 import { EXPENSE_CATEGORIES, categoryOf, codesFor } from "@/lib/finance/expense-categories";
-import { EXPENSE_GROUP_LABEL, KIND_LABEL, entryNumber, formatTaka, type EntryKind, type FinGroup } from "@/lib/finance/types";
+import { EXPENSE_GROUP_LABEL, formatTaka, type FinGroup } from "@/lib/finance/types";
 import { fmtDate, resolvePeriod } from "@/lib/finance/period";
 
 const GROUP_OPTIONS = [
@@ -120,11 +120,6 @@ export default async function ExpensesPage({
                           <Link href={`/admin/finance/transactions/${r.id}`} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
                             {r.title}
                           </Link>
-                          <span className="mt-0.5 flex items-center gap-[var(--spacing-xs)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                            {entryNumber(r.entryNo)} · {KIND_LABEL[r.kind as EntryKind]}
-                            {r.counterparty ? ` · ${r.counterparty}` : ""}
-                            {r.hasAttachment ? <DocumentText size={12} color="currentColor" aria-label="Has receipt" /> : null}
-                          </span>
                         </td>
                         <td className={`${TD} whitespace-nowrap`}>{fmtDate(r.date)}</td>
                         <td className={`${TD} max-w-[220px] truncate`}>{r.accounts.join(", ")}</td>

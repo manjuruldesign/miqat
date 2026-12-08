@@ -1,3 +1,4 @@
+import { ProductThumb } from "@/components/admin/product-thumb";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Box1, Calculator, Chart } from "@/lib/iconsax";
@@ -95,13 +96,13 @@ export default async function CostingLanding({ searchParams }: { searchParams: P
                 {lowest.map((r) => (
                   <tr key={r.variantId} className={TR}>
                     <td className={TD}>
-                      <Link href={`/admin/finance/costing/products?variant=${r.variantId}`} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
-                        {r.product}
+                      <Link href={`/admin/finance/costing/products?variant=${r.variantId}`} className="flex items-center gap-3 font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
+                        <ProductThumb src={r.imageUrl} />
+                        <span>
+                          {r.product}
+                          {r.label ? ` · ${r.label}` : ""}
+                        </span>
                       </Link>
-                      <div className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                        {r.sku}
-                        {r.label ? ` · ${r.label}` : ""}
-                      </div>
                     </td>
                     <td className={`${TD} text-right tabular-nums`}>{formatTaka(r.price)}</td>
                     <td className={`${TD} text-right tabular-nums`}>{formatTaka(r.estimate.totalCost)}</td>

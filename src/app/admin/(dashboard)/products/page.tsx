@@ -224,7 +224,6 @@ async function CategoryList({ sp, cards }: { sp: Sp; cards: CategoryCard[] }) {
                             </span>
                             <span className="min-w-0">
                               <span className="block truncate font-medium text-[var(--color-text-primary)]">{p.name}</span>
-                              <span className="block truncate text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">/{p.slug}</span>
                             </span>
                           </Link>
                         </td>

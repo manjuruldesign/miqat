@@ -68,7 +68,6 @@ export default async function SupplierFinancePage({ searchParams }: { searchPara
                         ) : (
                           <span className="text-[var(--color-text-secondary)]">{r.name}</span>
                         )}
-                        <div className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{r.bin ? `BIN ${r.bin}` : "No BIN"}</div>
                       </td>
                       <td className={`${TD} text-right tabular-nums`}>{r.batches}</td>
                       <td className={`${TD} text-right tabular-nums`}>{formatTaka(r.purchases)}</td>
