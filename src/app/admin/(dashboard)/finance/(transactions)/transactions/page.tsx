@@ -118,7 +118,7 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
           <EmptyState
             icon={ReceiptText}
             title={hasFilters ? "No transactions match these filters" : "No transactions yet"}
-            description={hasFilters ? "Try a different search or clear the filters." : "Delivered orders and stock receipts appear here automatically. Record expenses and payments yourself."}
+            description={hasFilters ? "Try a different search or clear the filters." : "Orders and stock post here automatically."}
             actionLabel={hasFilters ? undefined : "Record transaction"}
             actionHref={hasFilters ? undefined : "/admin/finance/transactions/new"}
           />

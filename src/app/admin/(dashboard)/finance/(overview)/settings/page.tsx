@@ -6,7 +6,7 @@ export default async function FinanceSettingsPage() {
   const settings = await getFinanceSettings();
   return (
     <div className="flex flex-col gap-[var(--spacing-2xl)]">
-      <PageHeader title="Finance settings" description="Reporting year and the thresholds that drive financial alerts. Tax settings come with Tax & compliance." />
+      <PageHeader title="Finance settings" description="Reporting year and alert limits" />
       <section className={FCARD}>
         <FinanceSettingsForm initial={settings} />
       </section>

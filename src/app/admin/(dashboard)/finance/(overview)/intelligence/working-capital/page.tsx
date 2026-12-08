@@ -75,7 +75,7 @@ export default async function WorkingCapitalPage() {
             <StatementLine label="Net working capital" amount={wc.workingCapital} level="total" />
           </div>
           <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-            Current ratio {wc.currentRatio === null ? "—" : wc.currentRatio.toFixed(2)}. Working capital isn&apos;t cash: stock and COD must be sold and settled first.
+            Current ratio {wc.currentRatio === null ? "—" : wc.currentRatio.toFixed(2)}
           </p>
         </section>
       </div>

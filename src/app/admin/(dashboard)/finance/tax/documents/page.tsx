@@ -27,7 +27,7 @@ export default async function TaxDocumentsPage({ searchParams }: { searchParams:
           </button>
         </form>
         {docs.length === 0 ? (
-          <p className={`${FCARD} text-[length:var(--text-sm)] text-[var(--color-text-secondary)]`}>No documents yet. Upload your trade license, e-TIN certificate and bank statements to start.</p>
+          <p className={`${FCARD} text-[length:var(--text-sm)] text-[var(--color-text-secondary)]`}>No documents yet.</p>
         ) : (
           <TableShell>
             <thead>

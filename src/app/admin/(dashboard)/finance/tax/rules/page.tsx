@@ -19,8 +19,7 @@ export default async function TaxRulesPage() {
     <div className="flex flex-col gap-[var(--spacing-lg)]">
       <section className={FCARD}>
         <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-          MIQAT doesn&apos;t come with tax rates. Tax law changes most years and depends on your circumstances, so enter the rates your accountant confirms, with the dates they
-          apply and where they come from. Add a new rule when rates change instead of editing an old one, so past years keep their own rates.
+          Enter rates from your accountant. When rates change, add a new rule.
         </p>
       </section>
 

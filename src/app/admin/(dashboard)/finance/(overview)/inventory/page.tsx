@@ -16,8 +16,7 @@ export default async function InventoryValuePage() {
     <div className="flex flex-col gap-[var(--spacing-2xl)]">
       <PageHeader
         title="Inventory value"
-        description="Stock valued at landed cost, batch by batch (first in, first out). Buying stock adds to this asset; it becomes cost of goods sold when an order is delivered."
-        basis="Realised gross profit uses each delivered item's recorded unit cost. Expected revenue is stock on hand × current selling price, not a forecast of what will sell."
+        description="Stock at landed cost"
       />
 
       <div className="grid grid-cols-2 gap-[var(--spacing-md)] md:grid-cols-3 xl:grid-cols-6">
@@ -32,11 +31,7 @@ export default async function InventoryValuePage() {
       {Math.abs(variance) >= 1 ? (
         <section className={FCARD}>
           <p className="text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)]">
-            The ledger shows {formatTaka(pos.current.inventory)} of inventory; stock records show {formatTaka(totals.unsold)} (difference {formatTaka(variance)}).
-          </p>
-          <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-            The ledger adds stock when a batch is received and removes it when an order is delivered or stock is marked damaged. Stock that left a batch another way, such as a
-            manual quantity change in Inventory, isn&apos;t in the ledger, so the two drift apart. Stock-count adjustments will post to the ledger in a later phase.
+            Ledger {formatTaka(pos.current.inventory)} · stock records {formatTaka(totals.unsold)} · difference {formatTaka(variance)}
           </p>
         </section>
       ) : null}

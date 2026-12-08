@@ -42,9 +42,6 @@ export default async function BudgetPage({ searchParams }: { searchParams: Promi
               );
             })}
           </ul>
-          <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-            Actuals come from posted transactions in the month. Inventory procurement is the cost of stock received.
-          </p>
         </section>
         <section className={cn(FCARD, "xl:col-span-2")}>
           <CardTitle>Set budget</CardTitle>

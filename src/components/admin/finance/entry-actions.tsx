@@ -103,8 +103,7 @@ export function EntryActions({
           }
         >
           <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-            This posts an equal and opposite entry dated today. The original stays in the record, marked as reversed. If the amount was wrong,
-            reverse it and record a new one.
+            Posts an opposite entry dated today. The original stays, marked reversed.
           </p>
           {error ? <Alert status="error" size="large" title="Couldn't reverse" description={error} /> : null}
           <Textarea label="Reason" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={300} rows={3} placeholder="e.g. Entered twice" />
@@ -138,7 +137,7 @@ export function EntryActions({
             </>
           }
         >
-          <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">Drafts never affected your reports, so nothing else changes.</p>
+          <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">Drafts don&apos;t affect reports.</p>
           {error ? <Alert status="error" size="large" title="Couldn't delete" description={error} /> : null}
         </Modal>
       ) : null}

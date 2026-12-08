@@ -103,9 +103,7 @@ export function PurchaseVatForm({ draft, closeHref }: { draft: PurchaseVatDraft;
       </div>
       <div className="flex flex-col gap-[var(--spacing-xxs)]">
         <Checkbox checked={verified} onChange={(e) => setVerified(e.target.checked)} label="I've checked the VAT invoice" />
-        <p className="pl-[var(--spacing-3xl)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-          Input VAT is claimable only with a verified invoice, its number and the supplier&apos;s BIN.
-        </p>
+        <p className="pl-[var(--spacing-3xl)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Claimable only with a verified invoice, its number and BIN.</p>
       </div>
       <Input label="Notes" optional value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={1000} />
 

@@ -17,8 +17,7 @@ export default function IntelligenceLayout({ children }: { children: React.React
     <div className="flex flex-col gap-[var(--spacing-2xl)]">
       <PageHeader
         title="Business intelligence"
-        description="Risks, forecasts and planning built on your ledger, orders and stock."
-        basis="Every figure links back to recorded transactions or to an assumption you set in Finance settings. Forecasts and scenarios are labelled as estimates."
+        description="Risks, forecasts and planning"
       />
       <SectionTabs label="Business intelligence" tabs={TABS} />
       {children}

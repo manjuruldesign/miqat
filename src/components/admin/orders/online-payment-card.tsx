@@ -37,7 +37,7 @@ export async function OnlinePaymentCard({ orderId, paymentMethod, paymentStatus,
         {canLink ? <CopyPaymentLink url={`${sslConfig().siteUrl}/checkout/pay?order=${orderId}`} /> : null}
       </div>
       {list.length === 0 ? (
-        <p className="text-[length:var(--text-sm)] text-[var(--color-text-tertiary)]">The customer chose to pay online but hasn&apos;t started a payment. Send them the payment link.</p>
+        <p className="text-[length:var(--text-sm)] text-[var(--color-text-tertiary)]">Not paid yet. Send the payment link.</p>
       ) : (
         <ol className="flex flex-col divide-y divide-[var(--color-border-default)]">
           {list.map((p) => {

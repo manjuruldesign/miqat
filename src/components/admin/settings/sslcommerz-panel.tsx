@@ -21,7 +21,7 @@ export interface GatewayStatus {
 }
 
 const STEPS = [
-  "Create a store at SSLCommerz (a free sandbox store first, then your live store once approved).",
+  "Create a store at SSLCommerz (sandbox first, then live).",
   "In Vercel → Project → Settings → Environment Variables, add SSLCOMMERZ_STORE_ID and SSLCOMMERZ_STORE_PASSWORD, and SSLCOMMERZ_MODE = sandbox or live. Redeploy.",
   "Come back here and press Connect gateway, then Test connection.",
   "In the SSLCommerz merchant panel, set the IPN URL below.",
@@ -70,7 +70,7 @@ export function SslcommerzPanel({ status, readOnly }: { status: GatewayStatus; r
     <section className="flex flex-col gap-[var(--spacing-lg)] rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)]">
       <CardHeading
         title="SSLCommerz online payments"
-        hint="Cards, bKash, Nagad, Rocket and net banking on SSLCommerz's secure page. Paid orders are marked paid automatically and post to the Payment gateway account."
+        hint="Cards, bKash, Nagad, Rocket and net banking."
         action={
           <span
             className={cn(
@@ -99,7 +99,7 @@ export function SslcommerzPanel({ status, readOnly }: { status: GatewayStatus; r
       </dl>
 
       {status.linked && !status.current && status.configured ? (
-        <Alert status="warning" title="The credentials or mode changed since you connected. Press Reconnect gateway so payments keep being accepted." />
+        <Alert status="warning" title="Credentials changed. Reconnect the gateway." />
       ) : null}
 
       {!readOnly ? (
@@ -120,7 +120,7 @@ export function SslcommerzPanel({ status, readOnly }: { status: GatewayStatus; r
         <CopyRow label="Success URL" value={status.urls.success} />
         <CopyRow label="Fail URL" value={status.urls.fail} />
         <CopyRow label="Cancel URL" value={status.urls.cancel} />
-        <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">The success, fail and cancel addresses are sent with every payment; only the IPN URL needs setting in the panel.</p>
+        <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Only the IPN URL needs setting in SSLCommerz.</p>
       </div>
 
       {!ready ? (
@@ -130,10 +130,6 @@ export function SslcommerzPanel({ status, readOnly }: { status: GatewayStatus; r
           ))}
         </ol>
       ) : null}
-      <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-        The store password stays in Vercel&apos;s encrypted settings; it&apos;s never saved in the database or shown here. Refunds through SSLCommerz need your server&apos;s address
-        registered with them; if a refund is refused for that reason, refund from the SSLCommerz panel and record it on the order.
-      </p>
     </section>
   );
 }

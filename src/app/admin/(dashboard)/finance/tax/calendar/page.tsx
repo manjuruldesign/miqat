@@ -21,8 +21,7 @@ export default async function CompliancePage() {
           <CardTitle>Upcoming and overdue</CardTitle>
           {open.length === 0 ? (
             <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-              No deadlines yet. Add your trade license renewal, income tax return and any VAT or tax payment dates. Use the dates on your documents or from your accountant; MIQAT
-              doesn&apos;t assume statutory dates because they change and are sometimes extended.
+              No deadlines yet.
             </p>
           ) : (
             <ul className="flex flex-col divide-y divide-[var(--color-border-subtle)]">
@@ -68,9 +67,6 @@ export default async function CompliancePage() {
       <section className={FCARD}>
         <CardTitle>Add a deadline</CardTitle>
         <ComplianceForm today={today} />
-        <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-          Repeating deadlines create the next one when you mark them done. Due and overdue items also show as alerts on the financial overview.
-        </p>
       </section>
     </div>
   );

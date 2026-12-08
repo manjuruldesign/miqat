@@ -26,7 +26,6 @@ export default async function ReportPage({ params, searchParams }: { params: Pro
       <PageHeader
         title={report.title}
         description={report.subtitle}
-        basis={report.basis}
         actions={
           report.unavailable ? null : (
             <>

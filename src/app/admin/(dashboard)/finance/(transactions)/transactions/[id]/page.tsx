@@ -141,9 +141,6 @@ export default async function TransactionDetailPage({ params }: { params: Promis
               </tr>
             </tbody>
           </TableShell>
-          <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-            Debit increases money, stock and expense accounts. Credit increases sales, capital and what you owe. Every entry balances.
-          </p>
         </section>
       </div>
     </div>

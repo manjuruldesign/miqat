@@ -96,9 +96,7 @@ export default async function IncomeTaxPage({ searchParams }: { searchParams: Pr
             {s.confirmedTax !== null ? <Badge tone="success">Confirmed tax for the year: {formatTaka(s.confirmedTax)}</Badge> : <Badge tone="neutral">Estimate only</Badge>}
             {s.effectiveRate !== null ? <Badge tone="neutral">Effective rate {s.effectiveRate.toFixed(1)}%</Badge> : null}
           </div>
-          <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-            A sole proprietor is taxed on total personal income. This only covers MIQAT&apos;s profit, so your real liability can differ. Use it for planning and confirm with your accountant.
-          </p>
+          <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Covers MIQAT profit only, not your other income.</p>
         </section>
 
         <div className="flex flex-col gap-[var(--spacing-lg)] xl:col-span-2">

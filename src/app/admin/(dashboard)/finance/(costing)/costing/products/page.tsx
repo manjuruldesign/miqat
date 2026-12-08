@@ -94,7 +94,7 @@ export default async function CostingPage({ searchParams }: { searchParams: Prom
             filtered ? (
               <EmptyState icon={Box1} title="No products match" description="Try another search or status." />
             ) : (
-              <EmptyState icon={Box1} title="No products yet" description="Add products and receive stock with its landed cost to see margins here." actionLabel="Receive stock" actionHref="/admin/inventory/new" />
+              <EmptyState icon={Box1} title="No products yet" description="Receive stock to see margins." actionLabel="Receive stock" actionHref="/admin/inventory/new" />
             )
           ) : (
             <div className="overflow-x-auto">
@@ -273,7 +273,6 @@ async function VariantCost({ row, unitsPerOrder, profile }: { row: ProductCostRo
             ))}
           </ul>
         )}
-        <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">A price change applies to new orders only; existing orders keep the price they were placed at.</p>
       </section>
     </div>
   );

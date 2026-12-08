@@ -116,7 +116,7 @@ export function RiskActions({ id, status, title }: { id: string; status: string;
             </>
           }
         >
-          <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">If the scan still finds this later, it stays resolved until the condition clears and comes back.</p>
+          <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">Stays resolved until the issue clears and returns.</p>
           <Feedback msg={msg} />
           <Textarea label="What did you do?" value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={500} />
         </Modal>
@@ -310,7 +310,7 @@ export function CampaignForm({
       </div>
       <fieldset className="flex flex-col gap-[var(--spacing-md)]">
         <legend className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">Products included</legend>
-        <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Pick whole categories, individual products, or nothing to count every product.</p>
+        <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Leave empty to include every product.</p>
         <div className="flex flex-wrap gap-[var(--spacing-lg)]">
           {categories.map((c) => (
             <Checkbox key={c.id} label={c.name} checked={cats.includes(c.id)} onChange={() => setCats((p) => toggle(p, c.id))} />
@@ -355,7 +355,7 @@ export function DeleteCampaignButton({ id, code }: { id: string; code: string })
             </>
           }
         >
-          <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">Transactions linked to it stay in the ledger, just without the campaign tag.</p>
+          <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">Its transactions stay, without the tag.</p>
           <Feedback msg={msg} />
         </Modal>
       ) : null}
@@ -433,9 +433,6 @@ export function AllocationForm({ bases, defaults }: { bases: AllocationBasis[]; 
         {basis && total < basis.netProfit ? ` · ${formatTaka(basis.netProfit - total)} left unallocated` : ""}
       </p>
       <Textarea label="Notes" value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} maxLength={1000} />
-      <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-        Allocating profit is a decision about money already earned, not an expense. Paying the founder reward is a separate owner withdrawal.
-      </p>
       <Button type="submit" size="small" disabled={pending || !basis || total > (basis?.netProfit ?? 0)} className="self-start">
         Save allocation
       </Button>
@@ -533,7 +530,7 @@ export function BreakEvenCalculator({ baseline, reserveMonthsDefault = 3 }: { ba
       </div>
       <div className="flex flex-col gap-[var(--spacing-lg)] xl:col-span-3">
         <div className={`rounded-[var(--radius-2xl)] px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[length:var(--text-sm)] ${changed ? "bg-[var(--color-warning-50)] text-[var(--color-text-primary)]" : "bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)]"}`}>
-          {changed ? "Scenario: these results use your changed assumptions, not actual results." : "These results use your actual averages. Change an assumption to model a scenario."}
+          {changed ? "Scenario, not actual results." : "Based on your actual averages."}
         </div>
         <div className="grid grid-cols-1 gap-[var(--spacing-md)] md:grid-cols-2">
           <Out label="Break-even orders per month" value={breakEvenOrders === null ? "—" : String(breakEvenOrders)} hint={breakEvenOrders === null ? "Contribution per order must be above zero" : `${formatTaka(fixed)} ÷ ${formatTaka(contribution)}`} />

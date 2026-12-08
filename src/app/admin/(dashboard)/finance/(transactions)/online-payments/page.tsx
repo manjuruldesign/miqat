@@ -41,8 +41,7 @@ export default async function OnlinePaymentsPage({ searchParams }: { searchParam
     <div className="flex flex-col gap-[var(--spacing-2xl)]">
       <PageHeader
         title="Online payments"
-        description="Every SSLCommerz payment attempt, what was collected, the gateway fee and what reaches your bank."
-        basis="A paid order moves money into the Payment gateway account; the SSLCommerz fee posts as a gateway fee. When SSLCommerz pays out to your bank, record it as a transfer from Payment gateway to the bank account."
+        description="SSLCommerz payments, fees and payouts"
       />
       {!c.configured ? (
         <p className="rounded-[var(--radius-2xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)] text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">

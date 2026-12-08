@@ -80,7 +80,7 @@ export default async function ForecastPage({ searchParams }: { searchParams: Pro
         </section>
         <section className={cn(FCARD, "xl:col-span-3")}>
           <CardTitle>{horizon === 7 ? "Daily" : "Weekly"} money in and out (estimated)</CardTitle>
-          <PairBarChart aLabel="Expected in" bLabel="Expected out" emptyText="Nothing expected in this window. Add planned items to see them here." points={points} />
+          <PairBarChart aLabel="Expected in" bLabel="Expected out" emptyText="Nothing expected in this window." points={points} />
         </section>
       </div>
 
@@ -89,7 +89,7 @@ export default async function ForecastPage({ searchParams }: { searchParams: Pro
           <CardTitle action={<TextLink href="/admin/finance/cash-flow">Actual cash flow</TextLink>}>Planned items</CardTitle>
           {(planned ?? []).length === 0 ? (
             <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-              Add rent, salaries, software, planned stock orders and expected payments. They&apos;re never posted to the ledger; mark them done once you record the real transaction.
+              No planned items yet.
             </p>
           ) : (
             <ul className="flex flex-col divide-y divide-[var(--color-border-subtle)]">

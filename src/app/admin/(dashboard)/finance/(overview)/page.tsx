@@ -46,7 +46,6 @@ import {
   Truck,
   DocumentText,
   DollarCircle,
-  EmptyWallet,
   MoneySend,
   PercentageCircle,
   Setting2,
@@ -160,19 +159,19 @@ export default async function FinanceOverviewPage({
   const openView = params.view ? VIEWS[params.view] : undefined;
 
   const sectionCards: SectionCard[] = [
-    { href: view("profit-loss"), title: "Profit & loss", description: "Revenue, costs and profit for any period.", icon: TrendUp, stat: `${formatTaka(cur.netProfit)} net profit`, alert: cur.netProfit < 0 },
-    { href: view("cash-flow"), title: "Cash flow", description: "Money actually received and paid out.", icon: Wallet, stat: `${formatTaka(netCash)} net cash`, alert: netCash < 0 },
+    { href: view("profit-loss"), title: "Profit & loss", description: "Revenue, costs and profit.", icon: TrendUp, stat: `${formatTaka(cur.netProfit)} net profit`, alert: cur.netProfit < 0 },
+    { href: view("cash-flow"), title: "Cash flow", description: "Money in and out.", icon: Wallet, stat: `${formatTaka(netCash)} net cash`, alert: netCash < 0 },
     {
       href: "/admin/finance/intelligence",
       title: "Business intelligence",
-      description: "Risks, forecasts, working capital, budgets and targets.",
+      description: "Risks, forecasts and targets.",
       icon: Chart,
       stat: alerts.length ? `${alerts.length} alert${alerts.length === 1 ? "" : "s"}` : "No alerts",
       alert: alerts.length > 0,
     },
-    { href: "/admin/finance/reports", title: "Reports & statements", description: "Balance sheet, P&L, cash flow and more, with export.", icon: DocumentText, stat: `${REPORTS.length} reports` },
-    { href: view("accounts"), title: "Accounts", description: "Bank, cash, wallets, capital and transfers.", icon: Bank, stat: `${formatTaka(pos.availableCash)} available` },
-    { href: view("inventory"), title: "Inventory value", description: "Stock at landed cost, damage and cost of goods sold.", icon: Box1, stat: formatTaka(pos.inventory) },
+    { href: "/admin/finance/reports", title: "Reports & statements", description: "Statements to export.", icon: DocumentText, stat: `${REPORTS.length} reports` },
+    { href: view("accounts"), title: "Accounts", description: "Bank, cash and wallets.", icon: Bank, stat: `${formatTaka(pos.availableCash)} available` },
+    { href: view("inventory"), title: "Inventory value", description: "Stock at landed cost.", icon: Box1, stat: formatTaka(pos.inventory) },
   ];
   const reportLinks = [
     ...REPORTS.filter((r) => ["profit-loss", "balance-sheet", "cash-flow", "inventory-valuation", "expenses", "supplier-payments", "receivables", "revenue"].includes(r.slug)).map((r) => ({
@@ -180,8 +179,8 @@ export default async function FinanceOverviewPage({
       description: r.description,
       href: `/admin/finance/reports/${r.slug}${r.filters.includes("period") ? `?${pq}` : r.filters.includes("asOf") ? `?asOf=${asOf}` : ""}`,
     })),
-    { title: "Product profitability", description: "Selling price, landed cost and margin for every product.", href: "/admin/finance/costing/products" },
-    { title: "VAT summary", description: "Output VAT, input VAT and what's payable each return period.", href: "/admin/finance/tax/vat" },
+    { title: "Product profitability", description: "Margin per product.", href: "/admin/finance/costing/products" },
+    { title: "VAT summary", description: "VAT payable by period.", href: "/admin/finance/tax/vat" },
     { title: "Tax reports", description: "Purchase-wise and sales-wise tax, with Excel export.", href: "/admin/finance/tax/reports" },
   ];
 
@@ -214,10 +213,7 @@ export default async function FinanceOverviewPage({
             </h2>
             <Badge tone={health.status === "healthy" ? "success" : health.status === "attention" ? "warning" : "error"}>{health.label}</Badge>
           </div>
-          <span className="flex items-center gap-[var(--spacing-lg)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-            Based on today&apos;s ledger and your thresholds in settings
-            <TextLink href="/admin/finance/intelligence">Risk register</TextLink>
-          </span>
+          <TextLink href="/admin/finance/intelligence">Risk register</TextLink>
         </div>
         {alerts.length === 0 ? (
           <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">No financial alerts right now.</p>
@@ -233,7 +229,6 @@ export default async function FinanceOverviewPage({
                     <span className="text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)]">{a.title}</span>
                   </div>
                   <p className="text-[length:var(--text-sm)] leading-[var(--leading-sm)] text-[var(--color-text-secondary)]">{a.description}</p>
-                  <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Source: {a.source}</p>
                 </div>
                 {a.action ? <TextLink href={a.action.href}>{a.action.label}</TextLink> : null}
               </li>
@@ -382,10 +377,6 @@ export default async function FinanceOverviewPage({
               <dd className="tabular-nums text-[var(--color-text-primary)]">{formatTaka(stock.totals.unsold)}</dd>
             </div>
           </dl>
-          <p className="flex items-start gap-[var(--spacing-xs)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-            <EmptyWallet size={14} color="currentColor" className="mt-0.5 shrink-0" />
-            Working capital tied up in stock isn&apos;t available cash.
-          </p>
         </section>
       </div>
 
@@ -393,9 +384,6 @@ export default async function FinanceOverviewPage({
         <CardTitle action={<TextLink href="/admin/finance/reports">All reports</TextLink>}>
           <span id="reports-title">Reports and statements</span>
         </CardTitle>
-        <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-          Each report opens for {period.label.toLowerCase()} and exports to Excel or PDF.
-        </p>
         <div className="grid grid-cols-1 gap-[var(--spacing-md)] md:grid-cols-2 xl:grid-cols-3">
           {reportLinks.map((r) => (
             <Link

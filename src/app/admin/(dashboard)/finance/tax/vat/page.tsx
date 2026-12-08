@@ -19,9 +19,7 @@ export default async function VatPage() {
       <section className={FCARD}>
         <CardTitle>VAT returns are off</CardTitle>
         <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-          Your tax profile says the business is “{VAT_STATUS_LABEL[profile.vatStatus]}”. Prices are treated as your revenue and any VAT you pay on purchases is a cost
-          (record it as a tax payment “VAT paid (not recoverable)”). If you register for VAT, update the profile and add a VAT rule; then monthly returns post VAT payable to the
-          ledger and take output VAT out of revenue.
+          Your business is “{VAT_STATUS_LABEL[profile.vatStatus]}”. VAT you pay on purchases is a cost.
         </p>
         <TextLink href="/admin/finance/tax/profile">Update tax profile</TextLink>
       </section>
@@ -53,7 +51,7 @@ export default async function VatPage() {
       {rules.length === 0 ? (
         <section className={FCARD}>
           <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-            No VAT rule yet, so there&apos;s no output VAT suggestion. <Link href="/admin/finance/tax/rules" className="font-medium text-[var(--color-brand-text)] hover:underline">Add your VAT rate</Link>.
+            Add a VAT rule to get a suggestion. <Link href="/admin/finance/tax/rules" className="font-medium text-[var(--color-brand-text)] hover:underline">Add your VAT rate</Link>.
           </p>
         </section>
       ) : null}
@@ -173,10 +171,6 @@ export default async function VatPage() {
             </tbody>
           </TableShell>
         )}
-        <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-          Filing a return posts output VAT out of revenue, input VAT as a credit, and VAT payable. Changing a filed return posts the difference. Pay it with “Record VAT
-          payment” → VAT on a filed return.
-        </p>
       </section>
     </div>
   );

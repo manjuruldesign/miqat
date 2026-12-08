@@ -101,9 +101,6 @@ export default async function RisksPage({ searchParams }: { searchParams: Promis
       {rows.length === 0 ? (
         <section className={cn(FCARD, "items-center py-[var(--spacing-5xl)] text-center")}>
           <p className="text-[length:var(--text-md)] font-medium">{status === "resolved" ? "Nothing resolved yet" : "No active risks"}</p>
-          <p className="max-w-[420px] text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-            Checks run on cash, profitability, stock, sales and compliance. Set limits in Finance settings to turn on the threshold checks.
-          </p>
         </section>
       ) : (
         <ul className="flex flex-col gap-[var(--spacing-md)]">

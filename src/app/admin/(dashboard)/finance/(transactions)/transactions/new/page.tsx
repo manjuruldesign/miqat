@@ -20,7 +20,7 @@ export default async function NewTransactionPage({ searchParams }: { searchParam
       <TransactionsPage searchParams={Promise.resolve({})} />
       <RouteDrawer
         title="Record transaction"
-        description="Expenses, supplier payments, COD payouts, transfers and owner money. Sales post automatically from orders."
+        description="Expenses, payments, transfers and owner money"
         closeHref={returnTo ?? "/admin/finance/transactions"}
       >
         <section className={FCARD}>

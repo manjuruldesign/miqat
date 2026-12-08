@@ -18,8 +18,7 @@ export default async function CodReconciliationPage({ searchParams }: { searchPa
     <div className="flex flex-col gap-[var(--spacing-2xl)]">
       <PageHeader
         title="COD reconciliation"
-        description="What couriers still owe you for delivered cash-on-delivery orders"
-        basis="An order counts as due from the courier once it's delivered. Record each payout against the orders it covers; the courier charge goes to courier expense and the rest to the account it landed in."
+        description="Cash couriers still owe you"
       />
 
       <div className="grid grid-cols-2 gap-[var(--spacing-lg)] xl:grid-cols-5">
@@ -53,10 +52,10 @@ export default async function CodReconciliationPage({ searchParams }: { searchPa
         {gap !== 0 ? (
           <p className="text-[length:var(--text-xs)] leading-[var(--leading-xs)] text-[var(--color-text-tertiary)]">
             {gap < 0
-              ? "Clearing is lower than what orders say is due. Delivered COD orders that aren't marked paid sit in receivables until a payout is recorded here, which moves them."
-              : "Clearing is higher than what orders say is due."}
+              ? "Clearing is below what orders show as due."
+              : "Clearing is above what orders show as due."}
             {r.unmatchedCleared > 0
-              ? ` ${formatTaka(r.unmatchedCleared)} was cleared by payouts recorded from Transactions without picking orders, so those orders still show as due here.`
+              ? ` ${formatTaka(r.unmatchedCleared)} cleared without picking orders.`
               : ""}
           </p>
         ) : null}
@@ -167,9 +166,6 @@ export default async function CodReconciliationPage({ searchParams }: { searchPa
             </tbody>
           </TableShell>
         )}
-        <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-          To undo a payout, reverse its entry from Transactions. Its orders go back to due.
-        </p>
       </section>
     </div>
   );

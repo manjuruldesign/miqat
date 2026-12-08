@@ -273,7 +273,7 @@ export function IncomeRuleForm({ defaultFrom }: { defaultFrom: string }) {
       {method === "slabs" ? (
         <div className="flex flex-col gap-[var(--spacing-md)]">
           <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-            Enter each band&apos;s upper limit of taxable income and its rate, lowest first. Leave the last limit empty for “everything above”. Use 0% for the tax-free band.
+            Each band&apos;s upper limit of taxable income and its rate, lowest first. Leave the last limit empty for “everything above”. Use 0% for the tax-free band.
           </p>
           {slabs.map((s, i) => (
             <div key={i} className="grid grid-cols-[1fr_140px_auto] items-end gap-[var(--spacing-md)]">
@@ -400,7 +400,7 @@ export function AdjustmentForm({ taxYear }: { taxYear: string }) {
         required
         value={amount}
         onChange={(e) => setAmount(e.target.value)}
-        hint="Positive adds to taxable income (e.g. expenses not allowed). Negative reduces it (e.g. exempt income)."
+        hint="Positive adds to taxable income; negative reduces it."
       />
       <Checkbox checked={reviewed} onChange={(e) => setReviewed((e.target as HTMLInputElement).checked)} label="Reviewed by an accountant" />
       <Button type="submit" size="small" disabled={pending} className="self-start">
@@ -589,7 +589,7 @@ export function VatReturnForm({ initial, onDone }: { initial: VatReturnDraft; on
           { value: "filed", label: "Filed" },
           { value: "paid", label: "Filed and paid" },
         ]}
-        hint="Filed returns post VAT payable to the ledger. Record the payment itself as a tax payment."
+        hint="Filed returns post VAT payable."
       />
       {v.status !== "draft" ? <DateField label="Filed on" value={v.filedOn} onChange={(d) => set("filedOn", d)} required /> : null}
       <Input label="Reference" value={v.reference} onChange={(e) => set("reference", e.target.value)} optional maxLength={80} placeholder="Return submission number" />
@@ -643,7 +643,7 @@ export function ComplianceForm({ today }: { today: string }) {
       <Feedback msg={msg} />
       <Select label="Type" value={kind} onChange={(e) => setKind(e.target.value)} options={Object.entries(COMPLIANCE_KIND_LABEL).map(([value, label]) => ({ value, label }))} />
       <Input label="Title" value={title} onChange={(e) => setTitle(e.target.value)} optional maxLength={160} placeholder={COMPLIANCE_KIND_LABEL[kind]} />
-      <DateField label="Due date" value={due} onChange={setDue} min={today} required hint="Use the date on your license, notice or your accountant's advice." />
+      <DateField label="Due date" value={due} onChange={setDue} min={today} required hint="From your license or accountant." />
       <div className="grid grid-cols-1 gap-[var(--spacing-lg)] md:grid-cols-2">
         <Select
           label="Repeats"

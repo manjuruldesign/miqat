@@ -119,7 +119,7 @@ export function CodSettlementForm({
   if (!couriers.length) {
     return (
       <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-        No delivered cash-on-delivery orders are waiting for a courier payout.
+        No COD orders waiting for payout.
       </p>
     );
   }

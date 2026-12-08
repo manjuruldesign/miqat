@@ -9,9 +9,9 @@ import { ACCOUNT_SUBTYPE_LABEL, formatTaka, isMoneyAccount, type AccountType } f
 import { dhakaToday } from "@/lib/finance/period";
 
 const SECTIONS: { type: AccountType; title: string; hint: string }[] = [
-  { type: "asset", title: "What the business owns", hint: "Money, stock and money owed to you." },
-  { type: "liability", title: "What the business owes", hint: "Suppliers and other bills not yet paid." },
-  { type: "equity", title: "Owner's stake", hint: "Capital you put in, money you took out, and opening balances." },
+  { type: "asset", title: "What the business owns", hint: "" },
+  { type: "liability", title: "What the business owes", hint: "" },
+  { type: "equity", title: "Owner's stake", hint: "" },
 ];
 
 export default async function AccountsPage() {
@@ -63,7 +63,6 @@ export default async function AccountsPage() {
             return (
               <section key={sec.type} className={FCARD}>
                 <CardTitle>{sec.title}</CardTitle>
-                <p className="-mt-[var(--spacing-md)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{sec.hint}</p>
                 <ul className="flex flex-col divide-y divide-[var(--color-border-subtle)]">
                   {rows.map((a) => (
                     <li key={a.id} className="flex items-center justify-between gap-[var(--spacing-lg)] py-[var(--spacing-md)] text-[length:var(--text-sm)]">

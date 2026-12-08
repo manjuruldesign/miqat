@@ -157,9 +157,7 @@ export function EntryForm({
 
   const actions = (
     <>
-      <p className="mr-auto max-w-[420px] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-        Posted transactions can&apos;t be edited. You can reverse them later with a reason.
-      </p>
+      <p className="mr-auto max-w-[420px] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Posted entries can&apos;t be edited, only reversed.</p>
       <Button type="button" variant="secondary" size="small" disabled={pending || uploading} onClick={() => submit(false)}>
         Save as draft
       </Button>

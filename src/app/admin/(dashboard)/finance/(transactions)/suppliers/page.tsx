@@ -25,8 +25,7 @@ export default async function SupplierFinancePage({ searchParams }: { searchPara
     <div className="flex flex-col gap-[var(--spacing-2xl)]">
       <PageHeader
         title="Suppliers"
-        description="What you've bought from each supplier, what you've paid and what's still owed."
-        basis="Purchases are stock received at landed cost, posted to supplier payables when a batch is received. Payments are supplier payments you record. A supplier paid ahead of deliveries shows an advance."
+        description="Purchases, payments and what you owe"
         actions={
           <LinkButton href={`/admin/finance/transactions/new?kind=supplier_payment&back=${encodeURIComponent(BASE)}`} size="small">
             <Add size={18} color="currentColor" />
@@ -185,7 +184,7 @@ async function SupplierDetail({ s }: { s: SupplierFinanceRow }) {
       <section className="flex flex-col gap-[var(--spacing-md)]">
         <h3 className={H3}>Tax invoices</h3>
         {invoices.length === 0 ? (
-          <p className="text-[length:var(--text-sm)] text-[var(--color-text-tertiary)]">No VAT invoices recorded. Add them from Purchase VAT.</p>
+          <p className="text-[length:var(--text-sm)] text-[var(--color-text-tertiary)]">No VAT invoices yet.</p>
         ) : (
           <ul className="flex flex-col divide-y divide-[var(--color-border-subtle)] text-[length:var(--text-sm)]">
             {invoices.map((p) => (

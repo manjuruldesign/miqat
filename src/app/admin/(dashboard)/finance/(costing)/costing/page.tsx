@@ -35,7 +35,7 @@ export default async function CostingLanding({ searchParams }: { searchParams: P
     {
       href: "/admin/finance/costing/products",
       title: "Product costs",
-      description: "Full cost, profit, margin and break-even price for every product, with a pricing calculator.",
+      description: "Cost and margin per product.",
       icon: Box1,
       stat: loss.length ? `${loss.length} selling at a loss` : `${costed.length} of ${data.rows.length} costed`,
       alert: loss.length > 0,
@@ -43,7 +43,7 @@ export default async function CostingLanding({ searchParams }: { searchParams: P
     {
       href: "/admin/finance/costing?view=order-costs",
       title: "Order costs",
-      description: "Packaging, delivery, COD and gateway fees, marketing and returns added to every order.",
+      description: "Costs added to every order.",
       icon: Calculator,
       stat: data.hasDefaults ? "Set" : "Not set yet",
       alert: !data.hasDefaults,
@@ -51,7 +51,7 @@ export default async function CostingLanding({ searchParams }: { searchParams: P
     {
       href: "/admin/finance/costing?view=break-even",
       title: "Break-even",
-      description: "How many orders and how much in sales you need each month to cover fixed costs.",
+      description: "Sales to cover fixed costs.",
       icon: Chart,
       stat: `${formatTaka(be.fixedMonthly)} fixed costs / month`,
     },
@@ -64,7 +64,7 @@ export default async function CostingLanding({ searchParams }: { searchParams: P
       <h2 className="mt-[var(--spacing-md)] text-[length:var(--text-lg)] font-medium text-[var(--color-text-primary)]">At a glance</h2>
       {!data.hasDefaults ? (
         <section className={`${FCARD} flex-row flex-wrap items-center justify-between`}>
-          <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">Order costs aren&apos;t set yet, so estimates only include the landed cost.</p>
+          <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">Order costs aren&apos;t set, so margins look higher than they are.</p>
           <TextLink href="/admin/finance/costing?view=order-costs">Set order costs</TextLink>
         </section>
       ) : null}
@@ -78,7 +78,7 @@ export default async function CostingLanding({ searchParams }: { searchParams: P
       <section className={FCARD}>
         <CardTitle action={<TextLink href="/admin/finance/costing/products">All products</TextLink>}>Lowest margins</CardTitle>
         {lowest.length === 0 ? (
-          <p className="text-[length:var(--text-sm)] text-[var(--color-text-tertiary)]">Receive stock with its landed cost and margins show here.</p>
+          <p className="text-[length:var(--text-sm)] text-[var(--color-text-tertiary)]">No costed products yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] text-left">

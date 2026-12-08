@@ -18,13 +18,6 @@ export default async function CampaignsPage() {
 
   return (
     <div className="flex flex-col gap-[var(--spacing-lg)]">
-      <section className={FCARD}>
-        <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-          A campaign counts orders placed between its dates that include its products, but only delivered orders count as sales. Costs come from transactions you tag
-          with the campaign (ads, packaging, courier) plus the product cost of what was delivered.
-        </p>
-      </section>
-
       {results.length ? (
         <>
           <section className={FCARD}>
@@ -92,9 +85,6 @@ export default async function CampaignsPage() {
           categories={categories.map((c) => ({ id: c.id, name: c.name }))}
           products={(products ?? []).map((p) => ({ id: p.id, name: p.name, categoryId: p.category_id }))}
         />
-        <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-          Then tag expenses with the campaign when you record them. To share a campaign&apos;s profit, use Capital &amp; profit.
-        </p>
       </section>
     </div>
   );

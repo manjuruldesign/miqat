@@ -77,9 +77,7 @@ export function OpeningBalanceForm({ accounts, today }: { accounts: { id: string
       <Select label="Account" value={accountId} onChange={(e) => setAccountId(e.target.value)} placeholder="Choose an account" options={accounts.map((a) => ({ value: a.id, label: a.name }))} required />
       <Input label="Balance on that date (৳)" type="number" inputMode="decimal" min="0.01" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} required />
       <DateField label="As of" value={date} onChange={(d) => setDate(d)} max={today} />
-      <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-        Use this once per account, for money it held before you started using Finance. To correct it later, reverse the entry from Transactions.
-      </p>
+      <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Use once per account, for money held before you started.</p>
       <Button type="submit" size="small" disabled={pending || !accountId || !(Number(amount) > 0)} className="self-start">
         {pending ? "Posting…" : "Post opening balance"}
       </Button>
@@ -147,7 +145,7 @@ export function FinanceSettingsForm({ initial }: { initial: FinanceSettings }) {
         {field("maxMonthlyWithdrawals", "Maximum owner withdrawals per 30 days (৳)", "Withdrawals above profit are always flagged.", { optional: true })}
         {field("missingReceiptAbove", "Flag payments without a receipt from (৳)", undefined, { optional: true })}
 
-        {section("Planning assumptions", "Used for the cash forecast and for ageing. Change them to match how your couriers and suppliers actually work.")}
+        {section("Planning assumptions", "Used for the cash forecast and ageing.")}
         {field("codSettlementDays", "COD settles after (days)")}
         {field("supplierTermsDays", "Suppliers are paid after (days)")}
         {field("slowMovingDays", "Slow-moving after no sale for (days)")}

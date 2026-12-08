@@ -27,7 +27,6 @@ export default async function CashFlowPage({ searchParams }: { searchParams: Pro
       <PageHeader
         title="Cash flow"
         description={period.label}
-        basis="Actual money in and out of your bank, cash, bKash, Nagad and gateway accounts. Transfers between your own accounts are excluded. COD with couriers isn't cash until it's settled."
         actions={
           <LinkButton href="/admin/finance/cod" size="small">
             <Add size={18} color="currentColor" />
@@ -81,9 +80,6 @@ export default async function CashFlowPage({ searchParams }: { searchParams: Pro
         </section>
         <section className={FCARD}>
           <CardTitle>Expected next</CardTitle>
-          <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-            Balances recorded today, not a forecast. Dated forecasting (7, 30 and 90 days) comes with Business intelligence.
-          </p>
           <dl className="flex flex-col gap-[var(--spacing-md)] text-[length:var(--text-sm)]">
             <div className="flex justify-between">
               <dt className="text-[var(--color-text-secondary)]">COD held by couriers</dt>

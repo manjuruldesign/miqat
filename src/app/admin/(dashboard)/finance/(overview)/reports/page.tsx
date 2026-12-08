@@ -10,7 +10,7 @@ export default function ReportsHubPage() {
     <div className="flex flex-col gap-[var(--spacing-2xl)]">
       <PageHeader
         title="Reports and statements"
-        description="Every report reads the same ledger, so figures agree across reports. Each one exports to Excel and PDF."
+        description="Export to Excel or PDF"
       />
       {GROUPS.map((g) => (
         <section key={g} className="flex flex-col gap-[var(--spacing-md)]">

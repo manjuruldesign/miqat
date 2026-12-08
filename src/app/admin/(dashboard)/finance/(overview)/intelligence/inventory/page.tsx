@@ -27,13 +27,6 @@ export default async function InventoryRiskPage() {
         <MetricTile label="Overstocked" value={formatTaka(sum("overstock"))} hint={`Over ${settings.deadStockDays} days of cover`} />
         <MetricTile label="Running low" value={String(rows.filter((r) => r.flags.includes("shortage")).length)} hint="At or below reorder level, still selling" />
       </div>
-      <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-        Based on delivered orders and stock batches. Day limits are in{" "}
-        <Link href="/admin/finance/settings" className="text-[var(--color-brand-text)] hover:underline">
-          Finance settings
-        </Link>
-        .
-      </p>
       {flagged.length === 0 ? (
         <p className={`${FCARD} text-[length:var(--text-sm)] text-[var(--color-text-secondary)]`}>No inventory risks right now.</p>
       ) : (

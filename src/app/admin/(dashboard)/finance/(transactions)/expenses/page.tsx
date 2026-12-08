@@ -64,7 +64,6 @@ export default async function ExpensesPage({
       <PageHeader
         title="Expenses"
         description={period.label}
-        basis="Cost of goods sold comes from delivered orders automatically. Everything else is recorded here."
         actions={
           <LinkButton href="/admin/finance/transactions/new?kind=expense&back=/admin/finance/expenses" size="small">
             <Add size={18} color="currentColor" />
@@ -98,7 +97,7 @@ export default async function ExpensesPage({
                 <EmptyState
                   icon={MoneySend}
                   title="No expenses recorded in this period"
-                  description="Add ad spend, packaging, courier bills, software and other running costs so profit is accurate."
+                  description="Record running costs to keep profit accurate."
                   actionLabel="Add expense"
                   actionHref="/admin/finance/transactions/new?kind=expense&back=/admin/finance/expenses"
                 />

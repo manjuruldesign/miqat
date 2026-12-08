@@ -9,12 +9,10 @@ export function PageHeader({
   title,
   description,
   actions,
-  basis,
 }: {
   title: string;
   description: string;
   actions?: React.ReactNode;
-  basis?: string;
 }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-[var(--spacing-lg)]">
@@ -23,9 +21,6 @@ export function PageHeader({
           {title}
         </h1>
         <p className="mt-1 text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">{description}</p>
-        {basis ? (
-          <p className="mt-1 text-[length:var(--text-xs)] leading-[var(--leading-xs)] text-[var(--color-text-tertiary)]">{basis}</p>
-        ) : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-[var(--spacing-md)]">{actions}</div> : null}
     </div>

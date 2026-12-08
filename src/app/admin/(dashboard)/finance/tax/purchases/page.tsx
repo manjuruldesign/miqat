@@ -49,7 +49,7 @@ export default async function PurchaseVatPage({
       <section className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
         <ListBody empty={list.length === 0}>
           {list.length === 0 ? (
-            <EmptyState icon={Box1} title="No purchases in this period" description="Stock you receive in Inventory shows here for its VAT assessment." />
+            <EmptyState icon={Box1} title="No purchases in this period" description="Received stock shows here." />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[980px] text-left">
@@ -102,10 +102,6 @@ export default async function PurchaseVatPage({
         </ListBody>
         <ListPagination page={page} pages={pages} total={total} noun="purchase" hrefFor={(n) => href({ page: String(n) })} />
       </section>
-      <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-        Input VAT is never claimed automatically: it counts only once you record a verified VAT invoice with its number and the supplier&apos;s BIN. Rates come from your tax rules and
-        can be changed per purchase to match the invoice.
-      </p>
 
       {selected ? (
         <RouteDrawer title={`${selected.ref} · ${selected.product}`} description={`${selected.supplier ?? "No supplier"} · ${fmtDate(selected.date)} · ${selected.qty} units`} closeHref={closeHref}>

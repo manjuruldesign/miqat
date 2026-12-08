@@ -18,7 +18,7 @@ export default async function EditTransactionPage({ params }: { params: Promise<
   const lines = (e.fin_entry_lines ?? []) as { account_id: string; debit: number; credit: number }[];
   return (
     <div className="flex flex-col gap-[var(--spacing-2xl)]">
-      <PageHeader title={`Edit draft ${entryNumber(e.entry_no)}`} description="Change anything, then post it or keep it as a draft." />
+      <PageHeader title={`Edit draft ${entryNumber(e.entry_no)}`} description="Post it or keep it as a draft" />
       <section className={FCARD}>
         <EntryForm initial={initialFromEntry(e, lines, accounts)} accounts={accounts} suppliers={suppliers} vatRegistered={taxProfile.vatStatus === "vat_registered"} taxYears={recentTaxYears(dhakaToday(), settings.fiscalYearStartMonth)} campaigns={campaigns} lockKind />
       </section>

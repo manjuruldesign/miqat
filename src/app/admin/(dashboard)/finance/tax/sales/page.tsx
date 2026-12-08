@@ -46,7 +46,7 @@ export default async function SalesVatPage({ searchParams }: { searchParams: Pro
       <section className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
         <ListBody empty={all.length === 0}>
           {all.length === 0 ? (
-            <EmptyState icon={ReceiptText} title="No delivered sales in this period" description="Output VAT is worked out when an order is delivered and counted as a sale." />
+            <EmptyState icon={ReceiptText} title="No delivered sales in this period" description="Shows once orders are delivered." />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] text-left">
@@ -86,10 +86,6 @@ export default async function SalesVatPage({ searchParams }: { searchParams: Pro
         </ListBody>
         <ListPagination page={page} pages={pages} total={total} noun="order" hrefFor={(n) => `/admin/finance/tax/sales?${new URLSearchParams({ ...base, page: String(n) })}`} />
       </section>
-      <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-        Each order&apos;s recognised sales (after discounts, delivery charges and returns) are split across its items, and VAT is taken from the rule for each product&apos;s category in force on
-        that date. Changing a rule later doesn&apos;t rewrite filed returns.
-      </p>
     </div>
   );
 }

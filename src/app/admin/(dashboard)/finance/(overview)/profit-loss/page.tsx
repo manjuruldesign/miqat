@@ -5,7 +5,7 @@ import { PnlStatement } from "@/components/admin/finance/pnl-statement";
 import { CardTitle, FCARD, MetricTile, PageHeader } from "@/components/admin/finance/ui";
 import { getFinanceSettings, getProfitAndLoss } from "@/lib/finance/queries";
 import { estimateProvision } from "@/lib/finance/tax-queries";
-import { PNL_BASIS as BASIS, formatTaka, pct } from "@/lib/finance/types";
+import { formatTaka, pct } from "@/lib/finance/types";
 import { resolvePeriod } from "@/lib/finance/period";
 
 export default async function ProfitLossPage({ searchParams }: { searchParams: Promise<{ period?: string; from?: string; to?: string }> }) {
@@ -26,7 +26,6 @@ export default async function ProfitLossPage({ searchParams }: { searchParams: P
       <PageHeader
         title="Profit & loss"
         description={period.label}
-        basis={BASIS}
         actions={
           <>
             <a href={`/admin/finance/profit-loss/export?${q}`} download className={buttonVariants({ size: "small", variant: "secondary" })}>

@@ -53,7 +53,6 @@ export default async function TargetsPage({ searchParams }: { searchParams: Prom
               {settings.minCashReserve > 0 ? <Progress value={cash} max={settings.minCashReserve} /> : null}
             </li>
           </ul>
-          <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">The cash reserve is set in Finance settings and applies every month.</p>
         </section>
         <section className={cn(FCARD, "xl:col-span-2")}>
           <CardTitle>Set targets</CardTitle>
