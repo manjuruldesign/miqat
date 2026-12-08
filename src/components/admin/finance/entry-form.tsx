@@ -18,6 +18,7 @@ import {
   KIND_LABEL,
   MANUAL_KINDS,
   OWNER_PAID,
+  entryNumber,
   UNPAID,
   formatTaka,
   isMoneyAccount,
@@ -73,6 +74,7 @@ export function EntryForm({
   const router = useRouter();
   const [v, setV] = React.useState(initial);
   const [error, setError] = React.useState<string | null>(null);
+  const [duplicate, setDuplicate] = React.useState<{ id: string; entryNo: number; date: string; title: string; post: boolean } | null>(null);
   const [pending, startTransition] = React.useTransition();
   const formId = React.useId();
   const [uploading, setUploading] = React.useState(false);
@@ -108,8 +110,9 @@ export function EntryForm({
     setV((p) => ({ ...p, attachmentPath: path, attachmentName: file.name }));
   }
 
-  function submit(post: boolean) {
+  function submit(post: boolean, allowDuplicate = false) {
     setError(null);
+    setDuplicate(null);
     const input: EntryFormInput = {
       id: v.id ?? null,
       kind: k,
@@ -128,10 +131,14 @@ export function EntryForm({
       taxYear: k === "tax_payment" && taxTarget?.needsYear ? v.taxYear || taxYears[0] : undefined,
       campaignId: (k === "expense" || k === "cod_settlement") && v.campaignId ? v.campaignId : undefined,
       post,
+      allowDuplicate,
     };
     startTransition(async () => {
       const r = await saveEntry(input);
-      if (!r.success) return setError(r.error);
+      if (!r.success) {
+        if (r.duplicateOf) return setDuplicate({ ...r.duplicateOf, post });
+        return setError(r.error);
+      }
       router.push(returnTo ?? `/admin/finance/transactions/${r.data?.id}`);
       router.refresh();
     });
@@ -172,6 +179,16 @@ export function EntryForm({
       }}
     >
       {error ? <Alert status="error" size="large" title="Couldn't save" description={error} /> : null}
+      {duplicate ? (
+        <Alert
+          status="warning"
+          size="large"
+          title="Possible duplicate"
+          description={`${entryNumber(duplicate.entryNo)} “${duplicate.title}” on ${duplicate.date} has the same type and amount. Open it to check, or save this one anyway if it's a separate payment.`}
+          primaryAction={{ label: "Save anyway", onClick: () => submit(duplicate.post, true) }}
+          secondaryAction={{ label: "Open the existing one", href: `/admin/finance/transactions/${duplicate.id}` }}
+        />
+      ) : null}
 
       <div className="grid grid-cols-1 gap-[var(--spacing-xl)] md:grid-cols-2">
         <Select

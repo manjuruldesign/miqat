@@ -1022,6 +1022,7 @@ export type Database = {
       }
       suppliers: {
         Row: {
+          bin: string | null
           contact_name: string | null
           created_at: string
           email: string | null
@@ -1032,6 +1033,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          bin?: string | null
           contact_name?: string | null
           created_at?: string
           email?: string | null
@@ -1041,6 +1043,7 @@ export type Database = {
           phone?: string | null
         }
         Update: {
+          bin?: string | null
           contact_name?: string | null
           created_at?: string
           email?: string | null
@@ -1780,6 +1783,30 @@ export type Database = {
         Relationships: [
           { foreignKeyName: "fin_cod_settlement_lines_settlement_id_fkey"; columns: ["settlement_id"]; isOneToOne: false; referencedRelation: "fin_cod_settlements"; referencedColumns: ["id"] },
           { foreignKeyName: "fin_cod_settlement_lines_order_id_fkey"; columns: ["order_id"]; isOneToOne: false; referencedRelation: "orders"; referencedColumns: ["id"] }
+        ]
+      }
+      fin_cost_profiles: {
+        Row: { id: string; variant_id: string | null; packaging: number; outbound_delivery: number; customer_delivery_charge: number; cod_fee_pct: number; gateway_fee_pct: number; marketing_per_order: number; return_allowance_pct: number; other_per_unit: number; target_margin_pct: number; notes: string | null; updated_by: string | null; updated_at: string }
+        ComputedFields: never
+        Insert: { id?: string; variant_id?: string | null; packaging?: number; outbound_delivery?: number; customer_delivery_charge?: number; cod_fee_pct?: number; gateway_fee_pct?: number; marketing_per_order?: number; return_allowance_pct?: number; other_per_unit?: number; target_margin_pct?: number; notes?: string | null; updated_by?: string | null; updated_at?: string }
+        Update: { id?: string; variant_id?: string | null; packaging?: number; outbound_delivery?: number; customer_delivery_charge?: number; cod_fee_pct?: number; gateway_fee_pct?: number; marketing_per_order?: number; return_allowance_pct?: number; other_per_unit?: number; target_margin_pct?: number; notes?: string | null; updated_by?: string | null; updated_at?: string }
+        Relationships: [{ foreignKeyName: "fin_cost_profiles_variant_id_fkey"; columns: ["variant_id"]; isOneToOne: false; referencedRelation: "product_variants"; referencedColumns: ["id"] }]
+      }
+      product_price_history: {
+        Row: { id: string; variant_id: string; old_price: number | null; new_price: number; changed_by: string | null; changed_at: string }
+        ComputedFields: never
+        Insert: never
+        Update: never
+        Relationships: [{ foreignKeyName: "product_price_history_variant_id_fkey"; columns: ["variant_id"]; isOneToOne: false; referencedRelation: "product_variants"; referencedColumns: ["id"] }]
+      }
+      fin_purchase_tax: {
+        Row: { batch_id: string; invoice_no: string | null; invoice_date: string | null; supplier_bin: string | null; taxable_amount: number; vat_rate: number; vat_amount: number; other_tax: number; invoice_verified: boolean; document_id: string | null; notes: string | null; updated_by: string | null; updated_at: string }
+        ComputedFields: never
+        Insert: { batch_id: string; invoice_no?: string | null; invoice_date?: string | null; supplier_bin?: string | null; taxable_amount?: number; vat_rate?: number; vat_amount?: number; other_tax?: number; invoice_verified?: boolean; document_id?: string | null; notes?: string | null; updated_by?: string | null; updated_at?: string }
+        Update: { batch_id?: string; invoice_no?: string | null; invoice_date?: string | null; supplier_bin?: string | null; taxable_amount?: number; vat_rate?: number; vat_amount?: number; other_tax?: number; invoice_verified?: boolean; document_id?: string | null; notes?: string | null; updated_by?: string | null; updated_at?: string }
+        Relationships: [
+          { foreignKeyName: "fin_purchase_tax_batch_id_fkey"; columns: ["batch_id"]; isOneToOne: true; referencedRelation: "inventory_batches"; referencedColumns: ["id"] },
+          { foreignKeyName: "fin_purchase_tax_document_id_fkey"; columns: ["document_id"]; isOneToOne: false; referencedRelation: "fin_tax_documents"; referencedColumns: ["id"] }
         ]
       }
     }

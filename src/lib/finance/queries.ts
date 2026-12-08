@@ -495,6 +495,8 @@ export interface InventoryValuationRow {
   damagedValue: number;
   expectedRevenue: number;
   realizedGrossProfit: number;
+  /** Cost of goods sold: units delivered × the unit cost recorded at sale. */
+  cogs: number;
   lowStock: boolean;
   lastSoldAt: string | null;
 }
@@ -537,6 +539,7 @@ export async function getInventoryValuation() {
         damagedValue: 0,
         expectedRevenue: 0,
         realizedGrossProfit: 0,
+        cogs: 0,
         lowStock: false,
         lastSoldAt: null,
         _threshold: Number(v?.reorder_threshold ?? 0),
@@ -568,6 +571,7 @@ export async function getInventoryValuation() {
     const o = Array.isArray(s.orders) ? s.orders[0] : s.orders;
     r.soldQty += s.quantity;
     r.realizedGrossProfit += s.quantity * (Number(s.unit_price) - Number(s.unit_cost_at_sale ?? 0));
+    r.cogs += s.quantity * Number(s.unit_cost_at_sale ?? 0);
     if (o?.updated_at && (!r.lastSoldAt || o.updated_at > r.lastSoldAt)) r.lastSoldAt = o.updated_at;
   }
 
@@ -628,6 +632,8 @@ export interface EntryListRow {
   reference: string | null;
   accounts: string[];
   hasAttachment: boolean;
+  /** Where the transaction came from (order, purchase, supplier, customer), linked. */
+  source: { label: string; href: string } | null;
 }
 
 /** Matches the admin list standard (components/admin/list-frame: 8 rows a page). */
@@ -670,7 +676,10 @@ export async function listEntries(f: EntryListFilters) {
 
   let q = db
     .from("fin_entries")
-    .select("id, entry_no, kind, title, entry_date, amount, status, source_type, counterparty, reference, attachment_url, reverses_entry_id, fin_entry_lines(fin_accounts(name))", { count: "exact" });
+    .select(
+      "id, entry_no, kind, title, entry_date, amount, status, source_type, source_id, order_id, supplier_id, customer_id, counterparty, reference, attachment_url, reverses_entry_id, fin_entry_lines(fin_accounts(name)), orders(order_no), suppliers(name), customers(full_name)",
+      { count: "exact" }
+    );
   if (entryIds) q = q.in("id", entryIds.length ? entryIds.slice(0, 1000) : ["00000000-0000-0000-0000-000000000000"]);
   if (f.expensesOnly) q = q.neq("kind", "reversal").neq("kind", "order_sync").neq("kind", "stock_sync");
   if (f.kind && f.kind !== "all") q = q.eq("kind", f.kind);
@@ -714,7 +723,27 @@ export async function listEntries(f: EntryListFilters) {
     reference: string | null;
     attachment_url: string | null;
     reverses_entry_id: string | null;
+    source_id: string | null;
+    order_id: string | null;
+    supplier_id: string | null;
+    customer_id: string | null;
+    orders: { order_no: number } | { order_no: number }[] | null;
+    suppliers: { name: string } | { name: string }[] | null;
+    customers: { full_name: string } | { full_name: string }[] | null;
     fin_entry_lines: { fin_accounts: { name: string } | { name: string }[] | null }[];
+  };
+  const first = <T,>(v: T | T[] | null): T | null => (Array.isArray(v) ? (v[0] ?? null) : v);
+  const sourceOf = (r: Raw): EntryListRow["source"] => {
+    const o = first(r.orders);
+    if (r.order_id && o) return { label: `Order #${o.order_no}`, href: `/admin/orders/${r.order_id}` };
+    if (r.source_type === "inventory_batch" && r.source_id) return { label: `Purchase PUR-${r.source_id.slice(0, 8).toUpperCase()}`, href: `/admin/inventory?batch=${r.source_id}` };
+    if (r.source_type === "cod_settlement") return { label: "COD settlement", href: "/admin/finance/cod" };
+    if (r.source_type === "vat_return") return { label: "VAT return", href: "/admin/finance/tax/vat" };
+    const sup = first(r.suppliers);
+    if (r.supplier_id && sup) return { label: sup.name, href: `/admin/finance/suppliers?supplier=${r.supplier_id}` };
+    const c = first(r.customers);
+    if (r.customer_id && c) return { label: c.full_name, href: `/admin/customers?customer=${r.customer_id}` };
+    return null;
   };
   const rows: EntryListRow[] = ((data ?? []) as unknown as Raw[]).map((r) => ({
     id: r.id,
@@ -730,6 +759,7 @@ export async function listEntries(f: EntryListFilters) {
     counterparty: r.counterparty,
     reference: r.reference,
     hasAttachment: !!r.attachment_url,
+    source: sourceOf(r),
     accounts: [
       ...new Set(
         r.fin_entry_lines

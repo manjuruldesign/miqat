@@ -5,6 +5,7 @@ const TABS = [
   { href: "/admin/finance/transactions", label: "All transactions", exact: false },
   { href: "/admin/finance/expenses", label: "Expenses" },
   { href: "/admin/finance/cod", label: "COD reconciliation" },
+  { href: "/admin/finance/suppliers", label: "Suppliers" },
 ];
 
 export default function FinanceTransactionsSection({ children }: { children: React.ReactNode }) {

@@ -12,6 +12,9 @@ import {
   type ProductStatus,
 } from "@/lib/catalog/queries";
 import { cn } from "@/lib/cn";
+import { getProductCosts } from "@/lib/finance/costing";
+import { financeAccess } from "@/lib/finance/queries";
+import { formatTaka } from "@/lib/finance/types";
 import { LinkButton } from "@/components/ui/button";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { EmptyState } from "@/components/admin/empty-state";
@@ -255,12 +258,12 @@ async function CategoryList({ sp, cards }: { sp: Sp; cards: CategoryCard[] }) {
           <div className="flex flex-col gap-[var(--spacing-lg)]">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--color-border-default)]">
               <nav aria-label="Product sections" className="flex gap-[var(--spacing-xs)]">
-                {(["details", "reviews"] as const).map((t) => {
-                  const active = (sp.tab === "reviews" ? "reviews" : "details") === t;
+                {(["details", "costs", "reviews"] as const).map((t) => {
+                  const active = (sp.tab === "reviews" || sp.tab === "costs" ? sp.tab : "details") === t;
                   return (
                     <Link
                       key={t}
-                      href={listHref(categoryKey, base, { product: drawer.product.id, ...(t === "reviews" ? { tab: "reviews" } : {}) })}
+                      href={listHref(categoryKey, base, { product: drawer.product.id, ...(t !== "details" ? { tab: t } : {}) })}
                       scroll={false}
                       aria-current={active ? "page" : undefined}
                       className={cn(
@@ -268,7 +271,7 @@ async function CategoryList({ sp, cards }: { sp: Sp; cards: CategoryCard[] }) {
                         active ? "border-[var(--color-brand-bg)] text-[var(--color-text-primary)]" : "border-transparent text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]"
                       )}
                     >
-                      {t === "details" ? "Details" : "Reviews"}
+                      {t === "details" ? "Details" : t === "costs" ? "Costs" : "Reviews"}
                       {t === "reviews" && drawer.pendingReviews > 0 ? (
                         <span className="rounded-full bg-[var(--color-warning-50)] px-2 py-0.5 text-[length:var(--text-xs)] text-[var(--color-warning-700)]">{drawer.pendingReviews} pending</span>
                       ) : null}
@@ -280,7 +283,9 @@ async function CategoryList({ sp, cards }: { sp: Sp; cards: CategoryCard[] }) {
                 View on site
               </Link>
             </div>
-            {sp.tab === "reviews" ? (
+            {sp.tab === "costs" ? (
+              <ProductCostsPanel productId={drawer.product.id} />
+            ) : sp.tab === "reviews" ? (
               drawer.reviews?.error ? (
                 <p className="text-[length:var(--text-sm)] text-[var(--color-error-500)]">Couldn&apos;t load reviews: {drawer.reviews.error}</p>
               ) : (
@@ -318,6 +323,54 @@ async function loadDrawer(id: string, withReviews: boolean) {
   ]);
   if (error || !product) return null;
   return { product, categories, pendingReviews, reviews };
+}
+
+async function ProductCostsPanel({ productId }: { productId: string }) {
+  const { allowed } = await financeAccess();
+  if (!allowed) return <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">Only the owner can see product costs.</p>;
+  const { rows, hasDefaults } = await getProductCosts({ productId });
+  const th = "px-[var(--spacing-lg)] py-[var(--spacing-md)] text-[length:var(--text-xs)] font-medium text-[var(--color-text-secondary)] text-right first:text-left whitespace-nowrap";
+  const td = "px-[var(--spacing-lg)] py-[var(--spacing-md)] text-[length:var(--text-sm)] tabular-nums text-right first:text-left";
+  return (
+    <div className="flex flex-col gap-[var(--spacing-lg)]">
+      <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
+        Cost per unit for each variant, from received stock and {hasDefaults ? "your order costs" : "landed cost only (order costs aren't set yet)"}.
+      </p>
+      <div className="overflow-x-auto rounded-[var(--radius-2xl)] border border-[var(--color-border-subtle)]">
+        <table className="w-full min-w-[560px]">
+          <thead>
+            <tr className="border-b border-[var(--color-border-default)]">
+              <th className={th}>Variant</th>
+              <th className={th}>Price</th>
+              <th className={th}>Main cost</th>
+              <th className={th}>Total cost</th>
+              <th className={th}>Profit</th>
+              <th className={th}>Margin</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.variantId} className="border-b border-[var(--color-border-default)] last:border-b-0">
+                <td className={td}>
+                  <Link href={`/admin/finance/costing?variant=${r.variantId}`} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
+                    {r.label ?? r.sku}
+                  </Link>
+                </td>
+                <td className={td}>{formatTaka(r.price)}</td>
+                <td className={td}>{r.landed.total > 0 ? formatTaka(r.landed.total) : "Not received"}</td>
+                <td className={td}>{r.landed.total > 0 ? formatTaka(r.estimate.totalCost) : "—"}</td>
+                <td className={`${td} ${r.landed.total > 0 && r.estimate.profit < 0 ? "text-[#D54033]" : ""}`}>{r.landed.total > 0 ? formatTaka(r.estimate.profit) : "—"}</td>
+                <td className={td}>{r.landed.total > 0 && r.estimate.marginPct !== null ? `${r.estimate.marginPct.toFixed(1)}%` : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Link href="/admin/finance/costing" className="w-fit text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)] hover:underline">
+        Open the pricing calculator
+      </Link>
+    </div>
+  );
 }
 
 function BackLink() {

@@ -506,6 +506,8 @@ export interface VatReturnDraft {
   reference: string;
   notes: string;
   suggestion?: { amount: number; sales: number; covered: boolean };
+  /** Eligible input VAT from verified purchase invoices that month. */
+  inputSuggestion?: { eligible: number; unverified: number };
 }
 
 export function VatReturnForm({ initial, onDone }: { initial: VatReturnDraft; onDone?: () => void }) {
@@ -558,7 +560,24 @@ export function VatReturnForm({ initial, onDone }: { initial: VatReturnDraft; on
           Use suggested amount
         </Button>
       ) : null}
-      <Input label="Input VAT on purchases (৳)" type="number" min="0" step="0.01" value={v.inputVat} onChange={(e) => set("inputVat", e.target.value)} hint="From VAT invoices (Mushak 6.3) you received." />
+      <Input
+        label="Input VAT on purchases (৳)"
+        type="number"
+        min="0"
+        step="0.01"
+        value={v.inputVat}
+        onChange={(e) => set("inputVat", e.target.value)}
+        hint={
+          v.inputSuggestion
+            ? `Eligible ${formatTaka(v.inputSuggestion.eligible)} from verified invoices (Mushak 6.3) that month.${v.inputSuggestion.unverified > 0 ? ` ${formatTaka(v.inputSuggestion.unverified)} more is waiting for invoice verification and isn't claimable yet.` : ""}`
+            : "From VAT invoices (Mushak 6.3) you received."
+        }
+      />
+      {v.inputSuggestion && !v.id ? (
+        <Button type="button" size="xsmall" variant="tertiary" className="-mt-[var(--spacing-md)] self-start" onClick={() => set("inputVat", String(v.inputSuggestion!.eligible))}>
+          Use eligible input VAT
+        </Button>
+      ) : null}
       <Input label="Adjustments (৳)" type="number" step="0.01" value={v.adjustments} onChange={(e) => set("adjustments", e.target.value)} hint="Increasing (+) or decreasing (−) adjustments on the return." />
       <p className="text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)]">VAT payable: {formatTaka(payable)}</p>
       <Select

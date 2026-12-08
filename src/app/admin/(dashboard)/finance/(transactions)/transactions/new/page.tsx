@@ -11,8 +11,8 @@ import TransactionsPage from "../page";
 
 export const metadata = { title: "Record transaction · Finance" };
 
-export default async function NewTransactionPage({ searchParams }: { searchParams: Promise<{ kind?: string; back?: string }> }) {
-  const { kind, back } = await searchParams;
+export default async function NewTransactionPage({ searchParams }: { searchParams: Promise<{ kind?: string; back?: string; supplier?: string; amount?: string }> }) {
+  const { kind, back, supplier, amount } = await searchParams;
   const [accounts, suppliers, taxProfile, settings, campaigns] = await Promise.all([getAccounts(), listSuppliers(), getTaxProfile(), getFinanceSettings(), listCampaignOptions()]);
   const returnTo = back && back.startsWith("/admin/finance") ? back : undefined;
   return (
@@ -24,7 +24,7 @@ export default async function NewTransactionPage({ searchParams }: { searchParam
         closeHref={returnTo ?? "/admin/finance/transactions"}
       >
         <section className={FCARD}>
-          <EntryForm initial={blankInitial(kind)} accounts={accounts} suppliers={suppliers} vatRegistered={taxProfile.vatStatus === "vat_registered"} taxYears={recentTaxYears(dhakaToday(), settings.fiscalYearStartMonth)} campaigns={campaigns} returnTo={returnTo} />
+          <EntryForm initial={{ ...blankInitial(kind), ...(supplier ? { supplierId: supplier } : {}), ...(amount && Number(amount) > 0 ? { amount } : {}) }} accounts={accounts} suppliers={suppliers} vatRegistered={taxProfile.vatStatus === "vat_registered"} taxYears={recentTaxYears(dhakaToday(), settings.fiscalYearStartMonth)} campaigns={campaigns} returnTo={returnTo} />
         </section>
       </RouteDrawer>
     </>

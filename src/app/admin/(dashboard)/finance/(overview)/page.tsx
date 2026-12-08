@@ -23,6 +23,7 @@ import { taxYearLabel } from "@/lib/finance/tax";
 import { changePct, formatTaka } from "@/lib/finance/types";
 import { categorise } from "@/lib/finance/expense-categories";
 import { REPORTS } from "@/lib/finance/reports";
+import { getSupplierBalances } from "@/lib/finance/suppliers";
 import { defaultGranularity, dhakaToday, resolvePeriod, type Granularity } from "@/lib/finance/period";
 import {
   Add,
@@ -57,7 +58,7 @@ export default async function FinanceOverviewPage({
   const asOf = period.to > today ? today : period.to;
   const group = (GROUPS.some((g) => g.value === params.group) ? params.group : defaultGranularity(period.from, period.to)) as Granularity;
 
-  const [pnl, positions, todayPositions, series, breakdown, cash, prevCash, stock, drafts, partial, tax, due] = await Promise.all([
+  const [pnl, positions, todayPositions, series, breakdown, cash, prevCash, stock, drafts, partial, tax, due, supplierRows] = await Promise.all([
     getProfitAndLoss(period.from, period.to, period.prevFrom, period.prevTo),
     getPositions(asOf, period.prevTo),
     asOf === today ? null : getPositions(today, today),
@@ -70,6 +71,7 @@ export default async function FinanceOverviewPage({
     countPartialOrders(),
     getIncomeTaxSummary(),
     complianceDue(),
+    getSupplierBalances(),
   ]);
   const cur = pnl.current;
   const prev = pnl.previous;
@@ -99,17 +101,21 @@ export default async function FinanceOverviewPage({
     return c === null ? undefined : `${c >= 0 ? "+" : ""}${c.toFixed(1)}% vs ${period.prevLabel}`;
   };
 
+  // Suppliers paid ahead of deliveries sit as a debit inside supplier payables; show them as advances
+  // (and gross payables up by the same amount) when the position is for today.
+  const derivedAdvance = asOf === today ? supplierRows.reduce((s2, r) => s2 + r.advance, 0) : 0;
+
   // Financial position: balances at the end of the period (or today). COD with couriers is not cash.
   const position = [
-    { label: "Total assets", value: pos.totalAssets, prev: ppos.totalAssets, href: `/admin/finance/reports/balance-sheet?asOf=${asOf}` },
+    { label: "Total assets", value: pos.totalAssets + derivedAdvance, prev: ppos.totalAssets, href: `/admin/finance/reports/balance-sheet?asOf=${asOf}` },
     { label: "Available cash", value: pos.availableCash, prev: ppos.availableCash, href: `/admin/finance/accounts`, hint: "Bank, cash in hand, wallets and gateway" },
     { label: "Bank balance", value: pos.bankBalance, prev: ppos.bankBalance, href: `/admin/finance/accounts` },
     { label: "Gateway and wallets", value: pos.gatewayBalance, prev: ppos.gatewayBalance, href: `/admin/finance/accounts`, hint: "bKash, Nagad, payment gateway" },
     { label: "COD with couriers", value: pos.pendingCod, prev: ppos.pendingCod, href: `/admin/finance/cod`, hint: "Receivable, not yet cash" },
     { label: "Inventory value", value: pos.inventory, prev: ppos.inventory, href: `/admin/finance/inventory`, hint: "At landed cost" },
-    { label: "Supplier advances", value: pos.supplierAdvances, prev: ppos.supplierAdvances, href: `/admin/finance/reports/supplier-payments?${pq}` },
+    { label: "Supplier advances", value: pos.supplierAdvances + derivedAdvance, prev: ppos.supplierAdvances, href: `/admin/finance/suppliers` },
     { label: "Customer receivables", value: pos.receivables, prev: ppos.receivables, href: `/admin/finance/reports/receivables` },
-    { label: "Payables", value: pos.payables, prev: ppos.payables, href: `/admin/finance/reports/supplier-payments?${pq}`, hint: "Suppliers and others" },
+    { label: "Payables", value: pos.payables + derivedAdvance, prev: ppos.payables, href: `/admin/finance/suppliers`, hint: "Suppliers and others" },
     { label: "Tax liability", value: pos.taxLiability, prev: ppos.taxLiability, href: `/admin/finance/tax`, hint: "VAT and income tax payable" },
     { label: "Net worth", value: pos.netWorth, prev: ppos.netWorth, href: `/admin/finance/reports/balance-sheet?asOf=${asOf}`, hint: "Assets minus liabilities" },
   ];

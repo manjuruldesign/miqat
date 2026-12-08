@@ -16,7 +16,7 @@ export default async function InventoryValuePage() {
     <div className="flex flex-col gap-[var(--spacing-2xl)]">
       <PageHeader
         title="Inventory value"
-        description="Stock valued at landed cost, batch by batch (first in, first out)."
+        description="Stock valued at landed cost, batch by batch (first in, first out). Buying stock adds to this asset; it becomes cost of goods sold when an order is delivered."
         basis="Realised gross profit uses each delivered item's recorded unit cost. Expected revenue is stock on hand × current selling price, not a forecast of what will sell."
       />
 
@@ -48,13 +48,15 @@ export default async function InventoryValuePage() {
           <thead>
             <tr className="border-b border-[var(--color-border-default)]">
               <th className={TH}>Product</th>
-              <th className={`${TH} text-right`}>Landed cost</th>
+              <th className={`${TH} text-right`}>Weighted avg. cost</th>
               <th className={`${TH} text-right`}>Price</th>
               <th className={`${TH} text-right`}>Bought</th>
               <th className={`${TH} text-right`}>Sold</th>
               <th className={`${TH} text-right`}>On hand</th>
               <th className={`${TH} text-right`}>Stock value</th>
-              <th className={`${TH} text-right`}>Investment</th>
+              <th className={`${TH} text-right`}>Damaged</th>
+              <th className={`${TH} text-right`}>Acquisition cost</th>
+              <th className={`${TH} text-right`}>COGS</th>
               <th className={`${TH} text-right`}>Realised gross profit</th>
             </tr>
           </thead>
@@ -80,7 +82,9 @@ export default async function InventoryValuePage() {
                   {r.reservedQty ? <span className="block text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">+{r.reservedQty} reserved</span> : null}
                 </td>
                 <td className={`${TD} text-right tabular-nums text-[var(--color-text-primary)]`}>{formatTaka(r.availableValue + r.reservedValue)}</td>
+                <td className={`${TD} text-right tabular-nums`}>{r.damagedQty ? `${r.damagedQty} · ${formatTaka(r.damagedValue)}` : "—"}</td>
                 <td className={`${TD} text-right tabular-nums`}>{formatTaka(r.stockInvestment)}</td>
+                <td className={`${TD} text-right tabular-nums`}>{formatTaka(r.cogs)}</td>
                 <td className={`${TD} text-right tabular-nums`}>{formatTaka(r.realizedGrossProfit)}</td>
               </tr>
             ))}

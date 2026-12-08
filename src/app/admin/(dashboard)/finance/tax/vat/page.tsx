@@ -4,10 +4,11 @@ import { LinkButton } from "@/components/ui/button";
 import { VatReturnDialog } from "@/components/admin/finance/tax-forms";
 import { CardTitle, FCARD, TableShell, TD, TH, TR, TextLink } from "@/components/admin/finance/ui";
 import { getTaxProfile, listVatReturns, listVatRules, suggestOutputVat } from "@/lib/finance/tax-queries";
-import { getAccountBalances } from "@/lib/finance/queries";
+import { getAccountBalances, getFinanceSettings } from "@/lib/finance/queries";
+import { getVatPosition, inputVatForMonth } from "@/lib/finance/vat";
 import { VAT_STATUS_LABEL } from "@/lib/finance/tax";
 import { formatTaka } from "@/lib/finance/types";
-import { dhakaToday, fmtDate } from "@/lib/finance/period";
+import { dhakaToday, fmtDate, resolvePeriod } from "@/lib/finance/period";
 
 export default async function VatPage() {
   const today = dhakaToday();
@@ -34,7 +35,13 @@ export default async function VatPage() {
     return d.toISOString().slice(0, 7);
   })();
   const nextMonth = returns.some((r) => r.period_month.startsWith(lastMonth)) ? today.slice(0, 7) : lastMonth;
-  const suggestion = await suggestOutputVat(`${nextMonth}-01`);
+  const settings = await getFinanceSettings();
+  const fy = resolvePeriod({}, settings.fiscalYearStartMonth, "fiscal_year");
+  const [suggestion, inputSuggestion, position] = await Promise.all([
+    suggestOutputVat(`${nextMonth}-01`),
+    inputVatForMonth(`${nextMonth}-01`),
+    getVatPosition(fy.from, fy.to > today ? today : fy.to, today),
+  ]);
   const vatPayable = balances.find((a) => a.code === "2200")?.balance ?? 0;
   const totals = returns.reduce(
     (s, r) => ({ out: s.out + (r.status === "draft" ? 0 : r.output_vat), inp: s.inp + (r.status === "draft" ? 0 : r.input_vat), pay: s.pay + (r.status === "draft" ? 0 : r.payable) }),
@@ -50,6 +57,37 @@ export default async function VatPage() {
           </p>
         </section>
       ) : null}
+
+      <section className={FCARD} aria-labelledby="vat-position">
+        <CardTitle action={<span className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{fy.label} to date</span>}>
+          <span id="vat-position">VAT position</span>
+        </CardTitle>
+        <div className="grid grid-cols-2 gap-[var(--spacing-md)] md:grid-cols-4">
+          {(
+            [
+              ["Output VAT", position.output, "/admin/finance/tax/sales", "On delivered sales"],
+              ["Eligible input VAT", position.eligibleInput, "/admin/finance/tax/purchases?status=verified", "Verified invoices"],
+              ["Non-creditable tax", position.nonCreditable, "/admin/finance/tax/purchases", "A cost, not a credit"],
+              ["Adjustments", position.adjustments, "/admin/finance/tax/vat", "On filed returns"],
+              ["Net VAT payable", position.netPayable, "/admin/finance/tax/vat", "Output − eligible input + adjustments"],
+              ["VAT paid", position.paid, "/admin/finance/transactions?kind=tax_payment", "Payments to VAT payable"],
+              ["Outstanding", position.outstanding, "/admin/finance/transactions?kind=tax_payment", "VAT payable in the ledger now"],
+              ["Awaiting verification", position.pendingInput, "/admin/finance/tax/purchases?status=pending", "Not claimable yet"],
+            ] as const
+          ).map(([k, v, href, hint]) => (
+            <Link key={k} href={href} className="flex flex-col gap-[var(--spacing-xxs)] rounded-[var(--radius-2xl)] border border-[var(--color-border-subtle)] p-[var(--spacing-lg)] hover:shadow-[var(--shadow-sm)]">
+              <span className="text-[length:var(--text-xs)] font-medium text-[var(--color-text-secondary)]">{k}</span>
+              <span className="text-[length:var(--text-lg)] font-medium tabular-nums text-[var(--color-text-primary)]">{formatTaka(v)}</span>
+              <span className="text-[length:var(--text-xxs)] text-[var(--color-text-tertiary)]">{hint}</span>
+            </Link>
+          ))}
+        </div>
+        {position.uncovered > 0 ? (
+          <p className="text-[length:var(--text-xs)] text-[var(--color-status-warning-text,var(--color-text-secondary))]">
+            {position.uncovered} delivered order{position.uncovered === 1 ? " has" : "s have"} no VAT rule, so their VAT isn&apos;t counted. <Link href="/admin/finance/tax/rules" className="font-medium text-[var(--color-brand-text)] hover:underline">Add a rule</Link>.
+          </p>
+        ) : null}
+      </section>
 
       <div className="grid grid-cols-2 gap-[var(--spacing-md)] md:grid-cols-4">
         {[
@@ -74,7 +112,7 @@ export default async function VatPage() {
               </LinkButton>
               <VatReturnDialog
                 label="New return"
-                initial={{ month: nextMonth, outputVat: "", inputVat: "", adjustments: "", status: "draft", filedOn: "", reference: "", notes: "", suggestion }}
+                initial={{ month: nextMonth, outputVat: "", inputVat: "", adjustments: "", status: "draft", filedOn: "", reference: "", notes: "", suggestion, inputSuggestion }}
               />
             </div>
           }

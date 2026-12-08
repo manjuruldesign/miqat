@@ -189,30 +189,45 @@ export async function listTaxPayments(from?: string, to?: string) {
 
 // ───────────────────────── VAT ─────────────────────────
 
-/** Suggested output VAT for a month: VAT inside delivered sales recognised that month, per the VAT rule for each product's category. */
-export async function suggestOutputVat(monthStart: string): Promise<{ amount: number; sales: number; covered: boolean }> {
+export interface OrderVatRow {
+  orderId: string;
+  /** Net sales recognised for the order in the range (sales, delivery, discounts and returns). */
+  sales: number;
+  vat: number;
+  /** Rate used, or "mixed" when lines carry different rates. Null when no VAT rule covers the order. */
+  rate: number | "mixed" | null;
+  inclusive: boolean | null;
+  covered: boolean;
+  date: string;
+}
+
+/** Output VAT inside delivered sales recognised in a date range, order by order, per the VAT rule for each product's category. */
+export async function outputVatByOrder(from: string, to: string): Promise<OrderVatRow[]> {
   const db = await createClient();
-  const d = new Date(`${monthStart}T00:00:00Z`);
-  const monthEnd = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).toISOString().slice(0, 10);
   const rules = await listVatRules(db);
 
   const { data: sales } = await db
     .from("fin_entries")
-    .select("source_id, fin_entry_lines(debit, credit, fin_accounts(code))")
+    .select("source_id, entry_date, fin_entry_lines(debit, credit, fin_accounts(code))")
     .eq("kind", "order_sync")
     .eq("status", "posted")
-    .gte("entry_date", monthStart)
-    .lte("entry_date", monthEnd);
-  type S = { source_id: string; fin_entry_lines: { debit: number; credit: number; fin_accounts: { code: string } | { code: string }[] | null }[] };
-  const netByOrder = new Map<string, number>();
+    .gte("entry_date", from)
+    .lte("entry_date", to);
+  type S = { source_id: string; entry_date: string; fin_entry_lines: { debit: number; credit: number; fin_accounts: { code: string } | { code: string }[] | null }[] };
+  const netByOrder = new Map<string, { net: number; date: string }>();
   for (const e of (sales ?? []) as unknown as S[]) {
     for (const l of e.fin_entry_lines) {
       const code = (Array.isArray(l.fin_accounts) ? l.fin_accounts[0]?.code : l.fin_accounts?.code) ?? "";
-      if (["4000", "4010", "4100", "4110"].includes(code)) netByOrder.set(e.source_id, (netByOrder.get(e.source_id) ?? 0) + (Number(l.credit) - Number(l.debit)));
+      if (["4000", "4010", "4100", "4110"].includes(code)) {
+        const cur = netByOrder.get(e.source_id) ?? { net: 0, date: e.entry_date };
+        cur.net += Number(l.credit) - Number(l.debit);
+        if (e.entry_date > cur.date) cur.date = e.entry_date;
+        netByOrder.set(e.source_id, cur);
+      }
     }
   }
   const orderIds = [...netByOrder.keys()];
-  if (orderIds.length === 0) return { amount: 0, sales: 0, covered: true };
+  if (orderIds.length === 0) return [];
 
   const { data: items } = await db
     .from("order_items")
@@ -228,26 +243,49 @@ export async function suggestOutputVat(monthStart: string): Promise<{ amount: nu
     byOrder.set(it.order_id, arr);
   }
 
-  let vat = 0;
-  let totalSales = 0;
-  let covered = true;
-  for (const [orderId, net] of netByOrder) {
-    totalSales += net;
+  const out: OrderVatRow[] = [];
+  for (const [orderId, { net, date }] of netByOrder) {
     const lines = byOrder.get(orderId) ?? [];
     const gross = lines.reduce((s, l) => s + l.value, 0);
+    let vat = 0;
+    let covered = true;
+    const rates = new Set<number>();
+    let inclusive: boolean | null = null;
     // Spread the order's net recognised sales across its lines by value (discounts, delivery, returns included).
     for (const l of lines.length ? lines : [{ cat: null, value: 1 }]) {
       const share = gross > 0 ? (l.value / gross) * net : net;
-      const rule =
-        pickRule(rules.filter((r) => r.category_id === l.cat), monthStart, monthEnd) ?? pickRule(rules.filter((r) => r.category_id === null), monthStart, monthEnd);
+      const rule = pickRule(rules.filter((r) => r.category_id === l.cat), date, date) ?? pickRule(rules.filter((r) => r.category_id === null), date, date);
       if (!rule) {
         covered = false;
         continue;
       }
+      rates.add(rule.vat_rate);
+      inclusive = rule.prices_include_vat;
       vat += vatIn(share, rule.vat_rate, rule.prices_include_vat);
     }
+    out.push({
+      orderId,
+      sales: Math.round(net * 100) / 100,
+      vat: Math.round(vat * 100) / 100,
+      rate: rates.size === 0 ? null : rates.size === 1 ? [...rates][0] : "mixed",
+      inclusive,
+      covered,
+      date,
+    });
   }
-  return { amount: Math.round(vat * 100) / 100, sales: Math.round(totalSales * 100) / 100, covered };
+  return out.sort((x, y) => y.date.localeCompare(x.date));
+}
+
+/** Suggested output VAT for a month: VAT inside delivered sales recognised that month. */
+export async function suggestOutputVat(monthStart: string): Promise<{ amount: number; sales: number; covered: boolean }> {
+  const d = new Date(`${monthStart}T00:00:00Z`);
+  const monthEnd = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).toISOString().slice(0, 10);
+  const rows = await outputVatByOrder(monthStart, monthEnd);
+  return {
+    amount: Math.round(rows.reduce((s, r) => s + r.vat, 0) * 100) / 100,
+    sales: Math.round(rows.reduce((s, r) => s + r.sales, 0) * 100) / 100,
+    covered: rows.every((r) => r.covered),
+  };
 }
 
 export async function listVatReturns(from?: string, to?: string) {

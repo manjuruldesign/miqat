@@ -7,7 +7,37 @@ import { isMoneyAccount, toPaisa, fromPaisa, MANUAL_KINDS, KIND_LABEL, UNPAID, O
 import type { Json } from "@/lib/supabase/database.types";
 import { TAX_PAYMENT_TARGETS } from "@/lib/finance/tax";
 
-type Result<T = undefined> = { success: true; data?: T } | { success: false; error: string };
+type Result<T = undefined> = { success: true; data?: T } | { success: false; error: string; duplicateOf?: { id: string; entryNo: number; date: string; title: string } };
+
+/**
+ * A new manual entry that matches an existing one (same type and amount within 3 days, and the same
+ * reference, or the same counterparty/title when there's no reference) is probably entered twice.
+ */
+async function findDuplicate(supabase: Awaited<ReturnType<typeof createClient>>, input: { kind: string; amount: number; date: string; reference?: string; counterparty?: string; title: string }) {
+  const d = new Date(`${input.date}T00:00:00Z`);
+  const lo = new Date(d.getTime() - 3 * 86400000).toISOString().slice(0, 10);
+  const hi = new Date(d.getTime() + 3 * 86400000).toISOString().slice(0, 10);
+  const { data } = await supabase
+    .from("fin_entries")
+    .select("id, entry_no, entry_date, title, reference, counterparty, status")
+    .eq("kind", input.kind)
+    .eq("amount", fromPaisa(toPaisa(input.amount)))
+    .gte("entry_date", lo)
+    .lte("entry_date", hi)
+    .in("status", ["draft", "posted"])
+    .limit(20);
+  if (!data?.length) return null;
+  const { data: revs } = await supabase.from("fin_entries").select("reverses_entry_id").in("reverses_entry_id", data.map((r) => r.id));
+  const reversed = new Set((revs ?? []).map((r) => r.reverses_entry_id));
+  const norm = (x?: string | null) => (x ?? "").trim().toLowerCase();
+  const hit = data.find((r) => {
+    if (reversed.has(r.id)) return false;
+    if (norm(input.reference)) return norm(r.reference) === norm(input.reference);
+    if (norm(input.counterparty)) return norm(r.counterparty) === norm(input.counterparty);
+    return norm(r.title) === norm(input.title);
+  });
+  return hit ? { id: hit.id, entryNo: Number(hit.entry_no), date: hit.entry_date, title: hit.title } : null;
+}
 
 async function owner() {
   const supabase = await createClient();
@@ -53,6 +83,8 @@ export interface EntryFormInput {
   /** Attribute the cost to a campaign. */
   campaignId?: string;
   post: boolean;
+  /** Skip the duplicate check after the owner confirms it isn't one. */
+  allowDuplicate?: boolean;
 }
 
 
@@ -139,6 +171,11 @@ export async function saveEntry(input: EntryFormInput): Promise<Result<{ id: str
 
   const built = await buildLines(input);
   if ("error" in built) return { success: false, error: built.error };
+
+  if (!input.id && !input.allowDuplicate) {
+    const dup = await findDuplicate(supabase, { kind: input.kind, amount: input.amount, date: input.date, reference: input.reference, counterparty: input.counterparty, title });
+    if (dup) return { success: false, error: "This looks like a transaction you've already recorded.", duplicateOf: dup };
+  }
 
   const header = {
     kind: input.kind,

@@ -153,7 +153,13 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
                     <td className={`${TD} whitespace-nowrap`}>{fmtDate(r.date)}</td>
                     <td className={TD}>
                       {KIND_LABEL[r.kind as EntryKind]}
-                      {r.sourceType !== "manual" ? <span className="block text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Automatic</span> : null}
+                      {r.source ? (
+                        <Link href={r.source.href} className="block text-[length:var(--text-xs)] text-[var(--color-brand-text)] hover:underline">
+                          {r.source.label}
+                        </Link>
+                      ) : r.sourceType !== "manual" ? (
+                        <span className="block text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">Automatic</span>
+                      ) : null}
                     </td>
                     <td className={`${TD} max-w-[240px] truncate`} title={r.accounts.join(", ")}>
                       {r.accounts.join(", ")}
