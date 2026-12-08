@@ -352,7 +352,7 @@ async function ProductCostsPanel({ productId }: { productId: string }) {
             {rows.map((r) => (
               <tr key={r.variantId} className="border-b border-[var(--color-border-default)] last:border-b-0">
                 <td className={td}>
-                  <Link href={`/admin/finance/costing?variant=${r.variantId}`} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
+                  <Link href={`/admin/finance/costing/products?variant=${r.variantId}`} className="font-medium text-[var(--color-text-primary)] hover:text-[var(--color-brand-text)]">
                     {r.label ?? r.sku}
                   </Link>
                 </td>
@@ -366,7 +366,7 @@ async function ProductCostsPanel({ productId }: { productId: string }) {
           </tbody>
         </table>
       </div>
-      <Link href="/admin/finance/costing" className="w-fit text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)] hover:underline">
+      <Link href="/admin/finance/costing/products" className="w-fit text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)] hover:underline">
         Open the pricing calculator
       </Link>
     </div>

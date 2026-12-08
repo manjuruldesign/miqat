@@ -56,7 +56,7 @@ export async function saveCostProfile(variantId: string | null, p: CostProfile):
     ? await supabase.from("fin_cost_profiles").update(row).eq("id", existing.id)
     : await supabase.from("fin_cost_profiles").insert(row);
   if (e) return { success: false, error: e.message };
-  revalidatePath("/admin/finance/costing");
+  revalidatePath("/admin/finance/costing", "layout");
   return { success: true };
 }
 
@@ -66,6 +66,6 @@ export async function resetCostProfile(variantId: string): Promise<Result> {
   if (error) return { success: false, error };
   const { error: e } = await supabase.from("fin_cost_profiles").delete().eq("variant_id", variantId);
   if (e) return { success: false, error: e.message };
-  revalidatePath("/admin/finance/costing");
+  revalidatePath("/admin/finance/costing", "layout");
   return { success: true };
 }

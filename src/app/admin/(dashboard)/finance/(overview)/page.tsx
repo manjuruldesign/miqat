@@ -138,7 +138,7 @@ export default async function FinanceOverviewPage({
       description: r.description,
       href: `/admin/finance/reports/${r.slug}${r.filters.includes("period") ? `?${pq}` : r.filters.includes("asOf") ? `?asOf=${asOf}` : ""}`,
     })),
-    { title: "Product profitability", description: "Selling price, landed cost and margin for every product.", href: "/admin/finance/costing" },
+    { title: "Product profitability", description: "Selling price, landed cost and margin for every product.", href: "/admin/finance/costing/products" },
     { title: "VAT summary", description: "Output VAT, input VAT and what's payable each return period.", href: "/admin/finance/tax/vat" },
     { title: "Tax reports", description: "Purchase-wise and sales-wise tax, with Excel export.", href: "/admin/finance/tax/reports" },
   ];
