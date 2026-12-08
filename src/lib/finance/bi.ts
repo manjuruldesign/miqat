@@ -821,7 +821,7 @@ export async function detectRisks(): Promise<DetectedRisk[]> {
       description: short.slice(0, 4).map((r) => `${r.product} (${r.availableQty} left)`).join(", "),
       impact: null,
       recommendation: "Reorder before they run out; check the cash forecast first.",
-      actionHref: "/admin/inventory?low=1",
+      actionHref: "/admin/inventory?stock=low",
       data: {},
     });
   const costUp = flagged("cost_up");

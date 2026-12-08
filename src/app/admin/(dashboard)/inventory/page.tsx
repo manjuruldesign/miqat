@@ -1,175 +1,203 @@
 import Link from "next/link";
-import { Add, Archive } from "@/lib/iconsax";
+import { Add, Archive, ArrowRight2 } from "@/lib/iconsax";
 import { ListBody, ListPagination, paginate } from "@/components/admin/list-frame";
-import { listBatches, listSuppliers, listVariantOptions } from "@/lib/inventory/queries";
+import { ListToolbar } from "@/components/admin/list-toolbar";
+import { RouteDrawer } from "@/components/admin/route-drawer";
+import { AdjustBatchForm } from "@/components/admin/inventory/adjust-batch-form";
+import { getBatchDetail, listBatches, listSuppliers, listVariantOptions, type BatchRow } from "@/lib/inventory/queries";
 import { LinkButton } from "@/components/ui/button";
-import { Select } from "@/components/ui/select";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/admin/empty-state";
 import { formatBDT } from "@/lib/dashboard/format";
+import { cn } from "@/lib/cn";
 
-export default async function AdminInventoryPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ variant?: string; supplier?: string; low?: string; page?: string }>;
-}) {
-  const params = await searchParams;
-  const variantId = params.variant ?? "all";
-  const supplierId = params.supplier ?? "all";
-  const lowStockOnly = params.low === "1";
+export const metadata = { title: "Inventory" };
 
-  const [{ rows, error }, { rows: variants }, { rows: suppliers }] = await Promise.all([
-    listBatches({ variantId, supplierId, lowStockOnly }),
+type Sp = { q?: string; stock?: string; low?: string; variant?: string; supplier?: string; from?: string; to?: string; sort?: string; page?: string; batch?: string };
+
+const STOCK = {
+  in_stock: { label: "In stock", test: (b: BatchRow) => b.remainingQuantity > 0 && !b.lowStock },
+  low: { label: "Low stock", test: (b: BatchRow) => b.remainingQuantity > 0 && b.lowStock },
+  sold_out: { label: "Sold out", test: (b: BatchRow) => b.remainingQuantity <= 0 },
+  damaged: { label: "Has damage", test: (b: BatchRow) => b.damagedQuantity > 0 },
+} as const;
+type StockKey = keyof typeof STOCK;
+
+const SORTS: Record<string, { label: string; fn: (a: BatchRow, b: BatchRow) => number }> = {
+  newest: { label: "Newest first", fn: (a, b) => b.purchaseDate.localeCompare(a.purchaseDate) },
+  oldest: { label: "Oldest first", fn: (a, b) => a.purchaseDate.localeCompare(b.purchaseDate) },
+  value_high: { label: "Stock value: high to low", fn: (a, b) => b.stockValue - a.stockValue },
+  remaining_low: { label: "Remaining: low to high", fn: (a, b) => a.remainingQuantity - b.remainingQuantity },
+};
+const DEFAULTS: Record<string, string> = { stock: "all", variant: "all", supplier: "all", sort: "newest", page: "1" };
+
+const fmtDate = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+export default async function AdminInventoryPage({ searchParams }: { searchParams: Promise<Sp> }) {
+  const sp = await searchParams;
+  const variantId = sp.variant ?? "all";
+  const supplierId = sp.supplier ?? "all";
+  // `low=1` is the old "Low stock only" checkbox link.
+  const stockParam = sp.stock ?? (sp.low === "1" ? "low" : undefined);
+  const stock = (stockParam && stockParam in STOCK ? stockParam : "all") as StockKey | "all";
+  const sort = sp.sort && sp.sort in SORTS ? sp.sort : "newest";
+  const q = (sp.q ?? "").trim().toLowerCase();
+  const from = sp.from ?? "";
+  const to = sp.to ?? "";
+
+  const [{ rows: all, error }, { rows: variants }, { rows: suppliers }, drawer] = await Promise.all([
+    listBatches({ variantId, supplierId }),
     listVariantOptions(),
     listSuppliers(),
+    sp.batch ? getBatchDetail(sp.batch) : Promise.resolve(null),
   ]);
 
-  const hasFilters = variantId !== "all" || supplierId !== "all" || lowStockOnly;
-  const totalStockValue = rows.reduce((sum, r) => sum + r.stockValue, 0);
-  const { page, pages, total, rows: shown } = paginate(rows, params.page);
-  const pageHref = (n: number) => {
-    const q = new URLSearchParams();
-    if (variantId !== "all") q.set("variant", variantId);
-    if (supplierId !== "all") q.set("supplier", supplierId);
-    if (lowStockOnly) q.set("low", "1");
-    if (n > 1) q.set("page", String(n));
-    const str = q.toString();
-    return `/admin/inventory${str ? `?${str}` : ""}`;
+  // Search and dates narrow the set; the status dropdown counts within it.
+  const base = all.filter(
+    (b) =>
+      (!q || `${b.productName} ${b.variantLabel ?? ""} ${b.skuCode} ${b.supplierName ?? ""}`.toLowerCase().includes(q)) &&
+      (!from || b.purchaseDate.slice(0, 10) >= from) &&
+      (!to || b.purchaseDate.slice(0, 10) <= to)
+  );
+  const rows = (stock === "all" ? base : base.filter(STOCK[stock].test)).sort(SORTS[sort].fn);
+  const { page, pages, total, rows: shown } = paginate(rows, sp.page);
+
+  const totalValue = all.reduce((t, b) => t + b.stockValue, 0);
+  const lowCount = all.filter(STOCK.low.test).length;
+  const filtered = Boolean(q || from || to || variantId !== "all" || supplierId !== "all" || stock !== "all");
+
+  const params: Record<string, string> = { q: sp.q ?? "", stock, variant: variantId, supplier: supplierId, from, to, sort };
+  const href = (extra: Record<string, string>) => {
+    const p = new URLSearchParams();
+    for (const [k, v] of Object.entries({ ...params, page: String(page), ...extra })) if (v && v !== DEFAULTS[k]) p.set(k, v);
+    const s = p.toString();
+    return `/admin/inventory${s ? `?${s}` : ""}`;
   };
+  const closeHref = href({});
 
   return (
-    <div className="flex flex-col gap-[var(--spacing-2xl)]">
-      <div className="flex flex-wrap items-center justify-between gap-[var(--spacing-lg)]">
+    <div className="flex flex-col gap-[var(--spacing-xl)]">
+      <div className="flex flex-wrap items-start justify-between gap-[var(--spacing-lg)]">
         <div>
-          <h1 className="text-[length:var(--text-display-xs)] font-medium leading-[var(--leading-display-xs)] text-[var(--color-text-primary)]">
-            Inventory
-          </h1>
+          <h1 className="text-[length:var(--text-display-xs)] font-medium leading-[var(--leading-display-xs)] text-[var(--color-text-primary)]">Inventory</h1>
           <p className="mt-1 text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-            Stock on hand by batch, with landed cost per unit.
+            {all.length} batch{all.length === 1 ? "" : "es"} · stock worth {formatBDT(totalValue)}
+            {lowCount ? ` · ${lowCount} running low` : ""}
           </p>
         </div>
         <LinkButton href="/admin/inventory/new" size="small">
-          <Add size={18} color="currentColor" />
-          Receive stock
+          <Add size={18} color="currentColor" /> Receive stock
         </LinkButton>
       </div>
 
-      <div className="rounded-[var(--radius-2xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-        Stock on hand across {rows.length} batch{rows.length === 1 ? "" : "es"} is worth{" "}
-        <span className="font-medium text-[var(--color-text-primary)]">{formatBDT(totalStockValue)}</span>.
-      </div>
-
-      <form className="flex flex-wrap items-end gap-[var(--spacing-md)]" method="get">
-        <Select
-          name="variant"
-          defaultValue={variantId}
-          containerClassName="w-[240px]"
-          options={[{ value: "all", label: "All variants" }, ...variants.map((v) => ({ value: v.id, label: v.label }))]}
-        />
-        <Select
-          name="supplier"
-          defaultValue={supplierId}
-          containerClassName="w-[200px]"
-          options={[
-            { value: "all", label: "All suppliers" },
-            ...suppliers.map((s) => ({ value: s.id, label: s.name })),
+      <section className="flex flex-col overflow-hidden rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
+        <ListToolbar
+          key={JSON.stringify(params)}
+          basePath="/admin/inventory"
+          params={params}
+          searchPlaceholder="Product, SKU or supplier"
+          statusKey="stock"
+          statusOptions={[
+            { value: "all", label: `All batches (${base.length})` },
+            ...(Object.keys(STOCK) as StockKey[]).map((k) => ({ value: k, label: `${STOCK[k].label} (${base.filter(STOCK[k].test).length})` })),
+          ]}
+          filters={[
+            { key: "from", label: "Received from", type: "date" },
+            { key: "to", label: "Received to", type: "date" },
+            { key: "variant", label: "Variant", type: "select", defaultValue: "all", options: [{ value: "all", label: "All variants" }, ...variants.map((v) => ({ value: v.id, label: v.label }))] },
+            { key: "supplier", label: "Supplier", type: "select", defaultValue: "all", options: [{ value: "all", label: "All suppliers" }, ...suppliers.map((s) => ({ value: s.id, label: s.name }))] },
+            { key: "sort", label: "Sort by", type: "select", defaultValue: "newest", options: Object.entries(SORTS).map(([value, s]) => ({ value, label: s.label })) },
           ]}
         />
-        <label className="flex h-12 items-center gap-2 rounded-[var(--radius-full)] border border-[var(--color-border-default)] px-[var(--spacing-lg)]">
-          <Checkbox name="low" value="1" defaultChecked={lowStockOnly} />
-          <span className="text-[length:var(--text-sm)] text-[var(--color-text-primary)]">Low stock only</span>
-        </label>
-        <button
-          type="submit"
-          className="h-10 rounded-[var(--radius-full)] border border-[var(--color-border-default)] px-[var(--spacing-xl)] text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-bg-secondary)]"
-        >
-          Apply
-        </button>
-        {hasFilters && (
-          <LinkButton href="/admin/inventory" variant="tertiary" size="xsmall">
-            Clear filters
-          </LinkButton>
-        )}
-      </form>
-
-      <section className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
-        <ListBody empty={Boolean(error) || rows.length === 0}>
-        {error ? (
-          <EmptyState icon={Archive} title="Couldn't load inventory" description={error} />
-        ) : rows.length === 0 ? (
-          <EmptyState
-            icon={Archive}
-            title={hasFilters ? "No batches match these filters" : "No inventory yet"}
-            description={
-              hasFilters
-                ? "Try a different variant or supplier, or clear the filters."
-                : "Receive your first batch of stock to start tracking inventory."
-            }
-            actionLabel={hasFilters ? undefined : "Receive stock"}
-            actionHref={hasFilters ? undefined : "/admin/inventory/new"}
-          />
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left">
-              <thead>
-                <tr className="border-b border-[var(--color-border-default)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
-                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Variant</th>
-                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Supplier</th>
-                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Purchased</th>
-                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Remaining</th>
-                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Damaged</th>
-                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Landed cost</th>
-                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Stock value</th>
-                  <th className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] font-medium">Date</th>
-                </tr>
-              </thead>
-              <tbody>
-                {shown.map((b) => (
-                  <tr
-                    key={b.id}
-                    className="border-b border-[var(--color-border-default)] text-[length:var(--text-sm)] text-[var(--color-text-primary)] last:border-b-0 hover:bg-[var(--color-bg-secondary)]"
-                  >
-                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)]">
-                      <Link href={`/admin/inventory/${b.id}`} className="font-medium hover:text-[var(--color-brand-text)]">
-                        {b.productName}
-                        {b.variantLabel ? ` — ${b.variantLabel}` : ""}
-                      </Link>
-                      <div className="text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">{b.skuCode}</div>
-                    </td>
-                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                      {b.supplierName ?? "—"}
-                    </td>
-                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                      {b.purchaseQuantity}
-                    </td>
-                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)]">
-                      <span className="flex items-center gap-2">
-                        {b.remainingQuantity}
-                        {b.lowStock && <Badge tone="warning">Low stock</Badge>}
-                      </span>
-                    </td>
-                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                      {b.damagedQuantity}
-                    </td>
-                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                      {formatBDT(b.landedUnitCost)}
-                    </td>
-                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                      {formatBDT(b.stockValue)}
-                    </td>
-                    <td className="px-[var(--spacing-xl)] py-[var(--spacing-lg)] text-[var(--color-text-secondary)]">
-                      {new Date(b.purchaseDate).toLocaleDateString()}
-                    </td>
+        <ListBody empty={Boolean(error) || shown.length === 0}>
+          {error ? (
+            <EmptyState icon={Archive} title="Couldn't load inventory" description={error} />
+          ) : shown.length === 0 ? (
+            <EmptyState
+              icon={Archive}
+              title={filtered ? "No batches match" : "No inventory yet"}
+              description={filtered ? "Try another search, status or filter." : "Receive your first batch of stock to start tracking inventory."}
+              actionLabel={filtered ? undefined : "Receive stock"}
+              actionHref={filtered ? undefined : "/admin/inventory/new"}
+            />
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[900px] table-fixed text-left">
+                <colgroup>
+                  <col />
+                  <col className="w-[150px]" />
+                  <col className="w-[110px]" />
+                  <col className="w-[150px]" />
+                  <col className="w-[90px]" />
+                  <col className="w-[120px]" />
+                  <col className="w-[130px]" />
+                  <col className="w-[52px]" />
+                </colgroup>
+                <thead className="bg-[var(--color-bg-secondary)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
+                  <tr>
+                    <th className="px-[var(--spacing-xl)] py-3 font-medium">Batch · received</th>
+                    <th className="px-3 py-3 font-medium">Supplier</th>
+                    <th className="px-3 py-3 text-right font-medium">Purchased</th>
+                    <th className="px-3 py-3 font-medium">Remaining</th>
+                    <th className="px-3 py-3 text-right font-medium">Damaged</th>
+                    <th className="px-3 py-3 text-right font-medium">Landed cost</th>
+                    <th className="px-3 py-3 text-right font-medium">Stock value</th>
+                    <th className="pr-[var(--spacing-xl)]" />
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                </thead>
+                <tbody className="text-[length:var(--text-sm)]">
+                  {shown.map((b) => (
+                    <tr
+                      key={b.id}
+                      className={cn(
+                        "relative border-t border-[var(--color-border-default)] hover:bg-[var(--color-bg-secondary)]",
+                        sp.batch === b.id && "bg-[var(--color-brand-50)]/60"
+                      )}
+                    >
+                      <td className="px-[var(--spacing-xl)] py-3">
+                        <Link href={href({ batch: b.id })} scroll={false} className="block after:absolute after:inset-0 after:content-['']">
+                          <span className="block truncate font-medium text-[var(--color-text-primary)]">
+                            {b.productName}
+                            {b.variantLabel ? ` · ${b.variantLabel}` : ""}
+                          </span>
+                          <span className="block truncate text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
+                            {b.skuCode} · {fmtDate(b.purchaseDate)}
+                          </span>
+                        </Link>
+                      </td>
+                      <td className="truncate px-3 py-3 text-[var(--color-text-secondary)]">{b.supplierName ?? "—"}</td>
+                      <td className="px-3 py-3 text-right tabular-nums text-[var(--color-text-secondary)]">{b.purchaseQuantity}</td>
+                      <td className="px-3 py-3">
+                        <span className="flex items-center gap-2 tabular-nums">
+                          <span className={cn("font-medium", b.remainingQuantity <= 0 ? "text-[var(--color-error-500)]" : "text-[var(--color-text-primary)]")}>{b.remainingQuantity}</span>
+                          {b.remainingQuantity <= 0 ? <Badge tone="neutral">Sold out</Badge> : b.lowStock ? <Badge tone="warning">Low</Badge> : null}
+                        </span>
+                      </td>
+                      <td className={cn("px-3 py-3 text-right tabular-nums", b.damagedQuantity > 0 ? "text-[var(--color-warning-700)]" : "text-[var(--color-text-tertiary)]")}>{b.damagedQuantity}</td>
+                      <td className="px-3 py-3 text-right tabular-nums text-[var(--color-text-secondary)]">{formatBDT(b.landedUnitCost)}</td>
+                      <td className="px-3 py-3 text-right tabular-nums text-[var(--color-text-primary)]">{formatBDT(b.stockValue)}</td>
+                      <td className="pr-[var(--spacing-xl)] text-right text-[var(--color-text-tertiary)]">
+                        <ArrowRight2 size={16} color="currentColor" className="inline" />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </ListBody>
-        <ListPagination page={page} pages={pages} total={total} noun="batch" hrefFor={pageHref} />
+        <ListPagination page={page} pages={pages} total={total} noun="batch" hrefFor={(n) => href({ page: String(n) })} />
       </section>
+
+      {drawer?.batch ? (
+        <RouteDrawer
+          title={drawer.batch.variantLabel}
+          description={`Batch received ${fmtDate(drawer.batch.purchaseDate)}${drawer.batch.supplierName ? ` from ${drawer.batch.supplierName}` : ""}`}
+          closeHref={closeHref}
+        >
+          <AdjustBatchForm key={drawer.batch.id} batch={drawer.batch} closeHref={closeHref} />
+        </RouteDrawer>
+      ) : null}
     </div>
   );
 }
