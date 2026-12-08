@@ -30,8 +30,7 @@ export function CustomersHeader({
   counts: { customers: number; duplicates: number; archived: number };
 }) {
   const tabs: { key: CustomersTab; label: string; href: string; count?: number }[] = [
-    { key: "overview", label: "Overview", href: "/admin/customers" },
-    { key: "list", label: "Customers", href: "/admin/customers/list", count: counts.customers },
+    { key: "list", label: "All customers", href: "/admin/customers", count: counts.customers },
     { key: "segments", label: "Segments", href: "/admin/customers/segments" },
     { key: "duplicates", label: "Duplicates", href: "/admin/customers/duplicates", count: counts.duplicates },
     { key: "archived", label: "Archived", href: "/admin/customers/archived", count: counts.archived },

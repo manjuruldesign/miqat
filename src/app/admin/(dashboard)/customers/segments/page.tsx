@@ -70,7 +70,7 @@ export default async function SegmentsPage() {
                     <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{note}</p>
                   </td>
                   <td className="px-3 py-3 text-right">
-                    <Link href={`/admin/customers/list?segment=${s}`} className="hover:text-[var(--color-brand-text)]">{seg(s).length}</Link>
+                    <Link href={`/admin/customers?segment=${s}`} className="hover:text-[var(--color-brand-text)]">{seg(s).length}</Link>
                   </td>
                   <td className="px-3 py-3 text-right font-medium">{bdt(sum(s))}</td>
                   <td className="px-[var(--spacing-xl)] py-3 text-right text-[var(--color-text-secondary)]">{s === "no_orders" ? "—" : share(s)}</td>

@@ -116,7 +116,7 @@ export function CustomerForm({
   const [formError, setFormError] = React.useState<string | null>(null);
   const [duplicate, setDuplicate] = React.useState<{ id: string; name: string } | null>(null);
   const set = (patch: Partial<CustomerFormInput>) => setForm((f) => ({ ...f, ...patch }));
-  const backHref = mode === "edit" && customerId ? `/admin/customers/${customerId}` : "/admin/customers/list";
+  const backHref = mode === "edit" && customerId ? `/admin/customers/${customerId}` : "/admin/customers";
 
   function submit(allowDuplicate = false) {
     setFormError(null);

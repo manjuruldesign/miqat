@@ -177,7 +177,7 @@ export default async function CustomerDetailPage({
 
       <div className="flex flex-wrap items-start justify-between gap-[var(--spacing-lg)]">
         <div>
-          <Link href="/admin/customers/list" className="text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)] hover:underline">
+          <Link href="/admin/customers" className="text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)] hover:underline">
             ← Back to customers
           </Link>
           <h1 className={cn(H1, "mt-1")}>{r.name}</h1>
