@@ -5,7 +5,7 @@ import { LinkButton } from "@/components/ui/button";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { PeriodFilter } from "@/components/admin/finance/period-filter";
 import { PairBarChart, ShareBars } from "@/components/admin/finance/charts";
-import { CardTitle, FCARD, PageHeader, TextLink } from "@/components/admin/finance/ui";
+import { CardTitle, FCARD, MetricTile, PageHeader, TextLink } from "@/components/admin/finance/ui";
 import {
   countDrafts,
   countPartialOrders,
@@ -20,19 +20,18 @@ import {
 import { buildAlerts, healthFrom, type Severity } from "@/lib/finance/alerts";
 import { complianceDue, getIncomeTaxSummary } from "@/lib/finance/tax-queries";
 import { taxYearLabel } from "@/lib/finance/tax";
-import { changePct, formatTaka, EXPENSE_GROUP_LABEL } from "@/lib/finance/types";
+import { changePct, formatTaka } from "@/lib/finance/types";
+import { categorise } from "@/lib/finance/expense-categories";
+import { REPORTS } from "@/lib/finance/reports";
 import { defaultGranularity, dhakaToday, resolvePeriod, type Granularity } from "@/lib/finance/period";
 import {
   Add,
-  Bank,
   Box1,
-  Chart,
+  DocumentText,
   DollarCircle,
   EmptyWallet,
-  MoneyRecive,
   MoneySend,
   PercentageCircle,
-  ReceiptText,
   Setting2,
   TrendUp,
   Wallet,
@@ -58,13 +57,14 @@ export default async function FinanceOverviewPage({
   const asOf = period.to > today ? today : period.to;
   const group = (GROUPS.some((g) => g.value === params.group) ? params.group : defaultGranularity(period.from, period.to)) as Granularity;
 
-  const [pnl, positions, todayPositions, series, breakdown, cash, stock, drafts, partial, tax, due] = await Promise.all([
+  const [pnl, positions, todayPositions, series, breakdown, cash, prevCash, stock, drafts, partial, tax, due] = await Promise.all([
     getProfitAndLoss(period.from, period.to, period.prevFrom, period.prevTo),
     getPositions(asOf, period.prevTo),
     asOf === today ? null : getPositions(today, today),
     getProfitSeries(period.from, period.to, group),
     getExpenseBreakdown(period.from, period.to),
     getCashFlow(period.from, period.to, group),
+    getCashFlow(period.prevFrom, period.prevTo, group),
     getInventoryValuation(),
     countDrafts(),
     countPartialOrders(),
@@ -91,22 +91,50 @@ export default async function FinanceOverviewPage({
   });
   const health = healthFrom(alerts);
 
-  const totalExpenses = cur.cogs + cur.opex + cur.otherExpenses + cur.incomeTax;
-  const prevExpenses = prev.cogs + prev.opex + prev.otherExpenses + prev.incomeTax;
   const vs = `vs ${period.prevLabel}`;
-  const at = `as of ${asOf === today ? "today" : asOf}`;
+  const at = asOf === today ? "Today" : `As of ${asOf}`;
   const pq = new URLSearchParams({ period: period.key, ...(period.key === "custom" ? { from: period.from, to: period.to } : {}) }).toString();
+  const pct = (a: number, b: number) => {
+    const c = changePct(a, b);
+    return c === null ? undefined : `${c >= 0 ? "+" : ""}${c.toFixed(1)}% vs ${period.prevLabel}`;
+  };
 
-  const kpis = [
-    { label: "Total revenue", icon: DollarCircle, value: cur.netSales + cur.otherIncome, prev: prev.netSales + prev.otherIncome, href: `/admin/finance/profit-loss?${pq}`, deltaLabel: vs },
-    { label: "Total expenses", icon: MoneySend, value: totalExpenses, prev: prevExpenses, href: `/admin/finance/expenses?${pq}`, deltaLabel: vs, down: true },
-    { label: "Gross profit", icon: TrendUp, value: cur.grossProfit, prev: prev.grossProfit, href: `/admin/finance/profit-loss?${pq}`, deltaLabel: vs },
-    { label: "Net profit", icon: PercentageCircle, value: cur.netProfit, prev: prev.netProfit, href: `/admin/finance/profit-loss?${pq}`, deltaLabel: vs },
-    { label: "Available cash", icon: Wallet, value: pos.availableCash, prev: ppos.availableCash, href: `/admin/finance/cash-flow?${pq}`, deltaLabel: at },
-    { label: "Bank balance", icon: Bank, value: pos.bankBalance, prev: ppos.bankBalance, href: `/admin/finance/accounts`, deltaLabel: at },
-    { label: "Inventory value", icon: Box1, value: pos.inventory, prev: ppos.inventory, href: `/admin/finance/inventory`, deltaLabel: at },
-    { label: "Receivables", icon: MoneyRecive, value: pos.receivables + pos.pendingCod, prev: ppos.receivables + ppos.pendingCod, href: `/admin/finance/cash-flow?${pq}`, deltaLabel: "incl. COD with couriers" },
-    { label: "Payables", icon: ReceiptText, value: pos.payables, prev: ppos.payables, href: `/admin/finance/transactions?kind=supplier_payment`, deltaLabel: at, down: true },
+  // Financial position: balances at the end of the period (or today). COD with couriers is not cash.
+  const position = [
+    { label: "Total assets", value: pos.totalAssets, prev: ppos.totalAssets, href: `/admin/finance/reports/balance-sheet?asOf=${asOf}` },
+    { label: "Available cash", value: pos.availableCash, prev: ppos.availableCash, href: `/admin/finance/accounts`, hint: "Bank, cash in hand, wallets and gateway" },
+    { label: "Bank balance", value: pos.bankBalance, prev: ppos.bankBalance, href: `/admin/finance/accounts` },
+    { label: "Gateway and wallets", value: pos.gatewayBalance, prev: ppos.gatewayBalance, href: `/admin/finance/accounts`, hint: "bKash, Nagad, payment gateway" },
+    { label: "COD with couriers", value: pos.pendingCod, prev: ppos.pendingCod, href: `/admin/finance/cod`, hint: "Receivable, not yet cash" },
+    { label: "Inventory value", value: pos.inventory, prev: ppos.inventory, href: `/admin/finance/inventory`, hint: "At landed cost" },
+    { label: "Supplier advances", value: pos.supplierAdvances, prev: ppos.supplierAdvances, href: `/admin/finance/reports/supplier-payments?${pq}` },
+    { label: "Customer receivables", value: pos.receivables, prev: ppos.receivables, href: `/admin/finance/reports/receivables` },
+    { label: "Payables", value: pos.payables, prev: ppos.payables, href: `/admin/finance/reports/supplier-payments?${pq}`, hint: "Suppliers and others" },
+    { label: "Tax liability", value: pos.taxLiability, prev: ppos.taxLiability, href: `/admin/finance/tax`, hint: "VAT and income tax payable" },
+    { label: "Net worth", value: pos.netWorth, prev: ppos.netWorth, href: `/admin/finance/reports/balance-sheet?asOf=${asOf}`, hint: "Assets minus liabilities" },
+  ];
+
+  const netCash = cash.totalIn - cash.totalOut;
+  const prevNetCash = prevCash.totalIn - prevCash.totalOut;
+  const performance = [
+    { label: "Revenue", icon: DollarCircle, value: cur.netSales + cur.otherIncome, prev: prev.netSales + prev.otherIncome, href: `/admin/finance/reports/revenue?${pq}` },
+    { label: "Cost of goods sold", icon: Box1, value: cur.cogs, prev: prev.cogs, href: `/admin/finance/expenses?${pq}&category=purchasing`, down: true },
+    { label: "Gross profit", icon: TrendUp, value: cur.grossProfit, prev: prev.grossProfit, href: `/admin/finance/profit-loss?${pq}` },
+    { label: "Operating expenses", icon: MoneySend, value: cur.opex + cur.otherExpenses, prev: prev.opex + prev.otherExpenses, href: `/admin/finance/expenses?${pq}`, down: true },
+    { label: "Net profit", icon: PercentageCircle, value: cur.netProfit, prev: prev.netProfit, href: `/admin/finance/profit-loss?${pq}` },
+    { label: "Net cash flow", icon: Wallet, value: netCash, prev: prevNetCash, href: `/admin/finance/cash-flow?${pq}` },
+  ];
+
+  const categories = categorise(breakdown);
+  const reportLinks = [
+    ...REPORTS.filter((r) => ["profit-loss", "balance-sheet", "cash-flow", "inventory-valuation", "expenses", "supplier-payments", "receivables", "revenue"].includes(r.slug)).map((r) => ({
+      title: r.title,
+      description: r.description,
+      href: `/admin/finance/reports/${r.slug}${r.filters.includes("period") ? `?${pq}` : r.filters.includes("asOf") ? `?asOf=${asOf}` : ""}`,
+    })),
+    { title: "Product profitability", description: "Selling price, landed cost and margin for every product.", href: "/admin/finance/costing" },
+    { title: "VAT summary", description: "Output VAT, input VAT and what's payable each return period.", href: "/admin/finance/tax/vat" },
+    { title: "Tax reports", description: "Purchase-wise and sales-wise tax, with Excel export.", href: "/admin/finance/tax/reports" },
   ];
 
   return (
@@ -175,31 +203,38 @@ export default async function FinanceOverviewPage({
         )}
       </section>
 
-      <div className="grid grid-cols-1 gap-[var(--spacing-lg)] sm:grid-cols-2 xl:grid-cols-3">
-        {kpis.map((k) => (
-          <Link key={k.label} href={k.href} className="flex rounded-[var(--radius-3xl)] outline-none transition-shadow hover:shadow-[var(--shadow-sm)] focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]">
-            <KpiCard
-              label={k.label}
-              icon={k.icon}
-              state="success"
-              value={formatTaka(k.value)}
-              deltaPct={changePct(k.value, k.prev)}
-              deltaLabel={k.deltaLabel}
-              goodWhenDown={k.down}
+      <section className={FCARD} aria-labelledby="position-title">
+        <CardTitle action={<span className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">{at}</span>}>
+          <span id="position-title">Financial position</span>
+        </CardTitle>
+        <div className="grid grid-cols-2 gap-[var(--spacing-md)] md:grid-cols-3 xl:grid-cols-4">
+          {position.map((p) => (
+            <Link key={p.label} href={p.href} className="rounded-[var(--radius-2xl)] outline-none transition-shadow hover:shadow-[var(--shadow-sm)] focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]">
+              <MetricTile label={p.label} value={formatTaka(p.value)} hint={p.hint ?? pct(p.value, p.prev)} />
+            </Link>
+          ))}
+          <Link href="/admin/finance/tax/income" className="rounded-[var(--radius-2xl)] outline-none transition-shadow hover:shadow-[var(--shadow-sm)] focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]">
+            <MetricTile
+              label="Estimated income tax"
+              value={tax.remaining === null ? "Add tax rules" : formatTaka(Math.max(0, tax.remaining))}
+              hint={tax.remaining === null ? "No income tax rule yet" : `Estimate, ${taxYearLabel(tax.taxYear)} to date`}
             />
           </Link>
-        ))}
-        <Link href="/admin/finance/tax/income" className="flex rounded-[var(--radius-3xl)] outline-none transition-shadow hover:shadow-[var(--shadow-sm)] focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]">
-          <KpiCard
-            label="Estimated tax liability"
-            icon={Chart}
-            state="success"
-            value={tax.remaining === null ? "Add tax rules" : formatTaka(Math.max(0, tax.remaining))}
-            deltaPct={null}
-            deltaLabel={tax.remaining === null ? "No income tax rule yet" : `Estimate, ${taxYearLabel(tax.taxYear)} to date`}
-          />
-        </Link>
-      </div>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-[var(--spacing-md)]" aria-labelledby="performance-title">
+        <h2 id="performance-title" className="text-[length:var(--text-md)] font-medium text-[var(--color-text-primary)]">
+          Business performance
+        </h2>
+        <div className="grid grid-cols-1 gap-[var(--spacing-lg)] sm:grid-cols-2 xl:grid-cols-3">
+          {performance.map((k) => (
+            <Link key={k.label} href={k.href} className="flex rounded-[var(--radius-3xl)] outline-none transition-shadow hover:shadow-[var(--shadow-sm)] focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]">
+              <KpiCard label={k.label} icon={k.icon} state="success" value={formatTaka(k.value)} deltaPct={changePct(k.value, k.prev)} deltaLabel={vs} goodWhenDown={k.down} />
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <div className="grid grid-cols-1 gap-[var(--spacing-lg)] xl:grid-cols-2">
         <section className={FCARD}>
@@ -255,14 +290,10 @@ export default async function FinanceOverviewPage({
           />
         </section>
         <section className={FCARD}>
-          <CardTitle action={<TextLink href={`/admin/finance/expenses?${pq}`}>All expenses</TextLink>}>Where the money goes</CardTitle>
+          <CardTitle action={<TextLink href={`/admin/finance/expenses?${pq}`}>All expenses</TextLink>}>Expense breakdown</CardTitle>
           <ShareBars
             emptyText="No expenses in this period."
-            rows={breakdown.map((b) => ({
-              label: b.name,
-              amount: b.amount,
-              note: b.group ? EXPENSE_GROUP_LABEL[b.group as keyof typeof EXPENSE_GROUP_LABEL] : undefined,
-            }))}
+            rows={categories.filter((c) => c.amount !== 0).map((c) => ({ label: c.label, amount: c.amount, href: `/admin/finance/expenses?${pq}&category=${c.key}` }))}
           />
         </section>
       </div>
@@ -312,6 +343,30 @@ export default async function FinanceOverviewPage({
           </p>
         </section>
       </div>
+
+      <section className={FCARD} aria-labelledby="reports-title">
+        <CardTitle action={<TextLink href="/admin/finance/reports">All reports</TextLink>}>
+          <span id="reports-title">Reports and statements</span>
+        </CardTitle>
+        <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
+          Each report opens for {period.label.toLowerCase()} and exports to Excel or PDF.
+        </p>
+        <div className="grid grid-cols-1 gap-[var(--spacing-md)] md:grid-cols-2 xl:grid-cols-3">
+          {reportLinks.map((r) => (
+            <Link
+              key={r.title}
+              href={r.href}
+              className="group flex items-start gap-[var(--spacing-lg)] rounded-[var(--radius-2xl)] border border-[var(--color-border-subtle)] p-[var(--spacing-lg)] transition-shadow hover:shadow-[var(--shadow-sm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]"
+            >
+              <DocumentText variant="Bulk" size={20} color="currentColor" className="mt-0.5 shrink-0 text-[var(--color-brand-text)]" />
+              <span className="flex min-w-0 flex-col gap-[var(--spacing-xxs)]">
+                <span className="text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)] group-hover:text-[var(--color-brand-text)]">{r.title}</span>
+                <span className="text-[length:var(--text-xs)] leading-[var(--leading-xs)] text-[var(--color-text-secondary)]">{r.description}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

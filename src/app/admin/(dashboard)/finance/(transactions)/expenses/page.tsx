@@ -7,7 +7,8 @@ import { EmptyState } from "@/components/admin/empty-state";
 import { PeriodFilter } from "@/components/admin/finance/period-filter";
 import { ShareBars } from "@/components/admin/finance/charts";
 import { CardTitle, FCARD, MetricTile, PageHeader, TD, TH, TR } from "@/components/admin/finance/ui";
-import { ENTRY_PAGE_SIZE, getExpenseBreakdown, getFinanceSettings, listEntries } from "@/lib/finance/queries";
+import { ENTRY_PAGE_SIZE, getAccounts, getExpenseBreakdown, getFinanceSettings, listEntries } from "@/lib/finance/queries";
+import { EXPENSE_CATEGORIES, categoryOf, codesFor } from "@/lib/finance/expense-categories";
 import { EXPENSE_GROUP_LABEL, KIND_LABEL, entryNumber, formatTaka, type EntryKind, type FinGroup } from "@/lib/finance/types";
 import { fmtDate, resolvePeriod } from "@/lib/finance/period";
 
@@ -24,15 +25,20 @@ const GROUP_OPTIONS = [
 export default async function ExpensesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ period?: string; from?: string; to?: string; group?: string; page?: string }>;
+  searchParams: Promise<{ period?: string; from?: string; to?: string; group?: string; category?: string; page?: string }>;
 }) {
   const params = await searchParams;
   const settings = await getFinanceSettings();
   const period = resolvePeriod(params, settings.fiscalYearStartMonth);
   const group = GROUP_OPTIONS.some((g) => g.value === params.group) ? params.group! : "all";
+  const category = EXPENSE_CATEGORIES.find((c) => c.key === params.category) ?? null;
+  const accounts = category ? await getAccounts() : [];
+  const codes = category ? codesFor(category.key, accounts) : [];
   const [breakdown, list] = await Promise.all([
     getExpenseBreakdown(period.from, period.to),
-    listEntries({ expensesOnly: true, group: group === "all" ? undefined : group, from: period.from, to: period.to, page: Math.max(1, Number(params.page) || 1) }),
+    category
+      ? listEntries({ accountCodes: codes, from: period.from, to: period.to, page: Math.max(1, Number(params.page) || 1) })
+      : listEntries({ expensesOnly: true, group: group === "all" ? undefined : group, from: period.from, to: period.to, page: Math.max(1, Number(params.page) || 1) }),
   ]);
   const page = Math.max(1, Number(params.page) || 1);
   const pages = Math.max(1, Math.ceil(list.total / ENTRY_PAGE_SIZE));
@@ -42,7 +48,12 @@ export default async function ExpensesPage({
     const str = q.toString();
     return `/admin/finance/expenses${str ? `?${str}` : ""}`;
   };
-  const shown = group === "all" ? breakdown : breakdown.filter((b) => b.group === group);
+  const shown = category
+    ? breakdown.filter((b) => categoryOf(b.code, b.group) === category.key)
+    : group === "all"
+      ? breakdown
+      : breakdown.filter((b) => b.group === group);
+  const clearCategory = `/admin/finance/expenses?${new URLSearchParams({ period: period.key, from: period.from, to: period.to })}`;
   const byGroup = (["cogs", "operating", "financial", "government", "other", "tax"] as Exclude<FinGroup, "sales">[]).map((g) => ({
     g,
     total: breakdown.filter((b) => b.group === g).reduce((s, b) => s + b.amount, 0),
@@ -78,7 +89,9 @@ export default async function ExpensesPage({
         </section>
 
         <section className="flex flex-col gap-[var(--spacing-md)] xl:col-span-2">
-          <CardTitle>Recorded expenses</CardTitle>
+          <CardTitle action={category ? <Link href={clearCategory} className="text-[length:var(--text-sm)] font-medium text-[var(--color-brand-text)] hover:underline">Show all expenses</Link> : undefined}>
+            {category ? category.label : "Recorded expenses"}
+          </CardTitle>
           <div className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
             <ListBody empty={list.rows.length === 0}>
               {list.rows.length === 0 ? (

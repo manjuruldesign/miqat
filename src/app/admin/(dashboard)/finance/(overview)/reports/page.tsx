@@ -9,7 +9,7 @@ export default function ReportsHubPage() {
   return (
     <div className="flex flex-col gap-[var(--spacing-2xl)]">
       <PageHeader
-        title="Financial reports"
+        title="Reports and statements"
         description="Every report reads the same ledger, so figures agree across reports. Each one exports to Excel and PDF."
       />
       {GROUPS.map((g) => (

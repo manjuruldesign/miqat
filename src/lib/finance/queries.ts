@@ -384,12 +384,24 @@ export async function getAccountBalances(asOf: string, supabase?: DB): Promise<A
 }
 
 export interface PositionSnapshot {
+  /** Bank, cash, mobile wallets and gateway: money you can spend. Excludes COD still with couriers. */
   availableCash: number;
   bankBalance: number;
+  cashInHand: number;
+  /** Payment gateway and mobile-wallet merchant balances. */
+  gatewayBalance: number;
   inventory: number;
   receivables: number;
+  /** Supplier and other payables; tax is reported separately. */
   payables: number;
   pendingCod: number;
+  supplierAdvances: number;
+  /** VAT and income tax payable in the ledger. */
+  taxLiability: number;
+  totalAssets: number;
+  totalLiabilities: number;
+  /** Assets minus liabilities. */
+  netWorth: number;
 }
 
 function snapshot(bal: AccountBalance[]): PositionSnapshot {
@@ -399,8 +411,15 @@ function snapshot(bal: AccountBalance[]): PositionSnapshot {
     bankBalance: sum((a) => a.subtype === "bank"),
     inventory: sum((a) => a.subtype === "inventory"),
     receivables: Math.max(0, sum((a) => a.subtype === "receivable")),
-    payables: sum((a) => a.type === "liability"),
+    payables: sum((a) => a.type === "liability" && a.subtype !== "tax_payable"),
     pendingCod: sum((a) => a.subtype === "cod_clearing"),
+    cashInHand: sum((a) => a.subtype === "cash"),
+    gatewayBalance: sum((a) => a.subtype === "gateway" || a.subtype === "mfs"),
+    supplierAdvances: sum((a) => a.subtype === "supplier_advance"),
+    taxLiability: sum((a) => a.subtype === "tax_payable"),
+    totalAssets: sum((a) => a.type === "asset"),
+    totalLiabilities: sum((a) => a.type === "liability"),
+    netWorth: sum((a) => a.type === "asset") - sum((a) => a.type === "liability"),
   };
 }
 
@@ -590,6 +609,8 @@ export interface EntryListFilters {
   page?: number;
   expensesOnly?: boolean;
   group?: string;
+  /** Entries that charge any of these expense account codes (drill-down from an expense category). */
+  accountCodes?: string[];
 }
 
 export interface EntryListRow {
@@ -629,6 +650,18 @@ export async function listEntries(f: EntryListFilters) {
       .from("fin_entry_lines")
       .select("entry_id")
       .in("account_id", (accs ?? []).map((a) => a.id))
+      .gt("debit", 0)
+      .limit(5000);
+    const ids = new Set((data ?? []).map((r) => r.entry_id));
+    entryIds = entryIds ? entryIds.filter((id) => ids.has(id)) : [...ids];
+  }
+
+  if (f.accountCodes?.length) {
+    const { data: accs } = await db.from("fin_accounts").select("id").in("code", f.accountCodes);
+    const { data } = await db
+      .from("fin_entry_lines")
+      .select("entry_id")
+      .in("account_id", (accs ?? []).map((x) => x.id))
       .gt("debit", 0)
       .limit(5000);
     const ids = new Set((data ?? []).map((r) => r.entry_id));
