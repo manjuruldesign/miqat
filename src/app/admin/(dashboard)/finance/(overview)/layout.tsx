@@ -1,19 +1,21 @@
-import { SectionTabs } from "@/components/admin/finance/section-tabs";
+import { SectionHeader, type SectionPage } from "@/components/admin/finance/section-header";
 
-/** Financial overview section: the command centre plus statements, cash flow, intelligence, reports and accounts. */
-const TABS = [
-  { href: "/admin/finance", label: "Overview" },
-  { href: "/admin/finance/profit-loss", label: "Profit & loss" },
-  { href: "/admin/finance/cash-flow", label: "Cash flow" },
-  { href: "/admin/finance/intelligence", label: "Business intelligence" },
-  { href: "/admin/finance/reports", label: "Reports & statements" },
-  { href: "/admin/finance/accounts", label: "Accounts" },
+const ROOT: SectionPage = { href: "/admin/finance", title: "Overview", subtitle: "" };
+const PAGES: SectionPage[] = [
+  { href: "/admin/finance/profit-loss", title: "Profit & loss", subtitle: "" },
+  { href: "/admin/finance/cash-flow", title: "Cash flow", subtitle: "" },
+  { href: "/admin/finance/intelligence", title: "Business intelligence", subtitle: "" },
+  { href: "/admin/finance/reports", title: "Reports & statements", subtitle: "" },
+  { href: "/admin/finance/accounts", title: "Accounts", subtitle: "" },
+  { href: "/admin/finance/inventory", title: "Inventory value", subtitle: "" },
+  { href: "/admin/finance/settings", title: "Finance settings", subtitle: "" },
 ];
 
+/** Finance overview: a card landing page; pages inside it show a link back. */
 export default function FinanceOverviewSection({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-[var(--spacing-xl)]">
-      <SectionTabs label="Overview" tabs={TABS} />
+      <SectionHeader root={ROOT} pages={PAGES} backOnly />
       {children}
     </div>
   );
