@@ -55,7 +55,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
         <div>
           <h1 className="text-[length:var(--text-display-xs)] font-medium leading-[var(--leading-display-xs)]">Products</h1>
           <p className="mt-1 max-w-[640px] text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
-            Your catalogue, organised the way customers browse it. Open a category to add, edit, price and stock its products.
+            Your catalogue, organised the way customers browse it.
           </p>
         </div>
         <div className="flex gap-[var(--spacing-md)]">
