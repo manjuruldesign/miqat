@@ -2,7 +2,10 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/badge";
 import { CardTitle, FCARD, TextLink } from "@/components/admin/finance/ui";
-import { complianceDue, documentChecklist, getIncomeTaxSummary, getTaxProfile, listVatReturns } from "@/lib/finance/tax-queries";
+import { complianceDue, documentChecklist, getIncomeTaxSummary, getTaxProfile, listIncomeRules, listVatReturns, listVatRules, outputVatByOrder } from "@/lib/finance/tax-queries";
+import { listPurchaseVat } from "@/lib/finance/vat";
+import { SectionCards, type SectionCard } from "@/components/admin/finance/section-cards";
+import { Calculator, Calendar, Chart, DocumentText, MoneySend, Profile, Receipt21, ReceiptText, Setting2 } from "@/lib/iconsax";
 import { getAccountBalances } from "@/lib/finance/queries";
 import { DOC_TYPE_LABEL, STRUCTURE_LABEL, VAT_STATUS_LABEL, taxYearLabel } from "@/lib/finance/tax";
 import { formatTaka } from "@/lib/finance/types";
@@ -10,12 +13,17 @@ import { dhakaToday, fmtDate } from "@/lib/finance/period";
 
 export default async function TaxOverviewPage() {
   const today = dhakaToday();
-  const [profile, income, due, balances, returns] = await Promise.all([
+  const monthStart = `${today.slice(0, 7)}-01`;
+  const [profile, income, due, balances, returns, purchases, sales, vatRules, incomeRules] = await Promise.all([
     getTaxProfile(),
     getIncomeTaxSummary(),
     complianceDue(),
     getAccountBalances(today),
     listVatReturns(),
+    listPurchaseVat(),
+    outputVatByOrder(monthStart, today),
+    listVatRules(),
+    listIncomeRules(),
   ]);
   const checklist = await documentChecklist(income.taxYear);
   const vatPayable = balances.find((a) => a.code === "2200")?.balance ?? 0;
@@ -27,9 +35,69 @@ export default async function TaxOverviewPage() {
     profile.vatStatus === "vat_registered" && !profile.bin && "BIN",
   ].filter(Boolean) as string[];
   const done = checklist.filter((c) => c.present).length;
+  const purchaseAttention = purchases.filter((p) => p.status === "not_assessed" || p.status === "pending").length;
+  const overdue = due.filter((d) => d.overdue).length;
+  const vatOn = profile.vatStatus === "vat_registered";
+
+  const cards: SectionCard[] = [
+    {
+      href: "/admin/finance/tax/income",
+      title: "Income tax",
+      description: "Year-to-date estimate, advance tax and deductions.",
+      icon: Chart,
+      stat: income.remaining === null ? "Add rates to estimate" : income.remaining < 0 ? `${formatTaka(-income.remaining)} paid above estimate` : `${formatTaka(income.remaining)} estimated to pay`,
+      alert: income.remaining === null,
+    },
+    { href: "/admin/finance/tax/vat", title: "VAT", description: "VAT position, returns and payments.", icon: MoneySend, stat: vatOn ? `${formatTaka(vatPayable)} payable` : "Not VAT registered" },
+    {
+      href: "/admin/finance/tax/purchases",
+      title: "Purchase VAT",
+      description: "Input VAT on each purchase, claimable only with a verified invoice.",
+      icon: Receipt21,
+      stat: purchaseAttention ? `${purchaseAttention} need attention` : `${purchases.length} assessed`,
+      alert: purchaseAttention > 0,
+    },
+    {
+      href: "/admin/finance/tax/sales",
+      title: "Sales VAT",
+      description: "Output VAT on every delivered order.",
+      icon: ReceiptText,
+      stat: `${formatTaka(sales.reduce((a, r) => a + r.vat, 0))} this month`,
+      alert: sales.some((r) => !r.covered),
+    },
+    {
+      href: "/admin/finance/tax/calendar",
+      title: "Calendar",
+      description: "Return, payment and licence deadlines with reminders.",
+      icon: Calendar,
+      stat: overdue ? `${overdue} overdue` : due.length ? `${due.length} coming up` : "Nothing due soon",
+      alert: overdue > 0,
+    },
+    { href: "/admin/finance/tax/documents", title: "Documents", description: "Certificates, invoices, returns and receipts.", icon: DocumentText, stat: `${done} of ${checklist.length} on file`, alert: done < checklist.length },
+    { href: "/admin/finance/tax/reports", title: "Reports", description: "Tax summaries for your accountant, with Excel export.", icon: Calculator },
+    {
+      href: "/admin/finance/tax/profile",
+      title: "Tax profile",
+      description: "Business structure, e-TIN, BIN and trade licence.",
+      icon: Profile,
+      stat: missingProfile.length ? `${missingProfile.length} missing` : "Complete",
+      alert: missingProfile.length > 0,
+    },
+    {
+      href: "/admin/finance/tax/rules",
+      title: "Tax rules",
+      description: "Income tax slabs and VAT rates from your accountant.",
+      icon: Setting2,
+      stat: `${incomeRules.length + vatRules.length} rule${incomeRules.length + vatRules.length === 1 ? "" : "s"}`,
+      alert: incomeRules.length + vatRules.length === 0,
+    },
+  ];
 
   return (
     <div className="flex flex-col gap-[var(--spacing-lg)]">
+      <SectionCards label="Tax and compliance pages" cards={cards} />
+
+      <h2 className="mt-[var(--spacing-md)] text-[length:var(--text-lg)] font-medium text-[var(--color-text-primary)]">At a glance</h2>
       {missingProfile.length ? (
         <section className={cn(FCARD, "flex-row flex-wrap items-center justify-between")}>
           <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">Your tax profile is missing the {missingProfile.join(", ")}.</p>
@@ -145,6 +213,9 @@ export default async function TaxOverviewPage() {
           </ul>
         </section>
       </div>
+      <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
+        Estimates use the tax rules you enter and are never posted to the ledger. MIQAT doesn&apos;t file returns or give tax advice; confirm figures with your accountant.
+      </p>
     </div>
   );
 }
