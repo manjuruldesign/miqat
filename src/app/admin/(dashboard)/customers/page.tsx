@@ -2,7 +2,10 @@ import Link from "next/link";
 import { Calendar, Chart, Crown1, Profile2User, Refresh2, User, Wallet } from "@/lib/iconsax";
 import { ListBody, ListPagination, paginate } from "@/components/admin/list-frame";
 import { ListToolbar } from "@/components/admin/list-toolbar";
-import { loadCustomerBook, requestNow, type CustomerRow } from "@/lib/customers/queries";
+import { getCustomerDetail, loadCustomerBook, requestNow, type CustomerRow } from "@/lib/customers/queries";
+import { cn } from "@/lib/cn";
+import { RouteDrawer } from "@/components/admin/route-drawer";
+import { CustomerDetail } from "@/components/admin/customers/customer-detail";
 import { SEGMENT_LABEL, SOURCE_LABEL, phoneKey, type CustomerSource, type Segment } from "@/lib/customers/types";
 import { LinkButton, buttonVariants } from "@/components/ui/button";
 import { EmptyState } from "@/components/admin/empty-state";
@@ -45,7 +48,7 @@ function sortRows(rows: CustomerRow[], sort: Sort) {
   return [...rows].sort(by);
 }
 
-type Sp = { q?: string; segment?: string; source?: string; sort?: string; from?: string; to?: string; page?: string };
+type Sp = { customer?: string; ctab?: string; notice?: string; q?: string; segment?: string; source?: string; sort?: string; from?: string; to?: string; page?: string };
 
 export default async function CustomersPage({ searchParams }: { searchParams: Promise<Sp> }) {
   const sp = await searchParams;
@@ -56,7 +59,10 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   const from = sp.from ?? "";
   const to = sp.to ?? "";
 
-  const { rows, duplicatePairs, error } = await loadCustomerBook();
+  const [{ rows, duplicatePairs, error }, detail] = await Promise.all([
+    loadCustomerBook(),
+    sp.customer ? getCustomerDetail(sp.customer) : Promise.resolve(null),
+  ]);
   const now = requestNow();
   const active = rows.filter((r) => r.status === "active");
   const counts = { customers: active.length, duplicates: duplicatePairs.length, archived: rows.filter((r) => r.status === "archived").length };
@@ -181,9 +187,9 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                   </thead>
                   <tbody className="text-[length:var(--text-sm)] text-[var(--color-text-primary)]">
                     {shown.map((r) => (
-                      <tr key={r.id} className="border-t border-[var(--color-border-default)] hover:bg-[var(--color-bg-secondary)]">
+                      <tr key={r.id} className={cn("relative border-t border-[var(--color-border-default)] hover:bg-[var(--color-bg-secondary)]", sp.customer === r.id && "bg-[var(--color-brand-50)]/60")}>
                         <td className="px-[var(--spacing-xl)] py-3">
-                          <Link href={`/admin/customers/${r.id}`} className="flex items-center gap-3">
+                          <Link href={href({ customer: r.id })} scroll={false} className="flex items-center gap-3 after:absolute after:inset-0 after:content-['']">
                             <Initials name={r.name} />
                             <span className="flex flex-col">
                               <span className="font-medium hover:text-[var(--color-brand-text)]">{r.name}</span>
@@ -206,7 +212,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                           {r.possibleDuplicate ? (
                             <Link
                               href="/admin/customers/duplicates"
-                              className="rounded-full bg-[var(--color-warning-100)] px-2 py-0.5 text-[length:var(--text-xs)] font-medium text-[var(--color-warning-800)]"
+                              className="relative z-10 rounded-full bg-[var(--color-warning-100)] px-2 py-0.5 text-[length:var(--text-xs)] font-medium text-[var(--color-warning-800)]"
                             >
                               Duplicate?
                             </Link>
@@ -232,6 +238,22 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
           extra={filtered.length ? " · Net spent = delivered orders minus refunds." : null}
         />
       </section>
+
+      {detail ? (
+        <RouteDrawer
+          title={detail.row.name}
+          description={`${detail.row.code} · customer since ${shortDate(detail.row.createdAt)}`}
+          closeHref={href({})}
+        >
+          <CustomerDetail
+            key={`${detail.row.id}|${sp.ctab ?? ""}`}
+            c={detail}
+            tabParam={sp.ctab}
+            notice={sp.notice === "created" || sp.notice === "saved" ? sp.notice : undefined}
+            baseHref={href({ customer: detail.row.id })}
+          />
+        </RouteDrawer>
+      ) : null}
     </div>
   );
 }

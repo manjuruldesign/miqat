@@ -305,7 +305,7 @@ export function CustomerForm({
             Cancel
           </Button>
           <Button type="submit" form={formId} disabled={pending}>
-            {pending ? "Saving…" : "Save customer"}
+            {pending ? "Saving…" : mode === "edit" ? "Save changes" : "Save customer"}
           </Button>
         </DrawerFooter>
       )}
