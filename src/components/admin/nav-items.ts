@@ -1,5 +1,5 @@
 import type { Icon } from "iconsax-react";
-import { Archive, Chart, Graph, DocumentText, I3Dcube, Home2, MenuBoard, MoneySend, ReceiptText, Receipt21, Setting2, ShieldTick, Profile2User, TrendUp, Truck, Wallet } from "@/lib/iconsax";
+import { Archive, Calculator, Chart, I3Dcube, Home2, MenuBoard, ReceiptText, Receipt21, Setting2, ShieldTick, Profile2User } from "@/lib/iconsax";
 
 export interface NavItem {
   label: string;
@@ -12,6 +12,8 @@ export interface NavItem {
   children?: NavItem[];
   /** Only shown to the owner (admin role). */
   ownerOnly?: boolean;
+  /** Other path prefixes that count as this item (sections that group several pages). */
+  match?: string[];
 }
 
 export const FINANCE_NAV: NavItem = {
@@ -20,15 +22,15 @@ export const FINANCE_NAV: NavItem = {
   icon: Chart,
   ownerOnly: true,
   children: [
-    { label: "Financial overview", href: "/admin/finance", icon: Chart },
-    { label: "Transactions", href: "/admin/finance/transactions", icon: Receipt21 },
-    { label: "Expenses", href: "/admin/finance/expenses", icon: MoneySend },
-    { label: "Profit & loss", href: "/admin/finance/profit-loss", icon: TrendUp },
-    { label: "Cash flow", href: "/admin/finance/cash-flow", icon: Wallet },
-    { label: "COD reconciliation", href: "/admin/finance/cod", icon: Truck },
-    { label: "Business intelligence", href: "/admin/finance/intelligence", icon: Graph },
+    {
+      label: "Financial overview",
+      href: "/admin/finance",
+      icon: Chart,
+      match: ["/admin/finance/profit-loss", "/admin/finance/cash-flow", "/admin/finance/intelligence", "/admin/finance/reports", "/admin/finance/accounts", "/admin/finance/settings", "/admin/finance/inventory"],
+    },
+    { label: "Transactions", href: "/admin/finance/transactions", icon: Receipt21, match: ["/admin/finance/expenses", "/admin/finance/cod"] },
+    { label: "Cost & pricing", href: "/admin/finance/costing", icon: Calculator },
     { label: "Tax & compliance", href: "/admin/finance/tax", icon: ShieldTick },
-    { label: "Financial reports", href: "/admin/finance/reports", icon: DocumentText },
   ],
 };
 

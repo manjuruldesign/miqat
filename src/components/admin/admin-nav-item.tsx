@@ -154,9 +154,12 @@ export function AdminNavGroup({
   const Icon = item.icon;
   const children = item.children ?? [];
   // The most specific child wins, so "Financial overview" isn't active on every finance page.
+  const within = (p: string) => pathname === p || pathname.startsWith(`${p}/`);
   const activeHref = children
-    .filter((c) => !c.disabled && (pathname === c.href || pathname.startsWith(`${c.href}/`)))
-    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+    .filter((c) => !c.disabled)
+    .map((c) => ({ href: c.href, len: Math.max(...[c.href, ...(c.match ?? [])].filter(within).map((p) => p.length), -1) }))
+    .filter((c) => c.len >= 0)
+    .sort((a, b) => b.len - a.len)[0]?.href;
   const id = `nav-group-${item.href.replace(/\W+/g, "-")}`;
 
   return (

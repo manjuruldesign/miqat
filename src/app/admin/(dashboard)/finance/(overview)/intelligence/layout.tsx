@@ -10,7 +10,6 @@ const TABS = [
   { href: "/admin/finance/intelligence/targets", label: "Targets" },
   { href: "/admin/finance/intelligence/capital", label: "Capital & profit" },
   { href: "/admin/finance/intelligence/campaigns", label: "Campaigns" },
-  { href: "/admin/finance/intelligence/break-even", label: "Break-even" },
 ];
 
 export default function IntelligenceLayout({ children }: { children: React.ReactNode }) {

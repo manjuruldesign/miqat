@@ -4,13 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 
-/** Pill tabs for a Finance sub-section. The first tab is the section root and matches only exactly. */
-export function SectionTabs({ label, tabs }: { label: string; tabs: { href: string; label: string }[] }) {
+/** Pill tabs for a Finance sub-section. The first tab is the section root and matches only exactly, unless `exact: false`. */
+export function SectionTabs({ label, tabs }: { label: string; tabs: { href: string; label: string; exact?: boolean }[] }) {
   const pathname = usePathname();
   return (
-    <nav aria-label={label} className="-mx-1 flex gap-[var(--spacing-xs)] overflow-x-auto px-1 pb-1">
+    <nav aria-label={label} className="-mx-1 flex print:hidden gap-[var(--spacing-xs)] overflow-x-auto px-1 pb-1">
       {tabs.map((t, i) => {
-        const active = i === 0 ? pathname === t.href : pathname === t.href || pathname.startsWith(`${t.href}/`);
+        const active = (t.exact ?? i === 0) ? pathname === t.href : pathname === t.href || pathname.startsWith(`${t.href}/`);
         return (
           <Link
             key={t.href}
