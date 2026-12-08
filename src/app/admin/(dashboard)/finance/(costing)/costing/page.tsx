@@ -6,7 +6,8 @@ import { EmptyState } from "@/components/admin/empty-state";
 import { RouteDrawer } from "@/components/admin/route-drawer";
 import { ListBody, ListPagination, paginate } from "@/components/admin/list-frame";
 import { PricingCalculator } from "@/components/admin/finance/pricing-calculator";
-import { MetricTile, PageHeader, TD, TH, TR } from "@/components/admin/finance/ui";
+import { MetricTile, TD, TH, TR } from "@/components/admin/finance/ui";
+import { ListToolbar } from "@/components/admin/list-toolbar";
 import { getPriceHistory, getProductCosts, getVariantBatches, type ProductCostRow } from "@/lib/finance/costing";
 import type { CostProfile } from "@/lib/finance/pricing";
 import { formatTaka } from "@/lib/finance/types";
@@ -15,34 +16,65 @@ import { fmtDate } from "@/lib/finance/period";
 const pct = (n: number | null) => (n === null ? "—" : `${n.toFixed(1)}%`);
 const BASE = "/admin/finance/costing";
 
-export default async function CostingPage({ searchParams }: { searchParams: Promise<{ page?: string; variant?: string; defaults?: string }> }) {
+type Sp = { page?: string; variant?: string; defaults?: string; q?: string; status?: string; sort?: string };
+
+const STATUS: Record<string, { label: string; test: (r: ProductCostRow) => boolean }> = {
+  loss: { label: "Selling at a loss", test: (r) => r.landed.total > 0 && r.estimate.profit < 0 },
+  low: { label: "Margin under 15%", test: (r) => r.landed.total > 0 && r.estimate.profit >= 0 && (r.estimate.marginPct ?? 0) < 15 },
+  healthy: { label: "Margin 15% or more", test: (r) => r.landed.total > 0 && (r.estimate.marginPct ?? 0) >= 15 },
+  no_cost: { label: "No stock received", test: (r) => r.landed.total <= 0 },
+  own: { label: "Own order costs", test: (r) => r.customProfile },
+};
+const SORTS: Record<string, { label: string; fn: (a: ProductCostRow, b: ProductCostRow) => number }> = {
+  margin_low: { label: "Lowest margin first", fn: (a, b) => (a.estimate.marginPct ?? 999) - (b.estimate.marginPct ?? 999) },
+  margin_high: { label: "Highest margin first", fn: (a, b) => (b.estimate.marginPct ?? -999) - (a.estimate.marginPct ?? -999) },
+  profit_high: { label: "Highest profit per unit", fn: (a, b) => b.estimate.profit - a.estimate.profit },
+  sold: { label: "Most sold", fn: (a, b) => b.soldQty - a.soldQty },
+  name: { label: "Name A–Z", fn: (a, b) => a.product.localeCompare(b.product) },
+};
+
+export default async function CostingPage({ searchParams }: { searchParams: Promise<Sp> }) {
   const sp = await searchParams;
   const data = await getProductCosts();
-  const list = [...data.rows].sort((a, b) => (a.estimate.marginPct ?? 999) - (b.estimate.marginPct ?? 999));
+  const status = sp.status && STATUS[sp.status] ? sp.status : "all";
+  const sort = sp.sort && SORTS[sp.sort] ? sp.sort : "margin_low";
+  const term = (sp.q ?? "").trim().toLowerCase();
+  const searched = term ? data.rows.filter((r) => `${r.product} ${r.sku} ${r.label ?? ""}`.toLowerCase().includes(term)) : data.rows;
+  const list = (status === "all" ? searched : searched.filter(STATUS[status].test)).sort(SORTS[sort].fn);
 
-  const costed = list.filter((r) => r.landed.total > 0 && r.price > 0);
+  const costed = data.rows.filter((r) => r.landed.total > 0 && r.price > 0);
   const below = costed.filter((r) => r.estimate.profit < 0).length;
   const avg = costed.length ? costed.reduce((s, r) => s + (r.estimate.marginPct ?? 0), 0) / costed.length : null;
-  const sold = list.reduce((s, r) => s + r.soldQty, 0);
+  const sold = data.rows.reduce((s, r) => s + r.soldQty, 0);
 
   const { page, pages, total, rows } = paginate(list, sp.page);
-  const keep = (extra: Record<string, string>) => `${BASE}?${new URLSearchParams({ ...(sp.page ? { page: sp.page } : {}), ...extra })}`;
-  const closeHref = sp.page ? `${BASE}?page=${sp.page}` : BASE;
+  const params: Record<string, string> = { q: sp.q ?? "", status, sort };
+  const DEFAULTS: Record<string, string> = { status: "all", sort: "margin_low", page: "1" };
+  const href = (extra: Record<string, string>) => {
+    const q = new URLSearchParams();
+    for (const [k, v] of Object.entries({ ...params, page: String(page), ...extra })) if (v && v !== DEFAULTS[k]) q.set(k, v);
+    const str = q.toString();
+    return `${BASE}${str ? `?${str}` : ""}`;
+  };
+  const keep = href;
+  const closeHref = href({});
+  const filtered = Boolean(term) || status !== "all";
   const selected = sp.variant ? (list.find((r) => r.variantId === sp.variant) ?? null) : null;
 
   return (
-    <div className="flex flex-col gap-[var(--spacing-2xl)]">
-      <PageHeader
-        title="Product costs"
-        description="The full cost of selling each product, the profit left over, and the price you need."
-        basis="Main cost is the weighted average landed cost of every batch received (supplier cost, inbound delivery, duties, other). Order costs come from your default cost settings or a product's own. Estimates use today's price; actual profit uses the cost recorded on each delivered order, so completed orders never change."
-        actions={
-          <LinkButton href={keep({ defaults: "1" })} size="small" variant="secondary">
-            <Setting2 size={18} color="currentColor" />
-            Default order costs
-          </LinkButton>
-        }
-      />
+    <div className="flex flex-col gap-[var(--spacing-xl)]">
+      <div className="flex flex-wrap items-start justify-between gap-[var(--spacing-lg)]">
+        <div>
+          <h1 className="text-[length:var(--text-display-xs)] font-medium leading-[var(--leading-display-xs)] text-[var(--color-text-primary)]">Product costs</h1>
+          <p className="mt-1 text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
+            {data.rows.length} product{data.rows.length === 1 ? "" : "s"} · {below} selling at a loss
+          </p>
+        </div>
+        <LinkButton href={keep({ defaults: "1" })} size="small" variant="secondary">
+          <Setting2 size={18} color="currentColor" />
+          Default order costs
+        </LinkButton>
+      </div>
 
       {!data.hasDefaults ? (
         <section className="rounded-[var(--radius-2xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)] text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
@@ -61,10 +93,34 @@ export default async function CostingPage({ searchParams }: { searchParams: Prom
         <MetricTile label="Delivered units" value={String(sold)} hint={`Average order: ${data.unitsPerOrder.toFixed(1)} units`} />
       </div>
 
-      <section className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)]">
+      <section className="flex flex-col overflow-hidden rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)]">
+        <ListToolbar
+          key={JSON.stringify(params)}
+          basePath={BASE}
+          params={params}
+          searchPlaceholder="Product or SKU"
+          statusKey="status"
+          statusOptions={[
+            { value: "all", label: `All products (${searched.length})` },
+            ...Object.entries(STATUS).map(([value, st]) => ({ value, label: `${st.label} (${searched.filter(st.test).length})` })),
+          ]}
+          filters={[{ key: "sort", label: "Sort by", type: "select", defaultValue: "margin_low", options: Object.entries(SORTS).map(([value, x]) => ({ value, label: x.label })) }]}
+        />
+        {term ? (
+          <div className="-mt-[var(--spacing-md)] flex flex-wrap items-center gap-2 px-[var(--spacing-xl)] pb-[var(--spacing-lg)] text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">
+            <span className="rounded-full bg-[var(--color-bg-tertiary)] px-2.5 py-1">“{sp.q}”</span>
+            <Link href={status === "all" ? BASE : `${BASE}?status=${status}`} className="font-medium text-[var(--color-brand-text)] hover:underline">
+              Clear all
+            </Link>
+          </div>
+        ) : null}
         <ListBody empty={list.length === 0}>
           {list.length === 0 ? (
-            <EmptyState icon={Box1} title="No products yet" description="Add products and receive stock with its landed cost to see margins here." actionLabel="Receive stock" actionHref="/admin/inventory/new" />
+            filtered ? (
+              <EmptyState icon={Box1} title="No products match" description="Try another search or status." />
+            ) : (
+              <EmptyState icon={Box1} title="No products yet" description="Add products and receive stock with its landed cost to see margins here." actionLabel="Receive stock" actionHref="/admin/inventory/new" />
+            )
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[860px] text-left">
@@ -112,7 +168,7 @@ export default async function CostingPage({ searchParams }: { searchParams: Prom
             </div>
           )}
         </ListBody>
-        <ListPagination page={page} pages={pages} total={total} noun="product" hrefFor={(p) => `${BASE}?page=${p}`} />
+        <ListPagination page={page} pages={pages} total={total} noun="product" hrefFor={(n) => href({ page: String(n) })} />
       </section>
 
       {sp.defaults ? (
