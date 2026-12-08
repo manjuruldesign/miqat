@@ -28,7 +28,7 @@ const GROUPS: { title: string; hint: string; items: Item[] }[] = [
     items: [
       { name: "bKash merchant", what: "bKash checkout", env: ["BKASH_APP_KEY", "BKASH_APP_SECRET", "BKASH_USERNAME", "BKASH_PASSWORD"] },
       { name: "Nagad merchant", what: "Nagad checkout", env: ["NAGAD_MERCHANT_ID", "NAGAD_PRIVATE_KEY"] },
-      { name: "SSLCommerz", what: "Cards, mobile banking and net banking", env: ["SSLCOMMERZ_STORE_ID", "SSLCOMMERZ_STORE_PASSWORD"] },
+      { name: "SSLCommerz", what: "Cards, bKash, Nagad, Rocket and net banking. Connect in Settings → Payments", env: ["SSLCOMMERZ_STORE_ID", "SSLCOMMERZ_STORE_PASSWORD"] },
     ],
   },
   {

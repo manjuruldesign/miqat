@@ -12,6 +12,8 @@ import {
 } from "@/lib/orders/types";
 import { CARD, Pill, bdt, when } from "@/components/admin/orders/ui";
 import { OrderActionBar, OrderNoteBox } from "@/components/admin/orders/order-actions";
+import { OnlinePaymentCard } from "@/components/admin/orders/online-payment-card";
+import { getAdminMe } from "@/lib/settings/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -39,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function OrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { order, error } = await getOrderDetail(id);
+  const [{ order, error }, me] = await Promise.all([getOrderDetail(id), getAdminMe()]);
   if (error) {
     return <div className={CARD}><p role="alert" className="text-[var(--color-error-500)]">Couldn&apos;t load this order: {error}</p></div>;
   }
@@ -212,6 +214,8 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
               <p className="text-[length:var(--text-sm)] text-[var(--color-text-tertiary)]">No customer linked.</p>
             )}
           </section>
+
+          <OnlinePaymentCard orderId={order.id} paymentMethod={order.paymentMethod ?? null} paymentStatus={order.paymentStatus} orderStatus={order.status} isOwner={me?.role === "admin"} />
 
           <section className={CARD} aria-label="Delivery">
             <h2 className="text-[length:var(--text-lg)] font-medium">Delivery</h2>

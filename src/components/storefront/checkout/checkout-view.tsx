@@ -8,6 +8,7 @@ import { useBag, clearCart } from "@/components/storefront/bag-store";
 import { spendAtCheckout } from "@/components/storefront/account/points-store";
 import { addPlacedOrder, type PlacedOrder } from "@/components/storefront/account/orders-store";
 import { placeOrder as placeOrderAction } from "@/lib/storefront/place-order";
+import { startOnlinePayment } from "@/lib/payments/actions";
 import { OrderPlacedModal } from "./order-placed-modal";
 import { ArrowDown2, Award, CallCalling, Card, Headphone, Money, ShieldTick, Wallet, Wallet2 } from "@/lib/iconsax";
 import type { Icon } from "iconsax-react";
@@ -24,6 +25,7 @@ const PRICE = "text-[#d54033]";
 
 const PAYMENTS: { id: string; label: string; body: string; icon: Icon }[] = [
   { id: "cod", label: "Cash on delivery", body: "Pay in cash when your order arrives", icon: Money },
+  { id: "online", label: "Pay online", body: "Card, bKash, Nagad, Rocket or net banking", icon: ShieldTick },
   { id: "bkash", label: "bKash", body: "Pay from your bKash account", icon: Wallet2 },
   { id: "nagad", label: "Nagad", body: "Pay from your Nagad account", icon: Wallet },
   { id: "card", label: "Card", body: "Visa, Mastercard or Amex", icon: Card },
@@ -128,6 +130,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
     image: l.image,
   }));
   const [pending, startTransition] = useTransition();
+  const [redirecting, setRedirecting] = useState(false);
   const [placed, setPlaced] = useState<PlacedOrder | null>(null);
   const { balance, vouchers } = usePoints();
 
@@ -266,6 +269,18 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
       addPlacedOrder(order);
       spendAtCheckout(Math.min(pointsUsed, res.discount), res.number, voucher?.code);
       clearCart();
+      if (payment === "online") {
+        // The order exists now; send the customer to SSLCommerz's secure page to pay for it.
+        const pay = await startOnlinePayment(res.id);
+        if (pay.ok && pay.data) {
+          setRedirecting(true);
+          window.location.assign(pay.data.url);
+          return;
+        }
+        toast(pay.ok ? "We couldn't open the payment page." : pay.error);
+        setPlaced({ ...order, payment: "Online · not paid yet" });
+        return;
+      }
       setPlaced(order);
     });
   }
@@ -395,7 +410,13 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
                 );
               })}
             </div>
-            {payment !== "cod" && (
+            {payment === "online" && (
+              <p className="flex items-start gap-2 rounded-xl bg-[#f5f7fa] px-4 py-3 text-sm leading-5 text-[#525866]">
+                <ShieldTick size={16} variant="Linear" className="mt-0.5 shrink-0" />
+                After you place the order you&apos;ll pay on SSLCommerz&apos;s secure page. We never see or store your card details.
+              </p>
+            )}
+            {payment !== "cod" && payment !== "online" && (
               <p className="flex items-start gap-2 rounded-xl bg-[#f5f7fa] px-4 py-3 text-sm leading-5 text-[#525866]">
                 <CallCalling size={16} variant="Linear" className="mt-0.5 shrink-0" />
                 Nothing is charged online. We’ll share how to pay with {paymentLabel} when we call to confirm your order.
@@ -558,10 +579,10 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
           <button
             type="button"
             onClick={placeOrder}
-            disabled={pending}
+            disabled={pending || redirecting}
             className="h-14 whitespace-nowrap w-full rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
           >
-            {pending ? "Placing your order…" : `Place order · ${formatBDT(total)}`}
+            {redirecting ? "Opening secure payment…" : pending ? "Placing your order…" : payment === "online" ? `Place order and pay · ${formatBDT(total)}` : `Place order · ${formatBDT(total)}`}
           </button>
         </SummaryShell>
       </div>

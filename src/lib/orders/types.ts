@@ -52,7 +52,7 @@ export const CHANNEL_LABEL: Record<OrderChannel, string> = {
   other: "Other",
 };
 
-export const PAYMENT_METHOD_LABEL: Record<string, string> = { cod: "Cash on delivery", bkash: "bKash", nagad: "Nagad", card: "Card", bank: "Bank transfer" };
+export const PAYMENT_METHOD_LABEL: Record<string, string> = { cod: "Cash on delivery", online: "Online (SSLCommerz)", bkash: "bKash", nagad: "Nagad", card: "Card", bank: "Bank transfer" };
 
 export const COURIERS = ["Steadfast", "Pathao", "RedX", "Paperfly", "Sundarban Courier", "Own rider"];
 

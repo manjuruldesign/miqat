@@ -242,7 +242,7 @@ export function DeliveryForm({ initial, readOnly }: { initial: DeliverySettings;
 
 /* ------------------------------------------------------------ payments */
 
-export function PaymentsForm({ initial, readOnly }: { initial: PaymentSettings; readOnly: boolean }) {
+export function PaymentsForm({ initial, readOnly, onlineReady = false }: { initial: PaymentSettings; readOnly: boolean; onlineReady?: boolean }) {
   const f = useSettingsForm("payments", initial);
   const methods = Object.keys(PAYMENT_LABEL) as PaymentMethodKey[];
   return (
@@ -258,10 +258,21 @@ export function PaymentsForm({ initial, readOnly }: { initial: PaymentSettings; 
               <div>
                 <p className="text-[length:var(--text-sm)] font-medium">{PAYMENT_LABEL[m]}</p>
                 <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
-                  {m === "cod" ? "Customer pays the rider" : "No online gateway yet — staff share payment details when confirming by phone"}
+                  {m === "cod"
+                    ? "Customer pays the rider"
+                    : m === "online"
+                      ? onlineReady
+                        ? "Customer pays on SSLCommerz's secure page; the order is marked paid automatically"
+                        : "Connect SSLCommerz below before turning this on"
+                      : "Recorded as the customer's choice; staff share payment details when confirming by phone"}
                 </p>
               </div>
-              <Toggle checked={f.value[m].enabled} onChange={(on) => f.set({ [m]: { ...f.value[m], enabled: on } } as Partial<PaymentSettings>)} label={`${PAYMENT_LABEL[m]} on`} disabled={readOnly} />
+              <Toggle
+                checked={f.value[m].enabled}
+                onChange={(on) => f.set({ [m]: { ...f.value[m], enabled: on } } as Partial<PaymentSettings>)}
+                label={`${PAYMENT_LABEL[m]} on`}
+                disabled={readOnly || (m === "online" && !onlineReady && !f.value[m].enabled)}
+              />
             </div>
             <Input
               aria-label={`${PAYMENT_LABEL[m]} description`}
@@ -276,7 +287,7 @@ export function PaymentsForm({ initial, readOnly }: { initial: PaymentSettings; 
       </section>
       <p className="flex items-start gap-2 rounded-[var(--radius-2xl)] bg-[var(--color-warning-50)] p-[var(--spacing-lg)] text-[length:var(--text-sm)] text-[var(--color-warning-800)]">
         <InfoCircle size={16} color="currentColor" className="mt-0.5 shrink-0" />
-        bKash, Nagad and card are recorded as the customer&apos;s choice — nothing is charged online until a payment gateway (bKash merchant, SSLCommerz) is connected in Integrations.
+        bKash, Nagad and card on their own are recorded as the customer&apos;s choice and nothing is charged. Use “Pay online” to take real payments through SSLCommerz; once it&apos;s live you can turn the separate bKash, Nagad and card options off.
       </p>
       <UnsavedBar form={f} readOnly={readOnly} />
     </>

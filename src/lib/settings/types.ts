@@ -48,7 +48,7 @@ export interface DeliverySettings {
   staff_can_change_fee: boolean;
 }
 
-export type PaymentMethodKey = "cod" | "bkash" | "nagad" | "card";
+export type PaymentMethodKey = "cod" | "online" | "bkash" | "nagad" | "card";
 export type PaymentSettings = Record<PaymentMethodKey, { enabled: boolean; note: string }>;
 
 export interface LoyaltySettings {
@@ -111,6 +111,7 @@ export const DEFAULT_SETTINGS: SettingsMap = {
   },
   payments: {
     cod: { enabled: true, note: "Pay the rider in cash when it arrives" },
+    online: { enabled: false, note: "Card, bKash, Nagad, Rocket or net banking" },
     bkash: { enabled: true, note: "Pay from your bKash account" },
     nagad: { enabled: true, note: "Pay from your Nagad account" },
     card: { enabled: true, note: "Visa, Mastercard or Amex" },
@@ -128,7 +129,7 @@ export const DEFAULT_SETTINGS: SettingsMap = {
   },
 };
 
-export const PAYMENT_LABEL: Record<PaymentMethodKey, string> = { cod: "Cash on delivery", bkash: "bKash", nagad: "Nagad", card: "Card" };
+export const PAYMENT_LABEL: Record<PaymentMethodKey, string> = { cod: "Cash on delivery", online: "Pay online (SSLCommerz)", bkash: "bKash", nagad: "Nagad", card: "Card" };
 
 /** Merge stored JSON over defaults so a missing field never breaks a page. */
 export function withDefaults<K extends SettingsKey>(key: K, stored: unknown): SettingsMap[K] {

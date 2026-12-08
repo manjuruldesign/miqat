@@ -739,6 +739,7 @@ export async function listEntries(f: EntryListFilters) {
     if (r.source_type === "inventory_batch" && r.source_id) return { label: `Purchase PUR-${r.source_id.slice(0, 8).toUpperCase()}`, href: `/admin/inventory?batch=${r.source_id}` };
     if (r.source_type === "cod_settlement") return { label: "COD settlement", href: "/admin/finance/cod" };
     if (r.source_type === "vat_return") return { label: "VAT return", href: "/admin/finance/tax/vat" };
+    if (r.source_type === "payment") return { label: "Online payment", href: "/admin/finance/online-payments" };
     const sup = first(r.suppliers);
     if (r.supplier_id && sup) return { label: sup.name, href: `/admin/finance/suppliers?supplier=${r.supplier_id}` };
     const c = first(r.customers);

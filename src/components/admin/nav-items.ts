@@ -28,7 +28,7 @@ export const FINANCE_NAV: NavItem = {
       icon: Chart,
       match: ["/admin/finance/profit-loss", "/admin/finance/cash-flow", "/admin/finance/intelligence", "/admin/finance/reports", "/admin/finance/accounts", "/admin/finance/settings", "/admin/finance/inventory"],
     },
-    { label: "Transactions", href: "/admin/finance/transactions", icon: Receipt21, match: ["/admin/finance/expenses", "/admin/finance/cod", "/admin/finance/suppliers"] },
+    { label: "Transactions", href: "/admin/finance/transactions", icon: Receipt21, match: ["/admin/finance/expenses", "/admin/finance/cod", "/admin/finance/online-payments", "/admin/finance/suppliers"] },
     { label: "Cost & pricing", href: "/admin/finance/costing", icon: Calculator },
     { label: "Tax & compliance", href: "/admin/finance/tax", icon: ShieldTick },
   ],

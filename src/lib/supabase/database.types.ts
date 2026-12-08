@@ -1785,6 +1785,34 @@ export type Database = {
           { foreignKeyName: "fin_cod_settlement_lines_order_id_fkey"; columns: ["order_id"]; isOneToOne: false; referencedRelation: "orders"; referencedColumns: ["id"] }
         ]
       }
+      payment_transactions: {
+        Row: { id: string; order_id: string; provider: string; mode: string; tran_id: string; amount: number; currency: string; status: string; session_key: string | null; failure_reason: string | null; val_id: string | null; bank_tran_id: string | null; card_type: string | null; card_brand: string | null; card_issuer: string | null; card_no: string | null; paid_amount: number | null; store_amount: number | null; fee: number | null; risk_level: string | null; risk_title: string | null; refunded_amount: number; initiated_by: string | null; initiated_at: string; validated_at: string | null; updated_at: string }
+        ComputedFields: never
+        Insert: never
+        Update: never
+        Relationships: [{ foreignKeyName: "payment_transactions_order_id_fkey"; columns: ["order_id"]; isOneToOne: false; referencedRelation: "orders"; referencedColumns: ["id"] }]
+      }
+      payment_events: {
+        Row: { id: number; payment_id: string | null; source: string; status: string | null; note: string | null; data: Json | null; created_at: string }
+        ComputedFields: never
+        Insert: never
+        Update: never
+        Relationships: [{ foreignKeyName: "payment_events_payment_id_fkey"; columns: ["payment_id"]; isOneToOne: false; referencedRelation: "payment_transactions"; referencedColumns: ["id"] }]
+      }
+      payment_refunds: {
+        Row: { id: string; payment_id: string; amount: number; remarks: string | null; refund_ref_id: string | null; status: string; error: string | null; requested_by: string | null; created_at: string; updated_at: string }
+        ComputedFields: never
+        Insert: never
+        Update: never
+        Relationships: [{ foreignKeyName: "payment_refunds_payment_id_fkey"; columns: ["payment_id"]; isOneToOne: false; referencedRelation: "payment_transactions"; referencedColumns: ["id"] }]
+      }
+      payment_gateway_link: {
+        Row: { id: number; secret_hash: string; mode: string; store_id: string; linked_by: string | null; linked_at: string }
+        ComputedFields: never
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       fin_cost_profiles: {
         Row: { id: string; variant_id: string | null; packaging: number; outbound_delivery: number; customer_delivery_charge: number; cod_fee_pct: number; gateway_fee_pct: number; marketing_per_order: number; return_allowance_pct: number; other_per_unit: number; target_margin_pct: number; notes: string | null; updated_by: string | null; updated_at: string }
         ComputedFields: never

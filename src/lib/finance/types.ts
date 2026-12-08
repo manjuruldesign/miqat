@@ -69,7 +69,8 @@ export type EntryKind =
   | "tax_assessment"
   | "vat_return"
   | "adjustment"
-  | "reversal";
+  | "reversal"
+  | "gateway_fee";
 
 export const KIND_LABEL: Record<EntryKind, string> = {
   expense: "Operating expense",
@@ -87,6 +88,7 @@ export const KIND_LABEL: Record<EntryKind, string> = {
   vat_return: "VAT return",
   adjustment: "Adjustment",
   reversal: "Reversal",
+  gateway_fee: "Payment gateway fee",
 };
 
 export const KIND_HINT: Record<ManualKind, string> = {

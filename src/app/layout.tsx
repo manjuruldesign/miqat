@@ -4,6 +4,7 @@ import "./globals.css";
 import { getStoreConfigCached } from "@/lib/settings/store";
 import { sharingImageFor } from "@/lib/content/store";
 import { StoreConfigProvider } from "@/components/storefront/store-config";
+import { sslConfig } from "@/lib/payments/sslcommerz";
 
 // Google Sans Flex — variable font (ROND, opsz, slnt, wdth, wght axes),
 // self-hosted from the licensed file under src/fonts. Replaces the earlier
@@ -34,7 +35,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const storeConfig = await getStoreConfigCached();
+  const cached = await getStoreConfigCached();
+  // Online payment shows at checkout only when it's switched on and the gateway credentials are on the server.
+  const online = cached.payments.online;
+  const storeConfig = { ...cached, payments: { ...cached.payments, online: { ...online, enabled: !!online?.enabled && sslConfig().configured } } };
   return (
     <html lang="en" className={`h-full antialiased ${googleSansFlex.variable}`}>
       <body className="min-h-full flex flex-col font-sans">
