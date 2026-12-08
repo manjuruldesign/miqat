@@ -7,6 +7,12 @@ import { PeriodFilter } from "@/components/admin/finance/period-filter";
 import { PairBarChart, ShareBars } from "@/components/admin/finance/charts";
 import { CardTitle, FCARD, TextLink } from "@/components/admin/finance/ui";
 import { SectionCards, type SectionCard } from "@/components/admin/finance/section-cards";
+import { RouteDrawer } from "@/components/admin/route-drawer";
+import ProfitLossPage from "./profit-loss/page";
+import CashFlowPage from "./cash-flow/page";
+import AccountsPage from "./accounts/page";
+import InventoryValuePage from "./inventory/page";
+import FinanceSettingsPage from "./settings/page";
 import {
   countDrafts,
   countPartialOrders,
@@ -59,7 +65,7 @@ const GROUPS: { value: Granularity; label: string }[] = [
 export default async function FinanceOverviewPage({
   searchParams,
 }: {
-  searchParams: Promise<{ period?: string; from?: string; to?: string; group?: string }>;
+  searchParams: Promise<{ period?: string; from?: string; to?: string; group?: string; view?: string }>;
 }) {
   const params = await searchParams;
   const settings = await getFinanceSettings();
@@ -106,6 +112,9 @@ export default async function FinanceOverviewPage({
   const vs = `vs ${period.prevLabel}`;
   const at = asOf === today ? "Today" : `As of ${asOf}`;
   const pq = new URLSearchParams({ period: period.key, ...(period.key === "custom" ? { from: period.from, to: period.to } : {}) }).toString();
+  const keepParams = Object.fromEntries(Object.entries({ period: params.period, from: params.from, to: params.to, group: params.group }).filter(([, v]) => v)) as Record<string, string>;
+  const view = (key: string) => `/admin/finance?${new URLSearchParams({ ...keepParams, view: key })}`;
+  const closeHref = `/admin/finance${Object.keys(keepParams).length ? `?${new URLSearchParams(keepParams)}` : ""}`;
 
   // Suppliers paid ahead of deliveries sit as a debit inside supplier payables; show them as advances
   // (and gross payables up by the same amount) when the position is for today.
@@ -132,16 +141,27 @@ export default async function FinanceOverviewPage({
   const performance = [
     { label: "Revenue", icon: DollarCircle, value: cur.netSales + cur.otherIncome, prev: prev.netSales + prev.otherIncome, href: `/admin/finance/reports/revenue?${pq}` },
     { label: "Cost of goods sold", icon: Box1, value: cur.cogs, prev: prev.cogs, href: `/admin/finance/expenses?${pq}&category=purchasing`, down: true },
-    { label: "Gross profit", icon: TrendUp, value: cur.grossProfit, prev: prev.grossProfit, href: `/admin/finance/profit-loss?${pq}` },
+    { label: "Gross profit", icon: TrendUp, value: cur.grossProfit, prev: prev.grossProfit, href: view("profit-loss") },
     { label: "Operating expenses", icon: MoneySend, value: cur.opex + cur.otherExpenses, prev: prev.opex + prev.otherExpenses, href: `/admin/finance/expenses?${pq}`, down: true },
-    { label: "Net profit", icon: PercentageCircle, value: cur.netProfit, prev: prev.netProfit, href: `/admin/finance/profit-loss?${pq}` },
-    { label: "Net cash flow", icon: Wallet, value: netCash, prev: prevNetCash, href: `/admin/finance/cash-flow?${pq}` },
+    { label: "Net profit", icon: PercentageCircle, value: cur.netProfit, prev: prev.netProfit, href: view("profit-loss") },
+    { label: "Net cash flow", icon: Wallet, value: netCash, prev: prevNetCash, href: view("cash-flow") },
   ];
 
   const categories = categorise(breakdown);
+  // Pages that are a single screen open in a drawer over the overview; the rest are full pages.
+  const sp = Promise.resolve(params);
+  const VIEWS: Record<string, { title: string; description: string; node: React.ReactNode }> = {
+    "profit-loss": { title: "Profit & loss", description: period.label, node: <ProfitLossPage searchParams={sp} /> },
+    "cash-flow": { title: "Cash flow", description: period.label, node: <CashFlowPage searchParams={sp} /> },
+    accounts: { title: "Accounts", description: "Bank, cash, wallets, capital and transfers", node: <AccountsPage /> },
+    inventory: { title: "Inventory value", description: "Stock at landed cost", node: <InventoryValuePage /> },
+    settings: { title: "Finance settings", description: "Reporting year and alert thresholds", node: <FinanceSettingsPage /> },
+  };
+  const openView = params.view ? VIEWS[params.view] : undefined;
+
   const sectionCards: SectionCard[] = [
-    { href: `/admin/finance/profit-loss?${pq}`, title: "Profit & loss", description: "Revenue, costs and profit for any period.", icon: TrendUp, stat: `${formatTaka(cur.netProfit)} net profit`, alert: cur.netProfit < 0 },
-    { href: `/admin/finance/cash-flow?${pq}`, title: "Cash flow", description: "Money actually received and paid out.", icon: Wallet, stat: `${formatTaka(netCash)} net cash`, alert: netCash < 0 },
+    { href: view("profit-loss"), title: "Profit & loss", description: "Revenue, costs and profit for any period.", icon: TrendUp, stat: `${formatTaka(cur.netProfit)} net profit`, alert: cur.netProfit < 0 },
+    { href: view("cash-flow"), title: "Cash flow", description: "Money actually received and paid out.", icon: Wallet, stat: `${formatTaka(netCash)} net cash`, alert: netCash < 0 },
     {
       href: "/admin/finance/intelligence",
       title: "Business intelligence",
@@ -151,8 +171,8 @@ export default async function FinanceOverviewPage({
       alert: alerts.length > 0,
     },
     { href: "/admin/finance/reports", title: "Reports & statements", description: "Balance sheet, P&L, cash flow and more, with export.", icon: DocumentText, stat: `${REPORTS.length} reports` },
-    { href: "/admin/finance/accounts", title: "Accounts", description: "Bank, cash, wallets, capital and transfers.", icon: Bank, stat: `${formatTaka(pos.availableCash)} available` },
-    { href: "/admin/finance/inventory", title: "Inventory value", description: "Stock at landed cost, damage and cost of goods sold.", icon: Box1, stat: formatTaka(pos.inventory) },
+    { href: view("accounts"), title: "Accounts", description: "Bank, cash, wallets, capital and transfers.", icon: Bank, stat: `${formatTaka(pos.availableCash)} available` },
+    { href: view("inventory"), title: "Inventory value", description: "Stock at landed cost, damage and cost of goods sold.", icon: Box1, stat: formatTaka(pos.inventory) },
   ];
   const reportLinks = [
     ...REPORTS.filter((r) => ["profit-loss", "balance-sheet", "cash-flow", "inventory-valuation", "expenses", "supplier-payments", "receivables", "revenue"].includes(r.slug)).map((r) => ({
@@ -172,8 +192,9 @@ export default async function FinanceOverviewPage({
           <h1 className="text-[length:var(--text-display-xs)] font-medium leading-[var(--leading-display-xs)] text-[var(--color-text-primary)]">Overview</h1>
           <p className="mt-1 text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">{period.label}</p>
         </div>
-        <div className="flex gap-[var(--spacing-md)]">
-          <LinkButton href="/admin/finance/settings" size="small" variant="secondary" iconOnly aria-label="Finance settings">
+        <div className="flex flex-wrap items-center gap-[var(--spacing-md)]">
+          <PeriodFilter period={period.key} from={period.from} to={period.to} extra={{ name: "group", value: group, label: "Group by", options: GROUPS }} />
+          <LinkButton href={view("settings")} scroll={false} size="small" variant="secondary" iconOnly aria-label="Finance settings">
             <Setting2 size={18} color="currentColor" />
           </LinkButton>
           <LinkButton href="/admin/finance/transactions/new" size="small">
@@ -184,13 +205,6 @@ export default async function FinanceOverviewPage({
       </div>
 
       <SectionCards label="Finance pages" cards={sectionCards} />
-
-      <PeriodFilter
-        period={period.key}
-        from={period.from}
-        to={period.to}
-        extra={{ name: "group", value: group, label: "Group by", options: GROUPS }}
-      />
 
       <section className={FCARD} aria-labelledby="health-title">
         <div className="flex flex-wrap items-center justify-between gap-[var(--spacing-md)]">
@@ -398,6 +412,12 @@ export default async function FinanceOverviewPage({
           ))}
         </div>
       </section>
+
+      {openView ? (
+        <RouteDrawer title={openView.title} description={openView.description} closeHref={closeHref} size="wide">
+          {openView.node}
+        </RouteDrawer>
+      ) : null}
     </div>
   );
 }

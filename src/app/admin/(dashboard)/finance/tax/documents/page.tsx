@@ -1,3 +1,4 @@
+import { KeepView } from "@/components/admin/finance/keep-view";
 import { Badge } from "@/components/ui/badge";
 import { DeleteRow, DocumentForm } from "@/components/admin/finance/tax-forms";
 import { CardTitle, FCARD, TableShell, TD, TH, TR } from "@/components/admin/finance/ui";
@@ -18,6 +19,7 @@ export default async function TaxDocumentsPage({ searchParams }: { searchParams:
     <div className="grid grid-cols-1 gap-[var(--spacing-lg)] xl:grid-cols-3">
       <div className="flex flex-col gap-[var(--spacing-lg)] xl:col-span-2">
         <form method="get" className="flex flex-wrap items-center gap-[var(--spacing-md)]">
+          <KeepView />
           <Select name="type" aria-label="Type" defaultValue={p.type ?? "all"} containerClassName="w-[240px]" options={[{ value: "all", label: "All types" }, ...Object.entries(DOC_TYPE_LABEL).map(([value, label]) => ({ value, label }))]} />
           <Select name="year" aria-label="Tax year" defaultValue={year} containerClassName="w-[180px]" options={[{ value: "all", label: "All years" }, ...years.map((y) => ({ value: y, label: taxYearLabel(y) }))]} />
           <button type="submit" className="h-12 whitespace-nowrap rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">

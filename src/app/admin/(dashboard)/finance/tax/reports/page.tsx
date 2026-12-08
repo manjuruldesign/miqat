@@ -1,3 +1,4 @@
+import { KeepView } from "@/components/admin/finance/keep-view";
 import Link from "next/link";
 import { DocumentDownload } from "@/lib/iconsax";
 import { Badge } from "@/components/ui/badge";
@@ -17,6 +18,7 @@ export default async function TaxReportsPage({ searchParams }: { searchParams: P
   return (
     <div className="flex flex-col gap-[var(--spacing-lg)]">
       <form method="get" className="flex flex-wrap items-center gap-[var(--spacing-md)]">
+          <KeepView />
         <Select name="year" aria-label="Tax year" defaultValue={r.year} containerClassName="w-[160px]" options={r.years.map((y) => ({ value: y, label: taxYearLabel(y) }))} />
         <Select name="scope" aria-label="Period" defaultValue={r.scope.value} containerClassName="w-[300px]" options={r.scopes.map((s) => ({ value: s.value, label: s.label }))} />
         <button type="submit" className="h-12 whitespace-nowrap rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-[var(--spacing-xl)] text-[length:var(--text-sm)] font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">

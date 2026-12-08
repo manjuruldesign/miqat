@@ -6,15 +6,23 @@ import { SectionCards, type SectionCard } from "@/components/admin/finance/secti
 import { CardTitle, FCARD, MetricTile, TD, TH, TR, TextLink } from "@/components/admin/finance/ui";
 import { getProductCosts } from "@/lib/finance/costing";
 import { getBreakEvenBaseline } from "@/lib/finance/bi";
+import { RouteDrawer } from "@/components/admin/route-drawer";
+import OrderCostsPage from "./order-costs/page";
+import BreakEvenPage from "./break-even/page";
 import { formatTaka } from "@/lib/finance/types";
 
 const pct = (n: number | null) => (n === null ? "—" : `${n.toFixed(1)}%`);
 
-export default async function CostingLanding({ searchParams }: { searchParams: Promise<{ variant?: string; defaults?: string }> }) {
+export default async function CostingLanding({ searchParams }: { searchParams: Promise<{ variant?: string; defaults?: string; view?: string }> }) {
   const sp = await searchParams;
   // Older links opened the product drawer or the defaults drawer from here.
   if (sp.variant) redirect(`/admin/finance/costing/products?variant=${encodeURIComponent(sp.variant)}`);
-  if (sp.defaults) redirect("/admin/finance/costing/order-costs");
+  if (sp.defaults) redirect("/admin/finance/costing?view=order-costs");
+  const VIEWS: Record<string, { title: string; description: string; node: React.ReactNode; wide?: boolean }> = {
+    "order-costs": { title: "Order costs", description: "Default costs added to every order", node: <OrderCostsPage /> },
+    "break-even": { title: "Break-even", description: "Sales needed to cover your fixed costs", node: <BreakEvenPage />, wide: true },
+  };
+  const openView = sp.view ? VIEWS[sp.view] : undefined;
 
   const [data, be] = await Promise.all([getProductCosts(), getBreakEvenBaseline()]);
   const costed = data.rows.filter((r) => r.landed.total > 0 && r.price > 0);
@@ -33,7 +41,7 @@ export default async function CostingLanding({ searchParams }: { searchParams: P
       alert: loss.length > 0,
     },
     {
-      href: "/admin/finance/costing/order-costs",
+      href: "/admin/finance/costing?view=order-costs",
       title: "Order costs",
       description: "Packaging, delivery, COD and gateway fees, marketing and returns added to every order.",
       icon: Calculator,
@@ -41,7 +49,7 @@ export default async function CostingLanding({ searchParams }: { searchParams: P
       alert: !data.hasDefaults,
     },
     {
-      href: "/admin/finance/costing/break-even",
+      href: "/admin/finance/costing?view=break-even",
       title: "Break-even",
       description: "How many orders and how much in sales you need each month to cover fixed costs.",
       icon: Chart,
@@ -57,7 +65,7 @@ export default async function CostingLanding({ searchParams }: { searchParams: P
       {!data.hasDefaults ? (
         <section className={`${FCARD} flex-row flex-wrap items-center justify-between`}>
           <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">Order costs aren&apos;t set yet, so estimates only include the landed cost.</p>
-          <TextLink href="/admin/finance/costing/order-costs">Set order costs</TextLink>
+          <TextLink href="/admin/finance/costing?view=order-costs">Set order costs</TextLink>
         </section>
       ) : null}
       <div className="grid grid-cols-2 gap-[var(--spacing-md)] xl:grid-cols-4">
@@ -106,6 +114,12 @@ export default async function CostingLanding({ searchParams }: { searchParams: P
           </div>
         )}
       </section>
+
+      {openView ? (
+        <RouteDrawer title={openView.title} description={openView.description} closeHref="/admin/finance/costing" size={openView.wide ? "wide" : "default"}>
+          {openView.node}
+        </RouteDrawer>
+      ) : null}
     </div>
   );
 }

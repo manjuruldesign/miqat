@@ -33,11 +33,14 @@ export function RouteDrawer({
   description,
   closeHref,
   children,
+  size = "default",
 }: {
   title: string;
   description?: string;
   closeHref: string;
   children: React.ReactNode;
+  /** "wide" for full pages shown in a drawer (statements, charts, tables). */
+  size?: "default" | "wide";
 }) {
   const router = useRouter();
   const panelRef = React.useRef<HTMLDivElement>(null);
@@ -84,7 +87,7 @@ export function RouteDrawer({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="absolute inset-y-0 right-0 flex w-full max-w-[720px] animate-[drawerIn_220ms_ease-out] flex-col bg-[var(--color-bg-primary)] shadow-[0px_24px_56px_0px_rgba(26,5,15,0.25)] outline-none sm:inset-y-[var(--spacing-md)] sm:right-[var(--spacing-md)] sm:rounded-[var(--radius-3xl)]"
+        className={`absolute inset-y-0 right-0 flex w-full ${size === "wide" ? "max-w-[1040px]" : "max-w-[720px]"} animate-[drawerIn_220ms_ease-out] flex-col bg-[var(--color-bg-primary)] shadow-[0px_24px_56px_0px_rgba(26,5,15,0.25)] outline-none sm:inset-y-[var(--spacing-md)] sm:right-[var(--spacing-md)] sm:rounded-[var(--radius-3xl)]`}
       >
         <header className="flex items-start justify-between gap-[var(--spacing-lg)] border-b border-[var(--color-border-default)] px-[var(--spacing-2xl)] py-[var(--spacing-xl)]">
           <div className="min-w-0">

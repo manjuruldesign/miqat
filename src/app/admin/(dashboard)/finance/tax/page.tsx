@@ -5,13 +5,22 @@ import { CardTitle, FCARD, TextLink } from "@/components/admin/finance/ui";
 import { complianceDue, documentChecklist, getIncomeTaxSummary, getTaxProfile, listIncomeRules, listVatReturns, listVatRules, outputVatByOrder } from "@/lib/finance/tax-queries";
 import { listPurchaseVat } from "@/lib/finance/vat";
 import { SectionCards, type SectionCard } from "@/components/admin/finance/section-cards";
+import { RouteDrawer } from "@/components/admin/route-drawer";
+import IncomeTaxPage from "./income/page";
+import VatPage from "./vat/page";
+import CompliancePage from "./calendar/page";
+import TaxDocumentsPage from "./documents/page";
+import TaxReportsPage from "./reports/page";
+import TaxProfilePage from "./profile/page";
+import TaxRulesPage from "./rules/page";
 import { Calculator, Calendar, Chart, DocumentText, MoneySend, Profile, Receipt21, ReceiptText, Setting2 } from "@/lib/iconsax";
 import { getAccountBalances } from "@/lib/finance/queries";
 import { DOC_TYPE_LABEL, STRUCTURE_LABEL, VAT_STATUS_LABEL, taxYearLabel } from "@/lib/finance/tax";
 import { formatTaka } from "@/lib/finance/types";
 import { dhakaToday, fmtDate } from "@/lib/finance/period";
 
-export default async function TaxOverviewPage() {
+export default async function TaxOverviewPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const sp = await searchParams;
   const today = dhakaToday();
   const monthStart = `${today.slice(0, 7)}-01`;
   const [profile, income, due, balances, returns, purchases, sales, vatRules, incomeRules] = await Promise.all([
@@ -39,16 +48,29 @@ export default async function TaxOverviewPage() {
   const overdue = due.filter((d) => d.overdue).length;
   const vatOn = profile.vatStatus === "vat_registered";
 
+  // Single-screen pages open in a drawer over this page; Purchase and Sales VAT are lists and stay full pages.
+  const p = Promise.resolve(sp as Record<string, string>);
+  const VIEWS: Record<string, { title: string; description: string; node: React.ReactNode; wide?: boolean }> = {
+    income: { title: "Income tax", description: "Year-to-date estimate and payments", node: <IncomeTaxPage searchParams={p} />, wide: true },
+    vat: { title: "VAT", description: "VAT position and monthly returns", node: <VatPage />, wide: true },
+    calendar: { title: "Calendar", description: "Deadlines and reminders", node: <CompliancePage /> },
+    documents: { title: "Documents", description: "Certificates, invoices and returns", node: <TaxDocumentsPage searchParams={p} />, wide: true },
+    reports: { title: "Reports", description: "Tax summaries to export", node: <TaxReportsPage searchParams={p} />, wide: true },
+    profile: { title: "Tax profile", description: "e-TIN, BIN and business details", node: <TaxProfilePage /> },
+    rules: { title: "Tax rules", description: "Rates from your accountant", node: <TaxRulesPage />, wide: true },
+  };
+  const openView = sp.view ? VIEWS[sp.view] : undefined;
+
   const cards: SectionCard[] = [
     {
-      href: "/admin/finance/tax/income",
+      href: "/admin/finance/tax?view=income",
       title: "Income tax",
       description: "Year-to-date estimate, advance tax and deductions.",
       icon: Chart,
       stat: income.remaining === null ? "Add rates to estimate" : income.remaining < 0 ? `${formatTaka(-income.remaining)} paid above estimate` : `${formatTaka(income.remaining)} estimated to pay`,
       alert: income.remaining === null,
     },
-    { href: "/admin/finance/tax/vat", title: "VAT", description: "VAT position, returns and payments.", icon: MoneySend, stat: vatOn ? `${formatTaka(vatPayable)} payable` : "Not VAT registered" },
+    { href: "/admin/finance/tax?view=vat", title: "VAT", description: "VAT position, returns and payments.", icon: MoneySend, stat: vatOn ? `${formatTaka(vatPayable)} payable` : "Not VAT registered" },
     {
       href: "/admin/finance/tax/purchases",
       title: "Purchase VAT",
@@ -66,17 +88,17 @@ export default async function TaxOverviewPage() {
       alert: sales.some((r) => !r.covered),
     },
     {
-      href: "/admin/finance/tax/calendar",
+      href: "/admin/finance/tax?view=calendar",
       title: "Calendar",
       description: "Return, payment and licence deadlines with reminders.",
       icon: Calendar,
       stat: overdue ? `${overdue} overdue` : due.length ? `${due.length} coming up` : "Nothing due soon",
       alert: overdue > 0,
     },
-    { href: "/admin/finance/tax/documents", title: "Documents", description: "Certificates, invoices, returns and receipts.", icon: DocumentText, stat: `${done} of ${checklist.length} on file`, alert: done < checklist.length },
-    { href: "/admin/finance/tax/reports", title: "Reports", description: "Tax summaries for your accountant, with Excel export.", icon: Calculator },
+    { href: "/admin/finance/tax?view=documents", title: "Documents", description: "Certificates, invoices, returns and receipts.", icon: DocumentText, stat: `${done} of ${checklist.length} on file`, alert: done < checklist.length },
+    { href: "/admin/finance/tax?view=reports", title: "Reports", description: "Tax summaries for your accountant, with Excel export.", icon: Calculator },
     {
-      href: "/admin/finance/tax/profile",
+      href: "/admin/finance/tax?view=profile",
       title: "Tax profile",
       description: "Business structure, e-TIN, BIN and trade licence.",
       icon: Profile,
@@ -84,7 +106,7 @@ export default async function TaxOverviewPage() {
       alert: missingProfile.length > 0,
     },
     {
-      href: "/admin/finance/tax/rules",
+      href: "/admin/finance/tax?view=rules",
       title: "Tax rules",
       description: "Income tax slabs and VAT rates from your accountant.",
       icon: Setting2,
@@ -101,13 +123,13 @@ export default async function TaxOverviewPage() {
       {missingProfile.length ? (
         <section className={cn(FCARD, "flex-row flex-wrap items-center justify-between")}>
           <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">Your tax profile is missing the {missingProfile.join(", ")}.</p>
-          <TextLink href="/admin/finance/tax/profile">Complete tax profile</TextLink>
+          <TextLink href="/admin/finance/tax?view=profile">Complete tax profile</TextLink>
         </section>
       ) : null}
 
       <div className="grid grid-cols-1 gap-[var(--spacing-lg)] xl:grid-cols-3">
         <section className={cn(FCARD, "xl:col-span-2")}>
-          <CardTitle action={<TextLink href="/admin/finance/tax/income">Details</TextLink>}>Income tax · {taxYearLabel(income.taxYear)}</CardTitle>
+          <CardTitle action={<TextLink href="/admin/finance/tax?view=income">Details</TextLink>}>Income tax · {taxYearLabel(income.taxYear)}</CardTitle>
           <p className="-mt-[var(--spacing-md)] text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
             Year to date, {fmtDate(income.from)} – {fmtDate(income.asOf)}. Business profit only; your other personal income isn&apos;t included.
           </p>
@@ -128,7 +150,7 @@ export default async function TaxOverviewPage() {
           ) : (
             <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
               No income tax rule covers this year, so there&apos;s no estimate.{" "}
-              <Link href="/admin/finance/tax/rules" className="font-medium text-[var(--color-brand-text)] hover:underline">
+              <Link href="/admin/finance/tax?view=rules" className="font-medium text-[var(--color-brand-text)] hover:underline">
                 Add the rates from your accountant
               </Link>
               .
@@ -142,7 +164,7 @@ export default async function TaxOverviewPage() {
         </section>
 
         <section className={FCARD}>
-          <CardTitle action={<TextLink href="/admin/finance/tax/profile">Edit</TextLink>}>Business</CardTitle>
+          <CardTitle action={<TextLink href="/admin/finance/tax?view=profile">Edit</TextLink>}>Business</CardTitle>
           <dl className="flex flex-col gap-[var(--spacing-md)] text-[length:var(--text-sm)]">
             {[
               ["Structure", STRUCTURE_LABEL[profile.structure]],
@@ -162,7 +184,7 @@ export default async function TaxOverviewPage() {
 
       <div className="grid grid-cols-1 gap-[var(--spacing-lg)] xl:grid-cols-3">
         <section className={FCARD}>
-          <CardTitle action={<TextLink href="/admin/finance/tax/calendar">Calendar</TextLink>}>Coming up</CardTitle>
+          <CardTitle action={<TextLink href="/admin/finance/tax?view=calendar">Calendar</TextLink>}>Coming up</CardTitle>
           {due.length === 0 ? (
             <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">Nothing due soon. Add trade license, return and payment dates to the calendar to get reminders.</p>
           ) : (
@@ -180,7 +202,7 @@ export default async function TaxOverviewPage() {
         </section>
 
         <section className={FCARD}>
-          <CardTitle action={<TextLink href="/admin/finance/tax/vat">VAT</TextLink>}>VAT</CardTitle>
+          <CardTitle action={<TextLink href="/admin/finance/tax?view=vat">VAT</TextLink>}>VAT</CardTitle>
           {profile.vatStatus !== "vat_registered" ? (
             <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
               {VAT_STATUS_LABEL[profile.vatStatus]}. VAT returns are off. VAT you pay on purchases is recorded as a cost.
@@ -200,7 +222,7 @@ export default async function TaxOverviewPage() {
         </section>
 
         <section className={FCARD}>
-          <CardTitle action={<TextLink href="/admin/finance/tax/documents">Documents</TextLink>}>
+          <CardTitle action={<TextLink href="/admin/finance/tax?view=documents">Documents</TextLink>}>
             Document checklist · {done}/{checklist.length}
           </CardTitle>
           <ul className="flex flex-col gap-[var(--spacing-xs)] text-[length:var(--text-sm)]">
@@ -216,6 +238,12 @@ export default async function TaxOverviewPage() {
       <p className="text-[length:var(--text-xs)] text-[var(--color-text-tertiary)]">
         Estimates use the tax rules you enter and are never posted to the ledger. MIQAT doesn&apos;t file returns or give tax advice; confirm figures with your accountant.
       </p>
+
+      {openView ? (
+        <RouteDrawer title={openView.title} description={openView.description} closeHref="/admin/finance/tax" size={openView.wide ? "wide" : "default"}>
+          {openView.node}
+        </RouteDrawer>
+      ) : null}
     </div>
   );
 }
