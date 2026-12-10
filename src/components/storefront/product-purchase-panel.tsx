@@ -52,10 +52,6 @@ export function ProductPurchasePanel({
   }
 
   function add(): boolean {
-    if (!isViewerSignedIn()) {
-      router.push(`/signup?next=${encodeURIComponent(here)}`);
-      return false;
-    }
     if (!variant || price === null) return false;
     const [base] = product.name.split(" · ");
     const label = variant.label && variant.label !== "Default" ? variant.label : "";
@@ -69,7 +65,6 @@ export function ProductPurchasePanel({
   }
 
   function onBuyNow() {
-    if (!isViewerSignedIn()) return router.push(`/signup?next=${encodeURIComponent(here)}`);
     if (!variant || price === null) return;
     const [base] = product.name.split(" · ");
     const label = variant.label && variant.label !== "Default" ? variant.label : "";

@@ -6,6 +6,7 @@ import { ToastProvider } from "@/components/storefront/account/ui";
 import { CheckoutView } from "@/components/storefront/checkout/checkout-view";
 import { getAccountViewer } from "@/lib/storefront/account-viewer";
 import { getSavedDelivery } from "@/lib/storefront/saved-address";
+import { sslConfig } from "@/lib/payments/sslcommerz";
 
 export const metadata: Metadata = { title: "চেকআউট — MIQAT" };
 
@@ -20,7 +21,7 @@ export default async function CheckoutPage() {
     <ToastProvider>
       <Navbar categories={categories} />
       <main className="flex w-full flex-col gap-6 px-4 pb-24 pt-6 sm:px-5 md:gap-9 md:px-10 md:pt-8 lg:px-20">
-        <CheckoutView firstName={first} saved={prefill} />
+        <CheckoutView firstName={first} saved={prefill} onlineReady={viewer.signedIn && sslConfig().configured} />
       </main>
       <Footer />
     </ToastProvider>

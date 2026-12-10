@@ -11,6 +11,7 @@ import type { BagSeed, CartLine, WishItem } from "@/lib/storefront/bag";
 type BagState = { cart: CartLine[]; wishlist: WishItem[]; seeded: boolean };
 
 const KEY = "miqat.bag.v1";
+const OWNER_KEY = "miqat.bag.owner";
 const EMPTY: BagState = { cart: [], wishlist: [], seeded: false };
 
 let state: BagState = EMPTY;
@@ -59,9 +60,17 @@ export function useBag() {
 export function syncBag(signedIn: boolean, seed: BagSeed) {
   hydrate();
   viewerSignedIn = signedIn;
+  let wasSignedIn = false;
+  try {
+    wasSignedIn = window.localStorage.getItem(OWNER_KEY) === "account";
+    window.localStorage.setItem(OWNER_KEY, signedIn ? "account" : "guest");
+  } catch {
+    /* storage unavailable */
+  }
   if (!signedIn) {
-    // Guests have no bag; mark it ready so the cart page shows its empty state instead of a skeleton.
-    if (!state.seeded || state.cart.length || state.wishlist.length) set({ cart: [], wishlist: [], seeded: true });
+    // Guests keep a cart (guest checkout); the wishlist needs an account. Signing out empties the bag.
+    if (wasSignedIn) set({ cart: [], wishlist: [], seeded: true });
+    else if (!state.seeded || state.wishlist.length) set({ cart: state.cart, wishlist: [], seeded: true });
     return;
   }
   if (!state.seeded) set({ cart: seed.cart, wishlist: seed.wishlist, seeded: true });

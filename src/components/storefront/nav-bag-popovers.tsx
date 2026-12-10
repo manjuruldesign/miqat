@@ -160,7 +160,7 @@ function WishlistPreview({ signedIn }: { signedIn: boolean }) {
         <Panel label="উইশলিস্ট" top={top}>
           {!signedIn ? (
             <Empty title="পছন্দের পণ্য সেভ করুন" text="উইশলিস্ট রাখতে লগইন করুন। সেভ করা পণ্যে ছাড় এলে আমরা জানাব।">
-              <Link href="/login?next=/account/wishlist" onClick={close} className={secondaryBtn}>Log in</Link>
+              <Link href="/login?next=/account/wishlist" onClick={close} className={secondaryBtn}>লগইন</Link>
               <Link href="/signup?next=/account/wishlist" onClick={close} className={primaryBtn}>অ্যাকাউন্ট খুলুন</Link>
             </Empty>
           ) : n === 0 ? (
@@ -246,16 +246,9 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
       {open && (
         <Panel label="কার্ট" top={top}>
           {cart.length === 0 ? (
-            signedIn ? (
-              <Empty title="কার্ট খালি" text="পছন্দের পণ্য যোগ করুন, এখানে অপেক্ষা করবে।">
-                <Link href="/search" onClick={close} className={primaryBtn}>পণ্য দেখুন</Link>
-              </Empty>
-            ) : (
-              <Empty title="কার্ট খালি" text="অর্ডার করতে আর ডেলিভারি ট্র্যাক করতে একটি অ্যাকাউন্ট খুলুন।">
-                <Link href="/login?next=/checkout" onClick={close} className={secondaryBtn}>Log in</Link>
-                <Link href="/signup?next=/checkout" onClick={close} className={primaryBtn}>অ্যাকাউন্ট খুলুন</Link>
-              </Empty>
-            )
+            <Empty title="কার্ট খালি" text="পছন্দের পণ্য যোগ করুন, এখানে অপেক্ষা করবে।">
+              <Link href="/search" onClick={close} className={primaryBtn}>পণ্য দেখুন</Link>
+            </Empty>
           ) : (
             <>
               <Header

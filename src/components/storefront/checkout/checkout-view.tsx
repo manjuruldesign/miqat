@@ -25,7 +25,7 @@ const PRICE = "text-[#d54033]";
 
 const PAYMENTS: { id: string; label: string; body: string; icon: Icon }[] = [
   { id: "cod", label: "ক্যাশ অন ডেলিভারি", body: "পণ্য হাতে পেয়ে টাকা দিন", icon: Money },
-  { id: "online", label: "অনলাইনে পেমেন্ট", body: "কার্ড, বিকাশ, নগদ, রকেট বা নেট ব্যাংকিং", icon: ShieldTick },
+  { id: "online", label: "বিকাশ / নগদ / কার্ড", body: "অনলাইনে নিরাপদে পেমেন্ট করুন", icon: ShieldTick },
   { id: "bkash", label: "বিকাশ", body: "বিকাশ অ্যাকাউন্ট থেকে পেমেন্ট", icon: Wallet2 },
   { id: "nagad", label: "নগদ", body: "নগদ অ্যাকাউন্ট থেকে পেমেন্ট", icon: Wallet },
   { id: "card", label: "কার্ড", body: "ভিসা, মাস্টারকার্ড বা অ্যামেক্স", icon: Card },
@@ -117,7 +117,7 @@ function PillSelect({ id, value, onChange, options }: { id: string; value: strin
   );
 }
 
-export function CheckoutView({ firstName, saved }: { firstName: string; saved: SavedDelivery }) {
+export function CheckoutView({ firstName, saved, onlineReady = false }: { firstName: string; saved: SavedDelivery; onlineReady?: boolean }) {
   const toast = useToast();
   const { cart, seeded } = useBag();
   const items: (CheckoutItem & { image: string | null })[] = cart.map((l) => ({
@@ -146,10 +146,13 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
     note: "",
   });
   const rules = useDeliveryRules();
-  const enabledPayments = PAYMENTS.filter((p) => rules.payments[p.id as keyof typeof rules.payments]?.enabled !== false).map((p) => ({
-    ...p,
-    body: rules.payments[p.id as keyof typeof rules.payments]?.note || p.body,
-  }));
+  // Launch: cash on delivery, plus online (bKash, Nagad, cards via SSLCommerz) once the gateway is connected.
+  // Manual bKash/Nagad/card options stay in PAYMENTS but are not offered.
+  const enabledPayments = PAYMENTS.filter((p) =>
+    p.id === "cod"
+      ? rules.payments.cod?.enabled !== false
+      : p.id === "online" && onlineReady && rules.payments.online?.enabled === true
+  );
   const [deliveryKey, setDelivery] = useState<string>(form.district === "Dhaka" ? "inside" : "outside");
   const delivery = rules.validZone(deliveryKey);
   const zoneInfo = rules.zoneFor(delivery);
