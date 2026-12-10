@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { StarIcon, StarRating } from "@/components/ui/star-rating";
+import { ArrowLeft2, ArrowRight2 } from "@/lib/iconsax";
 import type { Review } from "@/lib/storefront/reviews";
 
 export type SlideReview = Pick<Review, "id" | "name" | "location" | "rating" | "body" | "createdAt" | "verified">;
@@ -39,19 +40,39 @@ export function ReviewSlider({
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="flex w-full flex-col gap-4 rounded-[32px] border border-[#f2f5f8] bg-white p-5 md:p-6"
+      className="flex w-full flex-col gap-3 rounded-[32px] border border-[#f2f5f8] bg-white p-3 md:p-4"
     >
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-lg leading-7">
-        <StarIcon size={22} />
-        <span className="font-medium text-[#181b25]">{average.toFixed(1)}</span>
-        <span className="text-[#717784]">· {count}টি রিভিউ</span>
-        {sold ? <span className="text-[#717784]">· {sold}টি বিক্রি</span> : null}
+      <div className="flex items-center justify-between gap-3 pl-2">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-lg leading-7">
+          <StarIcon size={22} />
+          <span className="font-medium text-[#181b25]">{average.toFixed(1)}</span>
+          <span className="text-[#717784]">· {count}টি রিভিউ</span>
+          {sold ? <span className="text-[#717784]">· {sold}টি বিক্রি</span> : null}
+        </div>
+        {n > 1 && (
+          <div className="flex shrink-0 items-center gap-2">
+            {[
+              { label: "আগের রিভিউ", Icon: ArrowLeft2, step: -1 },
+              { label: "পরের রিভিউ", Icon: ArrowRight2, step: 1 },
+            ].map(({ label, Icon, step }) => (
+              <button
+                key={label}
+                type="button"
+                aria-label={label}
+                onClick={() => setI((x) => (x + step + n) % n)}
+                className="flex size-9 items-center justify-center rounded-full border border-[#e1e4ea] text-[#181b25] transition-colors hover:border-[#89122e] hover:text-[#89122e]"
+              >
+                <Icon size={16} variant="Linear" color="currentColor" />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="relative overflow-hidden" aria-live={paused ? "polite" : "off"}>
         <div className="flex transition-transform duration-500 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
           {reviews.map((r, k) => (
-            <article key={r.id} aria-hidden={k !== i} className="flex w-full shrink-0 flex-col gap-3 rounded-[24px] bg-[#f9f9fa] p-4">
+            <article key={r.id} aria-hidden={k !== i} className="flex w-full shrink-0 flex-col gap-2 rounded-[24px] bg-[#f9f9fa] px-4 py-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#fdf1f4] text-base font-medium text-[#750d2e]">

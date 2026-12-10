@@ -36,8 +36,8 @@ export function ProductGallery({
   }
 
   return (
-    <div className="flex w-full flex-col gap-3 lg:sticky lg:top-24 lg:w-[min(520px,42vw)] lg:shrink-0 lg:self-start">
-      <div className="relative aspect-square w-full overflow-hidden rounded-[24px] bg-[#f2f5f8] lg:aspect-auto lg:h-[min(520px,calc(100vh-300px))] lg:min-h-[380px]">
+    <div className="flex w-full flex-col gap-3 lg:sticky lg:top-24 lg:w-[min(580px,44vw)] lg:shrink-0 lg:self-start">
+      <div className="relative aspect-square w-full overflow-hidden rounded-[24px] bg-[#f2f5f8]">
         {images.length ? (
           <div
             ref={track}
@@ -53,7 +53,7 @@ export function ProductGallery({
                   alt={alts[i] || (many ? `${name}, ছবি ${i + 1} / ${images.length}` : name)}
                   fill
                   priority={i === 0}
-                  sizes="(min-width: 1024px) 520px, 100vw"
+                  sizes="(min-width: 1024px) 580px, 100vw"
                   className="object-cover"
                 />
               </div>
@@ -97,7 +97,7 @@ export function ProductGallery({
                 i === index ? "ring-2 ring-[#89122e] ring-offset-1" : "opacity-80 hover:opacity-100"
               }`}
             >
-              <Image src={src} alt="" fill sizes="130px" className="object-cover" />
+              <Image src={src} alt="" fill sizes="150px" className="object-cover" />
             </button>
           ))}
         </div>
