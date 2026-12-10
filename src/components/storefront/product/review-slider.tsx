@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { StarRating } from "@/components/ui/star-rating";
+import { StarIcon, StarRating } from "@/components/ui/star-rating";
 import type { Review } from "@/lib/storefront/reviews";
 
 export type SlideReview = Pick<Review, "id" | "name" | "location" | "rating" | "body" | "createdAt" | "verified">;
@@ -9,7 +9,18 @@ export type SlideReview = Pick<Review, "id" | "name" | "location" | "rating" | "
 const date = (iso: string) => new Date(iso).toLocaleDateString("bn-BD-u-nu-latn", { day: "numeric", month: "long", year: "numeric" });
 
 /** Customer reviews under the buy box: auto-advances every 2 seconds, pauses on hover/focus. */
-export function ReviewSlider({ reviews, average, count, sample = false }: { reviews: SlideReview[]; average: number; count: number; sample?: boolean }) {
+export function ReviewSlider({
+  reviews,
+  average,
+  count,
+  sold,
+}: {
+  reviews: SlideReview[];
+  average: number;
+  count: number;
+  /** Units sold; leave out until there is a real number to show. */
+  sold?: number;
+}) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const n = reviews.length;
@@ -30,17 +41,11 @@ export function ReviewSlider({ reviews, average, count, sample = false }: { revi
       onBlur={() => setPaused(false)}
       className="flex w-full flex-col gap-4 rounded-[32px] border border-[#f2f5f8] bg-white p-5 md:p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="text-[28px] font-medium leading-9 text-[#181b25]">{average.toFixed(1)}</span>
-          <div className="flex flex-col gap-0.5">
-            <StarRating value={average} size={16} gap={2} />
-            <span className="text-xs leading-4 text-[#717784]">{count}টি রিভিউ{sample ? " · নমুনা" : ""}</span>
-          </div>
-        </div>
-        <a href="#reviews" className="text-sm font-medium text-[#750d2e] hover:underline">
-          সব রিভিউ দেখুন
-        </a>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-lg leading-7">
+        <StarIcon size={22} />
+        <span className="font-medium text-[#181b25]">{average.toFixed(1)}</span>
+        <span className="text-[#717784]">· {count}টি রিভিউ</span>
+        {sold ? <span className="text-[#717784]">· {sold}টি বিক্রি</span> : null}
       </div>
 
       <div className="relative overflow-hidden" aria-live={paused ? "polite" : "off"}>
@@ -68,20 +73,6 @@ export function ReviewSlider({ reviews, average, count, sample = false }: { revi
         </div>
       </div>
 
-      {n > 1 && (
-        <div className="flex justify-center gap-1.5">
-          {reviews.map((r, k) => (
-            <button
-              key={r.id}
-              type="button"
-              aria-label={`রিভিউ ${k + 1}`}
-              aria-current={k === i}
-              onClick={() => setI(k)}
-              className={`h-1.5 rounded-full transition-all ${k === i ? "w-5 bg-[#89122e]" : "w-1.5 bg-[#dfe1e6]"}`}
-            />
-          ))}
-        </div>
-      )}
     </section>
   );
 }

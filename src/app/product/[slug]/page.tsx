@@ -148,7 +148,7 @@ export default async function ProductPage({ params }: Props) {
                   count={summary.count}
                 />
               ) : SHOW_SAMPLE_REVIEWS ? (
-                <ReviewSlider reviews={SAMPLE_REVIEWS} average={4.8} count={126} sample />
+                <ReviewSlider reviews={SAMPLE_REVIEWS} average={4.9} count={126} sold={340} />
               ) : null}
             </div>
           </div>
