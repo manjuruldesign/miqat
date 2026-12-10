@@ -375,7 +375,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
 
             {results.length === 0 ? (
               <p className="py-6 text-sm leading-5 text-[#717784]">
-                {loading ? "Searching…" : <>No products match &ldquo;{q}&rdquo; yet. Try a category or a shorter word.</>}
+                {loading ? "খুঁজছি…" : <>&ldquo;{q}&rdquo; নামে কোনো পণ্য পাওয়া যায়নি। অন্য শব্দ বা ক্যাটাগরি দিয়ে চেষ্টা করুন।</>}
               </p>
             ) : (
               <ul role="listbox" aria-label="Products" className="grid flex-1 grid-cols-1 content-start gap-x-3 gap-y-1 sm:grid-cols-2">

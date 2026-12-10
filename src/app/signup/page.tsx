@@ -299,7 +299,7 @@ export default function SignupPage() {
 
         <div className="flex w-full items-center justify-center gap-3">
           <div className="h-0 w-full border-t border-[var(--color-border-default)]" />
-          <p className="shrink-0 text-[14px] text-[#85848f]">OR</p>
+          <p className="shrink-0 text-[14px] text-[#85848f]">অথবা</p>
           <div className="h-0 w-full border-t border-[var(--color-border-default)]" />
         </div>
 

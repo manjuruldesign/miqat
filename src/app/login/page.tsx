@@ -16,7 +16,7 @@ import { startGoogleSignIn } from "@/lib/auth/google";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const INCORRECT_CREDENTIALS_MESSAGE = "Incorrect email or password. Please try again.";
+const INCORRECT_CREDENTIALS_MESSAGE = "ইমেইল বা পাসওয়ার্ড ভুল। আবার চেষ্টা করুন।";
 
 interface FieldErrors {
   email?: string;
@@ -169,7 +169,7 @@ export default function LoginPage() {
 
         <div className="flex w-full items-center justify-center gap-3">
           <div className="h-0 w-full border-t border-[var(--color-border-default)]" />
-          <p className="shrink-0 text-[14px] text-[#85848f]">OR</p>
+          <p className="shrink-0 text-[14px] text-[#85848f]">অথবা</p>
           <div className="h-0 w-full border-t border-[var(--color-border-default)]" />
         </div>
 
