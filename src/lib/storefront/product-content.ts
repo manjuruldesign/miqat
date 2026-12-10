@@ -25,32 +25,32 @@ const CAT = {
 
 export const PRODUCT_CONTENT: Record<string, ProductContent> = {
   "oud-al-layl-attar-6ml": {
-    subtitle: "Alcohol-free oud attar · 6ml roll-on",
-    headline: "A deep, quiet oud for the evening",
+    subtitle: "অ্যালকোহলমুক্ত উদ আতর · 6ml রোল-অন",
+    headline: "সন্ধ্যার জন্য গভীর, শান্ত উদ",
     paragraphs: [
-      "Oud Al Layl opens with warm saffron, settles into smoky agarwood and dries down to soft amber and musk. It is oil-based and alcohol-free, so it sits close to the skin and lasts through Jumu’ah and well into the night.",
-      "Each bottle is checked for seal and fill before it ships, and packed in our signature sleeve — ready to keep or to give.",
+      "উদ আল লাইল শুরু হয় উষ্ণ জাফরানে, তারপর ধোঁয়াটে আগরে, আর শেষে নরম অ্যাম্বার ও মাস্কে। তেলভিত্তিক ও অ্যালকোহলমুক্ত, তাই ত্বকের কাছাকাছি থাকে আর জুম্মা থেকে রাত পর্যন্ত টেকে।",
+      "পাঠানোর আগে প্রতিটি বোতলের সিল আর পরিমাণ যাচাই করা হয়, তারপর আমাদের সিগনেচার স্লিভে প্যাক — নিজের জন্য বা উপহারে।",
     ],
     specs: [
-      { label: "Top notes", value: "Saffron, bergamot" },
-      { label: "Heart", value: "Agarwood (oud), rose" },
-      { label: "Base", value: "Amber, white musk" },
-      { label: "Longevity", value: "8–10 hours on skin" },
-      { label: "Volume", value: "6ml roll-on" },
-      { label: "Alcohol", value: "None — pure oil" },
+      { label: "টপ নোট", value: "জাফরান, বারগামট" },
+      { label: "হার্ট নোট", value: "আগর (উদ), গোলাপ" },
+      { label: "বেস নোট", value: "অ্যাম্বার, হোয়াইট মাস্ক" },
+      { label: "স্থায়িত্ব", value: "ত্বকে ৮–১০ ঘণ্টা" },
+      { label: "পরিমাণ", value: "6ml রোল-অন" },
+      { label: "অ্যালকোহল", value: "নেই — খাঁটি তেল" },
     ],
     images: [CAT.fragrance],
-    returnsNote: "Unopened bottles, full refund",
+    returnsNote: "না খোলা বোতলে পুরো টাকা ফেরত",
   },
-  "fresh-attar-daytime": { images: [CAT.fragrance], returnsNote: "Unopened bottles, full refund" },
-  "the-fragrance-duo-bundle": { images: [CAT.fragrance], returnsNote: "Unopened bottles, full refund" },
+  "fresh-attar-daytime": { images: [CAT.fragrance], returnsNote: "না খোলা বোতলে পুরো টাকা ফেরত" },
+  "the-fragrance-duo-bundle": { images: [CAT.fragrance], returnsNote: "না খোলা বোতলে পুরো টাকা ফেরত" },
   "the-seekers-journal": { images: ["/home/picks/the-seekers-journal.png"] },
   "raw-sundarbans-honey-500g": { images: ["/home/picks/raw-sundarbans-honey-500g.png"], returnsNote: "Sealed jars, full refund" },
   "velvet-prayer-mat-maroon": { images: ["/home/picks/velvet-prayer-mat-maroon.png"] },
   "medjool-dates-1kg": { images: [CAT.foods], returnsNote: "Sealed packs, full refund" },
   "the-iftar-table-bundle": { images: [CAT.foods] },
-  "charcoal-everyday-panjabi": { images: [CAT.fashion], returnsNote: "Unworn with tags, full refund" },
-  "cream-everyday-panjabi": { images: [CAT.fashion], returnsNote: "Unworn with tags, full refund" },
+  "charcoal-everyday-panjabi": { images: [CAT.fashion], returnsNote: "ট্যাগসহ না পরা হলে পুরো টাকা ফেরত" },
+  "cream-everyday-panjabi": { images: [CAT.fashion], returnsNote: "ট্যাগসহ না পরা হলে পুরো টাকা ফেরত" },
   "minimalist-field-watch": { images: [CAT.watches] },
   "miqat-classic-steel": { images: [CAT.watches] },
   "miqat-heritage-leather": { images: [CAT.watches] },
@@ -66,24 +66,24 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
 /** "How to use" guidance by category, used when a product has none of its own. */
 export const HOW_TO_USE_BY_CATEGORY: Record<string, string[]> = {
   "attar": [
-    "Roll a little onto pulse points — wrists, behind the ears and the base of the throat.",
-    "Let it settle rather than rubbing it in. A little goes a long way; reapply after a few hours if you like.",
-    "Store upright, away from heat and direct sunlight.",
+    "কব্জি, কানের পেছনে আর গলার নিচে অল্প করে লাগান।",
+    "ঘষবেন না, নিজে থেকে বসতে দিন। অল্পতেই যথেষ্ট; চাইলে কয়েক ঘণ্টা পর আবার লাগান।",
+    "খাড়া করে রাখুন, তাপ আর সরাসরি রোদ থেকে দূরে।",
   ],
   foods: [
     "Store in a cool, dry place and keep sealed after opening.",
     "Raw honey can crystallise naturally — warm the jar gently in water to loosen it.",
   ],
   "panjabi": [
-    "Machine wash cold on a gentle cycle with similar colours.",
-    "Dry in the shade and iron on medium heat, inside out.",
+    "একই রঙের কাপড়ের সাথে ঠান্ডা পানিতে হালকাভাবে ধুয়ে নিন।",
+    "ছায়ায় শুকান, উল্টো করে মাঝারি তাপে ইস্ত্রি করুন।",
   ],
-  watches: ["Avoid water beyond light splashes.", "Wipe the case and strap with a soft, dry cloth."],
+  watches: ["হালকা পানির ছিটা ছাড়া পানি থেকে দূরে রাখুন।", "নরম, শুকনো কাপড় দিয়ে কেস আর বেল্ট মুছে নিন।"],
   "islamic-books": ["Keep away from damp and direct sunlight.", "Store upright on a shelf to protect the spine."],
 };
 export const DEFAULT_HOW_TO_USE = [
-  "Every MIQAT order is checked by hand before it ships.",
-  "If anything isn’t right when it arrives, message us within 7 days and we’ll make it right.",
+  "MIQAT-এর প্রতিটি অর্ডার পাঠানোর আগে হাতে যাচাই করা হয়।",
+  "পণ্য হাতে পেয়ে কিছু ঠিক না থাকলে ৭ দিনের মধ্যে মেসেজ করুন, আমরা ঠিক করে দেব।",
 ];
 
 export function productImages(slug: string, dbImages: string[]): string[] {

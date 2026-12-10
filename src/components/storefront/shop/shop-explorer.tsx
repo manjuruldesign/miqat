@@ -396,7 +396,7 @@ export function ShopExplorer({
     <div className="flex items-center justify-between gap-2 border-b border-[#e1e4ea] bg-[#f5f7fa] px-5 py-3 font-medium tracking-[-0.1px]">
       <span className="text-lg leading-7 text-[#181b25]">ফিল্টার</span>
       <button type="button" onClick={clearAll} disabled={activeCount === 0} className="text-sm leading-5 text-[#750d2e] hover:underline disabled:text-[#99a0ae] disabled:no-underline">
-        Clear all
+        সব মুছুন
       </button>
     </div>
   );
@@ -475,7 +475,7 @@ export function ShopExplorer({
               <p className="max-w-[360px] text-sm leading-5 text-[#717784]">একটা ফিল্টার সরিয়ে দেখুন, অথবা অন্যভাবে খুঁজুন।</p>
               {activeCount > 0 && (
                 <button type="button" onClick={clearAll} className="mt-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-6 text-sm font-medium text-white hover:bg-[#750d2e]">
-                  Clear all filters
+                  সব ফিল্টার মুছুন
                 </button>
               )}
             </div>
@@ -549,7 +549,7 @@ export function ShopExplorer({
             <div className="min-h-0 flex-1 overflow-y-auto">{filters}</div>
             <div className="flex gap-2.5 border-t border-[#e1e4ea] p-4">
               <button type="button" onClick={clearAll} className="h-14 whitespace-nowrap flex-1 rounded-full border border-[#e1e4ea] px-4 text-sm font-medium text-[#181b25]">
-                Clear all
+                সব মুছুন
               </button>
               <button type="button" onClick={() => setDrawer(false)} className="h-14 whitespace-nowrap flex-1 rounded-full bg-[#89122e] px-4 text-sm font-medium text-white">
                 Show {results.length} {results.length === 1 ? "result" : "results"}

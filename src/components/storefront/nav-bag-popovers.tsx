@@ -283,7 +283,7 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
                         aria-label={`${l.name} কার্ট থেকে সরান`}
                         className="text-xs leading-4 tracking-[-0.1px] text-[#717784] underline underline-offset-2 hover:text-[#d54033]"
                       >
-                        Remove
+                        সরান
                       </button>
                     </div>
                   </li>
@@ -317,7 +317,7 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
                 <div className="flex gap-2.5">
                   <Link href="/cart" onClick={close} className={secondaryBtn}>কার্ট দেখুন</Link>
                   <Link href="/checkout" onClick={close} className={primaryBtn}>
-                    Checkout
+                    চেকআউট
                     <ArrowRight2 size={20} variant="Linear" color="currentColor" />
                   </Link>
                 </div>

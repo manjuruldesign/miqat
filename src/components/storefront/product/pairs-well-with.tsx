@@ -24,7 +24,7 @@ export function PairsWellWith({
   return (
     <section className="flex w-full flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="text-xl font-medium leading-8 tracking-[-0.1px] text-[#181b25] md:text-2xl">Pairs well with</h2>
+        <h2 className="text-xl font-medium leading-8 tracking-[-0.1px] text-[#181b25] md:text-2xl">এর সাথে মানাবে</h2>
         {categorySlug && (
           <Link
             href={`/category/${categorySlug}`}

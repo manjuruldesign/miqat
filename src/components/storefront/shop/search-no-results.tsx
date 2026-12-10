@@ -17,7 +17,7 @@ export function SearchNoResults({ query }: { query: string }) {
         <div className="flex min-w-0 flex-col gap-1 tracking-[-0.1px]">
           <nav aria-label="Breadcrumb" className="whitespace-pre text-sm leading-5 text-[#717784]">
             <Link href="/" className="hover:text-[#181b25]">
-              Home
+              হোম
             </Link>
             {"  /  "}
             <span aria-current="page">খোঁজ</span>
@@ -60,13 +60,13 @@ export function SearchNoResults({ query }: { query: string }) {
             href="/search"
             className="flex flex-1 items-center justify-center h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
           >
-            Clear search
+            মুছে ফেলুন
           </Link>
           <Link
             href="/search"
             className="flex flex-1 items-center justify-center h-14 whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
           >
-            Browse all products
+            সব পণ্য দেখুন
           </Link>
         </div>
       </div>

@@ -30,7 +30,7 @@ export function FlowBanner({ title, subtitle, chips }: { title: string; subtitle
   );
 }
 
-const STEPS = ["Cart", "Delivery & payment", "Confirmation"] as const;
+const STEPS = ["কার্ট", "ডেলিভারি ও পেমেন্ট", "কনফার্মেশন"] as const;
 
 /** Figma "Stepper" (4455:22679 / 4392:14033). `current` is 1-based. */
 export function Stepper({ current }: { current: 1 | 2 | 3 }) {
@@ -94,16 +94,16 @@ export function SummaryShell({
           <Location size={20} variant="Linear" color="#89122e" />
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5 tracking-[-0.1px]">
-          <p className="text-base font-medium leading-6 text-[#181b25]">Delivering to</p>
+          <p className="text-base font-medium leading-6 text-[#181b25]">ডেলিভারি ঠিকানা</p>
           <p className="truncate text-sm leading-5 text-[#525866]">{deliveringTo}</p>
         </div>
         {changeHref ? (
           <a href={changeHref} className={changeCls}>
-            Change
+            বদলান
           </a>
         ) : onChange ? (
           <button type="button" onClick={onChange} className={changeCls}>
-            Change
+            বদলান
           </button>
         ) : null}
       </div>

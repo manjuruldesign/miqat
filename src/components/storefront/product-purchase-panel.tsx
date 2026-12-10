@@ -80,9 +80,9 @@ export function ProductPurchasePanel({
   const showSizes = product.variants.length > 1 || (product.variants[0] && product.variants[0].label !== "Default");
 
   const trust = [
-    { Icon: Truck, title: "Delivery in 2–4 days", text: "Inside Dhaka ৳70 · Outside Dhaka ৳130" },
-    { Icon: Money, title: "Cash on delivery available", text: "Or pay with bKash, Nagad or card" },
-    { Icon: Refresh2, title: "7-day easy returns", text: returnsNote },
+    { Icon: Truck, title: "২–৪ দিনে ডেলিভারি", text: "ঢাকার ভেতরে ৳70 · ঢাকার বাইরে ৳130" },
+    { Icon: Money, title: "ক্যাশ অন ডেলিভারি", text: "অথবা বিকাশ, নগদ বা কার্ডে পেমেন্ট" },
+    { Icon: Refresh2, title: "৭ দিনে সহজ রিটার্ন", text: returnsNote },
     ...(POINTS_ENABLED ? [{ Icon: Award, title: `Earn ${points} MIQAT points`, text: "On this order when you’re a member" }] : []),
   ];
 
@@ -115,7 +115,7 @@ export function ProductPurchasePanel({
             <button
               type="button"
               onClick={() => setSharing(true)}
-              aria-label="Share this product"
+              aria-label="শেয়ার করুন"
               className="flex size-14 items-center justify-center rounded-full border border-[#e1e4ea] bg-white transition-colors hover:bg-[#f5f7fa]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- exact supplied SVG (Figma 4455:21098) */}
@@ -125,7 +125,7 @@ export function ProductPurchasePanel({
               type="button"
               onClick={onLike}
               aria-pressed={liked}
-              aria-label={liked ? "Remove from wishlist" : "Save to wishlist"}
+              aria-label={liked ? "উইশলিস্ট থেকে সরান" : "উইশলিস্টে রাখুন"}
               className={`flex size-14 items-center justify-center rounded-full transition-colors ${
                 liked ? "bg-[#89122e] text-white hover:bg-[#750d2e]" : "border border-[#e1e4ea] bg-white text-[#181b25] hover:text-[#89122e]"
               }`}
@@ -140,7 +140,7 @@ export function ProductPurchasePanel({
         {/* Size */}
         {showSizes && (
           <div className="flex flex-col gap-2">
-            <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">Size:</span>
+            <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">সাইজ:</span>
             <div role="radiogroup" aria-label="Size" className="flex w-full gap-2.5">
               {product.variants.map((v) => {
                 const on = v.id === variant?.id;
@@ -157,7 +157,7 @@ export function ProductPurchasePanel({
                     }`}
                   >
                     <span className={`max-w-full truncate text-base leading-6 ${on ? "text-[#750d2e]" : "text-[#181b25]"}`}>{v.label}</span>
-                    <span className={`text-xs leading-4 ${v.inStock ? "text-[#d54033]" : "text-[#717784]"}`}>{v.inStock ? bdt(v.price) : "Sold out"}</span>
+                    <span className={`text-xs leading-4 ${v.inStock ? "text-[#d54033]" : "text-[#717784]"}`}>{v.inStock ? bdt(v.price) : "স্টক শেষ"}</span>
                   </button>
                 );
               })}
@@ -173,7 +173,7 @@ export function ProductPurchasePanel({
           <div className="flex h-14 w-full items-center justify-between rounded-full border border-[#e1e4ea] bg-white p-1">
             <button
               type="button"
-              aria-label="Decrease quantity"
+              aria-label="পরিমাণ কমান"
               disabled={quantity <= 1}
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               className={stepBtn}
@@ -185,7 +185,7 @@ export function ProductPurchasePanel({
             </span>
             <button
               type="button"
-              aria-label="Increase quantity"
+              aria-label="পরিমাণ বাড়ান"
               disabled={quantity >= 20}
               onClick={() => setQuantity((q) => Math.min(20, q + 1))}
               className={stepBtn}
@@ -201,7 +201,7 @@ export function ProductPurchasePanel({
               className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#dc696e] bg-white h-14 whitespace-nowrap px-5 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#fff5f0] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Add size={20} variant="Linear" />
-              Add to cart
+              কার্টে যোগ করুন
             </button>
             {inStock ? (
               <button
@@ -209,11 +209,11 @@ export function ProductPurchasePanel({
                 onClick={onBuyNow}
                 className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] h-14 whitespace-nowrap px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
               >
-                Buy now
+                এখনই কিনুন
               </button>
             ) : (
               <span className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] h-14 px-5 text-base font-medium leading-6 text-white opacity-40">
-                Sold out
+                স্টক শেষ
               </span>
             )}
           </div>

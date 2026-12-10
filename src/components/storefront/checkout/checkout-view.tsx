@@ -24,11 +24,11 @@ export type CheckoutItem = { slug: string; name: string; variant: string; price:
 const PRICE = "text-[#d54033]";
 
 const PAYMENTS: { id: string; label: string; body: string; icon: Icon }[] = [
-  { id: "cod", label: "Cash on delivery", body: "Pay in cash when your order arrives", icon: Money },
-  { id: "online", label: "Pay online", body: "Card, bKash, Nagad, Rocket or net banking", icon: ShieldTick },
-  { id: "bkash", label: "bKash", body: "Pay from your bKash account", icon: Wallet2 },
-  { id: "nagad", label: "Nagad", body: "Pay from your Nagad account", icon: Wallet },
-  { id: "card", label: "Card", body: "Visa, Mastercard or Amex", icon: Card },
+  { id: "cod", label: "ক্যাশ অন ডেলিভারি", body: "পণ্য হাতে পেয়ে টাকা দিন", icon: Money },
+  { id: "online", label: "অনলাইনে পেমেন্ট", body: "কার্ড, বিকাশ, নগদ, রকেট বা নেট ব্যাংকিং", icon: ShieldTick },
+  { id: "bkash", label: "বিকাশ", body: "বিকাশ অ্যাকাউন্ট থেকে পেমেন্ট", icon: Wallet2 },
+  { id: "nagad", label: "নগদ", body: "নগদ অ্যাকাউন্ট থেকে পেমেন্ট", icon: Wallet },
+  { id: "card", label: "কার্ড", body: "ভিসা, মাস্টারকার্ড বা অ্যামেক্স", icon: Card },
 ];
 
 const AREAS: Record<string, string[]> = {
@@ -55,7 +55,7 @@ function etaRange(a: number, b: number) {
     return x;
   };
   const fmt = (x: Date, month: boolean) =>
-    x.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", ...(month ? { month: "short" } : {}) }).replace(",", "");
+    x.toLocaleDateString("bn-BD-u-nu-latn", { weekday: "short", day: "numeric", ...(month ? { month: "short" } : {}) }).replace(",", "");
   const from = d(a);
   const to = d(b);
   return `${fmt(from, from.getMonth() !== to.getMonth())} – ${fmt(to, true)}`;
@@ -97,7 +97,7 @@ function Label({ children, optional, htmlFor }: { children: string; optional?: b
   return (
     <label htmlFor={htmlFor} className="text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25]">
       {children}
-      {optional && <span className="text-[#717784]"> (optional)</span>}
+      {optional && <span className="text-[#717784]"> (ঐচ্ছিক)</span>}
     </label>
   );
 }
@@ -204,7 +204,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
     const code = voucherInput.trim().toUpperCase();
     const owned = vouchers.find((v) => v.code === code);
     if (!owned) {
-      toast("That code isn’t in your account — redeem one from MIQAT points");
+      toast("এই কোডটি আপনার অ্যাকাউন্টে নেই");
       return;
     }
     const rule = VOUCHER_RULES[owned.voucherId] ?? { amount: 0, min: 0 };
@@ -219,13 +219,13 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
 
   function placeOrder() {
     const next: typeof errors = {};
-    if (!form.name.trim()) next.name = "Please add your full name";
-    if (form.phone.replace(/\D/g, "").length < 10) next.phone = "Please add a valid phone number";
-    if (!form.address.trim()) next.address = "Please add your house, road and area";
+    if (!form.name.trim()) next.name = "আপনার পুরো নাম লিখুন";
+    if (form.phone.replace(/\D/g, "").length < 10) next.phone = "সঠিক ফোন নম্বর লিখুন";
+    if (!form.address.trim()) next.address = "বাসা, রোড আর এলাকা লিখুন";
     setErrors(next);
     if (Object.keys(next).length) {
       document.getElementById(next.name ? "co-name" : next.phone ? "co-phone" : "co-address")?.focus();
-      toast("Please check your delivery details");
+      toast("ডেলিভারির তথ্য একবার দেখে নিন");
       return;
     }
     const address = [form.address.trim(), form.area, form.district, form.postcode].filter(Boolean).join(", ");
@@ -250,7 +250,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
       }
       const order: PlacedOrder = {
         id: res.number,
-        placedOn: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
+        placedOn: new Date().toLocaleDateString("bn-BD-u-nu-latn", { day: "numeric", month: "short", year: "numeric" }),
         status: "to-confirm",
         itemCount: snapshot.reduce((n, i) => n + i.qty, 0),
         total: res.total,
@@ -277,8 +277,8 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
           window.location.assign(pay.data.url);
           return;
         }
-        toast(pay.ok ? "We couldn't open the payment page." : pay.error);
-        setPlaced({ ...order, payment: "Online · not paid yet" });
+        toast(pay.ok ? "পেমেন্ট পেজ খোলা যায়নি।" : pay.error);
+        setPlaced({ ...order, payment: "অনলাইন · এখনো পেমেন্ট হয়নি" });
         return;
       }
       setPlaced(order);
@@ -291,12 +291,12 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
 
   const banner = (
     <FlowBanner
-      title={`Almost there${firstName ? `, ${firstName}` : ""}`}
-      subtitle="Review your details and place your order. We’ll call to confirm before anything ships."
+      title={`আর একটু${firstName ? `, ${firstName}` : ""}`}
+      subtitle="তথ্যগুলো দেখে অর্ডার করুন। পাঠানোর আগে আমরা ফোন করে কনফার্ম করব।"
       chips={[
-        { icon: Money, label: "Cash on delivery available" },
-        { icon: Headphone, label: "Confirmation call before dispatch" },
-        ...(pointsUsed > 0 ? [{ icon: Award, label: `Saving ${formatBDT(pointsUsed)} with points` }] : []),
+        { icon: Money, label: "ক্যাশ অন ডেলিভারি" },
+        { icon: Headphone, label: "পাঠানোর আগে কনফার্মেশন কল" },
+        ...(pointsUsed > 0 ? [{ icon: Award, label: `পয়েন্টে ${formatBDT(pointsUsed)} সাশ্রয়` }] : []),
       ]}
     />
   );
@@ -315,10 +315,10 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
       <>
         {banner}
         <div className="flex w-full flex-col items-center gap-3 rounded-[20px] border border-dashed border-[#e1e4ea] px-6 py-20 text-center">
-          <p className="text-xl font-medium leading-[30px] text-[#181b25]">Your bag is empty</p>
-          <p className="max-w-[360px] text-sm leading-5 text-[#717784]">Add something you love, then come back here to check out.</p>
+          <p className="text-xl font-medium leading-[30px] text-[#181b25]">কার্ট খালি</p>
+          <p className="max-w-[360px] text-sm leading-5 text-[#717784]">পছন্দের পণ্য যোগ করে এখানে ফিরে আসুন।</p>
           <Link href="/search" className="mt-2 inline-flex h-14 whitespace-nowrap items-center rounded-full bg-[#89122e] px-6 text-sm font-medium text-white hover:bg-[#750d2e]">
-            Browse the shop
+            পণ্য দেখুন
           </Link>
         </div>
       </>
@@ -335,13 +335,13 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
         <div className="flex w-full min-w-0 flex-1 flex-col gap-6">
           {/* Figma 4392:14050 */}
           <section className="flex w-full flex-col gap-5 rounded-[20px] border border-[#e1e4ea] p-4 sm:p-6 md:p-7">
-            <CardTitle n={1}>Delivery details</CardTitle>
+            <CardTitle n={1}>ডেলিভারির তথ্য</CardTitle>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <Input id="co-name" label="Full name" value={form.name} onChange={(e) => set("name")(e.target.value)} autoComplete="name" placeholder="Your full name" error={errors.name} />
-              <Input id="co-phone" label="Phone number" phone value={form.phone} onChange={(e) => set("phone")(e.target.value)} placeholder="1XXX-XXXXXX" error={errors.phone} />
-              <Input id="co-email" label="Email" optional type="email" value={form.email} onChange={(e) => set("email")(e.target.value)} autoComplete="email" placeholder="name@example.com" />
+              <Input id="co-name" label="পুরো নাম" value={form.name} onChange={(e) => set("name")(e.target.value)} autoComplete="name" placeholder="আপনার পুরো নাম" error={errors.name} />
+              <Input id="co-phone" label="ফোন নম্বর" phone value={form.phone} onChange={(e) => set("phone")(e.target.value)} placeholder="1XXX-XXXXXX" error={errors.phone} />
+              <Input id="co-email" label="ইমেইল" optional type="email" value={form.email} onChange={(e) => set("email")(e.target.value)} autoComplete="email" placeholder="name@example.com" />
               <div className="flex flex-col gap-1.5">
-                <Label htmlFor="co-district">District</Label>
+                <Label htmlFor="co-district">জেলা</Label>
                 <PillSelect
                   id="co-district"
                   value={form.district}
@@ -353,23 +353,23 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <Label htmlFor="co-area">Area / thana</Label>
+                <Label htmlFor="co-area">এলাকা / থানা</Label>
                 <PillSelect id="co-area" value={form.area} onChange={set("area")} options={areas} />
               </div>
-              <Input id="co-post" label="Postcode" optional value={form.postcode} onChange={(e) => set("postcode")(e.target.value)} inputMode="numeric" autoComplete="postal-code" placeholder="1209" />
+              <Input id="co-post" label="পোস্টকোড" optional value={form.postcode} onChange={(e) => set("postcode")(e.target.value)} inputMode="numeric" autoComplete="postal-code" placeholder="1209" />
             </div>
             <Input
               id="co-address"
-              label="Full address"
+              label="পুরো ঠিকানা"
               value={form.address}
               onChange={(e) => set("address")(e.target.value)}
               autoComplete="street-address"
-              placeholder="House, road and area"
+              placeholder="বাসা, রোড আর এলাকা"
               error={errors.address}
             />
-            <Input id="co-note" label="Delivery note" optional value={form.note} onChange={(e) => set("note")(e.target.value)} placeholder="e.g. call before arriving, leave with guard" />
+            <Input id="co-note" label="ডেলিভারি নোট" optional value={form.note} onChange={(e) => set("note")(e.target.value)} placeholder="e.g. call before arriving, leave with guard" />
 
-            <p className="text-sm font-medium leading-5 text-[#181b25]">Delivery method</p>
+            <p className="text-sm font-medium leading-5 text-[#181b25]">ডেলিভারি পদ্ধতি</p>
             <div role="radiogroup" aria-label="Delivery method" className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {rules.zones.map((d) => {
                 const k = d.key;
@@ -382,7 +382,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
                       <span className="text-base leading-6 text-[#181b25]">{d.label}</span>
                       <span className="text-xs leading-4 text-[#717784]">Arrives in {d.eta_min}–{d.eta_max} days</span>
                     </span>
-                    <span className={`text-base font-medium ${PRICE}`}>{fee ? formatBDT(fee) : "Free"}</span>
+                    <span className={`text-base font-medium ${PRICE}`}>{fee ? formatBDT(fee) : "ফ্রি"}</span>
                   </button>
                 );
               })}
@@ -391,7 +391,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
 
           {/* Figma 4392:14120 */}
           <section className="flex w-full flex-col gap-5 rounded-[20px] border border-[#e1e4ea] p-4 sm:p-6 md:p-7">
-            <CardTitle n={2}>Payment</CardTitle>
+            <CardTitle n={2}>পেমেন্ট</CardTitle>
             <div role="radiogroup" aria-label="Payment method" className="flex flex-col gap-3">
               {enabledPayments.map((p) => {
                 const active = payment === p.id;
@@ -413,7 +413,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
             {payment === "online" && (
               <p className="flex items-start gap-2 rounded-xl bg-[#f5f7fa] px-4 py-3 text-sm leading-5 text-[#525866]">
                 <ShieldTick size={16} variant="Linear" className="mt-0.5 shrink-0" />
-                After you place the order you&apos;ll pay on SSLCommerz&apos;s secure page. We never see or store your card details.
+                অর্ডার করার পর SSLCommerz-এর সুরক্ষিত পেজে পেমেন্ট করবেন। আপনার কার্ডের তথ্য আমরা দেখি না, রাখিও না।
               </p>
             )}
             {payment !== "cod" && payment !== "online" && (
@@ -455,9 +455,9 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
           }
         >
           <div className="flex items-center justify-between font-medium tracking-[-0.1px]">
-            <h2 className="text-xl leading-[30px] text-[#181b25]">Your order</h2>
+            <h2 className="text-xl leading-[30px] text-[#181b25]">আপনার অর্ডার</h2>
             <Link href="/cart" className="text-sm leading-5 text-[#750d2e] hover:underline">
-              Edit cart
+              কার্ট এডিট করুন
             </Link>
           </div>
 
@@ -495,11 +495,11 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
                         <Award size={16} variant="Linear" />
                       </span>
                       <span className="flex min-w-0 flex-col font-medium tracking-[-0.1px]">
-                        <span className="text-sm leading-5 text-[#181b25]">Use MIQAT points</span>
+                        <span className="text-sm leading-5 text-[#181b25]">MIQAT পয়েন্ট ব্যবহার করুন</span>
                         <span className="text-xs leading-4 text-[#717784]">{formatNumber(balance)} available · 1 pt = ৳1</span>
                       </span>
                     </div>
-                    <Toggle label="Use MIQAT points" checked={usePointsOn} onChange={setUsePointsOn} />
+                    <Toggle label="MIQAT পয়েন্ট ব্যবহার করুন" checked={usePointsOn} onChange={setUsePointsOn} />
                   </div>
                   {usePointsOn && (
                     <>
@@ -513,7 +513,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
                         />
                         <input
                           type="range"
-                          aria-label="Points to use"
+                          aria-label="ব্যবহার করার পয়েন্ট"
                           min={0}
                           max={maxPoints}
                           step={10}
@@ -526,7 +526,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
                         <p className="text-sm leading-5 text-[#525866]">
                           Using <span className="font-medium text-[#750d2e]">{formatNumber(pointsUsed)}</span> points
                         </p>
-                        <p className="text-xs font-medium leading-4 text-[#717784]">Max 20% of order</p>
+                        <p className="text-xs font-medium leading-4 text-[#717784]">অর্ডারের সর্বোচ্চ ২০%</p>
                       </div>
                     </>
                   )}
@@ -535,9 +535,9 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
               <div className={`flex flex-col gap-2 ${maxPoints > 0 ? "border-t border-[#f2f5f8] pt-2.5" : ""}`}>
                 <div className="flex items-center gap-2 text-xs font-medium leading-4 tracking-[-0.1px]">
                   <Money size={14} variant="Linear" className="shrink-0 text-[#717784]" />
-                  <span className="flex-1 text-[#717784]">{voucher ? `Voucher ${voucher.code} applied` : "Have a voucher code instead?"}</span>
+                  <span className="flex-1 text-[#717784]">{voucher ? `ভাউচার ${voucher.code} যোগ হয়েছে` : "ভাউচার কোড আছে?"}</span>
                   <button type="button" onClick={() => (voucher ? setVoucher(null) : setVoucherOpen((o) => !o))} className="text-[#750d2e] hover:underline">
-                    {voucher ? "Remove" : "Apply"}
+                    {voucher ? "সরান" : "যোগ করুন"}
                   </button>
                 </div>
                 {voucherOpen && !voucher && (
@@ -548,12 +548,12 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
                       onChange={(e) => setVoucherInput(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && applyVoucher()}
                       placeholder="e.g. MQ500-X7K2"
-                      aria-label="Voucher code"
+                      aria-label="ভাউচার কোড"
                       containerClassName="min-w-0 flex-1"
                       className="uppercase"
                     />
                     <button type="button" onClick={applyVoucher} className="rounded-full bg-[#181b25] px-4 text-sm font-medium text-white">
-                      Apply
+                      যোগ করুন
                     </button>
                   </div>
                 )}
@@ -563,17 +563,17 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
 
           <div className="h-px w-full bg-[#f2f5f8]" />
           <dl className="flex flex-col gap-3">
-            <SummaryLine label="Subtotal" value={formatBDT(subtotal)} />
-            {savings > 0 && <SummaryLine label="You save" value={`−${formatBDT(savings)}`} tone="success" />}
+            <SummaryLine label="সাবটোটাল" value={formatBDT(subtotal)} />
+            {savings > 0 && <SummaryLine label="আপনার সাশ্রয়" value={`−${formatBDT(savings)}`} tone="success" />}
             <div className="h-px w-full bg-[#f2f5f8]" />
-            <SummaryLine label={`Delivery · ${zoneInfo.label}`} value={deliveryFee ? formatBDT(deliveryFee) : "Free"} />
-            {pointsUsed > 0 && <SummaryLine label={`MIQAT points (${formatNumber(pointsUsed)} pts)`} value={`−${formatBDT(pointsUsed)}`} tone="success" />}
-            {voucher && <SummaryLine label={`Voucher · ${voucher.label}`} value={`−${formatBDT(voucherOff)}`} tone="success" />}
-            <SummaryLine label={`Payment · ${paymentLabel}`} value="Free" />
+            <SummaryLine label={`ডেলিভারি · ${zoneInfo.label}`} value={deliveryFee ? formatBDT(deliveryFee) : "ফ্রি"} />
+            {pointsUsed > 0 && <SummaryLine label={`MIQAT পয়েন্ট (${formatNumber(pointsUsed)})`} value={`−${formatBDT(pointsUsed)}`} tone="success" />}
+            {voucher && <SummaryLine label={`ভাউচার · ${voucher.label}`} value={`−${formatBDT(voucherOff)}`} tone="success" />}
+            <SummaryLine label={`পেমেন্ট · ${paymentLabel}`} value="ফ্রি" />
           </dl>
           <div className="h-px w-full bg-[#f2f5f8]" />
           <div className="flex items-center justify-between font-medium tracking-[-0.1px]">
-            <span className="text-lg leading-7 text-[#181b25]">Total</span>
+            <span className="text-lg leading-7 text-[#181b25]">মোট</span>
             <span className={`text-2xl leading-8 ${PRICE}`}>{formatBDT(total)}</span>
           </div>
           <button

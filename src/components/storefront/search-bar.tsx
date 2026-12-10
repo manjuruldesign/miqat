@@ -260,7 +260,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
           <CloseCircle size={20} variant="Linear" />
         </button>
         <button type="button" onClick={close} className="shrink-0 text-sm font-medium text-[#750d2e] lg:hidden">
-          Cancel
+          বাতিল
         </button>
       </div>
 
@@ -323,7 +323,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                     }}
                     className="text-xs leading-4 text-[#750d2e] hover:underline"
                   >
-                    Clear
+                    মুছুন
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-2">

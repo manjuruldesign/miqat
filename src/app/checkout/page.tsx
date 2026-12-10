@@ -7,7 +7,7 @@ import { CheckoutView } from "@/components/storefront/checkout/checkout-view";
 import { getAccountViewer } from "@/lib/storefront/account-viewer";
 import { getSavedDelivery } from "@/lib/storefront/saved-address";
 
-export const metadata: Metadata = { title: "Checkout — MIQAT" };
+export const metadata: Metadata = { title: "চেকআউট — MIQAT" };
 
 /** Items come from the shopper's bag (navbar cart); the order is priced again on the server. */
 export default async function CheckoutPage() {

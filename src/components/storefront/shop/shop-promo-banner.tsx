@@ -21,25 +21,24 @@ type Slide = {
 
 const SLIDES: Slide[] = [
   {
-    eyebrow: "Ramadan edit · Early access",
-    title: "Prepare your heart before the month arrives.",
-    copy: "Reads, journals, attar and dates — gathered early. Members shop first.",
-    cta: "Grab the package",
-    href: "/product/the-ramadan-reset-bundle",
-    countdown: true,
+    eyebrow: "ঈদ কালেকশন",
+    title: "ঈদের পাঞ্জাবি, আগেভাগেই বেছে নিন।",
+    copy: "নতুন পাঞ্জাবি, মানানসই আতর আর ঘড়ি — ভিড়ের আগেই অর্ডার করুন।",
+    cta: "ঈদ কালেকশন দেখুন",
+    href: "/search?moment=eid",
   },
   {
-    eyebrow: "Signature bundles",
-    title: "Better together. Save up to ৳520.",
-    copy: "Curated sets for Ramadan, gifting and the iftar table — priced together.",
-    cta: "Shop bundles",
-    href: "/#bundles",
+    eyebrow: "জুম্মার জন্য",
+    title: "পাঞ্জাবি, আতর আর একটা ঘড়ি।",
+    copy: "জুম্মার দিনের জন্য পরিপাটি — একসাথে বেছে নিন।",
+    cta: "জুম্মা কালেকশন",
+    href: "/search?moment=jumuah",
   },
   {
-    eyebrow: "The MIQAT gift box",
-    title: "Give something that means something.",
-    copy: "Books, attar, honey and prayer essentials — packed by hand, ready to give.",
-    cta: "Shop gift boxes",
+    eyebrow: "MIQAT গিফট বক্স",
+    title: "এমন উপহার দিন, যা মনে থাকে।",
+    copy: "আতর, ঘড়ি আর পাঞ্জাবি — সিগনেচার বক্সে হাতে প্যাক করা, দেওয়ার জন্য তৈরি।",
+    cta: "গিফট বক্স দেখুন",
     href: "/category/gift-box",
     image: "/home/gift-box-banner.jpg",
   },
@@ -81,7 +80,7 @@ export function ShopPromoBanner() {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Featured edits"
+      aria-label="অফার"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -115,12 +114,12 @@ export function ShopPromoBanner() {
             <ArrowRight2 size={20} variant="Linear" color="currentColor" />
           </Link>
           {s.countdown && left && !left.done && (
-            <div className="flex items-center gap-1.5 font-medium" aria-label="Countdown to early access">
-              <span className="text-sm leading-5 text-[#cacfd8]">Opens in</span>
+            <div className="flex items-center gap-1.5 font-medium" aria-label="কাউন্টডাউন">
+              <span className="text-sm leading-5 text-[#cacfd8]">শুরু হতে বাকি</span>
               {[
-                [pad(left.days), "days"],
-                [pad(left.hrs), "hrs"],
-                [pad(left.min), "min"],
+                [pad(left.days), "দিন"],
+                [pad(left.hrs), "ঘণ্টা"],
+                [pad(left.min), "মিনিট"],
               ].map(([v, l]) => (
                 <span key={l} className="flex items-baseline gap-1 rounded-[10px] border border-white/15 bg-white/[0.08] px-2.5 py-1.5">
                   <span className="text-base leading-6 text-white">{v}</span>
@@ -137,7 +136,7 @@ export function ShopPromoBanner() {
           <button
             key={sl.title}
             type="button"
-            aria-label={`Show slide ${n + 1}: ${sl.eyebrow}`}
+            aria-label={`স্লাইড ${n + 1}: ${sl.eyebrow}`}
             aria-current={n === i}
             onClick={() => setI(n)}
             className={`h-1.5 rounded-[3px] transition-all ${n === i ? "w-6 bg-white" : "w-2 bg-white/35 hover:bg-white/60"}`}

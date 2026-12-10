@@ -49,7 +49,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     const row = (Array.isArray(data) ? data[0] : data) as
       | { order_id: string; subtotal: number; shipping_fee: number; discount: number; total: number }
       | undefined;
-    if (!row) return { ok: false, error: "We couldn’t place your order. Please try again." };
+    if (!row) return { ok: false, error: "অর্ডার করা যায়নি। আবার চেষ্টা করুন।" };
     const { data: numbered } = await supabase.from("orders").select("order_no").eq("id", row.order_id).maybeSingle();
     return {
       ok: true,
@@ -61,6 +61,6 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
       total: Number(row.total),
     };
   } catch {
-    return { ok: false, error: "We couldn’t place your order. Please try again." };
+    return { ok: false, error: "অর্ডার করা যায়নি। আবার চেষ্টা করুন।" };
   }
 }

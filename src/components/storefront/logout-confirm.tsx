@@ -32,7 +32,7 @@ export function LogoutConfirm({ open, onClose, redirectTo = "/" }: { open: boole
         </span>
         <div className="flex flex-col gap-2 tracking-[-0.1px]">
           <h2 id="logout-title" className="text-2xl font-medium leading-8 text-[#181b25]">
-            Log out of MIQAT?
+            MIQAT থেকে লগআউট করবেন?
           </h2>
           <p className="text-base leading-6 text-[#525866]">অর্ডার আর সেভ করা তথ্য দেখতে আবার লগইন করতে হবে।</p>
         </div>
@@ -43,7 +43,7 @@ export function LogoutConfirm({ open, onClose, redirectTo = "/" }: { open: boole
             disabled={busy}
             className="h-14 whitespace-nowrap flex-1 rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa] disabled:opacity-50"
           >
-            Stay logged in
+            লগইন থাকুন
           </button>
           <button
             type="button"

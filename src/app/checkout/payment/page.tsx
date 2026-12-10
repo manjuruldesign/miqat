@@ -7,22 +7,22 @@ import { createClient } from "@/lib/supabase/server";
 import { CloseCircle, InfoCircle, TickCircle } from "@/lib/iconsax";
 import { formatBDT } from "@/lib/storefront/account";
 
-export const metadata: Metadata = { title: "Payment — MIQAT", robots: { index: false } };
+export const metadata: Metadata = { title: "পেমেন্ট — MIQAT", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 type View = { tone: "ok" | "warn" | "bad"; title: string; body: string; retry: boolean };
 
 const VIEWS: Record<string, View> = {
-  paid: { tone: "ok", title: "Payment received", body: "Thank you. Your order is paid and we'll start packing it.", retry: false },
-  risk_review: { tone: "warn", title: "Payment received, being checked", body: "SSLCommerz asked us to double-check this payment. We'll confirm your order shortly; there's nothing you need to do.", retry: false },
-  amount_mismatch: { tone: "warn", title: "Payment received, being checked", body: "The amount paid doesn't match your order. We'll call you to sort it out.", retry: false },
-  failed: { tone: "bad", title: "Payment didn't go through", body: "Your bank declined the payment. Nothing was charged. You can try again or choose another method.", retry: true },
-  cancelled: { tone: "bad", title: "Payment cancelled", body: "You cancelled the payment, so nothing was charged. Your order is saved; pay when you're ready.", retry: true },
-  expired: { tone: "bad", title: "Payment timed out", body: "The payment page expired before it was finished. Nothing was charged.", retry: true },
-  unattempted: { tone: "bad", title: "Payment not started", body: "No payment method was chosen on the payment page. Your order is saved.", retry: true },
-  rejected: { tone: "bad", title: "Payment not accepted", body: "We couldn't accept this payment. We'll contact you about your order.", retry: false },
+  paid: { tone: "ok", title: "পেমেন্ট পেয়েছি", body: "ধন্যবাদ। আপনার অর্ডারের পেমেন্ট হয়েছে, আমরা প্যাকিং শুরু করছি।", retry: false },
+  risk_review: { tone: "warn", title: "পেমেন্ট পেয়েছি, যাচাই চলছে", body: "SSLCommerz পেমেন্টটি আরেকবার যাচাই করতে বলেছে। শিগগিরই অর্ডার কনফার্ম করব; আপনার কিছু করতে হবে না।", retry: false },
+  amount_mismatch: { tone: "warn", title: "পেমেন্ট পেয়েছি, যাচাই চলছে", body: "পেমেন্টের অঙ্ক অর্ডারের সাথে মেলেনি। আমরা ফোন করে ঠিক করে দেব।", retry: false },
+  failed: { tone: "bad", title: "পেমেন্ট হয়নি", body: "আপনার ব্যাংক পেমেন্টটি গ্রহণ করেনি। কোনো টাকা কাটা হয়নি। আবার চেষ্টা করুন বা অন্য পদ্ধতি বেছে নিন।", retry: true },
+  cancelled: { tone: "bad", title: "পেমেন্ট বাতিল", body: "আপনি পেমেন্ট বাতিল করেছেন, কোনো টাকা কাটা হয়নি। অর্ডার সেভ আছে; সুবিধামতো পেমেন্ট করুন।", retry: true },
+  expired: { tone: "bad", title: "পেমেন্টের সময় শেষ", body: "পেমেন্ট শেষ হওয়ার আগেই পেজের মেয়াদ শেষ হয়েছে। কোনো টাকা কাটা হয়নি।", retry: true },
+  unattempted: { tone: "bad", title: "পেমেন্ট শুরু হয়নি", body: "পেমেন্ট পেজে কোনো পদ্ধতি বাছাই করা হয়নি। অর্ডার সেভ আছে।", retry: true },
+  rejected: { tone: "bad", title: "পেমেন্ট গ্রহণ করা যায়নি", body: "এই পেমেন্ট গ্রহণ করা যায়নি। অর্ডারের ব্যাপারে আমরা যোগাযোগ করব।", retry: false },
 };
-const WAITING: View = { tone: "warn", title: "Confirming your payment", body: "We're waiting for SSLCommerz to confirm the payment. This page updates when you refresh; you'll also see it in My orders.", retry: false };
+const WAITING: View = { tone: "warn", title: "পেমেন্ট কনফার্ম হচ্ছে", body: "SSLCommerz-এর কনফার্মেশনের অপেক্ষায় আছি। পেজ রিফ্রেশ করলে আপডেট হবে; আমার অর্ডারেও দেখতে পাবেন।", retry: false };
 
 export default async function PaymentResultPage({ searchParams }: { searchParams: Promise<{ ref?: string; result?: string }> }) {
   const { ref, result } = await searchParams;
@@ -57,11 +57,11 @@ export default async function PaymentResultPage({ searchParams }: { searchParams
           <div className="flex w-full flex-col gap-3 sm:flex-row">
             {view.retry && p ? (
               <Link href={`/checkout/pay?order=${p.order_id}`} className="flex h-12 flex-1 items-center justify-center rounded-full bg-[#89122e] px-5 text-base font-medium text-white hover:bg-[#750d2e]">
-                Try again
+                আবার চেষ্টা করুন
               </Link>
             ) : null}
             <Link href="/account/orders" className="flex h-12 flex-1 items-center justify-center rounded-full border border-[#e1e4ea] px-5 text-base font-medium text-[#181b25] hover:bg-[#f5f7fa]">
-              My orders
+              আমার অর্ডার
             </Link>
           </div>
         </section>

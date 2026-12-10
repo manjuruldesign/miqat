@@ -105,7 +105,7 @@ export function AccountMenu({ viewer }: { viewer: Viewer }) {
               className="flex h-12 items-center gap-3 px-3 py-2 text-left text-sm font-medium leading-[1.5] text-[#d54033] transition-colors hover:bg-[#fef2f3]"
             >
               <Logout size={20} variant="Linear" />
-              Logout
+              লগআউট
             </button>
           </div>
         </div>
@@ -158,7 +158,7 @@ function GuestMenu({
                 onClick={() => setOpen(false)}
                 className="flex h-14 whitespace-nowrap items-center justify-center rounded-full bg-[#89122e] text-sm font-medium text-white transition-colors hover:bg-[#750d2e]"
               >
-                Create account
+                অ্যাকাউন্ট খুলুন
               </Link>
               <Link
                 role="menuitem"
@@ -166,13 +166,13 @@ function GuestMenu({
                 onClick={() => setOpen(false)}
                 className="flex h-14 whitespace-nowrap items-center justify-center rounded-full border border-[#e1e4ea] bg-white text-sm font-medium text-[#181b25] transition-colors hover:bg-[#f5f7fa]"
               >
-                Log in
+                লগইন
               </Link>
             </div>
           </div>
           <div className="flex items-center gap-3 bg-white px-4 py-3 text-xs leading-4 text-[#555463]">
             <SparkleIcon className="shrink-0 text-[#b84050]" />
-            Earn 1 point for every ৳100 you spend.
+            সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।
           </div>
         </div>
       )}
