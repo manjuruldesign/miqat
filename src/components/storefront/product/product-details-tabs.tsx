@@ -17,9 +17,9 @@ type Props = {
 
 /** Figma "Details" card (4380:11652): tabs, description and a specifications table. */
 export function ProductDetailsTabs({ headline, paragraphs, specs, howToUse, reviewProduct, reviews, summary }: Props) {
-  const reviewsTab = summary.count > 0 ? `Reviews (${summary.count})` : "Reviews";
-  const tabs = ["Details", "How to use", reviewsTab];
-  const [tab, setTab] = useState<string>("Details");
+  const reviewsTab = summary.count > 0 ? `রিভিউ (${summary.count})` : "রিভিউ";
+  const tabs = ["বিস্তারিত", "ব্যবহারবিধি", reviewsTab];
+  const [tab, setTab] = useState<string>("বিস্তারিত");
   // "#reviews" (from the rating link or the share sheet) opens the Reviews tab.
   useEffect(() => {
     const open = () => window.location.hash === "#reviews" && setTab(reviewsTab);
@@ -50,7 +50,7 @@ export function ProductDetailsTabs({ headline, paragraphs, specs, howToUse, revi
         ))}
       </div>
 
-      {tab === "Details" && (
+      {tab === "বিস্তারিত" && (
         <div role="tabpanel" className="flex flex-col gap-8 tracking-[-0.1px] lg:flex-row lg:gap-16">
           <div className="flex min-w-0 flex-1 flex-col gap-4">
             <h2 className="text-xl font-medium leading-[30px] text-[#181b25]">{headline}</h2>
@@ -73,7 +73,7 @@ export function ProductDetailsTabs({ headline, paragraphs, specs, howToUse, revi
         </div>
       )}
 
-      {tab === "How to use" && (
+      {tab === "ব্যবহারবিধি" && (
         <ol role="tabpanel" className="flex max-w-[670px] flex-col gap-3">
           {howToUse.map((step, i) => (
             <li key={step} className="flex gap-3 text-base leading-6 tracking-[-0.1px] text-[#525866]">

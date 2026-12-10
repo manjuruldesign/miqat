@@ -118,8 +118,8 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
   const toc = useMemo(() => {
     const extras = doc.extras
       ? [
-          { id: "how-a-return-works", label: "How a return works" },
-          { id: "what-can-be-returned", label: "What can be returned" },
+          { id: "how-a-return-works", label: "রিটার্ন যেভাবে হয়" },
+          { id: "what-can-be-returned", label: "যা ফেরত দেওয়া যায়" },
         ]
       : [];
     return [...extras, ...doc.sections.map((s, i) => ({ id: s.id, label: `${i + 1}. ${s.title}` }))];
@@ -161,11 +161,11 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
         <div className="relative flex max-w-[640px] flex-col gap-4 text-white tracking-[-0.1px]">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 whitespace-pre text-sm leading-5">
             <Link href="/" className="hover:underline">
-              Home
+              হোম
             </Link>
             <span>/</span>
             <Link href="/account/help" className="hover:underline">
-              Help
+              সাহায্য
             </Link>
             <span>/</span>
             <span aria-current="page">{doc.title}</span>
@@ -175,7 +175,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
           <div className="flex flex-wrap items-center gap-4 text-sm font-medium leading-5">
             <span className="flex items-center gap-1.5">
               <Clock size={16} variant="Linear" />
-              Last updated {doc.updated}
+              সর্বশেষ আপডেট: {doc.updated}
             </span>
             <span className="flex items-center gap-1.5">
               <Book size={16} variant="Linear" />
@@ -207,8 +207,8 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
       <div className="flex w-full flex-col items-start gap-10 lg:flex-row">
         {/* Aside */}
         <aside className="flex w-full flex-col gap-5 lg:sticky lg:top-28 lg:w-[296px] lg:shrink-0">
-          <nav aria-label="On this page" className="hidden flex-col gap-0.5 rounded-2xl border border-[#e1e4ea] px-4 pb-4 pt-5 lg:flex">
-            <p className="pb-2 text-sm font-medium leading-5 tracking-[-0.1px] text-[#717784]">On this page</p>
+          <nav aria-label="এই পেজে" className="hidden flex-col gap-0.5 rounded-2xl border border-[#e1e4ea] px-4 pb-4 pt-5 lg:flex">
+            <p className="pb-2 text-sm font-medium leading-5 tracking-[-0.1px] text-[#717784]">এই পেজে</p>
             {toc.map((t) => {
               const on = active === t.id;
               return (
@@ -231,8 +231,8 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
             <span className="flex size-10 items-center justify-center rounded-full bg-white text-[#89122e]">
               <Headphone size={20} variant="Linear" />
             </span>
-            <p className="text-lg font-medium leading-7 text-[#181b25]">Need help?</p>
-            <p className="text-sm leading-5 text-[#525866]">We reply within a few hours, Saturday to Thursday, 10am to 8pm.</p>
+            <p className="text-lg font-medium leading-7 text-[#181b25]">সাহায্য লাগবে?</p>
+            <p className="text-sm leading-5 text-[#525866]">শনিবার থেকে বৃহস্পতিবার, সকাল ১০টা থেকে রাত ৮টা, কয়েক ঘণ্টার মধ্যে উত্তর দিই।</p>
             <a href="tel:+8801848302978" className="flex items-center gap-2 text-sm font-medium text-[#181b25] hover:text-[#750d2e]">
               <MessageText size={16} variant="Linear" className="text-[#89122e]" />
               {PHONE}
@@ -245,7 +245,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
               href="/contact"
               className="flex h-14 whitespace-nowrap w-full items-center justify-center rounded-full border border-[#e1e4ea] bg-white px-4 text-sm font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f9f9f9]"
             >
-              Contact us
+              যোগাযোগ করুন
             </Link>
           </div>
         </aside>
@@ -253,7 +253,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
         {/* Content */}
         <article className="flex w-full min-w-0 flex-1 flex-col gap-8">
           <section className="flex w-full flex-col gap-5 rounded-2xl bg-[#f5f7fa] p-6 md:p-7">
-            <h2 className="text-lg font-medium leading-7 tracking-[-0.1px] text-[#181b25]">The short version</h2>
+            <h2 className="text-lg font-medium leading-7 tracking-[-0.1px] text-[#181b25]">সংক্ষেপে</h2>
             <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2">
               {doc.shortVersion.map((s) => {
                 const IconC = ICONS[s.icon];
@@ -272,7 +272,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
           {doc.extras && (
             <>
               <section id="how-a-return-works" className="flex w-full scroll-mt-32 flex-col gap-5">
-                <h2 className="text-2xl font-medium leading-8 tracking-[-0.1px] text-[#181b25]">How a return works</h2>
+                <h2 className="text-2xl font-medium leading-8 tracking-[-0.1px] text-[#181b25]">রিটার্ন যেভাবে হয়</h2>
                 <ol className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
                   {RETURN_STEPS.map((s, i) => {
                     const IconC = ICONS[s.icon];
@@ -293,14 +293,14 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
               </section>
               <Divider />
               <section id="what-can-be-returned" className="flex w-full scroll-mt-32 flex-col gap-5">
-                <h2 className="text-2xl font-medium leading-8 tracking-[-0.1px] text-[#181b25]">What can be returned</h2>
+                <h2 className="text-2xl font-medium leading-8 tracking-[-0.1px] text-[#181b25]">যা ফেরত দেওয়া যায়</h2>
                 <div className="w-full overflow-x-auto rounded-2xl border border-[#e1e4ea]">
                   <table className="w-full min-w-[560px] border-collapse text-left tracking-[-0.1px]">
                     <thead className="bg-[#f5f7fa] text-xs font-medium leading-4 text-[#717784]">
                       <tr>
-                        <th scope="col" className="w-[240px] px-5 py-3 font-medium">Item</th>
-                        <th scope="col" className="w-[150px] px-2 py-3 font-medium">Returnable</th>
-                        <th scope="col" className="px-5 py-3 pl-2 font-medium">Condition</th>
+                        <th scope="col" className="w-[240px] px-5 py-3 font-medium">পণ্য</th>
+                        <th scope="col" className="w-[150px] px-2 py-3 font-medium">ফেরতযোগ্য</th>
+                        <th scope="col" className="px-5 py-3 pl-2 font-medium">শর্ত</th>
                       </tr>
                     </thead>
                     <tbody className="text-sm leading-5">
@@ -353,14 +353,14 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
               <MessageText size={24} variant="Linear" />
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-1 tracking-[-0.1px]">
-              <p className="text-lg font-medium leading-7 text-[#181b25]">Still have questions?</p>
+              <p className="text-lg font-medium leading-7 text-[#181b25]">আরও প্রশ্ন আছে?</p>
               <p className="text-sm leading-5 text-[#525866]">{withLinks(doc.stillQuestions)}</p>
             </div>
             <Link
               href="/contact"
               className="flex h-14 whitespace-nowrap shrink-0 items-center justify-center rounded-full bg-[#89122e] px-4 text-sm font-medium text-white transition-colors hover:bg-[#750d2e]"
             >
-              Contact us
+              যোগাযোগ করুন
             </Link>
           </section>
         </article>

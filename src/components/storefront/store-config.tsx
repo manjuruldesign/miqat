@@ -12,11 +12,14 @@ export function StoreConfigProvider({ value, children }: { value: StoreConfig; c
 
 export const useStoreConfig = () => useContext(StoreConfigContext);
 
+const ZONE_LABEL_BN: Record<string, string> = { inside: "ঢাকার ভেতরে", outside: "ঢাকার বাইরে" };
+
 /** Delivery + points helpers driven by Admin → Settings. Mirrors the order function's maths. */
 export function useDeliveryRules() {
   const { delivery, loyalty, payments } = useContext(StoreConfigContext);
   const zones = delivery.zones.filter((z) => z.active);
-  const list = zones.length ? zones : DEFAULT_STORE_CONFIG.delivery.zones;
+  // Zone names stay English in Admin (and on order notes); shoppers see them in Bangla.
+  const list = (zones.length ? zones : DEFAULT_STORE_CONFIG.delivery.zones).map((z) => ({ ...z, label: ZONE_LABEL_BN[z.key] ?? z.label }));
   const zoneFor = (key: string) => list.find((z) => z.key === key) ?? list[0];
   const freeMin = delivery.free_delivery_min;
   const freeZones = list.filter((z) => z.free_eligible);
@@ -27,7 +30,7 @@ export function useDeliveryRules() {
     validZone: (key: string) => zoneFor(key).key,
     freeMin,
     /** e.g. "Inside Dhaka" — where free delivery applies. */
-    freeLabel: freeZones.map((z) => z.label).join(" or "),
+    freeLabel: freeZones.map((z) => z.label).join(" বা "),
     hasFreeDelivery: freeMin > 0 && freeZones.length > 0,
     fee: (key: string, subtotal: number) => {
       const z = zoneFor(key);

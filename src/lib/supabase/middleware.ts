@@ -44,12 +44,11 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Shoppers must have an account before placing an order or opening their
-  // account pages. First-time visitors are sent to sign up (checkout) or log
-  // in (account), and come back here afterwards via ?next=.
-  if (!user && (pathname === "/checkout" || pathname.startsWith("/checkout/") || pathname === "/account" || pathname.startsWith("/account/"))) {
+  // Guests can check out (cash on delivery). Account pages and online-payment
+  // pages still need a login; visitors come back here afterwards via ?next=.
+  if (!user && (pathname.startsWith("/checkout/") || pathname === "/account" || pathname.startsWith("/account/"))) {
     const url = request.nextUrl.clone();
-    url.pathname = pathname.startsWith("/checkout") ? "/signup" : "/login";
+    url.pathname = "/login";
     url.search = `?next=${encodeURIComponent(pathname + request.nextUrl.search)}`;
     return NextResponse.redirect(url);
   }

@@ -11,11 +11,9 @@ export type MegaFeatured = {
 
 /** Featured product per menu, in the same order as NAV_LINKS. */
 export const MEGA_FEATURED_SLUGS: Record<string, string> = {
-  "islamic-books": "the-seerah-companion",
-  watches: "minimalist-field-watch",
-  foods: "medjool-dates-1kg",
-  "panjabi-clothing": "charcoal-everyday-panjabi",
-  "attar-fragrances": "oud-al-layl-attar-6ml",
-  "islamic-gifts": "the-gifting-edit-bundle",
+  panjabi: "charcoal-everyday-panjabi",
+  watches: "miqat-classic-steel",
+  attar: "oud-al-layl-attar-6ml",
+  "gift-box": "signature-gift-box",
 };
 

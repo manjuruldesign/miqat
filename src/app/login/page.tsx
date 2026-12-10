@@ -16,7 +16,7 @@ import { startGoogleSignIn } from "@/lib/auth/google";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const INCORRECT_CREDENTIALS_MESSAGE = "Incorrect email or password. Please try again.";
+const INCORRECT_CREDENTIALS_MESSAGE = "ইমেইল বা পাসওয়ার্ড ভুল। আবার চেষ্টা করুন।";
 
 interface FieldErrors {
   email?: string;
@@ -82,10 +82,10 @@ export default function LoginPage() {
 
       <div className="flex w-full flex-col items-center gap-2 text-center tracking-[var(--tracking-regular)]">
         <h1 className="w-full text-[length:var(--text-display-sm)] leading-[var(--leading-display-sm)] font-medium text-[#0c0a20]">
-          Welcome back
+          আবার স্বাগতম
         </h1>
         <p className="w-full text-[length:var(--text-md)] leading-[var(--leading-md)] text-[#6d6c79]">
-          Log in to continue your thoughtful Islamic lifestyle.
+          চালিয়ে যেতে লগইন করুন।
         </p>
       </div>
 
@@ -96,7 +96,7 @@ export default function LoginPage() {
       <form onSubmit={handleSubmit} noValidate className="flex w-full flex-col items-center gap-6">
         <div className="flex w-full flex-col items-start gap-3">
           <Input
-            label="Email address"
+            label="ইমেইল"
             id="email"
             type="email"
             placeholder="name@example.com"
@@ -110,10 +110,10 @@ export default function LoginPage() {
             error={fieldErrors.email}
           />
           <Input
-            label="Password"
+            label="পাসওয়ার্ড"
             id="password"
             type={showPassword ? "text" : "password"}
-            placeholder="Enter your password"
+            placeholder="পাসওয়ার্ড দিন"
             autoComplete="current-password"
             value={password}
             onChange={(e) => {
@@ -125,7 +125,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={showPassword ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখান"}
                 className="flex"
               >
                 {showPassword ? (
@@ -143,10 +143,10 @@ export default function LoginPage() {
           <Checkbox
             checked={rememberMe}
             onChange={(e) => setRememberMe(e.target.checked)}
-            label="Remember me"
+            label="মনে রাখুন"
           />
           <Link href="/forgot-password" className="shrink-0 whitespace-nowrap text-[16px] font-medium text-black">
-            Forgot password?
+            পাসওয়ার্ড ভুলে গেছেন?
           </Link>
         </div>
 
@@ -155,21 +155,21 @@ export default function LoginPage() {
           disabled={loading || !email.trim() || !password}
           className="flex w-full items-center justify-center gap-2 rounded-[var(--radius-full)] bg-[var(--color-brand-500,#89122e)] hover:bg-[#750d2e] px-5 py-4 text-[length:var(--text-md)] leading-[var(--leading-md)] font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
         >
-          {loading ? "Signing in…" : "Sign in"}
+          {loading ? "লগইন হচ্ছে…" : "লগইন"}
         </button>
 
         <p className="flex items-center justify-center gap-3 text-[16px]">
-          <span className="text-[#6d6c79]">Don&apos;t have an account?</span>
-          <Suspense fallback={<span className="font-medium text-[#0c0a20]">Sign up</span>}>
+          <span className="text-[#6d6c79]">অ্যাকাউন্ট নেই?</span>
+          <Suspense fallback={<span className="font-medium text-[#0c0a20]">অ্যাকাউন্ট খুলুন</span>}>
             <SwitchAuthLink to="/signup" className="font-medium text-[#0c0a20]">
-              Sign up
+              অ্যাকাউন্ট খুলুন
             </SwitchAuthLink>
           </Suspense>
         </p>
 
         <div className="flex w-full items-center justify-center gap-3">
           <div className="h-0 w-full border-t border-[var(--color-border-default)]" />
-          <p className="shrink-0 text-[14px] text-[#85848f]">OR</p>
+          <p className="shrink-0 text-[14px] text-[#85848f]">অথবা</p>
           <div className="h-0 w-full border-t border-[var(--color-border-default)]" />
         </div>
 
@@ -179,7 +179,7 @@ export default function LoginPage() {
           className="flex w-full items-center justify-center gap-2 rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-white px-5 py-4 text-[length:var(--text-md)] leading-[var(--leading-md)] font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-opacity hover:opacity-90"
         >
           <GoogleGlyph />
-          {googleLoading ? "Opening Google…" : "Continue with Google"}
+          {googleLoading ? "Google খুলছে…" : "Google দিয়ে চালিয়ে যান"}
         </button>
         {googleError && (
           <p role="alert" className="-mt-3 w-full text-center text-sm text-[#c0392b]">

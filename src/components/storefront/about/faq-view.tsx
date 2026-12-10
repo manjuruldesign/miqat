@@ -75,9 +75,9 @@ export function FaqView() {
   return (
     <div className="flex w-full flex-col gap-10 px-5 pb-16 pt-6 md:gap-14 md:px-10 md:pb-20 md:pt-8 lg:px-20 lg:pb-[104px] lg:pt-10">
       <PageHero
-        crumbs={[{ label: "Home", href: "/" }, { label: "Help", href: "/contact" }, { label: "FAQs" }]}
-        title="Frequently asked questions"
-        description="Quick answers about orders, delivery, payment, returns and MIQAT points."
+        crumbs={[{ label: "হোম", href: "/" }, { label: "সাহায্য", href: "/contact" }, { label: "সাধারণ জিজ্ঞাসা" }]}
+        title="সাধারণ জিজ্ঞাসা"
+        description="অর্ডার, ডেলিভারি, পেমেন্ট আর রিটার্ন নিয়ে দ্রুত উত্তর।"
         image={ABOUT_IMAGES.faqHero}
         imageAlt="A MIQAT gift box with attar beside a lantern"
       >
@@ -91,7 +91,7 @@ export function FaqView() {
         >
           <SearchNormal1 size={20} variant="Linear" className="shrink-0 text-[#717784]" />
           <label htmlFor="faq-search" className="sr-only">
-            Search for an answer
+            উত্তর খুঁজুন
           </label>
           <input
             id="faq-search"
@@ -101,14 +101,14 @@ export function FaqView() {
               setQuery(e.target.value);
               if (!e.target.value) setSubmitted("");
             }}
-            placeholder="Search for an answer"
+            placeholder="উত্তর খুঁজুন"
             className="min-w-0 flex-1 bg-transparent text-base leading-6 text-[#181b25] placeholder:text-[#717784] focus:outline-none"
           />
           <button
             type="submit"
             className="h-10 shrink-0 rounded-full bg-[var(--color-brand-background,#89122e)] px-4 text-sm font-medium text-white hover:bg-[#750d2e]"
           >
-            Search
+            খুঁজুন
           </button>
         </form>
       </PageHero>
@@ -116,10 +116,10 @@ export function FaqView() {
       <div className="flex w-full flex-col items-start gap-8 lg:flex-row lg:justify-between lg:gap-10">
         {/* Topics */}
         <nav
-          aria-label="FAQ topics"
+          aria-label="বিষয়"
           className="w-full rounded-2xl border border-[#e1e4ea] px-3 pb-3 pt-4 lg:sticky lg:top-28 lg:w-[296px] lg:shrink-0"
         >
-          <p className="px-0 pb-2 text-sm font-medium leading-5 tracking-[-0.1px] text-[#717784]">Topics</p>
+          <p className="px-0 pb-2 text-sm font-medium leading-5 tracking-[-0.1px] text-[#717784]">বিষয়</p>
           <ul className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] lg:flex-col lg:gap-0.5">
             {FAQ_GROUPS.map((g) => {
               const Icon = ICONS[g.icon as IconKey];
@@ -165,7 +165,7 @@ export function FaqView() {
                 }}
                 className="font-medium text-[#89122e] underline underline-offset-2"
               >
-                Clear search
+                মুছে ফেলুন
               </button>
             </p>
           )}
@@ -229,12 +229,12 @@ export function FaqView() {
       <section className="flex w-full flex-col gap-6 rounded-[20px] bg-[#fdf1f4] p-6 md:rounded-[24px] md:p-10 lg:p-12">
         <div className="flex flex-col gap-2 tracking-[-0.1px]">
           <h2 className="font-display text-[26px] font-medium leading-[34px] text-[#181b25] md:text-[30px] md:leading-[38px]">
-            Still need help?
+            আরও সাহায্য লাগবে?
           </h2>
           <p className="text-base leading-7 text-[#525866] md:text-lg">
             Can’t find your answer? Our team is happy to help.{" "}
             <Link href="/contact" className="font-medium text-[#750d2e] underline underline-offset-2">
-              Send us a message
+              আমাদের মেসেজ করুন
             </Link>
           </p>
         </div>
@@ -242,27 +242,27 @@ export function FaqView() {
           {[
             {
               icon: Headphone,
-              label: "Call us",
+              label: "কল করুন",
               value: "+880 1848-302978",
-              note: "Saturday to Thursday, 10am–8pm",
-              cta: "Call now",
+              note: "শনি থেকে বৃহস্পতিবার, সকাল ১০টা–রাত ৮টা",
+              cta: "এখনই কল করুন",
               href: "tel:+8801848302978",
             },
             {
               icon: MessageText,
               label: "WhatsApp",
-              value: "Message us anytime",
-              note: "Replies within a few hours",
-              cta: "Open WhatsApp",
+              value: "যেকোনো সময় মেসেজ করুন",
+              note: "কয়েক ঘণ্টার মধ্যে উত্তর",
+              cta: "হোয়াটসঅ্যাপ খুলুন",
               href: WHATSAPP,
               external: true,
             },
             {
               icon: Sms,
-              label: "Email",
+              label: "ইমেইল",
               value: "hellomiqat@gmail.com",
-              note: "Replies within 24 hours",
-              cta: "Send an email",
+              note: "২৪ ঘণ্টার মধ্যে উত্তর",
+              cta: "ইমেইল করুন",
               href: "mailto:hellomiqat@gmail.com",
             },
           ].map((c) => (

@@ -65,12 +65,12 @@ export function CartView({
 
   const banner = (
     <FlowBanner
-      title="Packed by hand, delivered with care"
-      subtitle="Every item is checked before it ships. Pay in cash when your order arrives."
+      title="হাতে প্যাক করা, যত্ন করে পৌঁছে দেওয়া"
+      subtitle="পাঠানোর আগে প্রতিটি পণ্য যাচাই করা হয়। পণ্য হাতে পেয়ে টাকা দিন।"
       chips={[
-        { icon: Money, label: "Cash on delivery" },
-        { icon: Refresh2, label: "7-day easy returns" },
-        ...(cart.length ? [{ icon: Award, label: `${pointsEarned(total)} points on this order` }] : []),
+        { icon: Money, label: "ক্যাশ অন ডেলিভারি" },
+        { icon: Refresh2, label: "৭ দিনে সহজ রিটার্ন" },
+        ...(cart.length && pointsEarned(total) > 0 ? [{ icon: Award, label: `এই অর্ডারে ${pointsEarned(total)} পয়েন্ট` }] : []),
       ]}
     />
   );
@@ -81,10 +81,10 @@ export function CartView({
       {banner}
       <div className="flex w-full flex-col items-center gap-3 rounded-[20px] border border-dashed border-[#e1e4ea] px-6 py-20 text-center">
         <Image src="/illustrations/no-results.svg" alt="" width={200} height={150} />
-        <p className="text-2xl font-medium leading-8 text-[#181b25]">Your cart is empty</p>
-        <p className="max-w-[380px] text-base leading-6 text-[#525866]">Add something you love and it will wait for you here.</p>
+        <p className="text-2xl font-medium leading-8 text-[#181b25]">কার্ট খালি</p>
+        <p className="max-w-[380px] text-base leading-6 text-[#525866]">পছন্দের পণ্য যোগ করুন, এখানে অপেক্ষা করবে।</p>
         <Link href="/search" className="mt-2 inline-flex h-14 whitespace-nowrap items-center rounded-full bg-[#89122e] px-6 text-base font-medium text-white hover:bg-[#750d2e]">
-          Browse all products
+          সব পণ্য দেখুন
         </Link>
       </div>
       </>
@@ -133,18 +133,18 @@ export function CartView({
                   {l.name}
                 </Link>
                 {l.variant && <p className="text-sm leading-5 text-[#717784]">{l.variant}</p>}
-                <span className="rounded-full bg-[#ebf8cc] px-2 py-0.5 text-xs font-medium leading-4 text-[#1d4b03]">In stock</span>
+                <span className="rounded-full bg-[#ebf8cc] px-2 py-0.5 text-xs font-medium leading-4 text-[#1d4b03]">স্টকে আছে</span>
                 <div className="flex gap-4 pt-1 text-sm font-medium leading-5 text-[#525866]">
                   <button type="button" onClick={() => saveForLater(l.slug)} className="underline underline-offset-2 hover:text-[#181b25]">
-                    Save for later
+                    পরে কিনব
                   </button>
                   <button type="button" onClick={() => removeFromCart(l.slug)} className="underline underline-offset-2 hover:text-[#d54033]">
-                    Remove
+                    সরান
                   </button>
                 </div>
               </div>
               <div className="col-start-2 flex w-fit items-center rounded-full border border-[#e1e4ea]">
-                <button type="button" aria-label={`Decrease ${l.name}`} onClick={() => setCartQty(l.slug, l.qty - 1)} className="flex size-10 items-center justify-center text-lg font-medium text-[#717784] hover:text-[#181b25]">
+                <button type="button" aria-label={`${l.name} কমান`} onClick={() => setCartQty(l.slug, l.qty - 1)} className="flex size-10 items-center justify-center text-lg font-medium text-[#717784] hover:text-[#181b25]">
                   −
                 </button>
                 <span aria-live="polite" className="flex size-10 items-center justify-center text-base font-medium text-[#181b25]">
@@ -152,7 +152,7 @@ export function CartView({
                 </span>
                 <button
                   type="button"
-                  aria-label={`Increase ${l.name}`}
+                  aria-label={`${l.name} বাড়ান`}
                   disabled={l.qty >= 20}
                   onClick={() => setCartQty(l.slug, l.qty + 1)}
                   className="flex size-10 items-center justify-center text-lg font-medium text-[#717784] hover:text-[#181b25] disabled:opacity-30"
@@ -179,9 +179,9 @@ export function CartView({
               {giftBox.image && <Image src={giftBox.image} alt="" fill sizes="64px" className="object-cover" />}
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-1 tracking-[-0.1px]">
-              <p className="text-base font-medium leading-6 text-[#181b25]">Sending it as a gift?</p>
+              <p className="text-base font-medium leading-6 text-[#181b25]">উপহার হিসেবে পাঠাবেন?</p>
               <p className="text-sm leading-5 text-[#525866]">
-                Add our signature gift box · <span className={`font-medium ${PRICE}`}>{bdt(giftBox.price)}</span>
+                আমাদের সিগনেচার গিফট বক্স যোগ করুন · <span className={`font-medium ${PRICE}`}>{bdt(giftBox.price)}</span>
               </p>
             </div>
             <button
@@ -189,7 +189,7 @@ export function CartView({
               onClick={() => addSuggestion(giftBox)}
               className="h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-sm font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] hover:bg-[#f5f7fa]"
             >
-              Add gift box
+              গিফট বক্স যোগ করুন
             </button>
           </div>
         )}
@@ -197,7 +197,7 @@ export function CartView({
         {/* Suggestions */}
         {ideas.length > 0 && (
           <div className="flex flex-col gap-4 pt-4">
-            <p className="text-xl font-medium leading-[30px] tracking-[-0.1px] text-[#181b25]">You might also like</p>
+            <p className="text-xl font-medium leading-[30px] tracking-[-0.1px] text-[#181b25]">আপনার পছন্দ হতে পারে</p>
             <ul className="grid gap-4 sm:grid-cols-3">
               {ideas.map((p) => (
                 <li key={p.slug} className="flex items-center gap-3 rounded-2xl bg-[#f5f7fa] p-3">
@@ -230,11 +230,11 @@ export function CartView({
           <ul className="flex flex-col gap-2.5 text-sm leading-5 tracking-[-0.1px] text-[#525866]">
             <li className="flex items-center gap-2">
               <Money size={16} variant="Linear" color="currentColor" className="shrink-0" />
-              Cash on delivery across Bangladesh
+              সারা বাংলাদেশে ক্যাশ অন ডেলিভারি
             </li>
             <li className="flex items-center gap-2">
               <CallCalling size={16} variant="Linear" color="currentColor" className="shrink-0" />
-              We call to confirm every order before dispatch
+              পাঠানোর আগে প্রতিটি অর্ডার ফোনে কনফার্ম করি
             </li>
             <li className="flex items-center gap-2">
               <Refresh2 size={16} variant="Linear" color="currentColor" className="shrink-0" />
@@ -243,7 +243,7 @@ export function CartView({
           </ul>
         }
       >
-        <p className="text-xl font-medium leading-[30px] tracking-[-0.1px] text-[#181b25]">Order summary</p>
+        <p className="text-xl font-medium leading-[30px] tracking-[-0.1px] text-[#181b25]">অর্ডার সারাংশ</p>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -256,8 +256,8 @@ export function CartView({
             value={codeSaved ?? code}
             readOnly={!!codeSaved}
             onChange={(e) => setCode(e.target.value)}
-            placeholder="Promo or voucher code"
-            aria-label="Promo or voucher code"
+            placeholder="প্রোমো বা ভাউচার কোড"
+            aria-label="প্রোমো বা ভাউচার কোড"
             className="min-w-0 flex-1 bg-transparent text-base leading-6 text-[#181b25] outline-none placeholder:text-[#717784]"
           />
           {codeSaved ? (
@@ -269,37 +269,37 @@ export function CartView({
               }}
               className="h-10 shrink-0 rounded-full border border-[#e1e4ea] px-4 text-sm font-medium text-[#181b25]"
             >
-              Remove
+              সরান
             </button>
           ) : (
             <button type="submit" className="h-10 shrink-0 rounded-full border border-[#e1e4ea] bg-white px-4 text-sm font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)]">
-              Apply
+              যোগ করুন
             </button>
           )}
         </form>
         {codeSaved && <p className="-mt-3 text-xs leading-4 text-[#525866]">We’ll check {codeSaved} and apply it at checkout.</p>}
         <div className="h-px w-full bg-[#f2f5f8]" />
         <dl className="flex flex-col gap-[18px]">
-          <SummaryLine size="md" label={`Subtotal (${count} ${count === 1 ? "item" : "items"})`} value={bdt(subtotal)} />
-          {savings > 0 && <SummaryLine size="md" label="You save" value={`−${bdt(savings)}`} tone="success" />}
-          <SummaryLine size="md" label={`Delivery · ${zoneInfo.label}`} value={fee ? bdt(fee) : "Free"} />
+          <SummaryLine size="md" label={`সাবটোটাল (${count}টি পণ্য)`} value={bdt(subtotal)} />
+          {savings > 0 && <SummaryLine size="md" label="আপনার সাশ্রয়" value={`−${bdt(savings)}`} tone="success" />}
+          <SummaryLine size="md" label={`ডেলিভারি · ${zoneInfo.label}`} value={fee ? bdt(fee) : "ফ্রি"} />
         </dl>
         <div className="h-px w-full bg-[#f2f5f8]" />
         <div className="flex items-center justify-between font-medium tracking-[-0.1px]">
-          <span className="text-xl leading-[30px] text-[#181b25]">Total</span>
+          <span className="text-xl leading-[30px] text-[#181b25]">মোট</span>
           <span className={`text-2xl leading-8 ${PRICE}`}>{bdt(total)}</span>
         </div>
         {usable > 0 && (
           <p className="flex items-center gap-2.5 rounded-xl bg-[#fdf1f4] px-3.5 py-3 text-sm font-medium leading-5 tracking-[-0.1px] text-[#750d2e]">
             <Award size={18} variant="Linear" color="currentColor" className="shrink-0" />
-            You have {balance.toLocaleString("en-US")} points — use up to {bdt(usable)} at checkout
+            আপনার {balance.toLocaleString("en-US")} পয়েন্ট আছে — চেকআউটে {bdt(usable)} পর্যন্ত ব্যবহার করুন
           </p>
         )}
         <Link
           href={checkoutHref}
           className="flex items-center justify-center gap-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
         >
-          Proceed to checkout
+          চেকআউটে যান
           <ArrowRight2 size={20} variant="Linear" color="currentColor" />
         </Link>
       </SummaryShell>

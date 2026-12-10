@@ -4,59 +4,54 @@ import { productImages } from "./product-content";
 
 /** Short labels used across the navbar, footer and filters. */
 export const CATEGORY_LABEL: Record<string, string> = {
-  "islamic-books": "Books",
-  watches: "Watches",
-  foods: "Foods",
-  "panjabi-clothing": "Fashion",
-  "attar-fragrances": "Fragrance",
-  "islamic-gifts": "Gift items",
-  "home-lifestyle": "Home & prayer",
+  panjabi: "পাঞ্জাবি",
+  watches: "ঘড়ি",
+  attar: "আতর",
+  "gift-box": "গিফট বক্স",
 };
 
-const CATEGORY_IMAGE: Record<string, string> = {
-  "islamic-books": "/home/categories/books.png",
+export const CATEGORY_IMAGE: Record<string, string> = {
+  panjabi: "/home/categories/fashion.png",
   watches: "/home/categories/watches.png",
-  foods: "/home/categories/foods.png",
-  "panjabi-clothing": "/home/categories/fashion.png",
-  "attar-fragrances": "/home/categories/fragrance.png",
-  "islamic-gifts": "/home/categories/gifts.png",
+  attar: "/home/categories/fragrance.png",
+  "gift-box": "/home/categories/gifts.png",
 };
 
-const PICK_IMAGE: Record<string, string> = {
-  "the-seekers-journal": "/home/picks/the-seekers-journal.png",
-  "raw-sundarbans-honey-500g": "/home/picks/raw-sundarbans-honey-500g.png",
-  "velvet-prayer-mat-maroon": "/home/picks/velvet-prayer-mat-maroon.png",
-};
 
-export const MOMENTS = ["Jumu’ah", "Ramadan", "Gifting", "Daily reading", "Iftar table"] as const;
+/** "Shop by moment" keys (used in ?moment=) — same groupings as the homepage moments. */
+export const MOMENTS = ["jumuah", "eid", "wedding", "gifting", "everyday"] as const;
 export type Moment = (typeof MOMENTS)[number];
+export const MOMENT_LABEL: Record<Moment, string> = {
+  jumuah: "জুম্মা",
+  eid: "ঈদ",
+  wedding: "বিয়ে ও নিকাহ",
+  gifting: "উপহার",
+  everyday: "প্রতিদিন",
+};
 
-/** Which "Shop by moment" chips a product belongs to — same groupings as the homepage moments. */
 function momentsFor(slug: string, cat: string | null): Moment[] {
   const m = new Set<Moment>();
   const has = (...words: string[]) => words.some((w) => slug.includes(w));
-  if (cat === "panjabi-clothing" || cat === "attar-fragrances" || cat === "watches" || has("prayer-cap", "prayer-mat"))
-    m.add("Jumu’ah");
-  if (cat === "islamic-books" || has("tasbih", "journal", "dates", "ramadan", "prayer-mat")) m.add("Ramadan");
-  if (cat === "islamic-gifts" || slug.endsWith("-bundle") || has("gift")) m.add("Gifting");
-  if (cat === "islamic-books" && !slug.endsWith("-bundle")) m.add("Daily reading");
-  if (cat === "foods" || has("iftar", "dates", "honey")) m.add("Iftar table");
+  const gift = cat === "gift-box" || slug.endsWith("-bundle") || has("gift");
+  if (cat === "panjabi" || cat === "attar" || cat === "watches") m.add("jumuah");
+  if (cat === "panjabi" || cat === "attar" || gift) m.add("eid");
+  if (gift || cat === "watches" || has("nikah", "wedding", "groom")) m.add("wedding");
+  if (gift || cat === "watches" || cat === "attar") m.add("gifting");
+  if (cat === "watches" || cat === "attar") m.add("everyday");
   return [...m];
 }
 
 /** "Featured" order (Figma 4371:12721); anything not listed follows in catalog order. */
 const FEATURED = [
-  "the-seekers-journal",
-  "oud-al-layl-attar-6ml",
   "charcoal-everyday-panjabi",
-  "minimalist-field-watch",
-  "medjool-dates-1kg",
-  "classic-reading-set-3-books",
-  "raw-sundarbans-honey-500g",
-  "cream-everyday-panjabi",
-  "velvet-prayer-mat-maroon",
-  "wooden-tasbih-33-beads",
+  "miqat-classic-steel",
+  "oud-al-layl-attar-6ml",
   "signature-gift-box",
+  "cream-everyday-panjabi",
+  "miqat-heritage-leather",
+  "fresh-attar-daytime",
+  "the-fragrance-duo-bundle",
+  "minimalist-field-watch",
 ];
 const rank = (slug: string) => {
   const i = FEATURED.indexOf(slug);
@@ -127,10 +122,10 @@ export async function getShopCatalog(supabase: SupabaseClient): Promise<ShopProd
       image:
         coverImage(r.product_images) ??
         productImages(r.slug, [])[0] ??
-        PICK_IMAGE[r.slug] ?? (cat ? CATEGORY_IMAGE[cat] ?? null : null),
+        (cat ? CATEGORY_IMAGE[cat] ?? null : null),
       inStock: prices.length > 0,
       isBundle,
-      readyToGift: isBundle || cat === "islamic-gifts",
+      readyToGift: isBundle || cat === "gift-box",
       moments: momentsFor(r.slug, cat),
       createdAt: r.created_at,
     };

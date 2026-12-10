@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { POINTS, POINTS_HISTORY, type PointsHistoryRow } from "@/lib/storefront/account";
+import { POINTS, POINTS_ENABLED, POINTS_HISTORY, type PointsHistoryRow } from "@/lib/storefront/account";
 
 export type RedeemedVoucher = { voucherId: string; code: string; title: string; validTill: string; cost: number };
 
@@ -12,7 +12,9 @@ type PointsState = {
 };
 
 const KEY = "miqat.points.v1";
-const DEFAULT: PointsState = { balance: POINTS.balance, history: POINTS_HISTORY, vouchers: [] };
+const DEFAULT: PointsState = POINTS_ENABLED
+  ? { balance: POINTS.balance, history: POINTS_HISTORY, vouchers: [] }
+  : { balance: 0, history: [], vouchers: [] };
 
 let state: PointsState = DEFAULT;
 let hydrated = false;
@@ -23,7 +25,7 @@ function hydrate() {
   hydrated = true;
   try {
     const raw = window.localStorage.getItem(KEY);
-    if (raw) state = { ...DEFAULT, ...(JSON.parse(raw) as PointsState) };
+    if (raw && POINTS_ENABLED) state = { ...DEFAULT, ...(JSON.parse(raw) as PointsState) };
   } catch {
     /* storage unavailable */
   }

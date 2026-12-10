@@ -40,7 +40,7 @@ export async function getCustomerOrders(): Promise<AccountOrder[]> {
         itemCount: o.order_items.reduce((n, i) => n + i.quantity, 0),
         total: Number(o.total),
         thumbs: names,
-        detail: o.status === "cancelled" ? "Cancelled" : status === "to-confirm" ? "We’ll call to confirm" : "In progress",
+        detail: o.status === "cancelled" ? "বাতিল" : status === "to-confirm" ? "ফোনে কনফার্ম করব" : "চলছে",
         progress: status === "packed" ? 0.35 : status === "on-the-way" ? 0.65 : undefined,
         secondaryAction: status === "delivered" ? "Write a review" : status === "returned" ? "Reorder" : "Track order",
       };

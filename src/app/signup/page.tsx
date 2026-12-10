@@ -71,7 +71,7 @@ export default function SignupPage() {
 
     if (error) {
       if (/registered|exists/i.test(error.message)) {
-        setFieldErrors({ email: "An account with this email already exists." });
+        setFieldErrors({ email: "এই ইমেইলে আগেই একটি অ্যাকাউন্ট আছে।" });
       } else {
         setFieldErrors({ email: error.message });
       }
@@ -82,7 +82,7 @@ export default function SignupPage() {
     // email is already registered and confirmed (it doesn't error in that
     // case, to avoid leaking which emails exist) — treat that the same way.
     if (data.user && data.user.identities && data.user.identities.length === 0) {
-      setFieldErrors({ email: "An account with this email already exists." });
+      setFieldErrors({ email: "এই ইমেইলে আগেই একটি অ্যাকাউন্ট আছে।" });
       return;
     }
 
@@ -143,11 +143,10 @@ export default function SignupPage() {
 
         <div className="flex w-full flex-col items-center gap-2 text-center tracking-[var(--tracking-regular)]">
           <h1 className="w-full text-[length:var(--text-display-sm)] leading-[var(--leading-display-sm)] font-medium text-[#0c0a20]">
-            Verify your email
+            ইমেইল যাচাই করুন
           </h1>
           <p className="w-full text-[length:var(--text-md)] leading-[var(--leading-md)] text-[#6d6c79]">
-            We&apos;ve sent a 5-digit code to your email address. Enter it below to verify your
-            account.
+            আপনার ইমেইলে ৫ সংখ্যার একটি কোড পাঠিয়েছি। অ্যাকাউন্ট যাচাই করতে নিচে কোডটি দিন।
           </p>
         </div>
 
@@ -159,7 +158,7 @@ export default function SignupPage() {
           <button
             type="button"
             onClick={() => setStep("form")}
-            aria-label="Edit email address"
+            aria-label="ইমেইল বদলান"
             className="flex"
           >
             <Edit2 variant="Bulk" size={20} color="currentColor" />
@@ -178,7 +177,7 @@ export default function SignupPage() {
           />
           {otpError && (
             <p className="w-full text-center text-[length:var(--text-sm,14px)] text-[var(--color-error-500)]">
-              That code isn&apos;t right. Please check and try again.
+              কোডটি সঠিক নয়। দেখে আবার চেষ্টা করুন।
             </p>
           )}
 
@@ -188,7 +187,7 @@ export default function SignupPage() {
               disabled={verifying || otp.length < 5}
               className="flex w-full items-center justify-center gap-2 rounded-[var(--radius-full)] bg-[var(--color-brand-500,#89122e)] px-5 py-4 text-[length:var(--text-md)] leading-[var(--leading-md)] font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
             >
-              {verifying ? "Verifying…" : "Verify email"}
+              {verifying ? "যাচাই হচ্ছে…" : "ইমেইল যাচাই করুন"}
             </button>
             <button
               type="button"
@@ -196,7 +195,7 @@ export default function SignupPage() {
               disabled={resending}
               className="text-[length:var(--text-md)] leading-[var(--leading-md)] font-medium text-[#181b25] disabled:opacity-60"
             >
-              {resending ? "Sending…" : "Resend code"}
+              {resending ? "পাঠানো হচ্ছে…" : "আবার কোড পাঠান"}
             </button>
           </div>
         </form>
@@ -210,10 +209,10 @@ export default function SignupPage() {
 
       <div className="flex w-full flex-col items-center gap-2 text-center tracking-[var(--tracking-regular)]">
         <h1 className="w-full text-[length:var(--text-display-sm)] leading-[var(--leading-display-sm)] font-medium text-[#0c0a20]">
-          Join the MIQAT community
+          MIQAT-এ অ্যাকাউন্ট খুলুন
         </h1>
         <p className="w-full text-[length:var(--text-md)] leading-[var(--leading-md)] text-[#6d6c79]">
-          Discover thoughtfully curated essentials for a more meaningful everyday lifestyle.
+          অর্ডার করতে, ডেলিভারি ট্র্যাক করতে আর পছন্দের পণ্য সেভ রাখতে অ্যাকাউন্ট খুলুন।
         </p>
       </div>
 
@@ -224,10 +223,10 @@ export default function SignupPage() {
       <form onSubmit={handleSubmit} noValidate className="flex w-full flex-col items-center gap-6">
         <div className="flex w-full flex-col items-start gap-3">
           <Input
-            label="Full name"
+            label="পুরো নাম"
             id="fullName"
             type="text"
-            placeholder="Enter your full name"
+            placeholder="আপনার পুরো নাম"
             autoComplete="name"
             value={fullName}
             onChange={(e) => {
@@ -238,7 +237,7 @@ export default function SignupPage() {
             error={fieldErrors.fullName}
           />
           <Input
-            label="Email address"
+            label="ইমেইল"
             id="email"
             type="email"
             placeholder="name@example.com"
@@ -252,10 +251,10 @@ export default function SignupPage() {
             error={fieldErrors.email}
           />
           <Input
-            label="Password"
+            label="পাসওয়ার্ড"
             id="password"
             type={showPassword ? "text" : "password"}
-            placeholder="Create a password"
+            placeholder="একটি পাসওয়ার্ড দিন"
             autoComplete="new-password"
             value={password}
             onChange={(e) => {
@@ -267,7 +266,7 @@ export default function SignupPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={showPassword ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখান"}
                 className="flex"
               >
                 {showPassword ? (
@@ -286,21 +285,21 @@ export default function SignupPage() {
           disabled={loading || !fullName.trim() || !email.trim() || !password}
           className="flex w-full items-center justify-center gap-2 rounded-[var(--radius-full)] bg-[var(--color-brand-500,#89122e)] hover:bg-[#750d2e] px-5 py-4 text-[length:var(--text-md)] leading-[var(--leading-md)] font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
         >
-          {loading ? "Creating account…" : "Create account"}
+          {loading ? "অ্যাকাউন্ট খোলা হচ্ছে…" : "অ্যাকাউন্ট খুলুন"}
         </button>
 
         <p className="flex items-center justify-center gap-3 text-[16px]">
-          <span className="text-[#6d6c79]">Already have an account?</span>
+          <span className="text-[#6d6c79]">আগেই অ্যাকাউন্ট আছে?</span>
           <Suspense fallback={<span className="font-medium text-[#0c0a20]">Log in</span>}>
             <SwitchAuthLink to="/login" className="font-medium text-[#0c0a20]">
-              Log in
+              লগইন
             </SwitchAuthLink>
           </Suspense>
         </p>
 
         <div className="flex w-full items-center justify-center gap-3">
           <div className="h-0 w-full border-t border-[var(--color-border-default)]" />
-          <p className="shrink-0 text-[14px] text-[#85848f]">OR</p>
+          <p className="shrink-0 text-[14px] text-[#85848f]">অথবা</p>
           <div className="h-0 w-full border-t border-[var(--color-border-default)]" />
         </div>
 
@@ -310,7 +309,7 @@ export default function SignupPage() {
           className="flex w-full items-center justify-center gap-2 rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-white px-5 py-4 text-[length:var(--text-md)] leading-[var(--leading-md)] font-medium text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-opacity hover:opacity-90"
         >
           <GoogleGlyph />
-          {googleLoading ? "Opening Google…" : "Continue with Google"}
+          {googleLoading ? "Google খুলছে…" : "Google দিয়ে চালিয়ে যান"}
         </button>
         {googleError && (
           <p role="alert" className="-mt-3 w-full text-center text-sm text-[#c0392b]">

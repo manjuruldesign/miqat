@@ -79,8 +79,8 @@ export async function getBagSeed(supabase: SupabaseClient): Promise<BagSeed> {
 }
 
 export const DELIVERY_ZONES = {
-  inside: { label: "Inside Dhaka", eta: "Arrives in 2–3 days", fee: 70 },
-  outside: { label: "Outside Dhaka", eta: "Arrives in 3–5 days", fee: 130 },
+  inside: { label: "ঢাকার ভেতরে", eta: "২–৩ দিনে পৌঁছাবে", fee: 70 },
+  outside: { label: "ঢাকার বাইরে", eta: "৩–৫ দিনে পৌঁছাবে", fee: 130 },
 } as const;
 export type DeliveryZone = keyof typeof DELIVERY_ZONES;
 

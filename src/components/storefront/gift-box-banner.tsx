@@ -39,17 +39,17 @@ export function GiftBoxBanner({ banner = DEFAULT_CONTENT.banners.giftbox }: { ba
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <Link
-            href={banner.cta_href || "/category/islamic-gifts"}
+            href={banner.cta_href || "/category/gift-box"}
             className="inline-flex items-center justify-center gap-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
           >
-            {banner.cta_label || "Shop gift boxes"}
+            {banner.cta_label || "গিফট বক্স দেখুন"}
             <ArrowRight2 size={20} variant="Linear" />
           </Link>
           <Link
             href="#bundles"
             className="group inline-flex items-center gap-2 py-2 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] hover:text-[#750d2e]"
           >
-            See signature bundles
+            কম্বোগুলো দেখুন
             <ArrowRight2 size={20} variant="Linear" className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>

@@ -74,7 +74,7 @@ export async function Navbar({ categories = [] }: { categories?: ListingCategory
         <Link
           href="/"
           className="flex h-7 shrink-0 items-center lg:min-w-[160px] lg:flex-1 lg:basis-0 lg:group-data-[search-open]/nav:flex-none lg:group-data-[search-open]/nav:basis-auto lg:group-data-[search-open]/nav:pr-6"
-          aria-label="MIQAT home"
+          aria-label="MIQAT হোম"
         >
           <MiqatLogo height={28} />
         </Link>

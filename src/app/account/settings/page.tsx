@@ -6,7 +6,7 @@ export default async function SettingsPage() {
   const viewer = await getAccountViewer();
   return (
     <>
-      <PageHeader title="Settings" subtitle="Choose how MIQAT talks to you and keep your account secure." />
+      <PageHeader title="সেটিংস" subtitle="MIQAT কীভাবে যোগাযোগ করবে বেছে নিন, অ্যাকাউন্ট নিরাপদ রাখুন।" />
       <SettingsPanel
         signedIn={viewer.signedIn}
         phone={viewer.phone}

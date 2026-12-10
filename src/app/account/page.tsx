@@ -6,7 +6,7 @@ export default async function MyAccountPage() {
   const viewer = await getAccountViewer();
   return (
     <>
-      <PageHeader title="My account" subtitle="Keep your details up to date so deliveries reach you without a call-back." />
+      <PageHeader title="আমার অ্যাকাউন্ট" subtitle="তথ্য হালনাগাদ রাখুন, যাতে ডেলিভারি ঝামেলা ছাড়াই পৌঁছায়।" />
       <ProfileForm
         signedIn={viewer.signedIn}
         name={viewer.fullName}

@@ -4,22 +4,22 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LABELS: Record<string, string> = {
-  orders: "My orders",
-  addresses: "Addresses",
+  orders: "আমার অর্ডার",
+  addresses: "ঠিকানা",
   points: "MIQAT points",
-  wishlist: "Wishlist",
-  settings: "Settings",
-  help: "Help & support",
+  wishlist: "উইশলিস্ট",
+  settings: "সেটিংস",
+  help: "সাহায্য",
 };
 
 export function AccountBreadcrumb() {
   const pathname = usePathname();
   const sub = pathname.split("/")[2];
-  const crumbs: { label: string; href?: string }[] = [{ label: "Home", href: "/" }];
+  const crumbs: { label: string; href?: string }[] = [{ label: "হোম", href: "/" }];
   if (sub && LABELS[sub]) {
-    crumbs.push({ label: "My account", href: "/account" }, { label: LABELS[sub] });
+    crumbs.push({ label: "আমার অ্যাকাউন্ট", href: "/account" }, { label: LABELS[sub] });
   } else {
-    crumbs.push({ label: "My account" });
+    crumbs.push({ label: "আমার অ্যাকাউন্ট" });
   }
   return (
     <nav aria-label="Breadcrumb" className="flex items-start gap-2 whitespace-nowrap text-sm leading-5 tracking-[-0.1px]">

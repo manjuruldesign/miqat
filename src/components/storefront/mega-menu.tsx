@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Add, Award, Bag2, BagHappy, Book, BookSaved, Cake, Candle, ColorSwatch, Coffee, Crown1, Cup, Diamonds, Drop, Gift, Heart, Moon, ShoppingBag, Star1, Watch, ArrowDown2 } from "@/lib/iconsax";
+import { Add, Bag2, BagHappy, Candle, ColorSwatch, Crown1, Diamonds, Drop, Gift, Heart, Moon, ShoppingBag, Star1, Watch, ArrowDown2 } from "@/lib/iconsax";
 import type { Icon } from "iconsax-react";
 import type { ListingCategory } from "@/lib/storefront/listing";
 import { useStoreConfig } from "@/components/storefront/store-config";
@@ -17,59 +17,42 @@ type MegaMenuEntry = {
   subItems: SubItem[];
 };
 
+/**
+ * Dropdown content per category. A dropdown shows only when it is switched on for that
+ * category in Admin → Products → Store menu ("Dropdown"); otherwise the header shows a plain link.
+ */
 const MEGA_MENU: Record<string, MegaMenuEntry> = {
-  "islamic-books": {
+  panjabi: {
     subItems: [
-      { label: "Quran & tafsir", icon: BookSaved },
-      { label: "Seerah & history", icon: Book },
-      { label: "Self improvement", icon: Award },
-      { label: "Islamic lifestyle", icon: Moon },
-      { label: "Kids' books", icon: Star1 },
+      { label: "ঈদ কালেকশন", icon: Star1 },
+      { label: "প্রতিদিনের পাঞ্জাবি", icon: ShoppingBag },
+      { label: "প্রিমিয়াম পাঞ্জাবি", icon: Crown1 },
+      { label: "বিয়ের পাঞ্জাবি", icon: Diamonds },
+      { label: "বাচ্চাদের পাঞ্জাবি", icon: Bag2 },
     ],
   },
   watches: {
     subItems: [
-      { label: "Men's watches", icon: Watch },
-      { label: "Women's watches", icon: Diamonds },
-      { label: "Leather strap", icon: ColorSwatch },
-      { label: "Chronograph", icon: Crown1 },
-      { label: "Gift sets", icon: Gift },
+      { label: "স্টিল বেল্ট", icon: Watch },
+      { label: "লেদার বেল্ট", icon: ColorSwatch },
+      { label: "মিনিমাল ঘড়ি", icon: Diamonds },
+      { label: "ঘড়ির গিফট সেট", icon: Gift },
     ],
   },
-  foods: {
+  attar: {
     subItems: [
-      { label: "Dates & honey", icon: Drop },
-      { label: "Nuts & dried fruit", icon: Cake },
-      { label: "Beverages", icon: Coffee },
-      { label: "Snacks", icon: Cup },
-      { label: "Gift hampers", icon: Gift },
+      { label: "উদ আতর", icon: Drop },
+      { label: "ফ্লোরাল আতর", icon: Candle },
+      { label: "মাস্ক আতর", icon: Moon },
+      { label: "আতর গিফট সেট", icon: Gift },
     ],
   },
-  "panjabi-clothing": {
+  "gift-box": {
     subItems: [
-      { label: "Panjabi", icon: ShoppingBag },
-      { label: "Thobe & jubba", icon: Bag2 },
-      { label: "Modest wear", icon: ColorSwatch },
-      { label: "Kids' fashion", icon: Star1 },
-      { label: "Accessories", icon: Diamonds },
-    ],
-  },
-  "attar-fragrances": {
-    subItems: [
-      { label: "Oud attars", icon: Drop },
-      { label: "Floral attars", icon: Candle },
-      { label: "Musk", icon: Moon },
-      { label: "Gift sets", icon: Gift },
-      { label: "Travel size", icon: Bag2 },
-    ],
-  },
-  "islamic-gifts": {
-    subItems: [
-      { label: "Prayer essentials", icon: Moon },
-      { label: "Gift hampers", icon: Gift },
-      { label: "Home décor", icon: Candle },
-      { label: "Kids' gifts", icon: Star1 },
-      { label: "Corporate gifting", icon: Crown1 },
+      { label: "ঈদ গিফট বক্স", icon: Star1 },
+      { label: "বিয়ের গিফট বক্স", icon: Diamonds },
+      { label: "পাঞ্জাবি + ঘড়ি কম্বো", icon: Gift },
+      { label: "আতর কম্বো", icon: Drop },
     ],
   },
 };
@@ -116,22 +99,24 @@ export function MegaMenuNav({
     >
       {menu.map((item) => {
         const isOpen = open === item.slug;
-        const entry = MEGA_MENU[item.slug];
+        const entry = item.dropdown ? MEGA_MENU[item.slug] : undefined;
         const feat = featured[item.slug];
         return (
           <div key={item.slug} className="relative" onMouseEnter={() => openNow(item.slug)}>
             <Link
               href={`/category/${item.slug}`}
-              className={`flex items-center gap-[2px] whitespace-nowrap rounded-xl py-2.5 pl-2 pr-1.5 text-xs xl:pl-3 xl:pr-2.5 tracking-[-0.12px] transition-colors ${
+              className={`flex items-center gap-[2px] whitespace-nowrap rounded-xl px-3 py-2.5 text-sm xl:px-4 tracking-[-0.12px] transition-colors ${
                 isOpen ? "bg-[#f5f7fa] text-[#181b25]" : "text-[#525866] hover:bg-[#f9f9f9] hover:text-[#181b25]"
               }`}
             >
               {item.label}
-              <ArrowDown2
-                size={16}
-                variant="Linear"
-                className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
-              />
+              {entry && (
+                <ArrowDown2
+                  size={16}
+                  variant="Linear"
+                  className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
+                />
+              )}
             </Link>
 
             {isOpen && entry && (

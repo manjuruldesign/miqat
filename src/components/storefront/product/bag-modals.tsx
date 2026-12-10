@@ -27,7 +27,7 @@ export function AddedToCartModal({ item, onClose }: { item: AddedItem; onClose: 
           <circle cx="14" cy="14" r="14" fill="#3d8b2f" />
           <path d="M8.5 14.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <h2 className="flex-1 text-lg font-medium leading-7 tracking-[-0.1px] text-[#181b25]">Added to your cart</h2>
+        <h2 className="flex-1 text-lg font-medium leading-7 tracking-[-0.1px] text-[#181b25]">কার্টে যোগ হয়েছে</h2>
         <CloseButton onClick={onClose} className="!size-8 !bg-[#f3f3f4]" />
       </div>
       <div className="h-px w-full bg-[#f2f5f8]" />
@@ -68,30 +68,30 @@ export function AddedToCartModal({ item, onClose }: { item: AddedItem; onClose: 
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between tracking-[-0.1px]">
             <span className="text-base leading-6 text-[#525866]">
-              Cart subtotal ({count} {count === 1 ? "item" : "items"})
+              কার্ট সাবটোটাল ({count}টি পণ্য)
             </span>
             <span className="text-lg font-medium leading-7 text-[#d54033]">{bdt(subtotal)}</span>
           </div>
           {points > 0 && (
             <p className="flex items-center gap-1.5 text-sm font-medium leading-5 tracking-[-0.1px] text-[#750d2e]">
               <Award size={16} variant="Linear" color="currentColor" />
-              You’ll earn {points} MIQAT points on this cart
+              এই কার্টে {points} MIQAT পয়েন্ট পাবেন
             </p>
           )}
         </div>
       </div>
       <div className="flex gap-3 px-6 pb-6">
         <button type="button" onClick={onClose} className={btnSecondary}>
-          Continue shopping
+          কেনাকাটা চালিয়ে যান
         </button>
         <Link href="/cart" className={btnPrimary}>
-          View cart
+          কার্ট দেখুন
           <ArrowRight2 size={20} variant="Linear" color="currentColor" />
         </Link>
       </div>
       <div className="flex justify-center pb-5">
         <Link href="/checkout" className="text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25] underline underline-offset-2">
-          Or checkout now
+          অথবা এখনই চেকআউট করুন
         </Link>
       </div>
     </Dialog>
@@ -169,7 +169,7 @@ export type ShareProduct = { slug: string; name: string; price: number | null; c
 export function ShareModal({ product, onClose }: { product: ShareProduct; onClose: () => void }) {
   const url = `https://miqat.bd/product/${product.slug}`;
   const [copied, setCopied] = useState(false);
-  const text = `${product.name} on MIQAT`;
+  const text = `MIQAT-এ ${product.name}`;
   const enc = encodeURIComponent;
   const targets: { name: string; href?: string; copy?: boolean }[] = [
     { name: "WhatsApp", href: `https://wa.me/?text=${enc(`${text} — ${url}`)}` },
@@ -196,8 +196,8 @@ export function ShareModal({ product, onClose }: { product: ShareProduct; onClos
       <div className="flex flex-col gap-5 overflow-y-auto p-6">
         <div className="flex items-center gap-3">
           <div className="flex min-w-0 flex-1 flex-col gap-0.5 tracking-[-0.1px]">
-            <h2 className="text-lg font-medium leading-7 text-[#181b25]">Share this product</h2>
-            <p className="text-sm leading-5 text-[#717784]">Send it to someone who’d love it</p>
+            <h2 className="text-lg font-medium leading-7 text-[#181b25]">শেয়ার করুন</h2>
+            <p className="text-sm leading-5 text-[#717784]">যার ভালো লাগবে, তাকে পাঠান</p>
           </div>
           <CloseButton onClick={onClose} className="!size-8 !bg-[#f3f3f4]" />
         </div>
@@ -226,18 +226,18 @@ export function ShareModal({ product, onClose }: { product: ShareProduct; onClos
         </div>
 
         <div className="flex flex-col gap-2">
-          <span className="text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25]">Product link</span>
+          <span className="text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25]">পণ্যের লিংক</span>
           <div className="flex h-14 items-center gap-2.5 rounded-full border border-[#e1e4ea] pl-5 pr-2">
             <span className="min-w-0 flex-1 truncate text-base leading-6 text-[#525866]">miqat.bd/product/{product.slug}</span>
             <button type="button" onClick={copy} className="h-10 shrink-0 rounded-full bg-[#89122e] px-4 text-sm font-medium text-white hover:bg-[#750d2e]">
-              {copied ? "Copied" : "Copy link"}
+              {copied ? "কপি হয়েছে" : "লিংক কপি করুন"}
             </button>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
           <span className="h-px flex-1 bg-[#f2f5f8]" />
-          <span className="text-sm leading-5 text-[#717784]">Or share to</span>
+          <span className="text-sm leading-5 text-[#717784]">অথবা শেয়ার করুন</span>
           <span className="h-px flex-1 bg-[#f2f5f8]" />
         </div>
 
@@ -248,7 +248,7 @@ export function ShareModal({ product, onClose }: { product: ShareProduct; onClos
                 key={t.name}
                 type="button"
                 onClick={copy}
-                title="Instagram has no web share — the link is copied so you can paste it in a story or DM"
+                title="ইনস্টাগ্রামে সরাসরি শেয়ার হয় না — লিংক কপি হয়েছে, স্টোরি বা মেসেজে পেস্ট করুন"
                 className="flex h-14 whitespace-nowrap items-center justify-center gap-2 rounded-full border border-[#e1e4ea] bg-white px-6 text-base font-medium text-[#181b25] hover:border-[#cacfd8]"
               >
                 <Logo name={t.name} />
@@ -271,7 +271,7 @@ export function ShareModal({ product, onClose }: { product: ShareProduct; onClos
 
         <p className="flex items-start gap-2.5 rounded-xl bg-[#fdf1f4] px-3.5 py-3 text-sm font-medium leading-5 tracking-[-0.1px] text-[#750d2e]">
           <Box size={18} variant="Linear" color="currentColor" className="shrink-0" />
-          Buying it as a gift? Add the signature gift box from your cart.
+          উপহার দেবেন? কার্ট থেকে সিগনেচার গিফট বক্স যোগ করুন।
         </p>
       </div>
     </Dialog>

@@ -61,7 +61,7 @@ export function OrderPlacedModal({ order }: { order: PlacedOrder }) {
       <div className="flex flex-col items-center gap-3 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] px-8 pb-5 pt-7 text-center tracking-[-0.1px]">
         <PlacedBadge />
         <h2 id="order-placed-title" className="text-[26px] font-medium leading-[34px] text-[#181b25] md:text-[30px] md:leading-[38px]">
-          Your order is placed
+          আপনার অর্ডার হয়েছে
         </h2>
         <p className="text-base leading-6 text-[#525866]">
           JazakAllahu khayran, {first}. We’ll call to confirm, then send updates by SMS.
@@ -86,7 +86,7 @@ export function OrderPlacedModal({ order }: { order: PlacedOrder }) {
               <p className="flex items-center gap-2 whitespace-nowrap font-medium">
                 <span className="truncate text-base leading-6 text-[#181b25]">Order {order.id}</span>
                 <button type="button" onClick={copy} className="text-xs leading-4 text-[#750d2e] underline underline-offset-2">
-                  {copied ? "Copied" : "Copy"}
+                  {copied ? "কপি হয়েছে" : "কপি"}
                 </button>
               </p>
               <p className="text-sm leading-5 text-[#717784]">
@@ -94,29 +94,29 @@ export function OrderPlacedModal({ order }: { order: PlacedOrder }) {
               </p>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-0.5 tracking-[-0.1px]">
-              <span className="text-xs leading-4 text-[#717784]">Total</span>
+              <span className="text-xs leading-4 text-[#717784]">মোট</span>
               <span className="text-lg font-medium leading-7 text-[#d54033]">{formatBDT(order.total)}</span>
             </div>
           </div>
           <Row
             icon={<Money size={20} variant="Linear" color="currentColor" />}
-            label="Payment"
+            label="পেমেন্ট"
             title={order.payment}
             sub={cod ? `Pay ${formatBDT(order.total)} when it arrives` : "We’ll confirm payment when we call"}
           />
           <Row
             icon={<Location size={20} variant="Linear" color="currentColor" />}
-            label="Deliver to"
+            label="ডেলিভারি ঠিকানা"
             title={`${order.name}  ·  ${order.phone}`}
             sub={order.address}
           />
-          <Row icon={<Truck size={20} variant="Linear" color="currentColor" />} label="Estimated delivery" title={order.eta} sub={order.zone} />
+          <Row icon={<Truck size={20} variant="Linear" color="currentColor" />} label="সম্ভাব্য ডেলিভারি" title={order.eta} sub={order.zone} />
         </div>
 
         {order.pointsToEarn > 0 && (
           <p className="flex items-center gap-2.5 rounded-xl bg-[#fdf1f4] px-4 py-3 text-sm font-medium leading-5 tracking-[-0.1px] text-[#750d2e]">
             <Award size={18} variant="Linear" color="currentColor" className="shrink-0" />
-            You’ll earn {order.pointsToEarn} MIQAT points once this order is delivered
+            অর্ডার ডেলিভারি হলে {order.pointsToEarn} MIQAT পয়েন্ট পাবেন
           </p>
         )}
 
@@ -125,19 +125,19 @@ export function OrderPlacedModal({ order }: { order: PlacedOrder }) {
             href="/"
             className="flex flex-1 items-center justify-center h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
           >
-            Continue shopping
+            কেনাকাটা চালিয়ে যান
           </Link>
           <Link
             href="/account/orders"
             className="flex flex-1 items-center justify-center gap-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white transition-colors hover:bg-[#750d2e]"
           >
-            Track order
+            অর্ডার ট্র্যাক করুন
             <ArrowRight2 size={20} variant="Linear" color="currentColor" />
           </Link>
         </div>
         <p className="flex flex-wrap justify-center gap-1 text-sm leading-5 tracking-[-0.1px] text-[#717784]">
-          Need to change something?
-          <StorePhone prefix="Call " className="font-medium text-[#181b25] underline underline-offset-2" />
+          কিছু বদলাতে চান?
+          <StorePhone prefix="কল করুন " className="font-medium text-[#181b25] underline underline-offset-2" />
         </p>
       </div>
     </Modal>

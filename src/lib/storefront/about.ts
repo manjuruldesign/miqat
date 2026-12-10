@@ -26,26 +26,24 @@ export const ABOUT_IMAGES: Record<string, string | null> = {
 /* ------------------------------ Our story ------------------------------ */
 
 export const STORY_VALUES = [
-  { icon: "heart", title: "Chosen with care", text: "We’d rather stock fewer products we trust than a long list we don’t." },
-  { icon: "shield", title: "Honest about sourcing", text: "We tell you where products come from and what’s in them." },
-  { icon: "star", title: "Halal and pure", text: "Alcohol-free attar, raw honey and ingredients we’re happy to put our name on." },
-  { icon: "moon", title: "Made for everyday faith", text: "Products for ordinary days, not just Ramadan and Eid." },
+  { icon: "heart", title: "যত্ন করে বাছাই", text: "অনেক পণ্যের চেয়ে কম কিন্তু ভরসার পণ্য রাখাই আমাদের পছন্দ।" },
+  { icon: "shield", title: "উৎস নিয়ে সৎ", text: "পণ্য কোথা থেকে আসে আর তাতে কী আছে, আমরা খোলাখুলি জানাই।" },
+  { icon: "star", title: "হালাল ও খাঁটি", text: "অ্যালকোহলমুক্ত আতর আর এমন পণ্য, যাতে আমাদের নাম দিতে দ্বিধা নেই।" },
+  { icon: "moon", title: "প্রতিদিনের জন্য", text: "শুধু রমজান আর ঈদ নয়, প্রতিদিনের ব্যবহারের পণ্য।" },
 ] as const;
 
 export const STORY_CARRY = [
-  { image: "carryBooks", title: "Books & journals", text: "Reading, journaling", href: "/category/islamic-books" },
-  { image: "carryWear", title: "Modest wear", text: "Panjabi, everyday wear", href: "/category/panjabi-clothing" },
-  { image: "carryWatches", title: "Watches", text: "Minimal, everyday", href: "/category/watches" },
-  { image: "carryAttar", title: "Attar & fragrance", text: "Alcohol-free oils", href: "/category/attar-fragrances" },
-  { image: "carryHoney", title: "Honey & dates", text: "Sundarbans, Medjool", href: "/category/foods" },
-  { image: "carryGifts", title: "Gifts", text: "Boxes and bundles", href: "/category/islamic-gifts" },
+  { image: "carryWear", title: "পাঞ্জাবি", text: "জুম্মা, ঈদ আর প্রতিদিনের জন্য", href: "/category/panjabi" },
+  { image: "carryWatches", title: "ঘড়ি", text: "সাদামাটা, প্রতিদিনের", href: "/category/watches" },
+  { image: "carryAttar", title: "আতর", text: "অ্যালকোহলমুক্ত তেল", href: "/category/attar" },
+  { image: "carryGifts", title: "গিফট বক্স", text: "সেট আর কম্বো", href: "/category/gift-box" },
 ] as const;
 
 export const STORY_STEPS = [
-  { icon: "book", title: "Sourced", text: "From publishers, makers and producers we know." },
-  { icon: "shield", title: "Checked by hand", text: "Every item, before it’s packed." },
-  { icon: "box", title: "Packed with care", text: "In protective packaging, with gift boxes on request." },
-  { icon: "truck", title: "Delivered", text: "2–3 days inside Dhaka, 3–5 days across Bangladesh." },
+  { icon: "book", title: "সংগ্রহ", text: "চেনা কারিগর আর সরবরাহকারীর কাছ থেকে।" },
+  { icon: "shield", title: "হাতে যাচাই", text: "প্যাক করার আগে প্রতিটি পণ্য।" },
+  { icon: "box", title: "যত্নে প্যাক", text: "সুরক্ষিত প্যাকেটে, চাইলে গিফট বক্সে।" },
+  { icon: "truck", title: "ডেলিভারি", text: "ঢাকার ভেতরে ২–৩ দিন, সারা দেশে ৩–৫ দিন।" },
 ] as const;
 
 /* ------------------------------- Journal ------------------------------- */
@@ -254,117 +252,113 @@ export type Faq = { q: string; a: string };
 export const FAQ_GROUPS: { id: FaqTopicId; title: string; icon: string; items: Faq[] }[] = [
   {
     id: "orders",
-    title: "Orders",
+    title: "অর্ডার",
     icon: "bag",
     items: [
       {
-        q: "How do I place an order?",
-        a: "Add items to your bag, go to checkout, enter your delivery details and choose a payment method. You’ll get an SMS confirmation. For cash on delivery, we may call to confirm before shipping.",
+        q: "কীভাবে অর্ডার করব?",
+        a: "পণ্য কার্টে যোগ করুন, চেকআউটে গিয়ে ডেলিভারির তথ্য দিন আর পেমেন্ট পদ্ধতি বাছুন। SMS-এ কনফার্মেশন পাবেন। ক্যাশ অন ডেলিভারি হলে পাঠানোর আগে আমরা ফোন করে কনফার্ম করতে পারি।",
       },
       {
-        q: "Can I change or cancel my order?",
-        a: "You can cancel for free before your order ships, from My orders or by calling us. Once it has shipped, it’s treated as a return. To change an item or address, call or WhatsApp us as soon as possible.",
+        q: "অর্ডার বদলানো বা বাতিল করা যায়?",
+        a: "পাঠানোর আগে পর্যন্ত বিনা খরচে বাতিল করতে পারবেন — আমার অর্ডার থেকে বা আমাদের ফোন করে। পাঠানোর পর এটা রিটার্ন হিসেবে ধরা হয়। পণ্য বা ঠিকানা বদলাতে যত দ্রুত সম্ভব কল বা হোয়াটসঅ্যাপ করুন।",
       },
       {
-        q: "Do I need an account to order?",
-        a: "An account lets you track your orders, save addresses, keep a wishlist and earn MIQAT points on every purchase. It only takes a minute to create.",
+        q: "অর্ডার করতে কি অ্যাকাউন্ট লাগবে?",
+        a: "হ্যাঁ। অ্যাকাউন্ট থাকলে অর্ডার ট্র্যাক করা, ঠিকানা সেভ রাখা আর উইশলিস্ট রাখা যায়। খুলতে এক মিনিটও লাগে না।",
       },
     ],
   },
   {
     id: "delivery",
-    title: "Delivery",
+    title: "ডেলিভারি",
     icon: "truck",
     items: [
       {
-        q: "How much does delivery cost?",
-        a: "৳70 inside Dhaka and ৳130 outside Dhaka. Orders of ৳6,000 or more get free delivery inside Dhaka.",
+        q: "ডেলিভারি চার্জ কত?",
+        a: "ঢাকার ভেতরে ৳70, ঢাকার বাইরে ৳130। ঢাকার ভেতরে ৳6,000 বা তার বেশি অর্ডারে ডেলিভারি ফ্রি।",
       },
       {
-        q: "How long does delivery take?",
-        a: "Usually 2–3 working days inside Dhaka and 3–5 working days outside Dhaka. Delivery can take longer during Ramadan, Eid and public holidays.",
+        q: "ডেলিভারিতে কত দিন লাগে?",
+        a: "সাধারণত ঢাকার ভেতরে ২–৩ কর্মদিবস আর ঢাকার বাইরে ৩–৫ কর্মদিবস। রমজান, ঈদ আর সরকারি ছুটিতে একটু বেশি সময় লাগতে পারে।",
       },
       {
-        q: "How can I track my order?",
-        a: "Go to My orders in your account to see the latest status of every order. We also send updates by SMS as your order moves.",
+        q: "অর্ডার কীভাবে ট্র্যাক করব?",
+        a: "অ্যাকাউন্টের আমার অর্ডার পেজে প্রতিটি অর্ডারের সর্বশেষ অবস্থা দেখতে পাবেন। অর্ডার এগোলে SMS-এও জানাই।",
       },
       {
-        q: "Do you deliver outside Bangladesh?",
-        a: "Not yet. We currently deliver across Bangladesh only.",
+        q: "বাংলাদেশের বাইরে ডেলিভারি দেন?",
+        a: "এখনো না। আপাতত শুধু বাংলাদেশের ভেতরে ডেলিভারি দিই।",
       },
     ],
   },
   {
     id: "payment",
-    title: "Payment",
+    title: "পেমেন্ট",
     icon: "wallet",
     items: [
-      { q: "Which payment methods do you accept?", a: "Cash on delivery, bKash, Nagad and cards (Visa, Mastercard and Amex)." },
+      { q: "কোন কোন পদ্ধতিতে পেমেন্ট করা যায়?", a: "ক্যাশ অন ডেলিভারি, বিকাশ, নগদ আর কার্ড (ভিসা, মাস্টারকার্ড, অ্যামেক্স)।" },
       {
-        q: "Is it safe to pay by card?",
-        a: "Yes. Card payments are processed through SSLCommerz’s secure page, so we never see or store your full card number.",
+        q: "কার্ডে পেমেন্ট কি নিরাপদ?",
+        a: "হ্যাঁ। কার্ড পেমেন্ট SSLCommerz-এর সুরক্ষিত পেজে হয়, তাই আপনার পুরো কার্ড নম্বর আমরা দেখি না, রাখিও না।",
       },
       {
-        q: "Is cash on delivery available everywhere?",
-        a: "Cash on delivery is available for deliveries across Bangladesh. Please pay the courier the exact amount on your order. We may call to confirm before shipping.",
+        q: "সব জায়গায় কি ক্যাশ অন ডেলিভারি আছে?",
+        a: "হ্যাঁ, সারা বাংলাদেশে ক্যাশ অন ডেলিভারি আছে। কুরিয়ারকে অর্ডারের ঠিক টাকাটা দিন। পাঠানোর আগে আমরা ফোন করে কনফার্ম করতে পারি।",
       },
     ],
   },
   {
     id: "returns",
-    title: "Returns",
+    title: "রিটার্ন",
     icon: "refresh",
     items: [
       {
-        q: "What is your return policy?",
-        a: "You can request a return or exchange within 7 days of delivery. Some items, such as opened attar and food, can’t be returned unless faulty.",
+        q: "রিটার্ন পলিসি কী?",
+        a: "ডেলিভারির ৭ দিনের মধ্যে রিটার্ন বা এক্সচেঞ্জ চাইতে পারবেন। পাঞ্জাবি ট্যাগসহ না পরা অবস্থায় থাকতে হবে। খোলা আতর ত্রুটিপূর্ণ না হলে ফেরত নেওয়া যায় না।",
       },
       {
-        q: "My item arrived damaged. What should I do?",
-        a: "Tell us within 48 hours of delivery with a photo of the item and packaging. We’ll arrange a free pickup and send a replacement or a full refund, including the delivery charge.",
+        q: "পাঞ্জাবির সাইজ না মিললে কী করব?",
+        a: "৭ দিনের মধ্যে জানান। স্টকে থাকলে অন্য সাইজের সাথে এক্সচেঞ্জ করে দেব — পণ্য না পরা আর ট্যাগসহ থাকতে হবে।",
       },
       {
-        q: "When will I get my refund?",
-        a: "We process refunds within 7 working days of receiving and checking your return. Your bank or mobile wallet may take a few more days to show it.",
+        q: "পণ্য ক্ষতিগ্রস্ত অবস্থায় এলে কী করব?",
+        a: "ডেলিভারির ৪৮ ঘণ্টার মধ্যে পণ্য আর প্যাকেটের ছবিসহ জানান। আমরা বিনা খরচে পিকআপ করে বদলে দেব বা ডেলিভারি চার্জসহ পুরো টাকা ফেরত দেব।",
+      },
+      {
+        q: "রিফান্ড কবে পাব?",
+        a: "রিটার্ন পেয়ে যাচাইয়ের পর ৭ কর্মদিবসের মধ্যে রিফান্ড প্রসেস করি। ব্যাংক বা মোবাইল ওয়ালেটে দেখাতে আরও কয়েক দিন লাগতে পারে।",
       },
     ],
   },
   {
     id: "products",
-    title: "Products",
+    title: "পণ্য",
     icon: "box",
     items: [
-      { q: "Are your attars alcohol-free?", a: "Yes. All our attars are oil-based and alcohol-free." },
+      { q: "আপনাদের আতর কি অ্যালকোহলমুক্ত?", a: "হ্যাঁ। আমাদের সব আতর তেলভিত্তিক আর অ্যালকোহলমুক্ত।" },
       {
-        q: "Is your honey pure?",
-        a: "Yes. Our honey is raw and sourced from producers we know, and every jar is checked before it’s packed.",
+        q: "পাঞ্জাবির সঠিক সাইজ কীভাবে বুঝব?",
+        a: "প্রতিটি পাঞ্জাবির পেজে সাইজের মাপ দেওয়া থাকে। নিশ্চিত না হলে হোয়াটসঅ্যাপে আপনার উচ্চতা আর বুকের মাপ পাঠান, আমরা সাইজ বলে দেব।",
       },
       {
-        q: "Do you offer gift wrapping?",
-        a: "Yes. Gift boxes are available on request — just call or WhatsApp us after ordering. You can also pick one of our ready-to-give gift bundles.",
+        q: "ঘড়িতে কি ওয়ারেন্টি আছে?",
+        a: "প্রতিটি ঘড়ি পাঠানোর আগে চালু করে যাচাই করা হয়। হাতে পেয়ে কোনো সমস্যা থাকলে ৭ দিনের মধ্যে জানান, আমরা বদলে দেব।",
       },
       {
-        q: "Are your books in Bangla or English?",
-        a: "Both. Each book’s page says which language it’s in.",
+        q: "গিফট র‍্যাপিং করে দেন?",
+        a: "হ্যাঁ। কার্ট থেকে আমাদের সিগনেচার গিফট বক্স যোগ করতে পারেন, অথবা রেডি গিফট বক্স কম্বো বেছে নিন। বিয়ের উপহারে নিকাহনামাও যোগ করা যায়।",
       },
     ],
   },
   {
     id: "points",
-    title: "Points & account",
+    title: "অ্যাকাউন্ট",
     icon: "award",
     items: [
       {
-        q: "How do MIQAT points work?",
-        a: "You earn 1 point for every ৳100 spent. 1 point is worth ৳1, and you can use points for up to 20% of an order or redeem them for vouchers.",
-      },
-      {
-        q: "Do points expire?",
-        a: "Yes. Points expire 12 months after you earn them and have no cash value. You can see your balance and history under MIQAT points.",
-      },
-      {
-        q: "How do I reset my password?",
-        a: "On the sign-in page, choose “Forgot password” and enter your email. We’ll send you a link to set a new one.",
+        q: "পাসওয়ার্ড ভুলে গেলে কী করব?",
+        a: "লগইন পেজে “পাসওয়ার্ড ভুলে গেছেন” চাপুন আর ইমেইল দিন। নতুন পাসওয়ার্ড সেট করার লিংক পাঠিয়ে দেব।",
       },
     ],
   },

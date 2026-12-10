@@ -1,17 +1,17 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const REVIEW_DETAILS = [
-  { key: "longevity", label: "Longevity", icon: "clock" },
-  { key: "scent", label: "Scent", icon: "star" },
-  { key: "packaging", label: "Packaging", icon: "box" },
-  { key: "value", label: "Value for money", icon: "money" },
-  { key: "delivery", label: "Delivery", icon: "truck" },
+  { key: "longevity", label: "স্থায়িত্ব", icon: "clock" },
+  { key: "scent", label: "ঘ্রাণ", icon: "star" },
+  { key: "packaging", label: "প্যাকেজিং", icon: "box" },
+  { key: "value", label: "দামের তুলনায় মান", icon: "money" },
+  { key: "delivery", label: "ডেলিভারি", icon: "truck" },
 ] as const;
 export type DetailKey = (typeof REVIEW_DETAILS)[number]["key"];
 
 /** Only fragrances get "Longevity" and "Scent"; everything else rates packaging, value and delivery. */
 export function detailKeysFor(categorySlug: string | null): DetailKey[] {
-  return categorySlug === "attar-fragrances"
+  return categorySlug === "attar"
     ? ["longevity", "scent", "packaging", "value", "delivery"]
     : ["packaging", "value", "delivery"];
 }

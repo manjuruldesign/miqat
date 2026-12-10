@@ -80,18 +80,18 @@ export default async function ProductPage({ params }: Props) {
   const headline = product.headline ?? content.headline ?? product.name;
   const paragraphs = product.details
     ? product.details.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
-    : content.paragraphs ?? [product.description ?? "Chosen for everyday Muslim life and checked by hand before it ships."];
+    : content.paragraphs ?? [product.description ?? "যত্ন করে বাছাই করা, পাঠানোর আগে হাতে যাচাই করা।"];
   const howToUse = product.howToUse?.length
     ? product.howToUse
     : content.howToUse ?? HOW_TO_USE_BY_CATEGORY[product.categorySlug ?? ""] ?? DEFAULT_HOW_TO_USE;
 
   const specs = product.specs?.length ? product.specs : content.specs ?? [
-    ...(product.categoryName ? [{ label: "Category", value: product.categoryName }] : []),
+    ...(product.categoryName ? [{ label: "ক্যাটাগরি", value: product.categoryName }] : []),
     ...(product.variants.length
-      ? [{ label: product.variants.length > 1 ? "Options" : "Option", value: product.variants.map((v) => v.label).join(", ") }]
+      ? [{ label: "অপশন", value: product.variants.map((v) => v.label).join(", ") }]
       : []),
-    { label: "Delivery", value: "2–4 days across Bangladesh" },
-    { label: "Payment", value: "Cash on delivery, bKash, Nagad or card" },
+    { label: "ডেলিভারি", value: "সারা বাংলাদেশে ২–৪ দিন" },
+    { label: "পেমেন্ট", value: "ক্যাশ অন ডেলিভারি, বিকাশ, নগদ বা কার্ড" },
   ];
 
   return (
@@ -99,9 +99,9 @@ export default async function ProductPage({ params }: Props) {
       <Navbar categories={categories} />
       <main className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-5 pb-16 pt-6 md:px-10 md:pt-9 lg:px-20 lg:pb-24">
         <div className="flex flex-col gap-6 md:gap-9">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm leading-5 tracking-[-0.1px] text-[#717784]">
+          <nav aria-label="ব্রেডক্রাম্ব" className="flex flex-wrap items-center gap-2 text-sm leading-5 tracking-[-0.1px] text-[#717784]">
             <Link href="/" className="hover:text-[#181b25]">
-              Home
+              হোম
             </Link>
             <span aria-hidden>/</span>
             {product.categoryName && product.categorySlug && (

@@ -43,7 +43,7 @@ export async function sharingMeta(
   const img = image?.image_url ? image : await sharingImageFor(path);
   const images = img ? [{ url: img.image_url, alt: img.image_alt || text.title }] : undefined;
   return {
-    openGraph: { type: "website", siteName: "MIQAT", locale: "en_BD", url: path, title: text.title, description: text.description, images },
+    openGraph: { type: "website", siteName: "MIQAT", locale: "bn_BD", url: path, title: text.title, description: text.description, images },
     twitter: { card: img ? "summary_large_image" : "summary", title: text.title, description: text.description, images: img ? [img.image_url] : undefined },
   };
 }

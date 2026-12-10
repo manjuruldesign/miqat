@@ -6,45 +6,29 @@ import { Call, Location, Sms } from "@/lib/iconsax";
 
 /** Footer link targets for pages that exist; the rest stay as placeholders. */
 const FOOTER_HREFS: Record<string, string> = {
-  "Help center": "/faqs",
-  "Track your order": "/account/orders",
-  "Returns & refunds": "/returns-exchanges",
-  "Shipping information": "/terms#delivery",
-  "Contact support": "/contact",
-  "Join the affiliate program": "/partner-with-us/affiliate-program",
-  "Become a MIQAT partner": "/partner-with-us/become-a-partner",
-  "Wholesale inquiries": "/partner-with-us/wholesale",
-  "Press inquiries": "/partner-with-us/press",
-  "Supplier inquiries": "/partner-with-us/supplier",
-  FAQs: "/faqs",
-  "Our story": "/our-story",
-  Journal: "/journal",
-  "Terms of service": "/terms",
-  "Privacy policy": "/privacy-policy",
+  "সাধারণ জিজ্ঞাসা": "/faqs",
+  "অর্ডার ট্র্যাক করুন": "/account/orders",
+  "রিটার্ন ও রিফান্ড": "/returns-exchanges",
+  "ডেলিভারি তথ্য": "/terms#delivery",
+  "যোগাযোগ": "/contact",
+  "আমাদের গল্প": "/our-story",
+  "হোলসেল অর্ডার": "/partner-with-us/wholesale",
 };
 
+// Journal and most partner pages are left out until there is content and demand for them.
+const SHOP = "কেনাকাটা";
 const LINK_COLUMNS = [
   {
-    title: "Customer care",
-    links: ["Help center", "Track your order", "Returns & refunds", "Shipping information", "Contact support"],
+    title: "গ্রাহক সেবা",
+    links: ["সাধারণ জিজ্ঞাসা", "অর্ডার ট্র্যাক করুন", "রিটার্ন ও রিফান্ড", "ডেলিভারি তথ্য", "যোগাযোগ"],
   },
   {
-    title: "Shop",
+    title: SHOP,
     links: [] as string[], // filled from Admin → Products → Categories
   },
   {
-    title: "About us",
-    links: ["Our story", "Journal", "FAQs"],
-  },
-  {
-    title: "Partner with us",
-    links: [
-      "Join the affiliate program",
-      "Become a MIQAT partner",
-      "Wholesale inquiries",
-      "Press inquiries",
-      "Supplier inquiries",
-    ],
+    title: "MIQAT",
+    links: ["আমাদের গল্প", "হোলসেল অর্ডার"],
   },
 ];
 
@@ -66,21 +50,21 @@ const SOCIAL_ICONS = [
 export async function Footer() {
   const { business: b, menu } = await getStoreConfigCached();
   const columns = LINK_COLUMNS.map((c) =>
-    c.title === "Shop" ? { ...c, links: menu.map((m) => m.label) } : c
+    c.title === SHOP ? { ...c, links: menu.map((m) => m.label) } : c
   ).filter((c) => c.links.length > 0);
   const hrefs: Record<string, string> = { ...FOOTER_HREFS, ...Object.fromEntries(menu.map((m) => [m.label, `/category/${m.slug}`])) };
-  const place = [b.address, b.city, "Bangladesh"].filter(Boolean).join(", ");
+  const place = [b.address, b.city, "বাংলাদেশ"].filter(Boolean).join(", ");
   const socialHref: Record<string, string> = { Facebook: b.facebook, Instagram: b.instagram, TikTok: b.tiktok, YouTube: b.youtube };
   return (
     <footer className="w-full bg-[var(--color-greyscale-900,#0c0a20)] px-5 pt-12 md:px-10 md:pt-16 lg:px-20">
       <div className="flex flex-col gap-10 border-b border-white/10 pb-12 md:pb-16 lg:flex-row lg:gap-20">
         <div className="flex w-full flex-col gap-6 lg:w-[340px] lg:shrink-0">
-          <Link href="/" aria-label="MIQAT home" className="block w-fit">
+          <Link href="/" aria-label="MIQAT হোম" className="block w-fit">
             <MiqatLogo height={48.5} />
           </Link>
           <p className="text-base text-[var(--color-text-disabled,#99a0ae)]">
-            Islamic lifestyle, thoughtfully curated. Everyday products for a
-            meaningful Muslim life from Bangladesh.
+            পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স — যত্ন করে বাছাই করা,
+            সারা বাংলাদেশে পৌঁছে দেওয়া।
           </p>
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-[10px] text-sm text-[var(--color-text-disabled,#99a0ae)]">
@@ -103,7 +87,7 @@ export async function Footer() {
                 href={socialHref[icon.label] || icon.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`MIQAT on ${icon.label} (opens in a new tab)`}
+                aria-label={`${icon.label}-এ MIQAT (নতুন ট্যাবে খুলবে)`}
                 className="flex size-10 items-center justify-center rounded-full bg-[#201e35] text-white transition-colors hover:bg-[#2c2947]"
               >
                 <SocialIcon path={icon.path} />
@@ -112,7 +96,7 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:flex lg:justify-between lg:gap-8">
+        <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:flex lg:justify-between lg:gap-8">
           {columns.map((column) => (
             <div key={column.title} className="flex flex-col gap-4">
               <p className="text-base font-medium text-white">{column.title}</p>
@@ -134,14 +118,14 @@ export async function Footer() {
 
       <div className="flex flex-col-reverse items-start gap-4 py-6 md:flex-row md:items-center md:justify-between">
         <p className="text-sm text-[var(--color-text-disabled,#99a0ae)]">
-          © 2026 {b.name}. All rights reserved.
+          © ২০২৬ {b.name}। সর্বস্বত্ব সংরক্ষিত।
         </p>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[var(--color-text-disabled,#99a0ae)]">
-          <Link href="/privacy-policy" className="hover:text-white">Privacy policy</Link>
+          <Link href="/privacy-policy" className="hover:text-white">প্রাইভেসি পলিসি</Link>
           <span className="size-[6px] rounded-full bg-[var(--color-text-disabled,#99a0ae)]" />
-          <Link href="/returns-exchanges" className="hover:text-white">Returns &amp; exchanges</Link>
+          <Link href="/returns-exchanges" className="hover:text-white">রিটার্ন ও এক্সচেঞ্জ</Link>
           <span className="size-[6px] rounded-full bg-[var(--color-text-disabled,#99a0ae)]" />
-          <Link href="/terms" className="hover:text-white">Terms &amp; conditions</Link>
+          <Link href="/terms" className="hover:text-white">শর্তাবলি</Link>
         </div>
       </div>
     </footer>

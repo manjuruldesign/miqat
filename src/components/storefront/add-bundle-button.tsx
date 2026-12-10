@@ -14,15 +14,11 @@ type Props = {
   label: string;
 };
 
-/** Adds a bundle to the bag (sign-in first for guests), then opens the cart preview. */
+/** Adds a bundle to the bag , then opens the cart preview. */
 export function AddBundleButton({ slug, name, price, compareAt, image, variant = "secondary", label }: Props) {
   const router = useRouter();
   const disabled = price === null;
   function onClick() {
-    if (!isViewerSignedIn()) {
-      router.push(`/signup?next=${encodeURIComponent("/#bundles")}`);
-      return;
-    }
     if (price === null) return;
     addToCart({ slug, name, variant: "Bundle", price, compareAt, image });
     openCartPreview();

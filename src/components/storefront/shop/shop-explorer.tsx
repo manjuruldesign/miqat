@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowDown2, ArrowLeft2, ArrowRight2, Bag, Filter, Heart} from "@/lib/iconsax";
-import { CATEGORY_LABEL, MOMENTS, type Moment, type ShopProduct } from "@/lib/storefront/shop-catalog";
+import { CATEGORY_LABEL, MOMENTS, MOMENT_LABEL, type Moment, type ShopProduct } from "@/lib/storefront/shop-catalog";
 import { isViewerSignedIn, toggleWishlist, useBag } from "@/components/storefront/bag-store";
 
 const PAGE_SIZE = 12;
@@ -15,21 +15,21 @@ const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
 type SortKey = "featured" | "newest" | "price-asc" | "price-desc" | "name";
 const SORTS: { key: SortKey; label: string }[] = [
-  { key: "featured", label: "Featured" },
-  { key: "newest", label: "Newest" },
-  { key: "price-asc", label: "Price: low to high" },
-  { key: "price-desc", label: "Price: high to low" },
-  { key: "name", label: "Name: A to Z" },
+  { key: "featured", label: "বাছাই করা" },
+  { key: "newest", label: "নতুন" },
+  { key: "price-asc", label: "দাম: কম থেকে বেশি" },
+  { key: "price-desc", label: "দাম: বেশি থেকে কম" },
+  { key: "name", label: "নাম: A থেকে Z" },
 ];
 
 type Offer = "sale" | "bundles" | "gift";
 const OFFERS: { key: Offer; label: string; test: (p: ShopProduct) => boolean }[] = [
-  { key: "sale", label: "On sale", test: (p) => p.compareAt !== null && p.price !== null && p.compareAt > p.price },
-  { key: "bundles", label: "Bundles", test: (p) => p.isBundle },
-  { key: "gift", label: "Ready to gift", test: (p) => p.readyToGift },
+  { key: "sale", label: "ছাড়ে", test: (p) => p.compareAt !== null && p.price !== null && p.compareAt > p.price },
+  { key: "bundles", label: "কম্বো", test: (p) => p.isBundle },
+  { key: "gift", label: "উপহারের জন্য তৈরি", test: (p) => p.readyToGift },
 ];
 
-const CATEGORY_ORDER = ["islamic-books", "watches", "foods", "panjabi-clothing", "attar-fragrances", "islamic-gifts", "home-lifestyle"];
+const CATEGORY_ORDER = ["panjabi", "watches", "attar", "gift-box"];
 
 /* ---------------------------------------------------------------- pieces */
 
@@ -83,7 +83,7 @@ function PriceRange({
             if (!Number.isNaN(n)) set(n);
           }}
           className="w-full min-w-0 bg-transparent outline-none"
-          aria-label={`${label} price`}
+          aria-label={`${label} দাম`}
         />
       </span>
     </label>
@@ -99,7 +99,7 @@ function PriceRange({
           max={hi}
           step={50}
           value={value[0]}
-          aria-label="Minimum price"
+          aria-label="সর্বনিম্ন দাম"
           onChange={(e) => onChange([Math.min(Number(e.target.value), value[1]), value[1]])}
           className={thumb}
         />
@@ -109,14 +109,14 @@ function PriceRange({
           max={hi}
           step={50}
           value={value[1]}
-          aria-label="Maximum price"
+          aria-label="সর্বোচ্চ দাম"
           onChange={(e) => onChange([value[0], Math.max(Number(e.target.value), value[0])])}
           className={thumb}
         />
       </div>
       <div className="flex w-full gap-3">
-        {field("Min", value[0], (n) => onChange([Math.min(n, value[1]), value[1]]))}
-        {field("Max", value[1], (n) => onChange([value[0], Math.max(n, value[0])]))}
+        {field("সর্বনিম্ন", value[0], (n) => onChange([Math.min(n, value[1]), value[1]]))}
+        {field("সর্বোচ্চ", value[1], (n) => onChange([value[0], Math.max(n, value[0])]))}
       </div>
     </>
   );
@@ -160,7 +160,7 @@ function ProductTile({ p }: { p: ShopProduct }) {
           </button>
         </div>
         {!p.inStock && (
-          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-[#525866]">Out of stock</span>
+          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-[#525866]">স্টকে নেই</span>
         )}
       </div>
       <div className="flex flex-col gap-1 font-medium tracking-[-0.1px]">
@@ -182,17 +182,17 @@ function BundlesPromo({ onShop }: { onShop: () => void }) {
       <Image src="/home/gift-box-banner.jpg" alt="" fill sizes="336px" className="object-cover opacity-90" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(64,3,41,0.15)] to-[rgba(64,3,41,0.92)]" />
       <span className="relative w-fit rounded-full border border-white/30 bg-white/15 px-2.5 py-1 text-xs font-medium leading-4 text-white">
-        Signature bundles
+        গিফট বক্স ও কম্বো
       </span>
       <div className="relative flex flex-col gap-3 tracking-[-0.1px]">
-        <p className="text-2xl font-medium leading-8 text-white">Better together. Save up to ৳520.</p>
-        <p className="text-sm leading-5 text-[#f9d4cc]">Curated sets for Ramadan, gifting and the iftar table.</p>
+        <p className="text-2xl font-medium leading-8 text-white">একসাথে নিলে কম দামে।</p>
+        <p className="text-sm leading-5 text-[#f9d4cc]">জুম্মা, ঈদ আর বিয়ের উপহারের জন্য সাজানো সেট।</p>
         <button
           type="button"
           onClick={onShop}
           className="flex w-fit items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
         >
-          Shop bundles
+          কম্বো দেখুন
           <ArrowRight2 size={20} variant="Linear" color="currentColor" />
         </button>
       </div>
@@ -245,7 +245,7 @@ export function ShopExplorer({
   const [cats, setCats] = useState<Set<string>>(new Set(initial.category ? [initial.category] : []));
   const [price, setPrice] = useState<[number, number]>(bounds);
   const [moments, setMoments] = useState<Set<Moment>>(
-    new Set(MOMENTS.filter((m) => m.toLowerCase().replace(/[’']/g, "") === initial.moment?.toLowerCase()))
+    new Set(MOMENTS.filter((m) => m === initial.moment?.toLowerCase()))
   );
   const [offers, setOffers] = useState<Set<Offer>>(new Set(OFFERS.filter((o) => o.key === initial.offer).map((o) => o.key)));
   const [stock, setStock] = useState<Set<"in" | "out">>(new Set());
@@ -307,7 +307,7 @@ export function ShopExplorer({
     const sp = new URLSearchParams();
     if (initial.q) sp.set("q", initial.q);
     if (cats.size === 1) sp.set("category", [...cats][0]);
-    if (moments.size === 1) sp.set("moment", [...moments][0].toLowerCase().replace(/[’']/g, ""));
+    if (moments.size === 1) sp.set("moment", [...moments][0]);
     if (offers.size === 1) sp.set("offer", [...offers][0]);
     if (sort !== "featured") sp.set("sort", sort);
     if (current > 1) sp.set("page", String(current));
@@ -343,13 +343,13 @@ export function ShopExplorer({
 
   const filters = (
     <>
-      <Group title="Category">
+      <Group title="ক্যাটাগরি">
         {categoryOptions.map((c) => (
           <CheckRow key={c.slug} label={c.label} count={c.n} checked={cats.has(c.slug)} onChange={() => toggle(cats, c.slug, setCats)} />
         ))}
       </Group>
       {bounds[1] > bounds[0] && (
-        <Group title="Price">
+        <Group title="দাম">
           <PriceRange
             bounds={bounds}
             value={price}
@@ -360,7 +360,7 @@ export function ShopExplorer({
           />
         </Group>
       )}
-      <Group title="Shop by moment">
+      <Group title="উপলক্ষ">
         <div className="flex flex-wrap gap-2">
           {MOMENTS.map((m) => {
             const on = moments.has(m);
@@ -374,29 +374,29 @@ export function ShopExplorer({
                   on ? "border-[#89122e] bg-[#fdf1f4] font-medium text-[#750d2e]" : "border-[#e1e4ea] text-[#525866] hover:border-[#cacfd8]"
                 }`}
               >
-                {m}
+                {MOMENT_LABEL[m]}
               </button>
             );
           })}
         </div>
       </Group>
-      <Group title="Offers">
+      <Group title="অফার">
         {OFFERS.map((o) => (
           <CheckRow key={o.key} label={o.label} count={count(o.test)} checked={offers.has(o.key)} onChange={() => toggle(offers, o.key, setOffers)} />
         ))}
       </Group>
-      <Group title="Availability">
-        <CheckRow label="In stock" count={count((p) => p.inStock)} checked={stock.has("in")} onChange={() => toggle(stock, "in", setStock)} />
-        {outCount > 0 && <CheckRow label="Out of stock" count={outCount} checked={stock.has("out")} onChange={() => toggle(stock, "out", setStock)} />}
+      <Group title="স্টক">
+        <CheckRow label="স্টকে আছে" count={count((p) => p.inStock)} checked={stock.has("in")} onChange={() => toggle(stock, "in", setStock)} />
+        {outCount > 0 && <CheckRow label="স্টকে নেই" count={outCount} checked={stock.has("out")} onChange={() => toggle(stock, "out", setStock)} />}
       </Group>
     </>
   );
 
   const header = (
     <div className="flex items-center justify-between gap-2 border-b border-[#e1e4ea] bg-[#f5f7fa] px-5 py-3 font-medium tracking-[-0.1px]">
-      <span className="text-lg leading-7 text-[#181b25]">Filters</span>
+      <span className="text-lg leading-7 text-[#181b25]">ফিল্টার</span>
       <button type="button" onClick={clearAll} disabled={activeCount === 0} className="text-sm leading-5 text-[#750d2e] hover:underline disabled:text-[#99a0ae] disabled:no-underline">
-        Clear all
+        সব মুছুন
       </button>
     </div>
   );
@@ -431,7 +431,7 @@ export function ShopExplorer({
               aria-expanded={sortOpen}
               className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] pl-5 pr-4 text-sm leading-5 tracking-[-0.1px] transition-colors hover:border-[#cacfd8]"
             >
-              <span className="text-[#717784]">Sort by:</span>
+              <span className="text-[#717784]">সাজান:</span>
               <span className="font-medium text-[#181b25]">{SORTS.find((s) => s.key === sort)!.label}</span>
               <ArrowDown2 size={16} variant="Linear" color="#525866" className={`transition-transform ${sortOpen ? "rotate-180" : ""}`} />
             </button>
@@ -471,11 +471,11 @@ export function ShopExplorer({
         <div className="flex min-w-0 flex-1 flex-col gap-6">
           {shown.length === 0 ? (
             <div className="flex flex-col items-center gap-3 rounded-[20px] border border-dashed border-[#e1e4ea] px-6 py-20 text-center">
-              <p className="text-xl font-medium leading-[30px] text-[#181b25]">No pieces match these filters</p>
-              <p className="max-w-[360px] text-sm leading-5 text-[#717784]">Try removing a filter or searching for something broader.</p>
+              <p className="text-xl font-medium leading-[30px] text-[#181b25]">এই ফিল্টারে কোনো পণ্য নেই</p>
+              <p className="max-w-[360px] text-sm leading-5 text-[#717784]">একটা ফিল্টার সরিয়ে দেখুন, অথবা অন্যভাবে খুঁজুন।</p>
               {activeCount > 0 && (
                 <button type="button" onClick={clearAll} className="mt-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-6 text-sm font-medium text-white hover:bg-[#750d2e]">
-                  Clear all filters
+                  সব ফিল্টার মুছুন
                 </button>
               )}
             </div>
@@ -501,7 +501,7 @@ export function ShopExplorer({
                 className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] disabled:opacity-40"
               >
                 <ArrowLeft2 size={20} variant="Linear" color="currentColor" className="sm:hidden" />
-                <span className="hidden sm:inline">Previous</span>
+                <span className="hidden sm:inline">আগের</span>
               </button>
               <ol className="flex items-center gap-1.5">
                 {pageList(current, pages).map((n, i) =>
@@ -529,7 +529,7 @@ export function ShopExplorer({
                 onClick={() => go(current + 1)}
                 className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] disabled:opacity-40"
               >
-                <span className="hidden sm:inline">Next</span>
+                <span className="hidden sm:inline">পরের</span>
                 <ArrowRight2 size={20} variant="Linear" color="currentColor" />
               </button>
             </nav>
@@ -540,16 +540,16 @@ export function ShopExplorer({
       {/* Mobile filter drawer */}
       {drawer && (
         <div className="fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
-          <button type="button" aria-label="Close filters" onClick={() => setDrawer(false)} className="absolute inset-0 bg-[#0c0a20]/40" />
+          <button type="button" aria-label="ফিল্টার বন্ধ করুন" onClick={() => setDrawer(false)} className="absolute inset-0 bg-[#0c0a20]/40" />
           <div className="absolute inset-y-0 right-0 flex w-[min(360px,92vw)] flex-col bg-white shadow-xl">
             <div className="flex items-center justify-between border-b border-[#e1e4ea] px-5 py-3">
-              <span className="text-lg font-medium leading-7 text-[#181b25]">Filters</span>
-              <XClose label="Close filters" onClick={() => setDrawer(false)} />
+              <span className="text-lg font-medium leading-7 text-[#181b25]">ফিল্টার</span>
+              <XClose label="ফিল্টার বন্ধ করুন" onClick={() => setDrawer(false)} />
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto">{filters}</div>
             <div className="flex gap-2.5 border-t border-[#e1e4ea] p-4">
               <button type="button" onClick={clearAll} className="h-14 whitespace-nowrap flex-1 rounded-full border border-[#e1e4ea] px-4 text-sm font-medium text-[#181b25]">
-                Clear all
+                সব মুছুন
               </button>
               <button type="button" onClick={() => setDrawer(false)} className="h-14 whitespace-nowrap flex-1 rounded-full bg-[#89122e] px-4 text-sm font-medium text-white">
                 Show {results.length} {results.length === 1 ? "result" : "results"}

@@ -21,65 +21,65 @@ import { ContactForm } from "./contact-form";
 const WAYS = [
   {
     icon: Headphone,
-    label: "Call us",
+    label: "কল করুন",
     value: CONTACT.phoneDisplay,
-    note: "Saturday to Thursday, 10am–8pm",
-    cta: "Call now",
+    note: "শনি থেকে বৃহস্পতিবার, সকাল ১০টা–রাত ৮টা",
+    cta: "এখনই কল করুন",
     href: CONTACT.phoneHref,
   },
   {
     icon: MessageText,
     label: "WhatsApp",
     value: CONTACT.phoneDisplay,
-    note: "The fastest way to reach us",
-    cta: "Open WhatsApp",
+    note: "আমাদের পাওয়ার সবচেয়ে দ্রুত উপায়",
+    cta: "হোয়াটসঅ্যাপ খুলুন",
     href: CONTACT.whatsappHref,
     external: true,
   },
   {
     icon: Sms,
-    label: "Email",
+    label: "ইমেইল",
     value: CONTACT.email,
-    note: "We reply within 24 hours",
-    cta: "Send an email",
+    note: "২৪ ঘণ্টার মধ্যে উত্তর দিই",
+    cta: "ইমেইল করুন",
     href: CONTACT.emailHref,
   },
   {
     icon: Location,
-    label: "Visit",
+    label: "সরাসরি আসুন",
     value: CONTACT.address,
-    note: "Online store, visits by appointment",
-    cta: "Get directions",
+    note: "আসার আগে ফোন করে নিন",
+    cta: "দিকনির্দেশনা",
     href: CONTACT.mapsHref,
     external: true,
   },
 ];
 
 const QUICK = [
-  { icon: Box, label: "Track my order", href: "/account/orders" },
-  { icon: Truck, label: "Delivery charges and times", href: "/faqs#faq-delivery" },
-  { icon: Refresh2, label: "Returns & exchanges", href: "/returns-exchanges" },
-  { icon: Wallet, label: "Payment methods", href: "/faqs#faq-payment" },
+  { icon: Box, label: "অর্ডার ট্র্যাক করুন", href: "/account/orders" },
+  { icon: Truck, label: "ডেলিভারি চার্জ ও সময়", href: "/faqs#faq-delivery" },
+  { icon: Refresh2, label: "রিটার্ন ও এক্সচেঞ্জ", href: "/returns-exchanges" },
+  { icon: Wallet, label: "পেমেন্ট পদ্ধতি", href: "/faqs#faq-payment" },
 ];
 
 export function ContactView({ topic }: { topic: ContactTopic }) {
   return (
     <div className="flex w-full flex-col gap-10 px-5 pb-16 pt-6 md:gap-12 md:px-10 md:pb-20 md:pt-8 lg:px-20 lg:pb-[104px] lg:pt-10">
       <PageHero
-        crumbs={[{ label: "Home", href: "/" }, { label: "Help", href: "/faqs" }, { label: "Contact us" }]}
-        title="We’re here to help"
-        description="Questions about an order, a product or a gift? Message us and a real person will reply, usually within a few hours."
+        crumbs={[{ label: "হোম", href: "/" }, { label: "সাহায্য", href: "/faqs" }, { label: "যোগাযোগ" }]}
+        title="আমরা আছি আপনার পাশে"
+        description="অর্ডার, পণ্য বা উপহার নিয়ে প্রশ্ন? মেসেজ করুন, একজন মানুষই উত্তর দেবেন — সাধারণত কয়েক ঘণ্টার মধ্যে।"
         image={ABOUT_IMAGES.contactHero}
         imageAlt="A MIQAT gift box and a handwritten card"
       >
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm leading-5 tracking-[-0.1px] text-white">
           <span className="flex items-center gap-1.5">
             <Clock size={16} variant="Linear" />
-            Replies within a few hours
+            কয়েক ঘণ্টার মধ্যে উত্তর
           </span>
           <span className="flex items-center gap-1.5">
             <Headphone size={16} variant="Linear" />
-            Real people, not bots
+            উত্তর দেন মানুষ, বট নয়
           </span>
         </div>
       </PageHero>
@@ -117,25 +117,25 @@ export function ContactView({ topic }: { topic: ContactTopic }) {
           <div className="flex flex-col gap-4 rounded-[20px] bg-[linear-gradient(90deg,#210517_0%,#33081c_100%)] p-6 text-white md:rounded-[24px] md:p-7">
             <h2 className="flex items-center gap-[10px] text-lg font-medium leading-7 tracking-[-0.1px]">
               <Clock size={20} variant="Linear" className="text-[#e7c15c]" />
-              Opening hours
+              খোলার সময়
             </h2>
             <dl className="flex flex-col">
               <div className="flex items-start justify-between gap-4 border-t border-white/90 py-[10px] text-base leading-6 tracking-[-0.1px]">
-                <dt>Saturday – Thursday</dt>
+                <dt>শনি – বৃহস্পতিবার</dt>
                 <dd className="font-medium">10am – 8pm</dd>
               </div>
               <div className="flex items-start justify-between gap-4 border-t border-white/90 py-[10px] text-base leading-6 tracking-[-0.1px]">
-                <dt>Friday</dt>
-                <dd className="text-right font-medium text-[#e7c15c]">Closed for Jumu’ah</dd>
+                <dt>শুক্রবার</dt>
+                <dd className="text-right font-medium text-[#e7c15c]">জুম্মার জন্য বন্ধ</dd>
               </div>
             </dl>
             <p className="text-sm leading-5 tracking-[-0.1px]">
-              Messages sent outside these hours are answered the next working day.
+              এই সময়ের বাইরে পাঠানো মেসেজের উত্তর পরের কর্মদিবসে দিই।
             </p>
           </div>
 
           <div className="flex flex-col gap-1 rounded-[20px] bg-[#f5f7fa] p-6 md:rounded-[24px] md:p-7">
-            <h2 className="pb-2 text-lg font-medium leading-7 tracking-[-0.1px] text-[#181b25]">Looking for a quick answer?</h2>
+            <h2 className="pb-2 text-lg font-medium leading-7 tracking-[-0.1px] text-[#181b25]">দ্রুত উত্তর খুঁজছেন?</h2>
             {QUICK.map((q) => (
               <Link
                 key={q.label}
@@ -148,7 +148,7 @@ export function ContactView({ topic }: { topic: ContactTopic }) {
               </Link>
             ))}
             <Link href="/faqs" className="text-base font-medium leading-6 tracking-[-0.1px] text-[#750d2e] underline underline-offset-2">
-              Visit the FAQs
+              সাধারণ জিজ্ঞাসা দেখুন
             </Link>
           </div>
         </aside>
@@ -161,14 +161,14 @@ export function ContactView({ topic }: { topic: ContactTopic }) {
             <Profile2User size={28} variant="Linear" />
           </span>
           <div className="flex max-w-[620px] flex-col gap-1.5 tracking-[-0.1px]">
-            <h2 className="text-[22px] font-medium leading-8 text-[#181b25] md:text-2xl">Wholesale and partnerships</h2>
+            <h2 className="text-[22px] font-medium leading-8 text-[#181b25] md:text-2xl">হোলসেল অর্ডার</h2>
             <p className="text-base leading-6 text-[#525866]">
-              Run a shop, a mosque library or a corporate gifting programme? We offer bulk pricing and custom gift boxes.
+              দোকান, অনলাইন শপ বা কর্পোরেট উপহারের জন্য পাইকারি দাম আর নিজস্ব গিফট বক্স।
             </p>
           </div>
         </div>
-        <Link href={partnerHref("partnership")} className={`${btnPrimary} shrink-0`}>
-          Become a partner
+        <Link href={partnerHref("wholesale")} className={`${btnPrimary} shrink-0`}>
+          হোলসেল অর্ডার
           <ArrowRight2 size={20} variant="Linear" />
         </Link>
       </section>

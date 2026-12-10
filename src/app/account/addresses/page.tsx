@@ -4,7 +4,7 @@ import { AddressesPanel } from "@/components/storefront/account/addresses-panel"
 export default function AddressesPage() {
   return (
     <>
-      <PageHeader title="Addresses" subtitle="Save where you get deliveries so checkout takes seconds." />
+      <PageHeader title="ঠিকানা" subtitle="ঠিকানা সেভ রাখুন, চেকআউট হবে কয়েক সেকেন্ডে।" />
       <AddressesPanel />
     </>
   );

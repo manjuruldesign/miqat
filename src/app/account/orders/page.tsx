@@ -6,7 +6,7 @@ export default async function MyOrdersPage() {
   const realOrders = await getCustomerOrders();
   return (
     <>
-      <PageHeader title="My orders" subtitle="Track deliveries, reorder favourites and download invoices." />
+      <PageHeader title="আমার অর্ডার" subtitle="ডেলিভারি ট্র্যাক করুন আর পছন্দের পণ্য আবার অর্ডার করুন।" />
       <OrdersList realOrders={realOrders} />
     </>
   );

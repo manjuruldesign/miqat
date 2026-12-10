@@ -26,12 +26,6 @@ export function RamadanBanner({ banner = DEFAULT_CONTENT.banners.seasonal }: { b
               {banner.cta_label}
             </Link>
           )}
-          <Link
-            href="/signup"
-            className="inline-flex h-14 whitespace-nowrap items-center justify-center rounded-full border border-[#e1e4ea] bg-white px-6 text-sm font-medium text-[var(--color-greyscale-900,#0c0a20)] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)]"
-          >
-            Join for early access
-          </Link>
         </div>
       </div>
     </section>

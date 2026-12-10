@@ -116,7 +116,7 @@ export const DEFAULT_SETTINGS: SettingsMap = {
     nagad: { enabled: true, note: "Pay from your Nagad account" },
     card: { enabled: true, note: "Visa, Mastercard or Amex" },
   },
-  loyalty: { points_per_100: 1, max_points_share: 20, max_voucher: 1500 },
+  loyalty: { points_per_100: 0, max_points_share: 0, max_voucher: 0 },
   notifications: {
     new_order: true,
     order_cancelled: true,
@@ -149,15 +149,15 @@ export function withDefaults<K extends SettingsKey>(key: K, stored: unknown): Se
 export interface MenuCategory {
   slug: string;
   label: string;
+  /** Show the header dropdown (mega menu) for this category. Set per category in admin. */
+  dropdown?: boolean;
 }
 
 export const DEFAULT_MENU: MenuCategory[] = [
-  { slug: "islamic-books", label: "Books" },
-  { slug: "watches", label: "Watches" },
-  { slug: "foods", label: "Foods" },
-  { slug: "panjabi-clothing", label: "Fashion" },
-  { slug: "attar-fragrances", label: "Fragrance" },
-  { slug: "islamic-gifts", label: "Gift items" },
+  { slug: "panjabi", label: "পাঞ্জাবি" },
+  { slug: "watches", label: "ঘড়ি" },
+  { slug: "attar", label: "আতর" },
+  { slug: "gift-box", label: "গিফট বক্স" },
 ];
 
 export interface StoreConfig {

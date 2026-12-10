@@ -14,7 +14,7 @@ type Params = { sort?: string; page?: string; moment?: string; offer?: string };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const title = `${CATEGORY_LABEL[slug] ?? "Shop"} — MIQAT`;
+  const title = `${CATEGORY_LABEL[slug] ?? "পণ্য"} — MIQAT`;
   return { title, ...(await sharingMeta(`/category/${slug}`, { title }, await sharingImageFor("/search"))) };
 }
 

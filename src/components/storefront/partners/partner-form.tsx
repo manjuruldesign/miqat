@@ -61,23 +61,23 @@ export function PartnerForm({ kind, request }: { kind: PartnerKind; request?: st
       switch (f.type) {
         case "phone": {
           const d = String(val).replace(/\D/g, "");
-          if (d.length < 10 || d.length > 11) e[f.name] = "Enter a valid Bangladeshi mobile number, e.g. 1712-345678.";
+          if (d.length < 10 || d.length > 11) e[f.name] = "সঠিক মোবাইল নম্বর লিখুন, যেমন 1712-345678।";
           break;
         }
         case "email":
-          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(val).trim())) e[f.name] = "Enter a valid email address.";
+          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(val).trim())) e[f.name] = "সঠিক ইমেইল লিখুন।";
           break;
         case "url":
           if (!/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(String(val).trim())) e[f.name] = "Add a link to your profile or page.";
           break;
         case "chips":
-          if (Array.isArray(val) ? !val.length : !val) e[f.name] = f.multiple ? "Pick at least one." : "Pick one option.";
+          if (Array.isArray(val) ? !val.length : !val) e[f.name] = f.multiple ? "অন্তত একটি বাছুন।" : "একটি বাছুন।";
           break;
         case "checkbox":
-          if (!val) e[f.name] = "Please agree to continue.";
+          if (!val) e[f.name] = "এগিয়ে যেতে সম্মতি দিন।";
           break;
         case "textarea":
-          if (String(val).trim().length < 10) e[f.name] = "Tell us a little more, at least a sentence.";
+          if (String(val).trim().length < 10) e[f.name] = "আরেকটু লিখুন, অন্তত এক লাইন।";
           break;
         case "select":
         case "date":
@@ -158,10 +158,10 @@ export function PartnerForm({ kind, request }: { kind: PartnerKind; request?: st
         <span className="flex size-14 items-center justify-center rounded-full bg-[#fdf1f4] text-[#89122e]">
           <TickCircle size={28} variant="Linear" />
         </span>
-        <h2 className="text-2xl font-medium leading-8 tracking-[-0.1px] text-[#181b25]">JazakAllah khair, {name}</h2>
-        <p className="max-w-[440px] text-base leading-6 text-[#525866]">Your details are with our team. {form.note}</p>
+        <h2 className="text-2xl font-medium leading-8 tracking-[-0.1px] text-[#181b25]">জাযাকাল্লাহু খাইরান, {name}</h2>
+        <p className="max-w-[440px] text-base leading-6 text-[#525866]">আপনার তথ্য আমাদের টিমের কাছে পৌঁছেছে। {form.note}</p>
         <Link href="/" className="mt-2 text-base font-medium text-[#750d2e] underline underline-offset-2">
-          Back to the shop
+          শপে ফিরে যান
         </Link>
       </div>
     );
@@ -175,7 +175,7 @@ export function PartnerForm({ kind, request }: { kind: PartnerKind; request?: st
         {errors[n]}
       </p>
     ) : null;
-  const optional = <span className="font-normal text-[#717784]"> (optional)</span>;
+  const optional = <span className="font-normal text-[#717784]"> (ঐচ্ছিক)</span>;
 
   function renderField(f: Field) {
     const val = v[f.name];
@@ -393,7 +393,7 @@ export function PartnerForm({ kind, request }: { kind: PartnerKind; request?: st
 
       {state === "error" && (
         <p role="alert" className="rounded-xl bg-[#fdecea] px-4 py-3 text-sm text-[#c0392b]">
-          Something went wrong sending your details. Please try again, or email us directly.
+          তথ্য পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন, অথবা সরাসরি ইমেইল করুন।
         </p>
       )}
 

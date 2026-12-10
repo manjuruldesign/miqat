@@ -5,9 +5,9 @@ import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
 import { CartView } from "@/components/storefront/cart/cart-view";
 
-export const metadata: Metadata = { title: "Your cart — MIQAT" };
+export const metadata: Metadata = { title: "কার্ট — MIQAT" };
 
-const SUGGEST = ["raw-sundarbans-honey-500g", "wooden-tasbih-33-beads", "velvet-prayer-mat-maroon", "prayer-cap", "medjool-dates-1kg", "fresh-attar-daytime"];
+const SUGGEST = ["fresh-attar-daytime", "oud-al-layl-attar-6ml", "miqat-classic-steel", "the-fragrance-duo-bundle", "miqat-heritage-leather", "signature-gift-box"];
 
 /** Figma "MIQAT / Account / 08 Cart" (4440:11759). */
 export default async function CartPage() {

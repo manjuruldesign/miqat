@@ -57,7 +57,7 @@ export function ProductGallery({
               key={src + i}
               type="button"
               onClick={() => setIndex(i)}
-              aria-label={`Show image ${i + 1}`}
+              aria-label={`ছবি ${i + 1}`}
               aria-current={i === index}
               className={`relative h-[72px] overflow-hidden rounded-[16px] bg-[#f2f5f8] transition-opacity sm:h-[110px] sm:rounded-[20px] ${
                 i === index ? "border-2 border-[#89122e]" : "opacity-85 hover:opacity-100"

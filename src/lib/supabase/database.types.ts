@@ -22,6 +22,7 @@ export type Database = {
           name: string
           slug: string
           sort_order: number
+          show_dropdown: boolean
           show_in_menu: boolean
           menu_label: string | null
           updated_at: string
@@ -34,6 +35,7 @@ export type Database = {
           name: string
           slug: string
           sort_order?: number
+          show_dropdown?: boolean
           show_in_menu?: boolean
           menu_label?: string | null
           updated_at?: string
@@ -45,6 +47,7 @@ export type Database = {
           name?: string
           slug?: string
           sort_order?: number
+          show_dropdown?: boolean
           show_in_menu?: boolean
           menu_label?: string | null
           updated_at?: string

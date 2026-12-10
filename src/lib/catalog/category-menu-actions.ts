@@ -7,6 +7,7 @@ import { SETTINGS_TAG } from "@/lib/settings/store";
 export interface CategoryMenuInput {
   id: string;
   showInMenu: boolean;
+  showDropdown: boolean;
   menuLabel: string;
 }
 
@@ -27,13 +28,13 @@ export async function saveCategoryMenu(rows: CategoryMenuInput[]): Promise<Categ
   } = await supabase.auth.getUser();
   if (!user) return { success: false, error: "Your session has expired — sign in again." };
 
-  const { data: before } = await supabase.from("categories").select("id, name, show_in_menu");
+  const { data: before } = await supabase.from("categories").select("id, name, show_in_menu, show_dropdown");
   const now = new Date().toISOString();
   const results = await Promise.all(
     rows.map((r, i) =>
       supabase
         .from("categories")
-        .update({ show_in_menu: r.showInMenu, menu_label: r.menuLabel.trim() || null, sort_order: i, updated_at: now })
+        .update({ show_in_menu: r.showInMenu, show_dropdown: r.showDropdown, menu_label: r.menuLabel.trim() || null, sort_order: i, updated_at: now })
         .eq("id", r.id)
         .select("id")
     )
@@ -44,9 +45,13 @@ export async function saveCategoryMenu(rows: CategoryMenuInput[]): Promise<Categ
   const was = new Map((before ?? []).map((c) => [c.id, c]));
   const turnedOn = rows.filter((r) => r.showInMenu && was.get(r.id)?.show_in_menu === false).map((r) => was.get(r.id)!.name);
   const turnedOff = rows.filter((r) => !r.showInMenu && was.get(r.id)?.show_in_menu === true).map((r) => was.get(r.id)!.name);
+  const dropOn = rows.filter((r) => r.showDropdown && was.get(r.id)?.show_dropdown === false).map((r) => was.get(r.id)!.name);
+  const dropOff = rows.filter((r) => !r.showDropdown && was.get(r.id)?.show_dropdown === true).map((r) => was.get(r.id)!.name);
   const parts = [
     turnedOn.length ? `Showed ${turnedOn.join(", ")}` : "",
     turnedOff.length ? `Hid ${turnedOff.join(", ")}` : "",
+    dropOn.length ? `Dropdown on for ${dropOn.join(", ")}` : "",
+    dropOff.length ? `Dropdown off for ${dropOff.join(", ")}` : "",
   ].filter(Boolean);
   await supabase.from("admin_activity").insert({
     area: "categories",

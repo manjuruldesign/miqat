@@ -1,11 +1,14 @@
 import { getCategoriesCached, getProductCached } from "@/lib/storefront/cached";
 import { sharingImageFor, sharingMeta } from "@/lib/content/store";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ALL_ARTICLES, getArticle, getRelatedArticles, hasDetail } from "@/lib/storefront/about";
 import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
 import { ArticleView, type ArticleProduct } from "@/components/storefront/about/article-view";
+
+/** Journal is hidden until there is real content for the 3-category focus. */
+const JOURNAL_LIVE = false as boolean;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
+  if (!JOURNAL_LIVE) redirect("/");
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article || !hasDetail(article)) notFound();
