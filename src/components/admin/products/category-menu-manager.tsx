@@ -16,12 +16,13 @@ export interface ManagerRow {
   slug: string;
   menuLabel: string;
   showInMenu: boolean;
+  showDropdown: boolean;
   liveProducts: number;
   totalProducts: number;
 }
 
 const CARD = "flex flex-col gap-[var(--spacing-lg)] rounded-[var(--radius-3xl)] bg-[var(--color-bg-primary)] p-[var(--spacing-xl)]";
-const snapshot = (rows: ManagerRow[]) => JSON.stringify(rows.map((r) => [r.id, r.showInMenu, r.menuLabel.trim()]));
+const snapshot = (rows: ManagerRow[]) => JSON.stringify(rows.map((r) => [r.id, r.showInMenu, r.showDropdown, r.menuLabel.trim()]));
 
 export function CategoryMenuManager({ initial }: { initial: ManagerRow[] }) {
   const router = useRouter();
@@ -63,7 +64,7 @@ export function CategoryMenuManager({ initial }: { initial: ManagerRow[] }) {
     start(async () => {
       setError(null);
       setFieldErrors({});
-      const res = await saveCategoryMenu(rows.map((r) => ({ id: r.id, showInMenu: r.showInMenu, menuLabel: r.menuLabel })));
+      const res = await saveCategoryMenu(rows.map((r) => ({ id: r.id, showInMenu: r.showInMenu, showDropdown: r.showDropdown, menuLabel: r.menuLabel })));
       if (!res.success) {
         setError(res.error);
         setFieldErrors(res.fieldErrors ?? {});
@@ -149,6 +150,11 @@ export function CategoryMenuManager({ initial }: { initial: ManagerRow[] }) {
                 />
                 {fieldErrors[r.id] && <span className="text-[length:var(--text-xs)] text-[var(--color-error-500)]">{fieldErrors[r.id]}</span>}
               </label>
+
+              <div className="flex w-[130px] items-center justify-end gap-2">
+                <span className="text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">Dropdown</span>
+                <Toggle checked={r.showDropdown} onChange={(v) => patch(r.id, { showDropdown: v })} label={`Show the ${r.name} dropdown in the store header`} />
+              </div>
 
               <div className="flex w-[110px] items-center justify-end gap-2">
                 <span className="text-[length:var(--text-xs)] text-[var(--color-text-secondary)]">{r.showInMenu ? "Shown" : "Hidden"}</span>

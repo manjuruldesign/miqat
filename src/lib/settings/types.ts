@@ -149,6 +149,8 @@ export function withDefaults<K extends SettingsKey>(key: K, stored: unknown): Se
 export interface MenuCategory {
   slug: string;
   label: string;
+  /** Show the header dropdown (mega menu) for this category. Set per category in admin. */
+  dropdown?: boolean;
 }
 
 export const DEFAULT_MENU: MenuCategory[] = [

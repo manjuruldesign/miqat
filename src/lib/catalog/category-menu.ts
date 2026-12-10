@@ -7,6 +7,7 @@ export interface CategoryMenuRow {
   slug: string;
   menuLabel: string;
   showInMenu: boolean;
+  showDropdown: boolean;
   sortOrder: number;
   liveProducts: number;
   totalProducts: number;
@@ -16,7 +17,7 @@ export interface CategoryMenuRow {
 export async function listCategoryMenu(): Promise<{ rows: CategoryMenuRow[]; error: string | null }> {
   const supabase = await createClient();
   const [{ data: cats, error }, { data: products }] = await Promise.all([
-    supabase.from("categories").select("id, name, slug, menu_label, show_in_menu, sort_order").order("sort_order"),
+    supabase.from("categories").select("id, name, slug, menu_label, show_in_menu, show_dropdown, sort_order").order("sort_order"),
     supabase.from("products").select("category_id, status"),
   ]);
   const live = new Map<string, number>();
@@ -33,6 +34,7 @@ export async function listCategoryMenu(): Promise<{ rows: CategoryMenuRow[]; err
       slug: c.slug,
       menuLabel: c.menu_label ?? "",
       showInMenu: c.show_in_menu,
+      showDropdown: c.show_dropdown,
       sortOrder: c.sort_order,
       liveProducts: live.get(c.id) ?? 0,
       totalProducts: total.get(c.id) ?? 0,

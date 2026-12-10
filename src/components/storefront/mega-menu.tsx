@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Add, BagHappy, Heart, ArrowDown2 } from "@/lib/iconsax";
+import { Add, Bag2, BagHappy, Candle, ColorSwatch, Crown1, Diamonds, Drop, Gift, Heart, Moon, ShoppingBag, Star1, Watch, ArrowDown2 } from "@/lib/iconsax";
 import type { Icon } from "iconsax-react";
 import type { ListingCategory } from "@/lib/storefront/listing";
 import { useStoreConfig } from "@/components/storefront/store-config";
@@ -18,10 +18,44 @@ type MegaMenuEntry = {
 };
 
 /**
- * Sub-menus per category. Empty while each category has only a handful of products,
- * so the header shows plain links; add entries here once a category needs sub-sections.
+ * Dropdown content per category. A dropdown shows only when it is switched on for that
+ * category in Admin → Products → Store menu ("Dropdown"); otherwise the header shows a plain link.
  */
-const MEGA_MENU: Record<string, MegaMenuEntry> = {};
+const MEGA_MENU: Record<string, MegaMenuEntry> = {
+  panjabi: {
+    subItems: [
+      { label: "ঈদ কালেকশন", icon: Star1 },
+      { label: "প্রতিদিনের পাঞ্জাবি", icon: ShoppingBag },
+      { label: "প্রিমিয়াম পাঞ্জাবি", icon: Crown1 },
+      { label: "বিয়ের পাঞ্জাবি", icon: Diamonds },
+      { label: "বাচ্চাদের পাঞ্জাবি", icon: Bag2 },
+    ],
+  },
+  watches: {
+    subItems: [
+      { label: "স্টিল বেল্ট", icon: Watch },
+      { label: "লেদার বেল্ট", icon: ColorSwatch },
+      { label: "মিনিমাল ঘড়ি", icon: Diamonds },
+      { label: "ঘড়ির গিফট সেট", icon: Gift },
+    ],
+  },
+  attar: {
+    subItems: [
+      { label: "উদ আতর", icon: Drop },
+      { label: "ফ্লোরাল আতর", icon: Candle },
+      { label: "মাস্ক আতর", icon: Moon },
+      { label: "আতর গিফট সেট", icon: Gift },
+    ],
+  },
+  "gift-box": {
+    subItems: [
+      { label: "ঈদ গিফট বক্স", icon: Star1 },
+      { label: "বিয়ের গিফট বক্স", icon: Diamonds },
+      { label: "পাঞ্জাবি + ঘড়ি কম্বো", icon: Gift },
+      { label: "আতর কম্বো", icon: Drop },
+    ],
+  },
+};
 
 function formatBDT(value: number) {
   return `৳${value.toLocaleString("en-US")}`;
@@ -65,7 +99,7 @@ export function MegaMenuNav({
     >
       {menu.map((item) => {
         const isOpen = open === item.slug;
-        const entry = MEGA_MENU[item.slug];
+        const entry = item.dropdown ? MEGA_MENU[item.slug] : undefined;
         const feat = featured[item.slug];
         return (
           <div key={item.slug} className="relative" onMouseEnter={() => openNow(item.slug)}>
