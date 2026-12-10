@@ -21,8 +21,8 @@ export function ProductGallery({
   const current = images[index];
 
   return (
-    <div className="flex w-full flex-col gap-3 lg:w-[600px] lg:shrink-0 lg:self-stretch">
-      <div className="relative aspect-[600/715] w-full overflow-hidden rounded-[24px] bg-[#f2f5f8] lg:aspect-auto lg:min-h-[600px] lg:flex-1">
+    <div className="flex w-full flex-col gap-3 lg:sticky lg:top-24 lg:w-[min(520px,42vw)] lg:shrink-0 lg:self-start">
+      <div className="relative aspect-square w-full overflow-hidden rounded-[24px] bg-[#f2f5f8] lg:aspect-auto lg:h-[min(520px,calc(100vh-300px))] lg:min-h-[380px]">
         {current ? (
           <Image
             key={current}
@@ -59,7 +59,7 @@ export function ProductGallery({
               onClick={() => setIndex(i)}
               aria-label={`ছবি ${i + 1}`}
               aria-current={i === index}
-              className={`relative h-[72px] overflow-hidden rounded-[16px] bg-[#f2f5f8] transition-opacity sm:h-[110px] sm:rounded-[20px] ${
+              className={`relative h-[72px] overflow-hidden rounded-[16px] bg-[#f2f5f8] transition-opacity sm:h-[80px] sm:rounded-[20px] ${
                 i === index ? "border-2 border-[#89122e]" : "opacity-85 hover:opacity-100"
               }`}
             >

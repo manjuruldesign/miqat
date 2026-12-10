@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Hind_Siliguri } from "next/font/google";
+import { Baloo_Da_2 } from "next/font/google";
 import "./globals.css";
 import { getStoreConfigCached } from "@/lib/settings/store";
 import { sharingImageFor } from "@/lib/content/store";
@@ -17,9 +17,9 @@ const googleSansFlex = localFont({
   weight: "100 900",
 });
 
-// Google Sans Flex has no Bangla glyphs, so Bangla text falls through to Hind Siliguri
+// Google Sans Flex has no Bangla glyphs, so Bangla text falls through to Baloo Da 2
 // (Latin text, prices and the MIQAT name keep Google Sans Flex).
-const hindSiliguri = Hind_Siliguri({
+const balooDa = Baloo_Da_2({
   subsets: ["bengali"],
   weight: ["400", "500", "600"],
   variable: "--font-bangla",
@@ -50,7 +50,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const online = cached.payments.online;
   const storeConfig = { ...cached, payments: { ...cached.payments, online: { ...online, enabled: !!online?.enabled && sslConfig().configured } } };
   return (
-    <html lang="bn" className={`h-full antialiased ${googleSansFlex.variable} ${hindSiliguri.variable}`}>
+    <html lang="bn" className={`h-full antialiased ${googleSansFlex.variable} ${balooDa.variable}`}>
       <body className="min-h-full flex flex-col font-sans">
         <StoreConfigProvider value={storeConfig}>{children}</StoreConfigProvider>
       </body>

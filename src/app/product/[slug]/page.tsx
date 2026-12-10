@@ -20,6 +20,9 @@ import { CATEGORY_LABEL } from "@/lib/storefront/shop-catalog";
 
 type Props = { params: Promise<{ slug: string }> };
 
+
+/** Breadcrumb is hidden to save space above the fold; set true to bring it back. */
+const SHOW_BREADCRUMB = false as boolean;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductCached(slug);
@@ -97,8 +100,9 @@ export default async function ProductPage({ params }: Props) {
   return (
     <>
       <Navbar categories={categories} />
-      <main className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-5 pb-16 pt-6 md:px-10 md:pt-9 lg:px-20 lg:pb-24">
-        <div className="flex flex-col gap-6 md:gap-9">
+      <main className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-5 pb-28 pt-4 md:px-10 md:pt-5 lg:px-20 lg:pb-24">
+        <div className="flex flex-col gap-4 md:gap-5">
+          {SHOW_BREADCRUMB && (
           <nav aria-label="ব্রেডক্রাম্ব" className="flex flex-wrap items-center gap-2 text-sm leading-5 tracking-[-0.1px] text-[#717784]">
             <Link href="/" className="hover:text-[#181b25]">
               হোম
@@ -116,8 +120,9 @@ export default async function ProductPage({ params }: Props) {
               {product.name}
             </span>
           </nav>
+          )}
 
-          <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-stretch">
+          <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-start">
             <ProductGallery name={product.name} images={images} alts={product.imageAlts} savePct={savePct} />
             <ProductPurchasePanel
               product={product}

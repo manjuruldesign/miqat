@@ -101,8 +101,8 @@ export const DEFAULT_SETTINGS: SettingsMap = {
   general: { currency: "BDT", timezone: "Asia/Dhaka", date_format: "DD MMM YYYY", number_format: "en-IN", language: "en" },
   delivery: {
     zones: [
-      { key: "inside", label: "Inside Dhaka", areas: "Dhaka North & South City Corporation", fee: 70, eta_min: 2, eta_max: 3, courier: "Steadfast", active: true, free_eligible: true },
-      { key: "outside", label: "Outside Dhaka", areas: "All other districts", fee: 130, eta_min: 3, eta_max: 5, courier: "Steadfast", active: true, free_eligible: false },
+      { key: "inside", label: "Inside Dhaka", areas: "All of Bangladesh (ships from Khulna)", fee: 120, eta_min: 2, eta_max: 4, courier: "Steadfast", active: true, free_eligible: true },
+      { key: "outside", label: "Outside Dhaka", areas: "All of Bangladesh (ships from Khulna)", fee: 120, eta_min: 2, eta_max: 4, courier: "Steadfast", active: true, free_eligible: true },
     ],
     free_delivery_min: 6000,
     extra_per_kg: 20,

@@ -105,10 +105,10 @@ export function CartView({
             <p className="min-w-0 flex-1 text-base leading-6 text-[#181b25]">
               {remaining > 0 ? (
                 <>
-                  Add <span className="font-medium text-[#d54033]">{bdt(remaining)}</span> more for free delivery {rules.freeLabel.toLowerCase().startsWith("inside") ? rules.freeLabel.charAt(0).toLowerCase() + rules.freeLabel.slice(1) : `to ${rules.freeLabel}`}
+                  আর <span className="font-medium text-[#d54033]">{bdt(remaining)}</span> কিনলে ডেলিভারি ফ্রি · {rules.freeLabel}
                 </>
               ) : (
-                `You’ve unlocked free delivery · ${rules.freeLabel}`
+                `ডেলিভারি ফ্রি পাচ্ছেন · ${rules.freeLabel}`
               )}
             </p>
             <span className="text-sm font-medium leading-5 text-[#d54033]">
