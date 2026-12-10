@@ -106,7 +106,7 @@ export function ProductPurchasePanel({
   );
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-4 overflow-hidden rounded-[32px] border border-[#f2f5f8] bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] p-2 lg:flex-1 lg:self-start">
+    <div className="flex w-full min-w-0 flex-col gap-4 overflow-hidden rounded-[32px] border border-[#f2f5f8] bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] p-2 ">
       <div className="flex flex-col gap-4 px-3 pt-3 md:px-6 md:pt-6">
         <div className="flex items-start gap-4">
           <div className="flex min-w-0 flex-1 flex-col gap-2">

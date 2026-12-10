@@ -14,6 +14,7 @@ import { Footer } from "@/components/storefront/footer";
 import { ProductPurchasePanel } from "@/components/storefront/product-purchase-panel";
 import { ProductGallery } from "@/components/storefront/product/product-gallery";
 import { GiftBoxPromo } from "@/components/storefront/product/gift-box-promo";
+import { ReviewSlider, SAMPLE_REVIEWS } from "@/components/storefront/product/review-slider";
 import { ProductDetailsTabs } from "@/components/storefront/product/product-details-tabs";
 import { PairsWellWith } from "@/components/storefront/product/pairs-well-with";
 import { detailKeysFor } from "@/lib/storefront/reviews";
@@ -24,6 +25,9 @@ type Props = { params: Promise<{ slug: string }> };
 
 /** Breadcrumb is hidden to save space above the fold; set true to bring it back. */
 const SHOW_BREADCRUMB = false as boolean;
+
+/** Sample reviews show the layout on preview deployments only; the live site shows real reviews or nothing. */
+const SHOW_SAMPLE_REVIEWS = process.env.VERCEL_ENV !== "production";
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductCached(slug);
@@ -125,13 +129,24 @@ export default async function ProductPage({ params }: Props) {
 
           <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-start">
             <ProductGallery name={product.name} images={images} alts={product.imageAlts} savePct={savePct} />
-            <ProductPurchasePanel
-              product={product}
-              subtitle={subtitle}
-              returnsNote={returnsNote}
-              image={images[0] ?? null}
-              rating={{ average: summary.average, count: summary.count }}
-            />
+            <div className="flex w-full min-w-0 flex-col gap-4 lg:flex-1">
+              <ProductPurchasePanel
+                product={product}
+                subtitle={subtitle}
+                returnsNote={returnsNote}
+                image={images[0] ?? null}
+                rating={{ average: summary.average, count: summary.count }}
+              />
+              {reviews.length > 0 ? (
+                <ReviewSlider
+                  reviews={reviews.filter((r) => r.body.trim()).slice(0, 8)}
+                  average={summary.average}
+                  count={summary.count}
+                />
+              ) : SHOW_SAMPLE_REVIEWS ? (
+                <ReviewSlider reviews={SAMPLE_REVIEWS} average={4.8} count={126} sample />
+              ) : null}
+            </div>
           </div>
         </div>
 

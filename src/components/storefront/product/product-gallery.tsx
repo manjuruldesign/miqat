@@ -85,19 +85,19 @@ export function ProductGallery({
       </div>
 
       {many && (
-        <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {images.map((src, i) => (
+        <div className={`grid gap-2 ${images.length >= 4 ? "grid-cols-4" : images.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+          {images.slice(0, 4).map((src, i) => (
             <button
               key={src + i}
               type="button"
               onClick={() => go(i)}
               aria-label={`ছবি ${i + 1}`}
               aria-current={i === index}
-              className={`relative size-[72px] shrink-0 overflow-hidden rounded-[16px] bg-[#f2f5f8] transition-opacity sm:size-20 ${
+              className={`relative aspect-square w-full overflow-hidden rounded-[16px] bg-[#f2f5f8] transition-opacity ${
                 i === index ? "ring-2 ring-[#89122e] ring-offset-1" : "opacity-80 hover:opacity-100"
               }`}
             >
-              <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+              <Image src={src} alt="" fill sizes="130px" className="object-cover" />
             </button>
           ))}
         </div>
