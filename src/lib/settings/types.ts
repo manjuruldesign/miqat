@@ -104,7 +104,7 @@ export const DEFAULT_SETTINGS: SettingsMap = {
       { key: "inside", label: "Inside Dhaka", areas: "All of Bangladesh (ships from Khulna)", fee: 120, eta_min: 2, eta_max: 4, courier: "Steadfast", active: true, free_eligible: true },
       { key: "outside", label: "Outside Dhaka", areas: "All of Bangladesh (ships from Khulna)", fee: 120, eta_min: 2, eta_max: 4, courier: "Steadfast", active: true, free_eligible: true },
     ],
-    free_delivery_min: 6000,
+    free_delivery_min: 0,
     extra_per_kg: 20,
     auto_book_courier: false,
     staff_can_change_fee: true,

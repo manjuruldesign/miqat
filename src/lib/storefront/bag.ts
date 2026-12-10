@@ -24,7 +24,8 @@ export type WishItem = {
 export type BagSeed = { cart: CartLine[]; wishlist: WishItem[] };
 
 /** Free delivery inside Dhaka from this subtotal (Figma 4433:10888). */
-export const FREE_DELIVERY_MIN = 6000;
+/** 0 = no standing free-delivery threshold (free delivery runs as occasional campaigns). */
+export const FREE_DELIVERY_MIN = 0;
 
 /** Demo bag — same three items as the checkout page. */
 export const DEMO_CART = [
@@ -86,7 +87,7 @@ export type DeliveryZone = keyof typeof DELIVERY_ZONES;
 
 /** Same rule the order RPC applies: free inside Dhaka from FREE_DELIVERY_MIN. */
 export function deliveryFee(zone: DeliveryZone, subtotal: number) {
-  return subtotal >= FREE_DELIVERY_MIN ? 0 : DELIVERY_ZONES[zone].fee;
+  return FREE_DELIVERY_MIN > 0 && subtotal >= FREE_DELIVERY_MIN ? 0 : DELIVERY_ZONES[zone].fee;
 }
 
 /** Points earned on an order (1 per ৳100 paid). */

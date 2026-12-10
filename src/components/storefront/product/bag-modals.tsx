@@ -53,10 +53,10 @@ export function AddedToCartModal({ item, onClose }: { item: AddedItem; onClose: 
             <Truck size={18} variant="Linear" color="#750d2e" className="shrink-0" />
             {remaining > 0 ? (
               <span>
-                Add <span className="font-medium text-[#d54033]">{bdt(remaining)}</span> more for free delivery · {rules.freeLabel}
+                আর <span className="font-medium text-[#d54033]">{bdt(remaining)}</span> কিনলে ডেলিভারি ফ্রি · {rules.freeLabel}
               </span>
             ) : (
-              <span>You’ve unlocked free delivery · {rules.freeLabel}</span>
+              <span>ডেলিভারি ফ্রি পাচ্ছেন · {rules.freeLabel}</span>
             )}
           </p>
           <span className="h-1.5 w-full overflow-hidden rounded-[3px] bg-white">
