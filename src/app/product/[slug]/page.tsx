@@ -13,6 +13,7 @@ import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
 import { ProductPurchasePanel } from "@/components/storefront/product-purchase-panel";
 import { ProductGallery } from "@/components/storefront/product/product-gallery";
+import { GiftBoxPromo } from "@/components/storefront/product/gift-box-promo";
 import { ProductDetailsTabs } from "@/components/storefront/product/product-details-tabs";
 import { PairsWellWith } from "@/components/storefront/product/pairs-well-with";
 import { detailKeysFor } from "@/lib/storefront/reviews";
@@ -155,6 +156,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
 
         <PairsWellWith products={related} categorySlug={product.categorySlug} categoryName={product.categoryName} />
+        {product.categorySlug !== "gift-box" && <GiftBoxPromo />}
       </main>
       <Footer />
     </>
