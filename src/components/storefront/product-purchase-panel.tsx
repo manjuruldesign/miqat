@@ -4,10 +4,10 @@ import { StarRating } from "@/components/ui/star-rating";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { addToCart, isViewerSignedIn, toggleWishlist, useBag } from "@/components/storefront/bag-store";
-import { Add, Award, Heart, Minus, Money, Refresh2, Truck } from "@/lib/iconsax";
+import { Add, Heart, MessageText, Minus, Money, Refresh2, Truck } from "@/lib/iconsax";
 import { AddedToCartModal, ShareModal, type AddedItem } from "@/components/storefront/product/bag-modals";
 import type { ProductDetail } from "@/lib/storefront/listing";
-import { POINTS_ENABLED } from "@/lib/storefront/account";
+import { useStoreConfig } from "@/components/storefront/store-config";
 
 const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
@@ -33,6 +33,7 @@ export function ProductPurchasePanel({
   const [added, setAdded] = useState<AddedItem | null>(null);
   const [sharing, setSharing] = useState(false);
   const router = useRouter();
+  const { business } = useStoreConfig();
   const { wishlist } = useBag();
   const firstInStock = product.variants.find((v) => v.inStock) ?? product.variants[0] ?? null;
   const [activeVariant, setActiveVariant] = useState(firstInStock?.id ?? null);
@@ -42,7 +43,6 @@ export function ProductPurchasePanel({
   const price = variant?.price ?? null;
   const onSale = product.compareAtPrice !== null && price !== null && product.compareAtPrice > price;
   const inStock = Boolean(variant?.inStock);
-  const points = price !== null ? Math.floor((price * quantity) / 100) : 0;
   const liked = wishlist.some((w) => w.slug === product.slug);
   const here = `/product/${product.slug}`;
 
@@ -77,13 +77,17 @@ export function ProductPurchasePanel({
     router.push("/checkout");
   }
 
+  const waNumber = (business.whatsapp || "+880 1848-302978").replace(/\D/g, "").replace(/^0/, "880");
+  const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+    `আসসালামু আলাইকুম, আমি ${product.name.split(" · ")[0]} সম্পর্কে জানতে চাই`
+  )}`;
+
   const showSizes = product.variants.length > 1 || (product.variants[0] && product.variants[0].label !== "Default");
 
   const trust = [
     { Icon: Truck, title: "২–৪ দিনে ডেলিভারি", text: "ঢাকার ভেতরে ৳70 · ঢাকার বাইরে ৳130" },
     { Icon: Money, title: "ক্যাশ অন ডেলিভারি", text: "অথবা বিকাশ, নগদ বা কার্ডে পেমেন্ট" },
     { Icon: Refresh2, title: "৭ দিনে সহজ রিটার্ন", text: returnsNote },
-    ...(POINTS_ENABLED ? [{ Icon: Award, title: `Earn ${points} MIQAT points`, text: "On this order when you’re a member" }] : []),
   ];
 
   return (
@@ -102,7 +106,7 @@ export function ProductPurchasePanel({
                 <StarRating value={rating.average} size={20} gap={2} />
                 <span className="leading-5 text-[#717784]">
                   <span className="font-medium text-[#181b25]">{rating.average.toFixed(1)}</span> · {rating.count}{" "}
-                  {rating.count === 1 ? "review" : "reviews"}
+                  টি রিভিউ
                 </span>
               </a>
             )}
@@ -194,6 +198,19 @@ export function ProductPurchasePanel({
             </button>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
+            {inStock ? (
+              <button
+                type="button"
+                onClick={onBuyNow}
+                className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] h-14 whitespace-nowrap px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
+              >
+                অর্ডার করুন
+              </button>
+            ) : (
+              <span className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] h-14 px-5 text-base font-medium leading-6 text-white opacity-40">
+                স্টক শেষ
+              </span>
+            )}
             <button
               type="button"
               disabled={!inStock}
@@ -203,20 +220,16 @@ export function ProductPurchasePanel({
               <Add size={20} variant="Linear" />
               কার্টে যোগ করুন
             </button>
-            {inStock ? (
-              <button
-                type="button"
-                onClick={onBuyNow}
-                className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] h-14 whitespace-nowrap px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
-              >
-                এখনই কিনুন
-              </button>
-            ) : (
-              <span className="flex flex-1 items-center justify-center rounded-full bg-[#89122e] h-14 px-5 text-base font-medium leading-6 text-white opacity-40">
-                স্টক শেষ
-              </span>
-            )}
           </div>
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mx-auto flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm leading-5 tracking-[-0.1px] text-[#525866] transition-colors hover:text-[#181b25]"
+          >
+            <MessageText size={16} variant="Linear" color="currentColor" />
+            WhatsApp-এ জিজ্ঞেস করুন
+          </a>
         </div>
 
         <ul className="overflow-hidden rounded-[32px] bg-[#f5f7fa]">

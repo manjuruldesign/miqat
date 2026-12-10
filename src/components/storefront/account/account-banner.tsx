@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { Award, Heart, Lock, ShieldTick, Sms, Truck } from "@/lib/iconsax";
-import { ACCOUNT_ORDERS, POINTS } from "@/lib/storefront/account";
+import { ACCOUNT_ORDERS, POINTS, POINTS_ENABLED } from "@/lib/storefront/account";
 import { useBag } from "@/components/storefront/bag-store";
 import { usePlacedOrders } from "./orders-store";
 import { DEFAULT_PREFS, SETTINGS_KEY, type Prefs } from "./settings-prefs";
@@ -67,10 +67,12 @@ export function AccountBanner({ fullName }: { fullName: string }) {
             আপনার অর্ডার আর ঠিকানা, সব এক জায়গায়।
           </p>
           <ul className="flex flex-wrap gap-2 pt-2">
-            <li className={`${chip} border-[rgba(207,161,51,0.45)] bg-[rgba(207,161,51,0.16)] text-[#e7c15c]`}>
-              <Award size={14} variant="Linear" color="currentColor" />
-              {tier}
-            </li>
+            {POINTS_ENABLED && (
+              <li className={`${chip} border-[rgba(207,161,51,0.45)] bg-[rgba(207,161,51,0.16)] text-[#e7c15c]`}>
+                <Award size={14} variant="Linear" color="currentColor" />
+                {tier}
+              </li>
+            )}
             {inFlight > 0 && (
               <li className={`${chip} border-white/20 bg-white/[0.08] text-white`}>
                 <Truck size={14} variant="Linear" color="currentColor" />

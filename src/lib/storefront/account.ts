@@ -31,48 +31,17 @@ export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
   returned: "ফেরত হয়েছে",
 };
 
-export const ACCOUNT_ORDERS: AccountOrder[] = [
-  {
-    id: "MQ-24817",
-    placedOn: "3 Dec 2026",
-    status: "on-the-way",
-    itemCount: 4,
-    total: 5570,
-    thumbs: ["Oud Al Layl Attar", "The Seekers Journal", "Medjool Dates"],
-    detail: "Arrives 5–6 Dec · Dhanmondi",
-    progress: 0.6,
-    secondaryAction: "Track order",
-  },
-  {
-    id: "MQ-23904",
-    placedOn: "18 Nov 2026",
-    status: "delivered",
-    itemCount: 2,
-    total: 3720,
-    thumbs: ["The Gifting Edit", "Wooden Tasbih"],
-    detail: "Delivered 21 Nov · +36 points earned",
-    secondaryAction: "Reorder",
-  },
-  {
-    id: "MQ-22311",
-    placedOn: "2 Nov 2026",
-    status: "delivered",
-    itemCount: 2,
-    total: 4070,
-    thumbs: ["Charcoal Everyday Panjabi", "Raw Sundarbans Honey"],
-    detail: "Delivered 5 Nov · Review to earn 20 points",
-    secondaryAction: "Write a review",
-  },
-];
+/** Sample orders were removed for launch; real orders come from the database. */
+export const ACCOUNT_ORDERS: AccountOrder[] = [];
 
 export const DEMO_PROFILE = {
-  fullName: "Nusrat Jahan",
-  phone: "1712-345678",
-  email: "nusrat.jahan@gmail.com",
-  gender: "Female",
-  birthDay: "14",
-  birthMonth: "March",
-  birthYear: "1996",
+  fullName: "",
+  phone: "",
+  email: "",
+  gender: "Prefer not to say",
+  birthDay: "1",
+  birthMonth: "January",
+  birthYear: "1995",
 };
 
 export type AccountProfile = typeof DEMO_PROFILE;

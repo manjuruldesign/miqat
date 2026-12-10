@@ -209,7 +209,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
     }
     const rule = VOUCHER_RULES[owned.voucherId] ?? { amount: 0, min: 0 };
     if (subtotal < rule.min) {
-      toast(`This voucher needs an order of ${formatBDT(rule.min)} or more`);
+      toast(`এই ভাউচারের জন্য কমপক্ষে ${formatBDT(rule.min)} এর অর্ডার লাগবে`);
       return;
     }
     setVoucher({ code, amount: rule.amount, label: owned.title });
@@ -367,7 +367,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
               placeholder="বাসা, রোড আর এলাকা"
               error={errors.address}
             />
-            <Input id="co-note" label="ডেলিভারি নোট" optional value={form.note} onChange={(e) => set("note")(e.target.value)} placeholder="e.g. call before arriving, leave with guard" />
+            <Input id="co-note" label="ডেলিভারি নোট" optional value={form.note} onChange={(e) => set("note")(e.target.value)} placeholder="যেমন: আসার আগে ফোন দিন" />
 
             <p className="text-sm font-medium leading-5 text-[#181b25]">ডেলিভারি পদ্ধতি</p>
             <div role="radiogroup" aria-label="Delivery method" className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -419,7 +419,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
             {payment !== "cod" && payment !== "online" && (
               <p className="flex items-start gap-2 rounded-xl bg-[#f5f7fa] px-4 py-3 text-sm leading-5 text-[#525866]">
                 <CallCalling size={16} variant="Linear" className="mt-0.5 shrink-0" />
-                Nothing is charged online. We’ll share how to pay with {paymentLabel} when we call to confirm your order.
+                এখন অনলাইনে কোনো টাকা কাটা হবে না। অর্ডার কনফার্ম করতে ফোন দিলে {paymentLabel}-এ কীভাবে পেমেন্ট করবেন জানিয়ে দেব।
               </p>
             )}
           </section>
@@ -434,7 +434,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
               {balance > 0 && (
                 <p className="flex items-center gap-1.5 text-xs font-medium leading-4 text-[#750d2e]">
                   <Award size={14} variant="Linear" className="shrink-0" />
-                  {formatNumber(balance - pointsUsed)} points left · you’ll earn {earn} more on this order
+                  {formatNumber(balance - pointsUsed)} পয়েন্ট বাকি · এই অর্ডারে আরও {earn} পয়েন্ট পাবেন
                 </p>
               )}
               <p className="flex items-start gap-2 text-xs font-medium leading-4 text-[#717784]">
@@ -582,7 +582,7 @@ export function CheckoutView({ firstName, saved }: { firstName: string; saved: S
             disabled={pending || redirecting}
             className="h-14 whitespace-nowrap w-full rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
           >
-            {redirecting ? "Opening secure payment…" : pending ? "Placing your order…" : payment === "online" ? `Place order and pay · ${formatBDT(total)}` : `Place order · ${formatBDT(total)}`}
+            {redirecting ? "পেমেন্ট পেজ খুলছে…" : pending ? "অর্ডার হচ্ছে…" : payment === "online" ? `অর্ডার ও পেমেন্ট করুন · ${formatBDT(total)}` : `অর্ডার কনফার্ম করুন · ${formatBDT(total)}`}
           </button>
         </SummaryShell>
       </div>

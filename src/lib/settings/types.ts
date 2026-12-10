@@ -116,7 +116,7 @@ export const DEFAULT_SETTINGS: SettingsMap = {
     nagad: { enabled: true, note: "Pay from your Nagad account" },
     card: { enabled: true, note: "Visa, Mastercard or Amex" },
   },
-  loyalty: { points_per_100: 1, max_points_share: 20, max_voucher: 1500 },
+  loyalty: { points_per_100: 0, max_points_share: 0, max_voucher: 0 },
   notifications: {
     new_order: true,
     order_cancelled: true,
