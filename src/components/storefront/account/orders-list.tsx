@@ -29,8 +29,8 @@ export function OrdersList({ realOrders = [] }: { realOrders?: AccountOrder[] })
   const orders = tab === "all" ? all : all.filter((o) => o.status === tab);
 
   function secondary(o: AccountOrder) {
-    if (o.secondaryAction === "Track order") toast(`#${o.id} is with the courier · ${o.detail.split(" · ")[0]}`);
-    else if (o.secondaryAction === "Reorder") toast(`${o.itemCount} items from #${o.id} added to your bag`);
+    if (o.secondaryAction === "Track order") toast(`#${o.id} কুরিয়ারের কাছে · ${o.detail.split(" · ")[0]}`);
+    else if (o.secondaryAction === "Reorder") toast(`#${o.id}-এর ${o.itemCount}টি পণ্য কার্টে যোগ হয়েছে`);
     else toast("Thanks! Reviews open once you’re signed in");
   }
 
@@ -49,7 +49,7 @@ export function OrdersList({ realOrders = [] }: { realOrders?: AccountOrder[] })
                 active ? "bg-[#89122e] text-white" : "border border-[#e1e4ea] text-[#181b25] hover:bg-[#f9f9fb]"
               }`}
             >
-              {t === "all" ? "All" : ORDER_STATUS_LABEL[t]}
+              {t === "all" ? "সব" : ORDER_STATUS_LABEL[t]}
               <span className={`text-xs leading-4 ${active ? "text-[#f2a39e]" : "text-[#717784]"}`}>{count(t)}</span>
             </button>
           );
@@ -63,9 +63,9 @@ export function OrdersList({ realOrders = [] }: { realOrders?: AccountOrder[] })
               <Bag size={22} variant="Linear" />
             </div>
             <p className="text-base font-medium text-[#181b25]">No {ORDER_STATUS_LABEL[tab as OrderStatus]?.toLowerCase()} orders</p>
-            <p className="text-sm text-[#525866]">Orders show up here as they move through each step.</p>
+            <p className="text-sm text-[#525866]">অর্ডার এগোনোর সাথে সাথে এখানে দেখা যাবে।</p>
             <Link href="/" className="mt-1 text-sm font-medium text-[#750d2e] hover:underline">
-              Continue shopping
+              কেনাকাটা চালিয়ে যান
             </Link>
           </div>
         )}
@@ -96,7 +96,7 @@ export function OrdersList({ realOrders = [] }: { realOrders?: AccountOrder[] })
                 {o.progress !== undefined && (
                   <div
                     role="progressbar"
-                    aria-label="Delivery progress"
+                    aria-label="ডেলিভারির অবস্থা"
                     aria-valuenow={Math.round(o.progress * 100)}
                     className="h-1 w-full max-w-[320px] overflow-hidden rounded-[2px] bg-[#e1e4ea]"
                   >
@@ -106,11 +106,11 @@ export function OrdersList({ realOrders = [] }: { realOrders?: AccountOrder[] })
               </div>
               <div className="flex gap-2">
                 <Button aria-expanded={open === o.id} onClick={() => setOpen(open === o.id ? null : o.id)}>
-                  {open === o.id ? "Hide details" : "View details"}
+                  {open === o.id ? "বিস্তারিত লুকান" : "বিস্তারিত দেখুন"}
                 </Button>
                 {o.secondaryAction === "Track order" ? (
                   <Button variant="primary" className="h-10 py-2" onClick={() => secondary(o)}>
-                    Track order
+                    অর্ডার ট্র্যাক করুন
                   </Button>
                 ) : (
                   <Button onClick={() => secondary(o)}>{o.secondaryAction}</Button>
@@ -126,7 +126,7 @@ export function OrdersList({ realOrders = [] }: { realOrders?: AccountOrder[] })
                   </div>
                 ))}
                 <div className="mt-1 flex justify-between border-t border-[#e1e4ea] pt-2 font-medium text-[#181b25]">
-                  <span>Total paid · Cash on delivery</span>
+                  <span>মোট · ক্যাশ অন ডেলিভারি</span>
                   <span className="text-[#d54033]">{formatBDT(o.total)}</span>
                 </div>
               </div>

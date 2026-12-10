@@ -58,7 +58,7 @@ export function FieldLabel({ children, optional }: { children: ReactNode; option
   return (
     <span className="flex items-baseline gap-1 text-[length:var(--text-md)] leading-[var(--leading-md)] tracking-[var(--tracking-regular)]">
       <span className="font-medium text-[var(--color-neutral-900)]">{children}</span>
-      {optional && <span className="text-[var(--color-neutral-500)]">(optional)</span>}
+      {optional && <span className="text-[var(--color-neutral-500)]">(ঐচ্ছিক)</span>}
     </span>
   );
 }

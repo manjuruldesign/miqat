@@ -9,7 +9,7 @@ import { ToastProvider } from "@/components/storefront/account/ui";
 import { AccountBanner } from "@/components/storefront/account/account-banner";
 
 export const metadata: Metadata = {
-  title: "My account — MIQAT",
+  title: "আমার অ্যাকাউন্ট — MIQAT",
 };
 
 export default async function AccountLayout({ children }: { children: React.ReactNode }) {

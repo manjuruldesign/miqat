@@ -26,13 +26,13 @@ export function AccountSidebar({ fullName }: { fullName: string }) {
   const tier = POINTS.tier === "Member" ? "MIQAT member" : `${POINTS.tier} member`;
 
   const items: Item[] = [
-    { href: "/account", label: "My account", icon: User },
-    { href: "/account/orders", label: "My orders", icon: Bag2, count: inFlight ? String(inFlight) : undefined },
+    { href: "/account", label: "আমার অ্যাকাউন্ট", icon: User },
+    { href: "/account/orders", label: "আমার অর্ডার", icon: Bag2, count: inFlight ? String(inFlight) : undefined },
     ...(POINTS_ENABLED ? [{ href: "/account/points", label: "MIQAT points", icon: Award, count: formatNumber(balance) }] : []),
-    { href: "/account/addresses", label: "Addresses", icon: Location },
-    { href: "/account/wishlist", label: "Wishlist", icon: Heart, count: wishlist.length ? String(wishlist.length) : undefined },
-    { href: "/account/settings", label: "Settings", icon: Setting2 },
-    { href: "/account/help", label: "Help & support", icon: Headphone },
+    { href: "/account/addresses", label: "ঠিকানা", icon: Location },
+    { href: "/account/wishlist", label: "উইশলিস্ট", icon: Heart, count: wishlist.length ? String(wishlist.length) : undefined },
+    { href: "/account/settings", label: "সেটিংস", icon: Setting2 },
+    { href: "/account/help", label: "সাহায্য", icon: Headphone },
   ];
 
   const [confirmOut, setConfirmOut] = useState(false);
@@ -51,13 +51,13 @@ export function AccountSidebar({ fullName }: { fullName: string }) {
             {/* eslint-disable-next-line @next/next/no-img-element -- exact supplied SVG */}
             <img src="/icons/star-brand.svg" alt="" width={12} height={12} className="size-3 shrink-0" />
             <p className="truncate text-xs leading-4">
-              {POINTS_ENABLED ? `${tier} · ${formatNumber(balance)} points` : "MIQAT member"}
+              {POINTS_ENABLED ? `${tier} · ${formatNumber(balance)} points` : "MIQAT সদস্য"}
             </p>
           </div>
         </div>
       </div>
 
-      <nav aria-label="Account" className="-mx-1 flex gap-1 overflow-x-auto px-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
+      <nav aria-label="অ্যাকাউন্ট" className="-mx-1 flex gap-1 overflow-x-auto px-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
         {items.map((item) => {
           const active = item.href === "/account" ? pathname === "/account" : pathname.startsWith(item.href);
           const IconC = item.icon;
@@ -86,7 +86,7 @@ export function AccountSidebar({ fullName }: { fullName: string }) {
           className={`${itemBase} text-[#525866] hover:bg-[#f9f9fb] hover:text-[#181b25]`}
         >
           <Logout size={20} variant="Bulk" className="shrink-0" />
-          <span className="whitespace-nowrap text-left lg:flex-1">Log out</span>
+          <span className="whitespace-nowrap text-left lg:flex-1">লগআউট</span>
         </button>
       </nav>
       <LogoutConfirm open={confirmOut} onClose={() => setConfirmOut(false)} redirectTo="/login" />

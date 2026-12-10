@@ -24,11 +24,11 @@ export type AccountOrder = {
 };
 
 export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
-  "to-confirm": "To confirm",
-  packed: "Packed",
-  "on-the-way": "On the way",
-  delivered: "Delivered",
-  returned: "Returned",
+  "to-confirm": "কনফার্মের অপেক্ষায়",
+  packed: "প্যাক হয়েছে",
+  "on-the-way": "পথে আছে",
+  delivered: "ডেলিভারি হয়েছে",
+  returned: "ফেরত হয়েছে",
 };
 
 export const ACCOUNT_ORDERS: AccountOrder[] = [
