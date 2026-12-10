@@ -3,7 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 
 export type PlaceOrderInput = {
-  items: { slug: string; qty: number }[];
+  items: { slug: string; qty: number; variant?: string | null }[];
   name: string;
   phone: string;
   email: string;

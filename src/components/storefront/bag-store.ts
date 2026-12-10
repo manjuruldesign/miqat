@@ -94,10 +94,13 @@ export function clearCart() {
   set({ ...state, cart: [] });
 }
 
-export function setCartQty(slug: string, qty: number) {
+/** A cart line is one product in one option (e.g. a panjabi in size L). */
+const same = (l: CartLine, slug: string, variant?: string) => l.slug === slug && (variant === undefined || l.variant === variant);
+
+export function setCartQty(slug: string, qty: number, variant?: string) {
   hydrate();
-  if (qty < 1) return removeFromCart(slug);
-  set({ ...state, cart: state.cart.map((l) => (l.slug === slug ? { ...l, qty: Math.min(20, qty) } : l)) });
+  if (qty < 1) return removeFromCart(slug, variant);
+  set({ ...state, cart: state.cart.map((l) => (same(l, slug, variant) ? { ...l, qty: Math.min(20, qty) } : l)) });
 }
 
 /** Moves a cart line to the wishlist. */
@@ -111,16 +114,16 @@ export function saveForLater(slug: string) {
   set({ ...state, cart: state.cart.filter((x) => x.slug !== slug), wishlist });
 }
 
-export function removeFromCart(slug: string) {
+export function removeFromCart(slug: string, variant?: string) {
   hydrate();
-  set({ ...state, cart: state.cart.filter((l) => l.slug !== slug) });
+  set({ ...state, cart: state.cart.filter((l) => !same(l, slug, variant)) });
 }
 
 export function addToCart(line: Omit<CartLine, "qty">, qty = 1) {
   hydrate();
-  const existing = state.cart.find((l) => l.slug === line.slug);
+  const existing = state.cart.find((l) => same(l, line.slug, line.variant));
   const cart = existing
-    ? state.cart.map((l) => (l.slug === line.slug ? { ...l, qty: Math.min(20, l.qty + qty) } : l))
+    ? state.cart.map((l) => (same(l, line.slug, line.variant) ? { ...l, qty: Math.min(20, l.qty + qty) } : l))
     : [...state.cart, { ...line, qty }];
   set({ ...state, cart });
 }

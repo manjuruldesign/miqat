@@ -226,7 +226,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
     >
       {/* Field */}
       <div
-        className={`flex h-12 items-center gap-3 rounded-full border-[1.5px] bg-white pl-4 pr-2 transition-[border-color,box-shadow] ${
+        className={`flex h-10 items-center gap-2.5 rounded-full border-[1.5px] bg-white pl-3.5 pr-1 transition-[border-color,box-shadow] ${
           q ? "border-[#89122e] shadow-[0px_0px_0px_4px_rgba(137,18,46,0.12)]" : "border-[#e1e4ea]"
         }`}
       >
@@ -245,7 +245,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={onKeyDown}
           placeholder="পণ্য খুঁজুন..."
-          className="min-w-0 flex-1 bg-transparent text-base leading-6 tracking-[-0.1px] text-[#181b25] caret-[#89122e] placeholder:text-[#99a0ae] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="min-w-0 flex-1 bg-transparent text-[15px] leading-6 tracking-[-0.1px] text-[#181b25] caret-[#89122e] placeholder:text-[#99a0ae] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         <XClose
           onClick={() => {
@@ -255,7 +255,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
             } else close();
           }}
           label={query ? "মুছে ফেলুন" : "বন্ধ করুন"}
-          className="rounded-full"
+          className="size-8 rounded-full"
         />
       </div>
 

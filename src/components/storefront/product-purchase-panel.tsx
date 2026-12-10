@@ -169,10 +169,16 @@ export function ProductPurchasePanel({
                       aria-checked={on}
                       disabled={!v.inStock}
                       onClick={() => setActiveVariant(v.id)}
-                      className={`flex h-12 items-center gap-2 rounded-full bg-white px-4 text-sm font-medium tracking-[-0.1px] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+                      className={`flex h-12 min-w-[76px] items-center gap-2 rounded-full bg-white pl-3 pr-4 text-sm font-medium tracking-[-0.1px] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                         on ? "border-[1.5px] border-[#89122e] text-[#750d2e]" : "border border-[#e1e4ea] text-[#181b25] hover:border-[#cacfd8]"
                       }`}
                     >
+                      <span
+                        aria-hidden
+                        className={`flex size-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px] ${on ? "border-[#89122e]" : "border-[#cacfd8]"}`}
+                      >
+                        {on && <span className="size-2 rounded-full bg-[#89122e]" />}
+                      </span>
                       {v.label}
                       {!v.inStock && <span className="text-xs text-[#717784]">স্টক শেষ</span>}
                     </button>
@@ -220,7 +226,7 @@ export function ProductPurchasePanel({
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#25d366] bg-[#f0fdf4] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-[#128c4a] transition-colors hover:bg-[#dcfce7]"
+            className="mx-auto flex items-center justify-center gap-2 px-2 py-1.5 text-base font-medium leading-6 tracking-[-0.1px] text-[#128c4a] underline-offset-4 transition-colors hover:text-[#0e7a40] hover:underline"
           >
             <WhatsAppLogo className="size-5 shrink-0" />
             WhatsApp-এ জিজ্ঞেস করুন

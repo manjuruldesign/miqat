@@ -86,6 +86,13 @@ export const DEFAULT_HOW_TO_USE = [
   "পণ্য হাতে পেয়ে কিছু ঠিক না থাকলে ৭ দিনের মধ্যে মেসেজ করুন, আমরা ঠিক করে দেব।",
 ];
 
+/** Extra demo photos so the gallery slider shows while real product photos are not uploaded yet. */
+const DEMO_POOL = ["/home/hero-model.png", "/home/gift-box-banner.jpg", "/home/categories/fashion.png", "/home/categories/watches.png", "/home/categories/fragrance.png", "/home/categories/gifts.png"];
+
+/** Uploaded photos win; until then a product shows its demo image plus demo extras (4 in all). */
 export function productImages(slug: string, dbImages: string[]): string[] {
-  return dbImages.length ? dbImages : PRODUCT_CONTENT[slug]?.images ?? [];
+  if (dbImages.length) return dbImages;
+  const own = PRODUCT_CONTENT[slug]?.images ?? [];
+  if (!own.length) return [];
+  return [...own, ...DEMO_POOL.filter((src) => !own.includes(src))].slice(0, 4);
 }

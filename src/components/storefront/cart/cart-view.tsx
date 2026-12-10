@@ -124,7 +124,7 @@ export function CartView({
         {/* Items */}
         <ul className="flex flex-col rounded-[20px] border border-[#e1e4ea] px-4 py-2 md:px-6">
           {cart.map((l, i) => (
-            <li key={l.slug} className={`grid grid-cols-[80px_1fr] items-center gap-x-4 gap-y-3 py-5 sm:flex sm:gap-5 ${i ? "border-t border-[#f2f5f8]" : ""}`}>
+            <li key={`${l.slug}|${l.variant}`} className={`grid grid-cols-[80px_1fr] items-center gap-x-4 gap-y-3 py-5 sm:flex sm:gap-5 ${i ? "border-t border-[#f2f5f8]" : ""}`}>
               <Link href={`/product/${l.slug}`} className="relative size-20 shrink-0 overflow-hidden rounded-[14px] bg-[#f2f5f8] md:size-24">
                 {l.image && <Image src={l.image} alt={l.name} fill sizes="96px" className="object-cover" />}
               </Link>
@@ -138,13 +138,13 @@ export function CartView({
                   <button type="button" onClick={() => saveForLater(l.slug)} className="underline underline-offset-2 hover:text-[#181b25]">
                     পরে কিনব
                   </button>
-                  <button type="button" onClick={() => removeFromCart(l.slug)} className="underline underline-offset-2 hover:text-[#d54033]">
+                  <button type="button" onClick={() => removeFromCart(l.slug, l.variant)} className="underline underline-offset-2 hover:text-[#d54033]">
                     সরান
                   </button>
                 </div>
               </div>
               <div className="col-start-2 flex w-fit items-center rounded-full border border-[#e1e4ea]">
-                <button type="button" aria-label={`${l.name} কমান`} onClick={() => setCartQty(l.slug, l.qty - 1)} className="flex size-10 items-center justify-center text-lg font-medium text-[#717784] hover:text-[#181b25]">
+                <button type="button" aria-label={`${l.name} কমান`} onClick={() => setCartQty(l.slug, l.qty - 1, l.variant)} className="flex size-10 items-center justify-center text-lg font-medium text-[#717784] hover:text-[#181b25]">
                   −
                 </button>
                 <span aria-live="polite" className="flex size-10 items-center justify-center text-base font-medium text-[#181b25]">
@@ -154,7 +154,7 @@ export function CartView({
                   type="button"
                   aria-label={`${l.name} বাড়ান`}
                   disabled={l.qty >= 20}
-                  onClick={() => setCartQty(l.slug, l.qty + 1)}
+                  onClick={() => setCartQty(l.slug, l.qty + 1, l.variant)}
                   className="flex size-10 items-center justify-center text-lg font-medium text-[#717784] hover:text-[#181b25] disabled:opacity-30"
                 >
                   +
