@@ -1,61 +1,59 @@
-import { Add, Heart } from "@/lib/iconsax";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight2, Bag } from "@/lib/iconsax";
 
 function formatBDT(value: number) {
   return `৳${value.toLocaleString("en-US")}`;
 }
 
 /** Minimal product card — matches the Figma "Product Card / Minimal" component
- *  used across Flash Deals and Curated for Everyday Living. */
+ *  used in Curated for Everyday Living. The whole card opens the product page. */
 export function ProductCard({
+  slug,
   name,
   price,
+  image,
   compareAtPrice,
 }: {
+  slug: string;
   name: string;
   price: number | null;
+  image?: string | null;
   compareAtPrice?: number;
 }) {
   const onSale = typeof compareAtPrice === "number" && price !== null && compareAtPrice > price;
+  const href = `/product/${slug}`;
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-3">
-      <div className="relative flex aspect-[4/5] w-full lg:aspect-auto lg:h-[316px] flex-col items-start overflow-hidden rounded-[20px] bg-[var(--color-background-tertiary,#f2f5f8)] p-3">
-        {onSale && (
-          <span className="rounded-sm bg-[var(--color-primary-500,#89122e)] px-[6px] py-[2px] text-[10px] font-medium text-white">
-            Sale
+    <Link href={href} className="group flex min-w-0 flex-1 flex-col gap-3">
+      <div className="relative flex aspect-[4/5] w-full flex-col items-start overflow-hidden rounded-[20px] bg-[var(--color-background-tertiary,#f2f5f8)] p-3 lg:aspect-auto lg:h-[316px]">
+        {image ? (
+          <Image src={image} alt={name} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+        ) : (
+          <span className="absolute inset-0 flex items-center justify-center text-[#cacfd8]">
+            <Bag size={48} variant="Linear" />
           </span>
         )}
-        <button
-          type="button"
-          aria-label="Add to wishlist"
-          className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full border border-[var(--color-border-default,#e1e4ea)] bg-white text-[var(--color-greyscale-900,#0c0a20)]"
-        >
-          <Heart size={16} variant="Linear" />
-        </button>
+        {onSale && (
+          <span className="relative rounded-sm bg-[var(--color-primary-500,#89122e)] px-[6px] py-[2px] text-[10px] font-medium text-white">ছাড়</span>
+        )}
       </div>
 
       <div className="flex flex-col gap-1">
-        <p className="truncate text-sm font-medium text-[var(--color-text-primary,#181b25)]">{name}</p>
+        <p className="truncate text-sm font-medium text-[var(--color-text-primary,#181b25)] group-hover:underline">{name}</p>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-[#d54033]">
-              {price !== null ? formatBDT(price) : "—"}
-            </span>
-            {onSale && (
-              <span className="text-xs text-[#99a0ae] line-through">
-                {formatBDT(compareAtPrice!)}
-              </span>
-            )}
+            <span className="text-sm font-medium text-[#d54033]">{price !== null ? formatBDT(price) : "—"}</span>
+            {onSale && <span className="text-xs text-[#99a0ae] line-through">{formatBDT(compareAtPrice!)}</span>}
           </div>
-          <button
-            type="button"
-            aria-label={`Add ${name} to bag`}
+          <span
+            aria-hidden
             className="flex size-9 items-center justify-center rounded-full border border-[var(--color-border-default,#e1e4ea)] bg-white text-[var(--color-greyscale-900,#0c0a20)]"
           >
-            <Add size={16} variant="Linear" />
-          </button>
+            <ArrowRight2 size={16} variant="Linear" />
+          </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

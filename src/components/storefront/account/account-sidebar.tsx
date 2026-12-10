@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Award, Bag2, Headphone, Heart, Location, Logout, Setting2, User } from "@/lib/iconsax";
 import type { Icon } from "iconsax-react";
 import { LogoutConfirm } from "../logout-confirm";
-import { ACCOUNT_ORDERS, formatNumber, POINTS } from "@/lib/storefront/account";
+import { ACCOUNT_ORDERS, formatNumber, POINTS, POINTS_ENABLED } from "@/lib/storefront/account";
 import { useBag } from "@/components/storefront/bag-store";
 import { usePoints } from "./points-store";
 import { usePlacedOrders } from "./orders-store";
@@ -28,7 +28,7 @@ export function AccountSidebar({ fullName }: { fullName: string }) {
   const items: Item[] = [
     { href: "/account", label: "My account", icon: User },
     { href: "/account/orders", label: "My orders", icon: Bag2, count: inFlight ? String(inFlight) : undefined },
-    { href: "/account/points", label: "MIQAT points", icon: Award, count: formatNumber(balance) },
+    ...(POINTS_ENABLED ? [{ href: "/account/points", label: "MIQAT points", icon: Award, count: formatNumber(balance) }] : []),
     { href: "/account/addresses", label: "Addresses", icon: Location },
     { href: "/account/wishlist", label: "Wishlist", icon: Heart, count: wishlist.length ? String(wishlist.length) : undefined },
     { href: "/account/settings", label: "Settings", icon: Setting2 },
@@ -51,7 +51,7 @@ export function AccountSidebar({ fullName }: { fullName: string }) {
             {/* eslint-disable-next-line @next/next/no-img-element -- exact supplied SVG */}
             <img src="/icons/star-brand.svg" alt="" width={12} height={12} className="size-3 shrink-0" />
             <p className="truncate text-xs leading-4">
-              {tier} · {formatNumber(balance)} points
+              {POINTS_ENABLED ? `${tier} · ${formatNumber(balance)} points` : "MIQAT member"}
             </p>
           </div>
         </div>

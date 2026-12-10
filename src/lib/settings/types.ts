@@ -152,12 +152,10 @@ export interface MenuCategory {
 }
 
 export const DEFAULT_MENU: MenuCategory[] = [
-  { slug: "islamic-books", label: "Books" },
-  { slug: "watches", label: "Watches" },
-  { slug: "foods", label: "Foods" },
-  { slug: "panjabi-clothing", label: "Fashion" },
-  { slug: "attar-fragrances", label: "Fragrance" },
-  { slug: "islamic-gifts", label: "Gift items" },
+  { slug: "panjabi", label: "পাঞ্জাবি" },
+  { slug: "watches", label: "ঘড়ি" },
+  { slug: "attar", label: "আতর" },
+  { slug: "gift-box", label: "গিফট বক্স" },
 ];
 
 export interface StoreConfig {

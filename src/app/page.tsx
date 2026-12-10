@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import type { ListingCategory } from "@/lib/storefront/listing";
-import { getCategoriesCached, getProductsBySlugCached } from "@/lib/storefront/cached";
+import { getCategoriesCached, getProductsBySlugCached, getShopCatalogCached } from "@/lib/storefront/cached";
 import { Navbar } from "@/components/storefront/navbar";
 import { Hero } from "@/components/storefront/hero";
 import { CategoriesSection } from "@/components/storefront/categories-section";
@@ -8,7 +8,7 @@ import { FlashDealsSection } from "@/components/storefront/flash-deals-section";
 import { MomentsSection } from "@/components/storefront/moments-section";
 import { RamadanBanner } from "@/components/storefront/ramadan-banner";
 import { CuratedSection } from "@/components/storefront/curated-section";
-import { BundlesSection, BUNDLE_SLUGS } from "@/components/storefront/bundles-section";
+import { BundlesSection } from "@/components/storefront/bundles-section";
 import { CustomerExperiences } from "@/components/storefront/customer-experiences";
 import { CUSTOMER_STORIES, STORIES_ARE_SAMPLES } from "@/lib/storefront/customer-stories";
 import { MembershipSection } from "@/components/storefront/membership-section";
@@ -30,7 +30,7 @@ export default async function Home() {
   const [flashDeals, curated, bundles, categoriesWithCounts, storeConfig] = await Promise.all([
     getProductsBySlugCached(home.picks_slugs),
     getProductsBySlugCached(home.curated_slugs),
-    getProductsBySlugCached([...BUNDLE_SLUGS]),
+    getShopCatalogCached(),
     getCategoriesCached(),
     getStoreConfigCached(),
   ]);

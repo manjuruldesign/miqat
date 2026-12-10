@@ -77,6 +77,9 @@ export const DEMO_PROFILE = {
 
 export type AccountProfile = typeof DEMO_PROFILE;
 
+/** MIQAT points are switched off for launch (also zeroed in Admin → Settings → Loyalty, which the order function enforces). */
+export const POINTS_ENABLED = false;
+
 export const POINTS = {
   balance: 1240,
   earnedThisYear: 1860,

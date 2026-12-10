@@ -65,7 +65,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
 
 /** "How to use" guidance by category, used when a product has none of its own. */
 export const HOW_TO_USE_BY_CATEGORY: Record<string, string[]> = {
-  "attar-fragrances": [
+  "attar": [
     "Roll a little onto pulse points — wrists, behind the ears and the base of the throat.",
     "Let it settle rather than rubbing it in. A little goes a long way; reapply after a few hours if you like.",
     "Store upright, away from heat and direct sunlight.",
@@ -74,7 +74,7 @@ export const HOW_TO_USE_BY_CATEGORY: Record<string, string[]> = {
     "Store in a cool, dry place and keep sealed after opening.",
     "Raw honey can crystallise naturally — warm the jar gently in water to loosen it.",
   ],
-  "panjabi-clothing": [
+  "panjabi": [
     "Machine wash cold on a gentle cycle with similar colours.",
     "Dry in the shade and iron on medium heat, inside out.",
   ],

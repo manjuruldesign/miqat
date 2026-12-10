@@ -70,7 +70,7 @@ export function CartView({
       chips={[
         { icon: Money, label: "Cash on delivery" },
         { icon: Refresh2, label: "7-day easy returns" },
-        ...(cart.length ? [{ icon: Award, label: `${pointsEarned(total)} points on this order` }] : []),
+        ...(cart.length && pointsEarned(total) > 0 ? [{ icon: Award, label: `${pointsEarned(total)} points on this order` }] : []),
       ]}
     />
   );

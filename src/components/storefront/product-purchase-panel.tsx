@@ -7,6 +7,7 @@ import { addToCart, isViewerSignedIn, toggleWishlist, useBag } from "@/component
 import { Add, Award, Heart, Minus, Money, Refresh2, Truck } from "@/lib/iconsax";
 import { AddedToCartModal, ShareModal, type AddedItem } from "@/components/storefront/product/bag-modals";
 import type { ProductDetail } from "@/lib/storefront/listing";
+import { POINTS_ENABLED } from "@/lib/storefront/account";
 
 const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
@@ -82,7 +83,7 @@ export function ProductPurchasePanel({
     { Icon: Truck, title: "Delivery in 2–4 days", text: "Inside Dhaka ৳70 · Outside Dhaka ৳130" },
     { Icon: Money, title: "Cash on delivery available", text: "Or pay with bKash, Nagad or card" },
     { Icon: Refresh2, title: "7-day easy returns", text: returnsNote },
-    { Icon: Award, title: `Earn ${points} MIQAT points`, text: "On this order when you’re a member" },
+    ...(POINTS_ENABLED ? [{ Icon: Award, title: `Earn ${points} MIQAT points`, text: "On this order when you’re a member" }] : []),
   ];
 
   return (

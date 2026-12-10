@@ -11,7 +11,7 @@ export type DetailKey = (typeof REVIEW_DETAILS)[number]["key"];
 
 /** Only fragrances get "Longevity" and "Scent"; everything else rates packaging, value and delivery. */
 export function detailKeysFor(categorySlug: string | null): DetailKey[] {
-  return categorySlug === "attar-fragrances"
+  return categorySlug === "attar"
     ? ["longevity", "scent", "packaging", "value", "delivery"]
     : ["packaging", "value", "delivery"];
 }

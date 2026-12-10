@@ -8,21 +8,15 @@ import type { StorefrontProduct } from "@/lib/storefront/products";
 
 import { COMPARE_AT } from "@/lib/storefront/home-picks";
 
-// Product shots exported from Figma 4333:14007. Add more here as they arrive.
-const IMAGES: Record<string, string> = {
-  "the-seekers-journal": "/home/picks/the-seekers-journal.png",
-  "raw-sundarbans-honey-500g": "/home/picks/raw-sundarbans-honey-500g.png",
-  "velvet-prayer-mat-maroon": "/home/picks/velvet-prayer-mat-maroon.png",
-};
 
 const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
 function PickCard({ product, liked, onLike }: { product: StorefrontProduct; liked: boolean; onLike: () => void }) {
-  const compare = COMPARE_AT[product.slug];
+  const compare = product.compareAt ?? COMPARE_AT[product.slug] ?? 0;
   const onSale = product.price !== null && compare > product.price;
   const save = onSale ? Math.round((1 - product.price! / compare) * 100) : 0;
   const href = `/product/${product.slug}`;
-  const image = IMAGES[product.slug];
+  const image = product.image;
 
   return (
     <li className="flex w-[72vw] max-w-[316px] shrink-0 snap-start flex-col gap-4 sm:w-[300px] lg:w-[316px]">
@@ -44,7 +38,7 @@ function PickCard({ product, liked, onLike }: { product: StorefrontProduct; like
         </Link>
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3">
           {onSale ? (
-            <span className="flex h-7 items-center rounded-full bg-[#89122e] px-3 text-sm font-medium text-white">Save {save}%</span>
+            <span className="flex h-7 items-center rounded-full bg-[#89122e] px-3 text-sm font-medium text-white">{save}% ছাড়</span>
           ) : (
             <span />
           )}
@@ -52,7 +46,7 @@ function PickCard({ product, liked, onLike }: { product: StorefrontProduct; like
             type="button"
             onClick={onLike}
             aria-pressed={liked}
-            aria-label={liked ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+            aria-label={liked ? `${product.name} উইশলিস্ট থেকে সরান` : `${product.name} উইশলিস্টে রাখুন`}
             className="pointer-events-auto flex size-10 items-center justify-center rounded-full border border-[#e4e3e5] bg-white text-[#0c0a20] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1)] transition-colors hover:text-[#89122e]"
           >
             <Heart size={20} variant={liked ? "Bold" : "Linear"} className={liked ? "text-[#89122e]" : ""} />
@@ -73,7 +67,7 @@ function PickCard({ product, liked, onLike }: { product: StorefrontProduct; like
           </div>
           <Link
             href={href}
-            aria-label={`Choose options for ${product.name}`}
+            aria-label={`${product.name} — অপশন বেছে নিন`}
             className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#e4e3e5] bg-white text-[#0c0a20] transition-colors hover:border-[#89122e] hover:text-[#89122e]"
           >
             <Add size={20} variant="Linear" />
@@ -125,13 +119,13 @@ export function FlashDealsSection({ products }: { products: StorefrontProduct[] 
     >
       <div className="flex items-center justify-between gap-4">
         <h2 id="picks-title" className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:text-[28px]">
-          This week&rsquo;s picks
+          এই সপ্তাহের বাছাই
         </h2>
         <div className="flex items-center gap-3">
-          <button type="button" aria-label="Previous picks" disabled={edge.start} onClick={() => scroll(-1)} className={arrow(!edge.start)}>
+          <button type="button" aria-label="আগের পণ্য" disabled={edge.start} onClick={() => scroll(-1)} className={arrow(!edge.start)}>
             <ArrowRight2 size={22} variant="Linear" className="rotate-180" />
           </button>
-          <button type="button" aria-label="Next picks" disabled={edge.end} onClick={() => scroll(1)} className={arrow(!edge.end)}>
+          <button type="button" aria-label="পরের পণ্য" disabled={edge.end} onClick={() => scroll(1)} className={arrow(!edge.end)}>
             <ArrowRight2 size={22} variant="Linear" />
           </button>
         </div>

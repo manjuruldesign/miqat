@@ -34,11 +34,11 @@ export const STORY_VALUES = [
 
 export const STORY_CARRY = [
   { image: "carryBooks", title: "Books & journals", text: "Reading, journaling", href: "/category/islamic-books" },
-  { image: "carryWear", title: "Modest wear", text: "Panjabi, everyday wear", href: "/category/panjabi-clothing" },
+  { image: "carryWear", title: "Modest wear", text: "Panjabi, everyday wear", href: "/category/panjabi" },
   { image: "carryWatches", title: "Watches", text: "Minimal, everyday", href: "/category/watches" },
-  { image: "carryAttar", title: "Attar & fragrance", text: "Alcohol-free oils", href: "/category/attar-fragrances" },
+  { image: "carryAttar", title: "Attar & fragrance", text: "Alcohol-free oils", href: "/category/attar" },
   { image: "carryHoney", title: "Honey & dates", text: "Sundarbans, Medjool", href: "/category/foods" },
-  { image: "carryGifts", title: "Gifts", text: "Boxes and bundles", href: "/category/islamic-gifts" },
+  { image: "carryGifts", title: "Gifts", text: "Boxes and bundles", href: "/category/gift-box" },
 ] as const;
 
 export const STORY_STEPS = [

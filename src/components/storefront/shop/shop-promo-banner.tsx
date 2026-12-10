@@ -40,7 +40,7 @@ const SLIDES: Slide[] = [
     title: "Give something that means something.",
     copy: "Books, attar, honey and prayer essentials — packed by hand, ready to give.",
     cta: "Shop gift boxes",
-    href: "/category/islamic-gifts",
+    href: "/category/gift-box",
     image: "/home/gift-box-banner.jpg",
   },
 ];

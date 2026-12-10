@@ -173,7 +173,7 @@
      from the licensed variable-font file under src/fonts. --font-google-sans-flex
      is the CSS variable next/font generates; the system stack stays as a
      fallback for the brief moment before the font file loads. */
-  --font-display: var(--font-google-sans-flex), ui-sans-serif, system-ui,
+  --font-display: var(--font-google-sans-flex), var(--font-bangla), ui-sans-serif, system-ui,
     -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --text-display-2xl: 72px;

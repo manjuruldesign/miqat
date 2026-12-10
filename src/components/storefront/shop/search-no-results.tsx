@@ -20,7 +20,7 @@ export function SearchNoResults({ query }: { query: string }) {
               Home
             </Link>
             {"  /  "}
-            <span aria-current="page">Search</span>
+            <span aria-current="page">খোঁজ</span>
           </nav>
           <h1 className="text-2xl font-medium leading-8 text-[#181b25]">Search results for “{query}”</h1>
         </div>
@@ -37,12 +37,12 @@ export function SearchNoResults({ query }: { query: string }) {
           <input
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            aria-label="Search products"
-            placeholder="Search anything..."
+            aria-label="পণ্য খুঁজুন"
+            placeholder="পণ্য খুঁজুন..."
             className="min-w-0 flex-1 bg-transparent text-base leading-6 tracking-[-0.1px] text-[#181b25] outline-none placeholder:text-[#99a0ae]"
           />
           {value && (
-            <button type="button" aria-label="Clear search" onClick={() => setValue("")} className="text-[#525866] hover:text-[#181b25]">
+            <button type="button" aria-label="মুছে ফেলুন" onClick={() => setValue("")} className="text-[#525866] hover:text-[#181b25]">
               <CloseCircle size={20} variant="Linear" color="currentColor" />
             </button>
           )}
@@ -53,7 +53,7 @@ export function SearchNoResults({ query }: { query: string }) {
         <Image src="/illustrations/no-results.svg" alt="" width={240} height={180} priority />
         <div className="flex flex-col items-center gap-2 tracking-[-0.1px]">
           <p className="text-2xl font-medium leading-8 text-[#181b25]">No results for “{query}”</p>
-          <p className="text-base leading-6 text-[#525866]">Check the spelling or try a broader word.</p>
+          <p className="text-base leading-6 text-[#525866]">বানান দেখে নিন, অথবা আরেকটু সাধারণ শব্দ দিয়ে খুঁজুন।</p>
         </div>
         <div className="flex w-full flex-col gap-3 pt-3 sm:flex-row">
           <Link

@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Add, Award, Bag2, BagHappy, Book, BookSaved, Cake, Candle, ColorSwatch, Coffee, Crown1, Cup, Diamonds, Drop, Gift, Heart, Moon, ShoppingBag, Star1, Watch, ArrowDown2 } from "@/lib/iconsax";
+import { Add, BagHappy, Heart, ArrowDown2 } from "@/lib/iconsax";
 import type { Icon } from "iconsax-react";
 import type { ListingCategory } from "@/lib/storefront/listing";
 import { useStoreConfig } from "@/components/storefront/store-config";
@@ -17,62 +17,11 @@ type MegaMenuEntry = {
   subItems: SubItem[];
 };
 
-const MEGA_MENU: Record<string, MegaMenuEntry> = {
-  "islamic-books": {
-    subItems: [
-      { label: "Quran & tafsir", icon: BookSaved },
-      { label: "Seerah & history", icon: Book },
-      { label: "Self improvement", icon: Award },
-      { label: "Islamic lifestyle", icon: Moon },
-      { label: "Kids' books", icon: Star1 },
-    ],
-  },
-  watches: {
-    subItems: [
-      { label: "Men's watches", icon: Watch },
-      { label: "Women's watches", icon: Diamonds },
-      { label: "Leather strap", icon: ColorSwatch },
-      { label: "Chronograph", icon: Crown1 },
-      { label: "Gift sets", icon: Gift },
-    ],
-  },
-  foods: {
-    subItems: [
-      { label: "Dates & honey", icon: Drop },
-      { label: "Nuts & dried fruit", icon: Cake },
-      { label: "Beverages", icon: Coffee },
-      { label: "Snacks", icon: Cup },
-      { label: "Gift hampers", icon: Gift },
-    ],
-  },
-  "panjabi-clothing": {
-    subItems: [
-      { label: "Panjabi", icon: ShoppingBag },
-      { label: "Thobe & jubba", icon: Bag2 },
-      { label: "Modest wear", icon: ColorSwatch },
-      { label: "Kids' fashion", icon: Star1 },
-      { label: "Accessories", icon: Diamonds },
-    ],
-  },
-  "attar-fragrances": {
-    subItems: [
-      { label: "Oud attars", icon: Drop },
-      { label: "Floral attars", icon: Candle },
-      { label: "Musk", icon: Moon },
-      { label: "Gift sets", icon: Gift },
-      { label: "Travel size", icon: Bag2 },
-    ],
-  },
-  "islamic-gifts": {
-    subItems: [
-      { label: "Prayer essentials", icon: Moon },
-      { label: "Gift hampers", icon: Gift },
-      { label: "Home décor", icon: Candle },
-      { label: "Kids' gifts", icon: Star1 },
-      { label: "Corporate gifting", icon: Crown1 },
-    ],
-  },
-};
+/**
+ * Sub-menus per category. Empty while each category has only a handful of products,
+ * so the header shows plain links; add entries here once a category needs sub-sections.
+ */
+const MEGA_MENU: Record<string, MegaMenuEntry> = {};
 
 function formatBDT(value: number) {
   return `৳${value.toLocaleString("en-US")}`;
@@ -122,16 +71,18 @@ export function MegaMenuNav({
           <div key={item.slug} className="relative" onMouseEnter={() => openNow(item.slug)}>
             <Link
               href={`/category/${item.slug}`}
-              className={`flex items-center gap-[2px] whitespace-nowrap rounded-xl py-2.5 pl-2 pr-1.5 text-xs xl:pl-3 xl:pr-2.5 tracking-[-0.12px] transition-colors ${
+              className={`flex items-center gap-[2px] whitespace-nowrap rounded-xl px-3 py-2.5 text-sm xl:px-4 tracking-[-0.12px] transition-colors ${
                 isOpen ? "bg-[#f5f7fa] text-[#181b25]" : "text-[#525866] hover:bg-[#f9f9f9] hover:text-[#181b25]"
               }`}
             >
               {item.label}
-              <ArrowDown2
-                size={16}
-                variant="Linear"
-                className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
-              />
+              {entry && (
+                <ArrowDown2
+                  size={16}
+                  variant="Linear"
+                  className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
+                />
+              )}
             </Link>
 
             {isOpen && entry && (
