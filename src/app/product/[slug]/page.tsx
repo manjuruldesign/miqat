@@ -13,7 +13,10 @@ import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
 import { ProductPurchasePanel } from "@/components/storefront/product-purchase-panel";
 import { ProductGallery } from "@/components/storefront/product/product-gallery";
-import { GiftBoxPromo } from "@/components/storefront/product/gift-box-promo";
+import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
+import { getSiteContentCached } from "@/lib/content/store";
+import { isLive } from "@/lib/content/types";
+import { requestTime } from "@/lib/content/time";
 import { ReviewSlider, SAMPLE_REVIEWS } from "@/components/storefront/product/review-slider";
 import { ProductDetailsTabs } from "@/components/storefront/product/product-details-tabs";
 import { PairsWellWith } from "@/components/storefront/product/pairs-well-with";
@@ -66,10 +69,11 @@ export default async function ProductPage({ params }: Props) {
   const product = await getProductCached(slug);
   if (!product) notFound();
 
-  const [categories, related, { reviews, summary }] = await Promise.all([
+  const [categories, related, { reviews, summary }, siteContent] = await Promise.all([
     getCategoriesCached(),
     getRelatedCached(product.categoryId, product.id),
     getReviewsCached(product.id),
+    getSiteContentCached(),
   ]);
 
   const content = PRODUCT_CONTENT[slug] ?? {};
@@ -171,8 +175,11 @@ export default async function ProductPage({ params }: Props) {
         </div>
 
         <PairsWellWith products={related} categorySlug={product.categorySlug} categoryName={product.categoryName} />
-        {product.categorySlug !== "gift-box" && <GiftBoxPromo />}
       </main>
+      {/* Same gift box section as the homepage (Admin → Content → Banners), skipped on gift box pages. */}
+      {product.categorySlug !== "gift-box" && isLive(siteContent.banners.giftbox, requestTime()) && (
+        <GiftBoxBanner banner={siteContent.banners.giftbox} showCombos={false} />
+      )}
       <Footer />
     </>
   );

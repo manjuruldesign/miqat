@@ -229,7 +229,7 @@ export function ProductPurchasePanel({
             className="mx-auto flex items-center justify-center gap-2 px-2 py-1.5 text-base font-medium leading-6 tracking-[-0.1px] text-[#128c4a] underline-offset-4 transition-colors hover:text-[#0e7a40] hover:underline"
           >
             <WhatsAppLogo className="size-5 shrink-0" />
-            WhatsApp-এ জিজ্ঞেস করুন
+            WhatsApp-এ মেসেজ করুন
           </a>
         </div>
 
