@@ -36,11 +36,11 @@ export default function ForgotPasswordPage() {
   async function handleRequestEmail(e: React.FormEvent) {
     e.preventDefault();
     if (!email.trim()) {
-      setEmailError("Email address is required.");
+      setEmailError("ইমেইল দিন।");
       return;
     }
     if (!EMAIL_RE.test(email.trim())) {
-      setEmailError("Please enter a valid email address.");
+      setEmailError("সঠিক ইমেইল দিন।");
       return;
     }
 
@@ -53,7 +53,7 @@ export default function ForgotPasswordPage() {
     setSending(false);
 
     if (error) {
-      setEmailError("We couldn't find an account with that email address.");
+      setEmailError("এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি।");
       return;
     }
 
@@ -90,11 +90,11 @@ export default function ForgotPasswordPage() {
   async function handleReset(e: React.FormEvent) {
     e.preventDefault();
     if (newPassword.length < 8) {
-      setPasswordError("Password must be at least 8 characters.");
+      setPasswordError("পাসওয়ার্ড অন্তত ৮ অক্ষরের হতে হবে।");
       return;
     }
     if (newPassword !== confirmPassword) {
-      setPasswordError("Passwords don't match. Please try again.");
+      setPasswordError("পাসওয়ার্ড মেলেনি। আবার চেষ্টা করুন।");
       return;
     }
 
@@ -120,10 +120,10 @@ export default function ForgotPasswordPage() {
 
         <div className="flex w-full flex-col items-center gap-2 text-center tracking-[var(--tracking-regular)]">
           <h1 className="w-full text-[length:var(--text-display-sm)] leading-[var(--leading-display-sm)] font-medium text-[#0c0a20]">
-            Verify your email
+            ইমেইল যাচাই করুন
           </h1>
           <p className="w-full text-[length:var(--text-md)] leading-[var(--leading-md)] text-[#6d6c79]">
-            We&apos;ve sent a 5-digit code to {email}. Enter it below to continue.
+            {email}-এ ৫ সংখ্যার একটি কোড পাঠিয়েছি। চালিয়ে যেতে নিচে কোডটি দিন।
           </p>
         </div>
 
@@ -139,7 +139,7 @@ export default function ForgotPasswordPage() {
           />
           {otpError && (
             <p className="w-full text-center text-[length:var(--text-sm,14px)] text-[var(--color-error-500)]">
-              That code isn&apos;t right. Please check and try again.
+              কোডটি সঠিক নয়। দেখে আবার চেষ্টা করুন।
             </p>
           )}
 
@@ -149,7 +149,7 @@ export default function ForgotPasswordPage() {
               disabled={verifying || otp.length < 5}
               className="flex w-full items-center justify-center gap-2 rounded-[var(--radius-full)] bg-[var(--color-brand-500,#89122e)] px-5 py-4 text-[length:var(--text-md)] leading-[var(--leading-md)] font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
             >
-              {verifying ? "Verifying…" : "Verify code"}
+              {verifying ? "যাচাই হচ্ছে…" : "কোড যাচাই করুন"}
             </button>
             <button
               type="button"
@@ -157,7 +157,7 @@ export default function ForgotPasswordPage() {
               disabled={resending}
               className="text-[length:var(--text-md)] leading-[var(--leading-md)] font-medium text-[#181b25] disabled:opacity-60"
             >
-              {resending ? "Sending…" : "Resend code"}
+              {resending ? "পাঠানো হচ্ছে…" : "আবার কোড পাঠান"}
             </button>
           </div>
         </form>
@@ -174,20 +174,20 @@ export default function ForgotPasswordPage() {
 
         <div className="flex w-full flex-col items-center gap-2 text-center tracking-[var(--tracking-regular)]">
           <h1 className="w-full text-[length:var(--text-display-sm)] leading-[var(--leading-display-sm)] font-medium text-[#0c0a20]">
-            Create new password
+            নতুন পাসওয়ার্ড দিন
           </h1>
           <p className="w-full text-[length:var(--text-md)] leading-[var(--leading-md)] text-[#6d6c79]">
-            Your new password must be different from previously used passwords.
+            নতুন পাসওয়ার্ড আগের পাসওয়ার্ডগুলো থেকে আলাদা হতে হবে।
           </p>
         </div>
 
         <form onSubmit={handleReset} className="flex w-full flex-col items-center gap-6">
           <div className="flex w-full flex-col items-start gap-3">
             <Input
-              label="New password"
+              label="নতুন পাসওয়ার্ড"
               id="newPassword"
               type={showNewPassword ? "text" : "password"}
-              placeholder="Create a new password"
+              placeholder="নতুন পাসওয়ার্ড দিন"
               autoComplete="new-password"
               value={newPassword}
               onChange={(e) => {
@@ -199,7 +199,7 @@ export default function ForgotPasswordPage() {
                 <button
                   type="button"
                   onClick={() => setShowNewPassword((v) => !v)}
-                  aria-label={showNewPassword ? "Hide password" : "Show password"}
+                  aria-label={showNewPassword ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখান"}
                   className="flex"
                 >
                   {showNewPassword ? (
@@ -212,10 +212,10 @@ export default function ForgotPasswordPage() {
               error={passwordError && newPassword !== confirmPassword ? passwordError : undefined}
             />
             <Input
-              label="Confirm new password"
+              label="নতুন পাসওয়ার্ড আবার দিন"
               id="confirmPassword"
               type={showConfirmPassword ? "text" : "password"}
-              placeholder="Re-enter your new password"
+              placeholder="নতুন পাসওয়ার্ড আবার দিন"
               autoComplete="new-password"
               value={confirmPassword}
               onChange={(e) => {
@@ -227,7 +227,7 @@ export default function ForgotPasswordPage() {
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword((v) => !v)}
-                  aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                  aria-label={showConfirmPassword ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখান"}
                   className="flex"
                 >
                   {showConfirmPassword ? (
@@ -246,7 +246,7 @@ export default function ForgotPasswordPage() {
             disabled={resetting || !newPassword || !confirmPassword}
             className="flex w-full items-center justify-center gap-2 rounded-[var(--radius-full)] bg-[var(--color-brand-500,#89122e)] hover:bg-[#750d2e] px-5 py-4 text-[length:var(--text-md)] leading-[var(--leading-md)] font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
           >
-            {resetting ? "Resetting…" : "Reset password"}
+            {resetting ? "রিসেট হচ্ছে…" : "পাসওয়ার্ড রিসেট করুন"}
           </button>
         </form>
       </CenteredAuthLayout>
@@ -262,10 +262,10 @@ export default function ForgotPasswordPage() {
 
         <div className="flex w-full flex-col items-center gap-2 text-center tracking-[var(--tracking-regular)]">
           <h1 className="w-full text-[length:var(--text-display-sm)] leading-[var(--leading-display-sm)] font-medium whitespace-nowrap text-[#0c0a20]">
-            Password reset successful
+            পাসওয়ার্ড রিসেট হয়েছে
           </h1>
           <p className="w-full text-[length:var(--text-md)] leading-[var(--leading-md)] text-[#6d6c79]">
-            Your password has been changed successfully. You can now log in with your new password.
+            পাসওয়ার্ড বদলানো হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে লগইন করতে পারবেন।
           </p>
         </div>
 
@@ -273,7 +273,7 @@ export default function ForgotPasswordPage() {
           href="/login"
           className="flex w-full items-center justify-center gap-2 rounded-[var(--radius-full)] bg-[var(--color-brand-500,#89122e)] px-5 py-4 text-[length:var(--text-md)] leading-[var(--leading-md)] font-medium text-white transition-opacity hover:opacity-90"
         >
-          Continue to sign in
+          লগইনে যান
           <ArrowRight variant="Linear" size={20} color="currentColor" />
         </Link>
       </CenteredAuthLayout>
@@ -288,10 +288,10 @@ export default function ForgotPasswordPage() {
 
       <div className="flex w-full flex-col items-center gap-2 text-center tracking-[var(--tracking-regular)]">
         <h1 className="w-full text-[length:var(--text-display-sm)] leading-[var(--leading-display-sm)] font-medium text-[#0c0a20]">
-          Forgot your password?
+          পাসওয়ার্ড ভুলে গেছেন?
         </h1>
         <p className="w-full text-[length:var(--text-md)] leading-[var(--leading-md)] text-[#6d6c79]">
-          No worries, enter the email linked to your account and we&apos;ll send you a reset code.
+          চিন্তা নেই, অ্যাকাউন্টের ইমেইল দিন — রিসেট কোড পাঠিয়ে দেব।
         </p>
       </div>
 
@@ -301,7 +301,7 @@ export default function ForgotPasswordPage() {
         className="flex w-full flex-col items-center gap-6"
       >
         <Input
-          label="Email address"
+          label="ইমেইল"
           id="email"
           type="email"
           placeholder="name@example.com"
@@ -321,14 +321,14 @@ export default function ForgotPasswordPage() {
             disabled={sending || !email.trim()}
             className="flex w-full items-center justify-center gap-2 rounded-[var(--radius-full)] bg-[var(--color-brand-500,#89122e)] px-5 py-4 text-[length:var(--text-md)] leading-[var(--leading-md)] font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
           >
-            {sending ? "Sending…" : "Send reset code"}
+            {sending ? "পাঠানো হচ্ছে…" : "রিসেট কোড পাঠান"}
           </button>
           <Link
             href="/login"
             className="flex items-center justify-center gap-2 text-[length:var(--text-md)] leading-[var(--leading-md)] font-medium text-[#181b25]"
           >
             <ArrowLeft variant="Linear" size={20} color="currentColor" />
-            Back to sign in
+            লগইনে ফিরে যান
           </Link>
         </div>
       </form>

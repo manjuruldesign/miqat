@@ -17,7 +17,7 @@ export function CenteredAuthLayout({
   return (
     <main className="flex min-h-screen w-full flex-col items-center bg-white">
       <header className="flex h-20 w-full shrink-0 items-center justify-center bg-white px-6 sm:px-16">
-        <Link href="/" aria-label="MIQAT home">
+        <Link href="/" aria-label="MIQAT হোম">
           <MiqatLogo height={28} />
         </Link>
       </header>

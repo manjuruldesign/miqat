@@ -21,15 +21,15 @@ export function AuthNotice({ mode }: { mode: "login" | "signup" }) {
     return (
       <p className="w-full rounded-xl bg-[#fdf1f4] px-4 py-3 text-center text-sm leading-5 text-[#750d2e]">
         {mode === "signup"
-          ? "Create a free account to place your order. You’ll start earning MIQAT points right away."
-          : "Log in to place your order and earn MIQAT points."}
+          ? "অর্ডার করতে একটি ফ্রি অ্যাকাউন্ট খুলুন।"
+          : "অর্ডার করতে লগইন করুন।"}
       </p>
     );
   }
   if (next.startsWith("/account")) {
     return (
       <p className="w-full rounded-xl bg-[#fdf1f4] px-4 py-3 text-center text-sm leading-5 text-[#750d2e]">
-        Log in to see your orders, points and saved details.
+        অর্ডার আর সেভ করা তথ্য দেখতে লগইন করুন।
       </p>
     );
   }
