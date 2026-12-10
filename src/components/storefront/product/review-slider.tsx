@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { StarIcon, StarRating } from "@/components/ui/star-rating";
+import { StarRating } from "@/components/ui/star-rating";
 import { ArrowLeft2, ArrowRight2 } from "@/lib/iconsax";
 import type { Review } from "@/lib/storefront/reviews";
 
@@ -43,11 +43,13 @@ export function ReviewSlider({
       className="flex w-full flex-col gap-3 rounded-[32px] border border-[#f2f5f8] bg-white p-3 md:p-4"
     >
       <div className="flex items-center justify-between gap-3 pl-2">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-lg leading-7">
-          <StarIcon size={22} />
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm leading-5">
+          <svg aria-hidden width="20" height="20" viewBox="0 0 20 20" fill="none" className="shrink-0">
+            <path d="M9.07668 2.21993C9.41827 1.39864 10.5817 1.39864 10.9233 2.21993L12.4105 5.79546C12.5545 6.1417 12.8801 6.37827 13.2539 6.40823L17.114 6.7177C18.0006 6.78878 18.3601 7.89529 17.6846 8.47396L14.7436 10.9932C14.4588 11.2372 14.3345 11.6199 14.4215 11.9847L15.32 15.7515C15.5264 16.6167 14.5851 17.3006 13.826 16.8369L10.5213 14.8184C10.2012 14.6229 9.79876 14.6229 9.47875 14.8184L6.17397 16.8369C5.41487 17.3006 4.47362 16.6167 4.68001 15.7515L5.57852 11.9847C5.66553 11.6199 5.54116 11.2372 5.25637 10.9932L2.31539 8.47396C1.63985 7.89529 1.99938 6.78878 2.88603 6.7177L6.74612 6.40823C7.11991 6.37827 7.44552 6.1417 7.58953 5.79546L9.07668 2.21993Z" fill="#89122E" />
+          </svg>
           <span className="font-medium text-[#181b25]">{average.toFixed(1)}</span>
-          <span className="text-[#717784]">· {count}টি রিভিউ</span>
-          {sold ? <span className="text-[#717784]">· {sold}টি বিক্রি</span> : null}
+          <span className="text-[#717784]">· {count} reviews</span>
+          {sold ? <span className="text-[#717784]">· {sold} sold</span> : null}
         </div>
         {n > 1 && (
           <div className="flex shrink-0 items-center gap-2">
