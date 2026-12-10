@@ -3,22 +3,21 @@ import { Call, MessageText, Sms } from "@/lib/iconsax";
 import { PageHeader } from "@/components/storefront/account/ui";
 
 const FAQ = [
-  { q: "When will my order arrive?", a: "Inside Dhaka in 2–3 days, outside Dhaka in 3–5 days. We call to confirm before dispatch." },
-  { q: "Can I pay on delivery?", a: "Yes — cash on delivery works across Bangladesh. bKash, Nagad and cards are also accepted." },
-  { q: "How do returns work?", a: "Tell us within 7 days of delivery. Unopened items can be returned or exchanged." },
-  { q: "How do MIQAT points work?", a: "You earn 1 point per ৳100 spent. Each point is worth ৳1 — use up to 20% of an order." },
+  { q: "অর্ডার কবে পৌঁছাবে?", a: "ঢাকার ভেতরে ২–৩ দিনে, ঢাকার বাইরে ৩–৫ দিনে। পাঠানোর আগে ফোন করে কনফার্ম করি।" },
+  { q: "পণ্য হাতে পেয়ে টাকা দেওয়া যায়?", a: "হ্যাঁ — সারা বাংলাদেশে ক্যাশ অন ডেলিভারি আছে। বিকাশ, নগদ আর কার্ডও চলে।" },
+  { q: "রিটার্ন কীভাবে করব?", a: "ডেলিভারির ৭ দিনের মধ্যে জানান। না খোলা বা না পরা পণ্য ফেরত বা এক্সচেঞ্জ করা যায়।" },
 ];
 
 export default function HelpPage() {
   return (
     <>
-      <PageHeader title="Help & support" subtitle="Real people, quick replies — usually within the hour, 10am to 8pm." />
+      <PageHeader title="সাহায্য" subtitle="সকাল ১০টা থেকে রাত ৮টা — সাধারণত এক ঘণ্টার মধ্যে উত্তর।" />
       <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          { icon: Call, title: "Call us", body: "+880 1848-302978", href: "tel:+8801848302978" },
-          { icon: Sms, title: "Email", body: "hellomiqat@gmail.com", href: "mailto:hellomiqat@gmail.com" },
-          { icon: MessageText, title: "WhatsApp", body: "The fastest way to reach us", href: "https://wa.me/8801848302978" },
-          { icon: Sms, title: "Send a message", body: "Use our contact form — we reply within 24 hours", href: "/contact" },
+          { icon: Call, title: "কল করুন", body: "+880 1848-302978", href: "tel:+8801848302978" },
+          { icon: Sms, title: "ইমেইল", body: "hellomiqat@gmail.com", href: "mailto:hellomiqat@gmail.com" },
+          { icon: MessageText, title: "WhatsApp", body: "আমাদের পাওয়ার সবচেয়ে দ্রুত উপায়", href: "https://wa.me/8801848302978" },
+          { icon: Sms, title: "মেসেজ পাঠান", body: "যোগাযোগ ফর্ম — ২৪ ঘণ্টার মধ্যে উত্তর", href: "/contact" },
         ].map((c) => {
           const IconC = c.icon;
           const inner = (
@@ -42,7 +41,7 @@ export default function HelpPage() {
         })}
       </div>
       <section className="flex w-full flex-col rounded-[20px] border border-[#e1e4ea] px-6 pb-2 pt-6">
-        <h2 className="pb-2 text-lg font-medium text-[#181b25]">Common questions</h2>
+        <h2 className="pb-2 text-lg font-medium text-[#181b25]">সাধারণ প্রশ্ন</h2>
         {FAQ.map((f, i) => (
           <details key={f.q} className={`group py-4 ${i ? "border-t border-[#f2f5f8]" : ""}`}>
             <summary className="flex cursor-pointer list-none items-center justify-between text-base font-medium text-[#181b25]">
@@ -54,7 +53,7 @@ export default function HelpPage() {
         ))}
       </section>
       <p className="text-sm text-[#525866]">
-        Looking for an order? <Link href="/account/orders" className="font-medium text-[#750d2e] hover:underline">Go to My orders</Link>
+        অর্ডার খুঁজছেন? <Link href="/account/orders" className="font-medium text-[#750d2e] hover:underline">আমার অর্ডারে যান</Link>
         {" · "}More answers in our <Link href="/faqs" className="font-medium text-[#750d2e] hover:underline">FAQs</Link>
       </p>
     </>

@@ -7,8 +7,8 @@ import { FaqView } from "@/components/storefront/about/faq-view";
 
 export async function generateMetadata(): Promise<Metadata> {
   const base = {
-  title: "FAQs — MIQAT",
-  description: "Quick answers about orders, delivery, payment, returns and MIQAT points.",
+  title: "সাধারণ জিজ্ঞাসা — MIQAT",
+  description: "অর্ডার, ডেলিভারি, পেমেন্ট আর রিটার্ন নিয়ে দ্রুত উত্তর।",
 };
   return { ...base, ...(await seoFor("/faqs", { title: base.title, description: base.description })) };
 }

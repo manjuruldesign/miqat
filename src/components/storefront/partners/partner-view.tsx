@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight2, DocumentDownload, Headphone, Moon, Sms } from "@/lib/iconsax";
 import { CONTACT } from "@/lib/storefront/contact";
-import { PARTNER_PAGES, partnerHref, type PartnerPage } from "@/lib/storefront/partners";
+import { LIVE_PARTNER_KINDS, PARTNER_PAGES, partnerHref, type PartnerPage } from "@/lib/storefront/partners";
 import { ABOUT_IMAGES } from "@/lib/storefront/about";
 import { Eyebrow, PageHero, btnPrimary, btnSecondary } from "../about/page-hero";
 import { PARTNER_ICONS } from "./partner-icons";
@@ -33,15 +33,15 @@ function IconCircle({ icon, size = 44, bg = "bg-[#fdf1f4]" }: { icon: keyof type
 }
 
 export function PartnerView({ page, request }: { page: PartnerPage; request?: string }) {
-  const others = PARTNER_PAGES.filter((p) => p.kind !== page.kind);
+  const others = PARTNER_PAGES.filter((p) => p.kind !== page.kind && LIVE_PARTNER_KINDS.includes(p.kind));
   return (
     <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-14 px-5 pb-16 pt-6 md:gap-20 md:px-10 md:pb-20 lg:gap-24 lg:px-20 lg:pb-24">
       <PageHero
-        crumbs={[{ label: "Home", href: "/" }, { label: "Partner with us", href: partnerHref("partnership") }, { label: page.nav }]}
+        crumbs={[{ label: "হোম", href: "/" }, { label: page.nav }]}
         title={page.title}
         description={page.description}
         image={ABOUT_IMAGES.contactHero}
-        imageAlt="MIQAT products packed by hand"
+        imageAlt="হাতে প্যাক করা MIQAT পণ্য"
       >
         <div className="mt-2 flex flex-wrap gap-3">
           <a href="#apply" className={btnPrimary}>
@@ -56,7 +56,7 @@ export function PartnerView({ page, request }: { page: PartnerPage; request?: st
 
       {/* Highlights */}
       <section
-        aria-label="Highlights"
+        aria-label="মূল বিষয়"
         className="grid w-full grid-cols-1 gap-px overflow-hidden rounded-[20px] border border-[#e1e4ea] bg-[#f2f5f8] sm:grid-cols-2 lg:grid-cols-4"
       >
         {page.highlights.map((h) => (
@@ -101,9 +101,9 @@ export function PartnerView({ page, request }: { page: PartnerPage; request?: st
           <SectionHead eyebrow={page.pricing.eyebrow} title={page.pricing.title} text={page.pricing.text} />
           <div className="w-full overflow-hidden rounded-[20px] border border-[#e1e4ea]">
             <div className="hidden grid-cols-3 gap-6 bg-[#f5f7fa] px-7 py-3.5 text-xs font-medium uppercase leading-4 tracking-[0.04em] text-[#717784] md:grid">
-              <span>Order value</span>
-              <span>Discount</span>
-              <span>Payment terms</span>
+              <span>অর্ডার মূল্য</span>
+              <span>ছাড়</span>
+              <span>পেমেন্টের শর্ত</span>
             </div>
             {page.pricing.rows.map((r, i) => (
               <div
@@ -167,7 +167,7 @@ export function PartnerView({ page, request }: { page: PartnerPage; request?: st
           id="how-it-works"
           className="flex w-full scroll-mt-28 flex-col gap-8 rounded-[20px] bg-[#fdf1f4] p-6 md:gap-10 md:rounded-[24px] md:p-10 lg:p-14"
         >
-          <SectionHead eyebrow="How it works" title={page.steps.title} />
+          <SectionHead eyebrow="যেভাবে কাজ করে" title={page.steps.title} />
           <ol className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {page.steps.items.map((s, i) => {
               const Icon = PARTNER_ICONS[s.icon];
@@ -209,7 +209,7 @@ export function PartnerView({ page, request }: { page: PartnerPage; request?: st
             </a>
           </div>
           <div className="flex flex-col rounded-[20px] border border-[#e1e4ea] px-6 pb-2 pt-5 md:rounded-[24px]">
-            <h2 className="text-lg font-medium leading-7 tracking-[-0.1px] text-[#181b25]">Common questions</h2>
+            <h2 className="text-lg font-medium leading-7 tracking-[-0.1px] text-[#181b25]">সাধারণ প্রশ্ন</h2>
             <dl>
               {page.faqs.map((f, i) => (
                 <div key={f.q} className={`flex flex-col gap-1 py-4 ${i < page.faqs.length - 1 ? "border-b border-[#f2f5f8]" : ""}`}>
@@ -225,7 +225,7 @@ export function PartnerView({ page, request }: { page: PartnerPage; request?: st
 
       {/* Other ways to partner */}
       <nav aria-label="Other ways to partner" className="flex w-full flex-col gap-5">
-        <h2 className="text-xl font-medium leading-[30px] tracking-[-0.1px] text-[#181b25]">Other ways to work with us</h2>
+        <h2 className="text-xl font-medium leading-[30px] tracking-[-0.1px] text-[#181b25]">আমাদের সাথে কাজের অন্য উপায়</h2>
         <ul className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {others.map((o) => (
             <li key={o.kind}>

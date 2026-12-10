@@ -15,15 +15,15 @@ type Errors = Partial<Record<keyof Fields, string>>;
 const input =
   "w-full rounded-[var(--radius-full)] border bg-white px-6 py-4 text-[length:var(--text-md)] leading-[var(--leading-md)] tracking-[var(--tracking-regular)] text-[var(--color-neutral-900)] placeholder:text-[var(--color-neutral-500)] transition-[border-color,box-shadow] focus:border-[var(--color-brand-500)] focus:shadow-focus-brand focus:outline-none";
 const label = "text-[length:var(--text-md)] font-medium leading-[var(--leading-md)] tracking-[var(--tracking-regular)] text-[var(--color-neutral-900)]";
-const optional = <span className="font-normal text-[var(--color-neutral-500)]"> (optional)</span>;
+const optional = <span className="font-normal text-[var(--color-neutral-500)]"> (ঐচ্ছিক)</span>;
 
 function validate(f: Fields): Errors {
   const e: Errors = {};
-  if (f.name.trim().length < 2) e.name = "Please enter your name.";
+  if (f.name.trim().length < 2) e.name = "আপনার নাম লিখুন।";
   const digits = f.phone.replace(/\D/g, "");
   if (digits.length < 10 || digits.length > 11) e.phone = "Enter a valid Bangladeshi mobile number, e.g. 1712-345678.";
   if (f.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())) e.email = "That email doesn’t look right.";
-  if (f.message.trim().length < 5) e.message = "Tell us a little more so we can help.";
+  if (f.message.trim().length < 5) e.message = "আরেকটু লিখুন, যাতে সাহায্য করতে পারি।";
   return e;
 }
 
@@ -81,7 +81,7 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
           }}
           className="mt-2 text-base font-medium text-[#750d2e] underline underline-offset-2"
         >
-          Send another message
+          আরেকটি মেসেজ পাঠান
         </button>
       </div>
     );
@@ -105,21 +105,21 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
       className="flex w-full min-w-0 scroll-mt-28 flex-col gap-6 rounded-[20px] border border-[#e1e4ea] p-5 md:rounded-[24px] md:p-10"
     >
       <div className="flex flex-col gap-1.5 tracking-[-0.1px]">
-        <h2 className="text-[22px] font-medium leading-8 text-[#181b25] md:text-2xl">Send us a message</h2>
-        <p className="text-base leading-6 text-[#525866]">Fill in the form and we’ll get back to you within 24 hours.</p>
+        <h2 className="text-[22px] font-medium leading-8 text-[#181b25] md:text-2xl">আমাদের মেসেজ করুন</h2>
+        <p className="text-base leading-6 text-[#525866]">ফর্মটি পূরণ করুন, ২৪ ঘণ্টার মধ্যে উত্তর দেব।</p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-4">
         <div className="flex flex-col gap-2">
           <label htmlFor="contact-name" className={label}>
-            Full name
+            পুরো নাম
           </label>
           <Input
             id="contact-name"
             autoComplete="name"
             value={f.name}
             onChange={set("name")}
-            placeholder="e.g. Nusrat Jahan"
+            placeholder="যেমন: নুসরাত জাহান"
             invalid={!!errors.name}
             {...aria("name")}
           />
@@ -127,7 +127,7 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="contact-phone" className={label}>
-            Phone number
+            ফোন নম্বর
           </label>
           <Input
             id="contact-phone"
@@ -158,7 +158,7 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="contact-topic" className={label}>
-            What’s it about?
+            কোন বিষয়ে?
           </label>
           <div className="relative">
             <select
@@ -191,7 +191,7 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
 
       <div className="flex flex-col gap-2">
         <label htmlFor="contact-message" className={label}>
-          Message
+          মেসেজ
         </label>
         <textarea
           id="contact-message"
@@ -199,7 +199,7 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
           maxLength={4000}
           value={f.message}
           onChange={set("message")}
-          placeholder="Tell us how we can help…"
+          placeholder="কীভাবে সাহায্য করতে পারি লিখুন…"
           className={`${input} ${ring("message")} min-h-[140px] resize-y !rounded-[20px]`}
           {...aria("message")}
         />
@@ -220,7 +220,7 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
         <p className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">
           By sending this form, you agree to our{" "}
           <Link href="/privacy-policy" className="text-[#181b25] underline underline-offset-2">
-            Privacy policy
+            প্রাইভেসি পলিসি
           </Link>
           .
         </p>
@@ -229,7 +229,7 @@ export function ContactForm({ initialTopic }: { initialTopic: ContactTopic }) {
           disabled={state === "sending"}
           className="inline-flex w-full items-center justify-center gap-2 h-14 whitespace-nowrap rounded-full bg-[var(--color-brand-background,#89122e)] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc] md:w-auto"
         >
-          {state === "sending" ? "Sending…" : "Send message"}
+          {state === "sending" ? "পাঠানো হচ্ছে…" : "মেসেজ পাঠান"}
           <ArrowRight2 size={20} variant="Linear" />
         </button>
       </div>

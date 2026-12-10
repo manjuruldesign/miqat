@@ -11,16 +11,12 @@ export const CONTACT = {
 } as const;
 
 export const CONTACT_TOPICS = [
-  { value: "order", label: "Order help" },
-  { value: "product", label: "Product question" },
-  { value: "returns", label: "Returns & exchanges" },
-  { value: "payment", label: "Payment" },
-  { value: "partnership", label: "Become a MIQAT partner" },
-  { value: "wholesale", label: "Wholesale inquiry" },
-  { value: "affiliate", label: "Affiliate program" },
-  { value: "press", label: "Press inquiry" },
-  { value: "supplier", label: "Supplier inquiry" },
-  { value: "other", label: "Something else" },
+  { value: "order", label: "অর্ডার নিয়ে" },
+  { value: "product", label: "পণ্য নিয়ে প্রশ্ন" },
+  { value: "returns", label: "রিটার্ন ও এক্সচেঞ্জ" },
+  { value: "payment", label: "পেমেন্ট" },
+  { value: "wholesale", label: "হোলসেল অর্ডার" },
+  { value: "other", label: "অন্য কিছু" },
 ] as const;
 
 export type ContactTopic = (typeof CONTACT_TOPICS)[number]["value"];
