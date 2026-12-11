@@ -376,6 +376,10 @@ export const PARTNER_PAGES: PartnerPage[] = [
 export const PARTNER_BASE = "/partner-with-us";
 export const partnerHref = (kind: PartnerKind) =>
   `${PARTNER_BASE}/${PARTNER_PAGES.find((p) => p.kind === kind)!.slug}`;
-/** Only the wholesale page is live for now; the other partner pages stay in code but are not served. */
-export const LIVE_PARTNER_KINDS: PartnerKind[] = ["wholesale"];
+/**
+ * Partner pages that are served. All are switched off for now (wholesale hidden Dec 2026);
+ * the pages stay in code. Add a kind back here to reopen its page and its links.
+ */
+export const LIVE_PARTNER_KINDS: PartnerKind[] = [];
+export const WHOLESALE_LIVE = LIVE_PARTNER_KINDS.includes("wholesale");
 export const getPartnerPage = (slug: string) => PARTNER_PAGES.find((p) => p.slug === slug && LIVE_PARTNER_KINDS.includes(p.kind));

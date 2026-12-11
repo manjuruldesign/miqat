@@ -4,6 +4,7 @@ import { StorePhone, useStoreConfig } from "@/components/storefront/store-config
 import { XClose } from "@/components/ui/x-close";
 
 import Link from "next/link";
+import { WHOLESALE_LIVE } from "@/lib/storefront/partners";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -109,7 +110,7 @@ export function MobileNav({ categories = [] }: { categories?: ListingCategory[] 
                   <Link href="/our-story" className="hover:text-[#181b25]">আমাদের গল্প</Link>
                   <Link href="/faqs" className="hover:text-[#181b25]">সাধারণ জিজ্ঞাসা</Link>
                   <Link href="/contact" className="hover:text-[#181b25]">যোগাযোগ</Link>
-                  <Link href="/partner-with-us/wholesale" className="hover:text-[#181b25]">হোলসেল</Link>
+                  {WHOLESALE_LIVE && <Link href="/partner-with-us/wholesale" className="hover:text-[#181b25]">হোলসেল</Link>}
                 </div>
                 <div className="flex flex-wrap gap-x-4 gap-y-1">
                   <Link href="/privacy-policy" className="hover:text-[#181b25]">প্রাইভেসি</Link>

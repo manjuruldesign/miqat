@@ -14,7 +14,7 @@ import {
 } from "@/lib/iconsax";
 import { ABOUT_IMAGES } from "@/lib/storefront/about";
 import { CONTACT, type ContactTopic } from "@/lib/storefront/contact";
-import { partnerHref } from "@/lib/storefront/partners";
+import { WHOLESALE_LIVE, partnerHref } from "@/lib/storefront/partners";
 import { PageHero, btnPrimary } from "./page-hero";
 import { ContactForm } from "./contact-form";
 
@@ -154,7 +154,8 @@ export function ContactView({ topic }: { topic: ContactTopic }) {
         </aside>
       </div>
 
-      {/* Partnerships */}
+      {/* Partnerships (hidden while the wholesale page is off) */}
+      {WHOLESALE_LIVE && (
       <section className="flex w-full flex-col items-start gap-6 rounded-[20px] bg-[#fdf1f4] p-6 md:rounded-[24px] md:p-10 lg:flex-row lg:items-center lg:justify-between lg:px-12">
         <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-5">
           <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-white text-[#89122e]">
@@ -172,6 +173,7 @@ export function ContactView({ topic }: { topic: ContactTopic }) {
           <ArrowRight2 data-motion="slide" size={20} variant="Linear" />
         </Link>
       </section>
+      )}
     </div>
   );
 }
