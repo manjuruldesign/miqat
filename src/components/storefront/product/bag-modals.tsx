@@ -86,7 +86,7 @@ export function AddedToCartModal({ item, onClose }: { item: AddedItem; onClose: 
         </button>
         <Link href="/cart" className={btnPrimary}>
           কার্ট দেখুন
-          <ArrowRight2 size={20} variant="Linear" color="currentColor" />
+          <ArrowRight2 data-motion="slide" size={20} variant="Linear" color="currentColor" />
         </Link>
       </div>
       <div className="flex justify-center pb-5">

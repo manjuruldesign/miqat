@@ -76,7 +76,7 @@ export function ProductGallery({
               <ArrowLeft2 size={18} variant="Linear" color="currentColor" />
             </button>
             <button type="button" onClick={() => go(index + 1)} aria-label="পরের ছবি" className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] transition-colors hover:bg-white">
-              <ArrowRight2 size={18} variant="Linear" color="currentColor" />
+              <ArrowRight2 data-motion="slide" size={18} variant="Linear" color="currentColor" />
             </button>
           </>
         )}

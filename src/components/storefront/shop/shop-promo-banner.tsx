@@ -111,7 +111,7 @@ export function ShopPromoBanner() {
             className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3)] transition-colors hover:bg-[#750d2e]"
           >
             {s.cta}
-            <ArrowRight2 size={20} variant="Linear" color="currentColor" />
+            <ArrowRight2 data-motion="slide" size={20} variant="Linear" color="currentColor" />
           </Link>
           {s.countdown && left && !left.done && (
             <div className="flex items-center gap-1.5 font-medium" aria-label="কাউন্টডাউন">

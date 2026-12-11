@@ -61,7 +61,7 @@ export function Hero({ content = DEFAULT_CONTENT.homepage.hero }: { content?: Ho
             className="inline-flex h-14 whitespace-nowrap items-center justify-center gap-2 rounded-full bg-[#89122e] px-6 text-base font-medium text-white transition-colors hover:bg-[#750d2f]"
           >
             {content.cta_label}
-            <ArrowRight size={20} variant="Linear" />
+            <ArrowRight data-motion="slide" size={20} variant="Linear" />
           </Link>
         </div>
       </div>

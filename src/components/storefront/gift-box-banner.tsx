@@ -50,7 +50,7 @@ export function GiftBoxBanner({
             className="inline-flex items-center justify-center gap-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
           >
             {banner.cta_label || "গিফট বক্স দেখুন"}
-            <ArrowRight2 size={20} variant="Linear" />
+            <ArrowRight2 data-motion="slide" size={20} variant="Linear" />
           </Link>
           {showCombos && (
           <Link
@@ -58,7 +58,7 @@ export function GiftBoxBanner({
             className="group inline-flex items-center gap-2 py-2 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] hover:text-[#750d2e]"
           >
             কম্বোগুলো দেখুন
-            <ArrowRight2 size={20} variant="Linear" className="transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight2 data-motion="slide" size={20} variant="Linear" className="transition-transform group-hover:translate-x-0.5" />
           </Link>
           )}
         </div>

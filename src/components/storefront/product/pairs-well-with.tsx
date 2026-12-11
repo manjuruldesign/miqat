@@ -31,7 +31,7 @@ export function PairsWellWith({
             className="inline-flex shrink-0 items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-sm font-medium leading-6 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa] md:text-base"
           >
             View all {categoryName ? categoryName.toLowerCase() : "products"}
-            <ArrowRight2 size={20} variant="Linear" />
+            <ArrowRight2 data-motion="slide" size={20} variant="Linear" />
           </Link>
         )}
       </div>

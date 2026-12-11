@@ -64,6 +64,15 @@ function Trigger({
   children: ReactNode;
 }) {
   const text = count > 9 ? "9+" : String(count);
+  // Pop the badge when the count changes after mount (not on every page load).
+  const prev = useRef(count);
+  const [bump, setBump] = useState(0);
+  useEffect(() => {
+    if (prev.current !== count) {
+      prev.current = count;
+      setBump((b) => b + 1);
+    }
+  }, [count]);
   return (
     <button
       type="button"
@@ -78,8 +87,9 @@ function Trigger({
       <span className="relative flex size-5 items-center justify-center">
         {children}
         <span
+          key={bump}
           aria-hidden
-          className={`absolute -right-1 -top-1 flex h-3 items-center justify-center rounded-full bg-[#b84050] text-[7px] font-semibold leading-none text-white ${
+          className={`absolute -right-1 -top-1 flex h-3 ${bump ? "animate-[badgePop_320ms_cubic-bezier(0.2,0.8,0.2,1)]" : ""} items-center justify-center rounded-full bg-[#b84050] text-[7px] font-semibold leading-none text-white ${
             text.length > 1 ? "min-w-3 px-[2px]" : "w-3"
           }`}
         >
@@ -316,7 +326,7 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
                   <Link href="/cart" onClick={close} className={secondaryBtn}>কার্ট দেখুন</Link>
                   <Link href="/checkout" onClick={close} className={primaryBtn}>
                     চেকআউট
-                    <ArrowRight2 size={18} variant="Linear" color="currentColor" />
+                    <ArrowRight2 data-motion="slide" size={18} variant="Linear" color="currentColor" />
                   </Link>
                 </div>
               </div>

@@ -132,7 +132,7 @@ export function OrderPlacedModal({ order }: { order: PlacedOrder }) {
             className="flex flex-1 items-center justify-center gap-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white transition-colors hover:bg-[#750d2e]"
           >
             অর্ডার ট্র্যাক করুন
-            <ArrowRight2 size={20} variant="Linear" color="currentColor" />
+            <ArrowRight2 data-motion="slide" size={20} variant="Linear" color="currentColor" />
           </Link>
         </div>
         <p className="flex flex-wrap justify-center gap-1 text-sm leading-5 tracking-[-0.1px] text-[#717784]">

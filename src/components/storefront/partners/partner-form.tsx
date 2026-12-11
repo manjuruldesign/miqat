@@ -405,7 +405,7 @@ export function PartnerForm({ kind, request }: { kind: PartnerKind; request?: st
           className="inline-flex items-center justify-center gap-2 h-14 whitespace-nowrap rounded-full bg-[var(--color-brand-background,#89122e)] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]"
         >
           {state === "sending" ? "Sending…" : form.submit}
-          <ArrowRight2 size={20} variant="Linear" />
+          <ArrowRight2 data-motion="slide" size={20} variant="Linear" />
         </button>
       </div>
     </form>

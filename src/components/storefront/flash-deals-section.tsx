@@ -68,9 +68,9 @@ function PickCard({ product, liked, onLike }: { product: StorefrontProduct; like
           <Link
             href={href}
             aria-label={`${product.name} — অপশন বেছে নিন`}
-            className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#e4e3e5] bg-white text-[#0c0a20] transition-colors hover:border-[#89122e] hover:text-[#89122e]"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#e4e3e5] bg-white text-[#0c0a20] hover:border-[#89122e] hover:bg-[#89122e] hover:text-white"
           >
-            <Add size={20} variant="Linear" />
+            <Add data-motion="grow" size={20} variant="Linear" />
           </Link>
         </div>
       </div>
@@ -123,10 +123,10 @@ export function FlashDealsSection({ products }: { products: StorefrontProduct[] 
         </h2>
         <div className="flex items-center gap-3">
           <button type="button" aria-label="আগের পণ্য" disabled={edge.start} onClick={() => scroll(-1)} className={arrow(!edge.start)}>
-            <ArrowRight2 size={22} variant="Linear" className="rotate-180" />
+            <ArrowRight2 data-motion="slide" size={22} variant="Linear" className="rotate-180" />
           </button>
           <button type="button" aria-label="পরের পণ্য" disabled={edge.end} onClick={() => scroll(1)} className={arrow(!edge.end)}>
-            <ArrowRight2 size={22} variant="Linear" />
+            <ArrowRight2 data-motion="slide" size={22} variant="Linear" />
           </button>
         </div>
       </div>

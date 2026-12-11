@@ -211,7 +211,7 @@ export function OurStory() {
         <div className="flex flex-wrap gap-3">
           <Link href="/signup" className={btnSecondary}>
             অ্যাকাউন্ট খুলুন
-            <ArrowRight2 size={20} variant="Linear" />
+            <ArrowRight2 data-motion="slide" size={20} variant="Linear" />
           </Link>
           <Link href="/search" className={btnPrimary}>
             <ShoppingCart size={20} variant="Linear" />

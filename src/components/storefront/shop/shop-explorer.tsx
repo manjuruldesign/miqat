@@ -197,7 +197,7 @@ function BundlesPromo({ onShop }: { onShop: () => void }) {
           className="flex w-fit items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
         >
           কম্বো দেখুন
-          <ArrowRight2 size={20} variant="Linear" color="currentColor" />
+          <ArrowRight2 data-motion="slide" size={20} variant="Linear" color="currentColor" />
         </button>
       </div>
     </li>
@@ -534,7 +534,7 @@ export function ShopExplorer({
                 className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] disabled:opacity-40"
               >
                 <span className="hidden sm:inline">পরের</span>
-                <ArrowRight2 size={20} variant="Linear" color="currentColor" />
+                <ArrowRight2 data-motion="slide" size={20} variant="Linear" color="currentColor" />
               </button>
             </nav>
           )}
