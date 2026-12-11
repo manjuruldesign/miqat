@@ -13,6 +13,7 @@ import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
 import { ProductPurchasePanel } from "@/components/storefront/product-purchase-panel";
 import { ProductGallery } from "@/components/storefront/product/product-gallery";
+import { ProductQuickActions } from "@/components/storefront/product/product-quick-actions";
 import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
 import { getSiteContentCached } from "@/lib/content/store";
 import { isLive } from "@/lib/content/types";
@@ -132,7 +133,18 @@ export default async function ProductPage({ params }: Props) {
           )}
 
           <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-start">
-            <ProductGallery name={product.name} images={images} alts={product.imageAlts} savePct={savePct} />
+            <ProductGallery
+              name={product.name}
+              images={images}
+              alts={product.imageAlts}
+              savePct={savePct}
+              actions={
+                <ProductQuickActions
+                  variant="overlay"
+                  product={{ slug: product.slug, name: product.name, price, compareAt: product.compareAtPrice, image: images[0] ?? null, rating: summary.average, reviews: summary.count }}
+                />
+              }
+            />
             <div className="flex w-full min-w-0 flex-col gap-3 lg:flex-1">
               <ProductPurchasePanel
                 product={product}
