@@ -88,7 +88,7 @@ export default async function ProductPage({ params }: Props) {
   // Admin-entered content wins; the hand-written PRODUCT_CONTENT map and
   // generic copy only fill gaps for products not yet edited in admin.
   const subtitle = product.subtitle ?? content.subtitle ?? product.description;
-  const returnsNote = product.returnsNote ?? content.returnsNote ?? "Unused items in original packaging";
+  const returnsNote = product.returnsNote ?? content.returnsNote ?? "অব্যবহৃত পণ্য ফেরতযোগ্য";
   const headline = product.headline ?? content.headline ?? product.name;
   const paragraphs = product.details
     ? product.details.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
@@ -133,7 +133,7 @@ export default async function ProductPage({ params }: Props) {
 
           <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-start">
             <ProductGallery name={product.name} images={images} alts={product.imageAlts} savePct={savePct} />
-            <div className="flex w-full min-w-0 flex-col gap-4 lg:flex-1">
+            <div className="flex w-full min-w-0 flex-col gap-3 lg:flex-1">
               <ProductPurchasePanel
                 product={product}
                 subtitle={subtitle}

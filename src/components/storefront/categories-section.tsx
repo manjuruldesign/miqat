@@ -36,7 +36,7 @@ export function CategoriesSection({ categories }: { categories: Category[] }) {
           return (
             <li key={category.id} className="min-w-0">
               <Link href={`/category/${category.slug}`} className="group flex flex-col items-center gap-3">
-                <span className="relative block aspect-square w-full overflow-hidden rounded-[18px] bg-[#f2f5f8] lg:rounded-[24px]">
+                <span className="relative block aspect-square w-full overflow-hidden rounded-[18px] bg-[#f9f9f9] lg:rounded-[24px]">
                   {tile && (
                     <Image
                       src={tile.image}

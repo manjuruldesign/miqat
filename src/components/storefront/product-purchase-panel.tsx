@@ -11,6 +11,9 @@ import { useDeliveryRules, useStoreConfig } from "@/components/storefront/store-
 
 const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
+/** Rating under the title is off: the Figma (4600:128718) shows it in the review card instead. Set true to bring it back. */
+const SHOW_RATING_LINE = false as boolean;
+
 
 /** Figma "Info" (4380:11520): heading, price, size options, quantity, actions and delivery & trust rows. */
 /* Figma quantity stepper buttons: 50px circles that fill brand maroon on hover. */
@@ -106,7 +109,7 @@ export function ProductPurchasePanel({
   );
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-4 overflow-hidden rounded-[32px] border border-[#f2f5f8] bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] p-2 ">
+    <div className="flex w-full min-w-0 flex-col gap-4 overflow-hidden rounded-[32px] border border-[#f2f5f8] bg-[linear-gradient(180deg,rgba(255,245,240,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] p-2">
       <div className="flex flex-col gap-4 px-3 pt-3 md:px-6 md:pt-6">
         <div className="flex items-start gap-4">
           <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -114,7 +117,7 @@ export function ProductPurchasePanel({
               <h1 className="text-2xl font-medium leading-8 text-[#181b25] md:text-[28px] md:leading-9">{product.name}</h1>
               {subtitle && <p className="text-sm leading-5 text-[#525866] md:text-base md:leading-6">{subtitle}</p>}
             </div>
-            {rating.count > 0 && (
+            {SHOW_RATING_LINE && rating.count > 0 && (
               <a href="#reviews" className="flex items-center gap-2 text-sm tracking-[-0.1px]">
                 <StarRating value={rating.average} size={18} gap={2} />
                 <span className="leading-5 text-[#717784]">
@@ -196,7 +199,7 @@ export function ProductPurchasePanel({
 
       {/* Actions + trust */}
       <div className="flex flex-col gap-2 rounded-[28px] bg-white p-2">
-        <div className="flex flex-col gap-2 p-3">
+        <div className="flex flex-col gap-4 p-3">
           {/* Order sits on the right on desktop (first on mobile) */}
           <div className="flex flex-col gap-3 sm:flex-row-reverse">
             {inStock ? (
@@ -233,7 +236,7 @@ export function ProductPurchasePanel({
           </a>
         </div>
 
-        <ul className="grid overflow-hidden rounded-[24px] bg-[#f5f7fa] sm:grid-cols-3">
+        <ul className="grid overflow-hidden rounded-[24px] bg-[#f9f9f9] sm:grid-cols-3">
           {trust.map(({ Icon, title, text }, i) => (
             <li key={title} className={`flex items-center gap-3 px-4 py-3 ${i > 0 ? "border-t border-[#eceff3] sm:border-l sm:border-t-0" : ""}`}>
               <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-[#89122e]">
@@ -241,7 +244,7 @@ export function ProductPurchasePanel({
               </span>
               <span className="flex min-w-0 flex-col font-medium tracking-[-0.1px]">
                 <span className="text-sm leading-5 text-[#181b25]">{title}</span>
-                <span className="text-xs leading-4 text-[#717784]">{text}</span>
+                <span className="truncate text-xs leading-4 text-[#717784]">{text}</span>
               </span>
             </li>
           ))}

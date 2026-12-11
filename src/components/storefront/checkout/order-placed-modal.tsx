@@ -75,7 +75,7 @@ export function OrderPlacedModal({ order }: { order: PlacedOrder }) {
               {order.images.slice(0, 3).map((src, i) => (
                 <span
                   key={i}
-                  className="absolute top-0.5 block size-[52px] overflow-hidden rounded-xl border-2 border-white bg-[#f2f5f8]"
+                  className="absolute top-0.5 block size-[52px] overflow-hidden rounded-xl border-2 border-white bg-[#f9f9f9]"
                   style={{ left: i * 28 }}
                 >
                   {src ? <Image src={src} alt="" fill sizes="52px" className="object-cover" /> : <ProductThumb name={order.thumbs[i] ?? ""} size={48} />}
