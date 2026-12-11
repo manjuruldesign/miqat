@@ -118,7 +118,7 @@ export function ProductPurchasePanel({
               </a>
             )}
             <div className="flex flex-wrap items-center gap-x-3 tracking-[-0.1px]">
-              <span className="text-[28px] font-medium leading-9 text-[#d54033]">{price !== null ? bdt(price) : "—"}</span>
+              <span className="text-[28px] font-medium leading-9 text-[#d54033]">{price !== null ? bdt(price) : "-"}</span>
               {onSale && <s className="text-lg leading-7 text-[#99a0ae]">{bdt(product.compareAtPrice!)}</s>}
             </div>
           </div>
@@ -230,7 +230,7 @@ export function ProductPurchasePanel({
       {/* Mobile: keep the order button in reach while scrolling */}
       {inStock && (
         <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-[#f2f5f8] bg-white px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))] lg:hidden">
-          <span className="shrink-0 text-base font-medium text-[#d54033]">{price !== null ? bdt(price * quantity) : "—"}</span>
+          <span className="shrink-0 text-base font-medium text-[#d54033]">{price !== null ? bdt(price * quantity) : "-"}</span>
           <button
             type="button"
             onClick={onBuyNow}

@@ -131,7 +131,7 @@ export async function getProductCosts(filter?: { variantIds?: string[]; productI
       productId: String(v.product_id),
       product: String(p.name ?? "Unknown product"),
       imageUrl: productPhoto(p as { slug: string; product_images: { url: string; sort_order: number }[] | null }),
-      sku: String(v.sku_code ?? "—"),
+      sku: String(v.sku_code ?? "-"),
       label: (v.variant_label as string | null) ?? null,
       price,
       landed: l,

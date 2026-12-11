@@ -5,7 +5,7 @@ import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
 import { CartView } from "@/components/storefront/cart/cart-view";
 
-export const metadata: Metadata = { title: "কার্ট — MIQAT" };
+export const metadata: Metadata = { title: "কার্ট | MIQAT" };
 
 const SUGGEST = ["fresh-attar-daytime", "oud-al-layl-attar-6ml", "miqat-classic-steel", "the-fragrance-duo-bundle", "miqat-heritage-leather", "signature-gift-box"];
 

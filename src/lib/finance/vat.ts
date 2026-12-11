@@ -100,7 +100,7 @@ export async function listPurchaseVat(from?: string, to?: string): Promise<Purch
       supplierBin: bin,
       product: String(p?.name ?? "Unknown product"),
       imageUrl: productPhoto(p as { slug: string; product_images: { url: string; sort_order: number }[] | null } | null),
-      sku: String(v?.sku_code ?? "—"),
+      sku: String(v?.sku_code ?? "-"),
       categoryId: cat,
       qty: n(b.purchase_quantity),
       purchaseAmount,

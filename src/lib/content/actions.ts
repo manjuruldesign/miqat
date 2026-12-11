@@ -42,7 +42,7 @@ function validate(key: ContentKey, value: unknown): Record<string, string> {
   if (key === "homepage") {
     const v = value as HomepageContent;
     const known = Object.keys(HOME_SECTION_INFO);
-    if (v.sections.length !== known.length || v.sections.some((s) => !known.includes(s.key))) e.sections = "Section list is out of date — reload the page.";
+    if (v.sections.length !== known.length || v.sections.some((s) => !known.includes(s.key))) e.sections = "Section list is out of date, reload the page.";
     if (!v.sections.some((s) => s.visible)) e.sections = "Keep at least one section visible.";
     if (!v.hero.heading.trim()) e["hero.heading"] = "The hero needs a heading.";
     if (v.hero.heading.length > 90) e["hero.heading"] = "Keep the heading under 90 characters.";
@@ -106,7 +106,7 @@ export async function saveContent<K extends ContentKey>(key: K, value: ContentMa
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { success: false, error: "Your session has expired — sign in again." };
+  if (!user) return { success: false, error: "Your session has expired. Sign in again." };
 
   const now = new Date().toISOString();
   const json = value as unknown as Json;
@@ -130,7 +130,7 @@ export async function discardDraft(key: ContentKey): Promise<ContentResult> {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { success: false, error: "Your session has expired — sign in again." };
+  if (!user) return { success: false, error: "Your session has expired. Sign in again." };
   const { error } = await supabase.from("site_content").update({ draft: null, updated_at: new Date().toISOString(), updated_by: user.id }).eq("key", key);
   if (error) return { success: false, error: error.message };
   await supabase.from("admin_activity").insert({ area: "content", action: `Draft discarded · ${LABEL[key]}`, actor_id: user.id });
@@ -145,7 +145,7 @@ export async function deleteMedia(bucket: string, path: string, url: string): Pr
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { success: false, error: "Your session has expired — sign in again." };
+  if (!user) return { success: false, error: "Your session has expired. Sign in again." };
 
   const [{ count }, { data: content }] = await Promise.all([
     supabase.from("product_images").select("id", { count: "exact", head: true }).eq("url", url),

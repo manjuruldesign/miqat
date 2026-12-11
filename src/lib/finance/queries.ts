@@ -525,7 +525,7 @@ export async function getInventoryValuation() {
       rows.get(b.variant_id) ??
       ({
         variantId: b.variant_id,
-        sku: v?.sku_code ?? "—",
+        sku: v?.sku_code ?? "-",
         product: p?.name ?? "Unknown product",
         imageUrl: productPhoto(p),
         label: v?.variant_label ?? null,

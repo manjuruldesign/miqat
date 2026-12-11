@@ -8,9 +8,9 @@ import { ContactView } from "@/components/storefront/about/contact-view";
 
 export async function generateMetadata(): Promise<Metadata> {
   const base = {
-  title: "যোগাযোগ — MIQAT",
+  title: "যোগাযোগ | MIQAT",
   description:
-    "অর্ডার, পণ্য বা উপহার নিয়ে প্রশ্ন? কল, হোয়াটসঅ্যাপ, ইমেইল বা মেসেজ করুন — সাধারণত কয়েক ঘণ্টার মধ্যে উত্তর পাবেন।",
+    "অর্ডার, পণ্য বা উপহার নিয়ে প্রশ্ন? কল, হোয়াটসঅ্যাপ, ইমেইল বা মেসেজ করুন, সাধারণত কয়েক ঘণ্টার মধ্যে উত্তর পাবেন।",
 };
   return { ...base, ...(await seoFor("/contact", { title: base.title, description: base.description })) };
 }

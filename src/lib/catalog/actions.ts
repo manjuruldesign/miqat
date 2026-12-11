@@ -95,7 +95,7 @@ function validate(
   if (!input.name.trim()) errors.name = "Product name is required.";
   if (!input.slug.trim()) errors.slug = "Slug is required.";
   if (input.variants.length === 0) {
-    errors.variants = "Add at least one variant — every product needs at least one sellable SKU.";
+    errors.variants = "Add at least one variant, every product needs at least one sellable SKU.";
   }
   input.variants.forEach((v, i) => {
     if (!v.sku_code.trim()) errors[`variant-${i}-sku`] = "SKU is required.";
@@ -115,7 +115,7 @@ function validate(
   if (input.status === "active" && !opts.alreadyLive && input.images.length < REQUIRED_PRODUCT_PHOTOS) {
     errors.images = `Add ${REQUIRED_PRODUCT_PHOTOS - input.images.length} more photo${
       REQUIRED_PRODUCT_PHOTOS - input.images.length === 1 ? "" : "s"
-    } to publish — every live product needs at least ${REQUIRED_PRODUCT_PHOTOS}. You can still save it as a draft.`;
+    } to publish, every live product needs at least ${REQUIRED_PRODUCT_PHOTOS}. You can still save it as a draft.`;
   }
   const cap = input.content.compare_at_price;
   if (cap != null) {
@@ -163,7 +163,7 @@ export async function createProduct(input: ProductFormInput): Promise<ActionResu
       return {
         success: false,
         error: "That slug is already in use.",
-        fieldErrors: { slug: "This slug is already taken — try another." },
+        fieldErrors: { slug: "This slug is already taken, try another." },
       };
     }
     return { success: false, error: productError.message };
@@ -188,7 +188,7 @@ export async function createProduct(input: ProductFormInput): Promise<ActionResu
       return {
         success: false,
         error: "One of those SKUs is already used by another product.",
-        fieldErrors: { variants: "A SKU here is already in use elsewhere — SKUs must be unique." },
+        fieldErrors: { variants: "A SKU here is already in use elsewhere, SKUs must be unique." },
       };
     }
     return { success: false, error: variantsError.message };
@@ -238,7 +238,7 @@ export async function updateProduct(id: string, input: ProductFormInput): Promis
       return {
         success: false,
         error: "That slug is already in use.",
-        fieldErrors: { slug: "This slug is already taken — try another." },
+        fieldErrors: { slug: "This slug is already taken, try another." },
       };
     }
     return { success: false, error: productError.message };
@@ -268,7 +268,7 @@ export async function updateProduct(id: string, input: ProductFormInput): Promis
         return {
           success: false,
           error: "One of those SKUs is already used by another product.",
-          fieldErrors: { variants: "A SKU here is already in use elsewhere — SKUs must be unique." },
+          fieldErrors: { variants: "A SKU here is already in use elsewhere, SKUs must be unique." },
         };
       }
       return { success: false, error: error.message };
@@ -291,7 +291,7 @@ export async function updateProduct(id: string, input: ProductFormInput): Promis
         return {
           success: false,
           error: "One of those SKUs is already used by another product.",
-          fieldErrors: { variants: "A SKU here is already in use elsewhere — SKUs must be unique." },
+          fieldErrors: { variants: "A SKU here is already in use elsewhere, SKUs must be unique." },
         };
       }
       return { success: false, error: error.message };

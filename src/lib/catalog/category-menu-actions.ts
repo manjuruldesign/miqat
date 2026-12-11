@@ -26,7 +26,7 @@ export async function saveCategoryMenu(rows: CategoryMenuInput[]): Promise<Categ
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { success: false, error: "Your session has expired — sign in again." };
+  if (!user) return { success: false, error: "Your session has expired. Sign in again." };
 
   const { data: before } = await supabase.from("categories").select("id, name, show_in_menu, show_dropdown");
   const now = new Date().toISOString();
@@ -99,7 +99,7 @@ export async function createCategory(input: NewCategoryInput): Promise<NewCatego
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { success: false, error: "Your session has expired — sign in again." };
+  if (!user) return { success: false, error: "Your session has expired. Sign in again." };
 
   const { data: existing } = await supabase.from("categories").select("slug, name, sort_order");
   if ((existing ?? []).some((c) => c.slug === slug))

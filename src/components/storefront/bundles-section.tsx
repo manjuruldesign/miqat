@@ -18,7 +18,7 @@ export function BundlesSection({ products }: { products: ShopProduct[] }) {
       <div className="mb-8 flex flex-col items-start gap-4 md:mb-12 md:flex-row md:items-center md:justify-between">
         <div className="flex max-w-[560px] flex-col gap-2 tracking-[-0.1px]">
           <h2 className="text-[26px] font-medium leading-[38px] text-[#181b25] md:text-[30px] md:leading-[44px]">গিফট বক্স ও কম্বো</h2>
-          <p className="text-base leading-7 text-[#525866]">একসাথে সাজানো, একসাথে প্যাক করা — আলাদা কেনার চেয়ে কম দামে।</p>
+          <p className="text-base leading-7 text-[#525866]">একসাথে সাজানো, একসাথে প্যাক করা, আলাদা কেনার চেয়ে কম দামে।</p>
         </div>
         <Link
           href="/category/gift-box"
@@ -56,7 +56,7 @@ export function BundlesSection({ products }: { products: ShopProduct[] }) {
                 </div>
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 whitespace-nowrap tracking-[-0.1px]">
-                    <span className="text-xl font-medium leading-[30px] text-[#d54033]">{p.price !== null ? bdt(p.price) : "—"}</span>
+                    <span className="text-xl font-medium leading-[30px] text-[#d54033]">{p.price !== null ? bdt(p.price) : "-"}</span>
                     {save > 0 && p.compareAt !== null && <s className="text-sm leading-5 text-[#99a0ae]">{bdt(p.compareAt)}</s>}
                   </div>
                   <Link

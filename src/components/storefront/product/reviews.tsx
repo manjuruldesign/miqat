@@ -61,7 +61,7 @@ function Summary({ summary, product, onWrite }: { summary: ReviewSummary; produc
         </p>
         <p className="text-base leading-6 tracking-[-0.1px] text-[#525866]">
           {summary.count === 0 ? (
-            "কিনেছেন? কেমন লাগল জানান — আপনার রিভিউ অন্যদের বাছাই করতে সাহায্য করবে।"
+            "কিনেছেন? কেমন লাগল জানান, আপনার রিভিউ অন্যদের বাছাই করতে সাহায্য করবে।"
           ) : favourite ? (
             <>
               গ্রাহকদের রেটিং অনুযায়ী MIQAT-এর <span className="font-medium text-[#181b25]">সবচেয়ে ভালো রেটিং পাওয়া</span> {product.categoryLabel}-এর একটি।
@@ -305,7 +305,7 @@ export function ReviewsPanel({ product, reviews, summary }: { product: ReviewPro
       <div role="tabpanel" className="flex flex-col items-start justify-between gap-4 rounded-3xl bg-[#f5f7fa] px-6 py-6 md:flex-row md:items-center md:px-8">
         <div className="flex flex-col gap-1 tracking-[-0.1px]">
           <p className="text-lg font-medium leading-7 text-[#181b25]">Bought {product.name}?</p>
-          <p className="text-sm leading-5 text-[#525866]">কেমন লাগল জানান — আপনার রিভিউ অন্যদের বাছাই করতে সাহায্য করবে।</p>
+          <p className="text-sm leading-5 text-[#525866]">কেমন লাগল জানান, আপনার রিভিউ অন্যদের বাছাই করতে সাহায্য করবে।</p>
         </div>
         <button type="button" onClick={() => setWriting(true)} className={`${btnSecondary} !flex-none !px-6 !py-3`}>
           রিভিউ লিখুন
@@ -476,7 +476,7 @@ function WriteReview({ product, onClose }: { product: ReviewProduct; onClose: ()
       ) : ctx.alreadyReviewed ? (
         <div className="flex flex-col items-center gap-3 px-8 py-16 text-center">
           <p className="text-lg font-medium text-[#181b25]">এই পণ্যের রিভিউ আপনি আগেই দিয়েছেন</p>
-          <p className="text-sm text-[#717784]">ধন্যবাদ — প্রতিটি পণ্যে একজন একটি রিভিউ দিতে পারেন।</p>
+          <p className="text-sm text-[#717784]">ধন্যবাদ! প্রতিটি পণ্যে একজন একটি রিভিউ দিতে পারেন।</p>
         </div>
       ) : (
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto md:flex-row">

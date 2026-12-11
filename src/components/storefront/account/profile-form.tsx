@@ -85,7 +85,7 @@ export function ProfileForm({
     }
     setBusy(false);
     if (error) {
-      toast("Couldn’t save your details — please try again");
+      toast("Couldn’t save your details. Please try again");
       return;
     }
     setSaved(next);

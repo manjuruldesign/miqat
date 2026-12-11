@@ -172,7 +172,7 @@ function ProductTile({ p }: { p: ShopProduct }) {
           {p.name}
         </Link>
         <p className="flex items-center gap-2 whitespace-nowrap">
-          <span className="text-sm leading-5 text-[#d54033]">{p.price !== null ? bdt(p.price) : "—"}</span>
+          <span className="text-sm leading-5 text-[#d54033]">{p.price !== null ? bdt(p.price) : "-"}</span>
           {onSale && <s className="text-xs leading-4 text-[#99a0ae]">{bdt(p.compareAt!)}</s>}
         </p>
       </div>
@@ -415,7 +415,7 @@ export function ShopExplorer({
             {subtitle ??
               (q
                 ? `${results.length} ${results.length === 1 ? "piece matches" : "pieces match"} your search.`
-                : `${results.length} thoughtfully chosen ${results.length === 1 ? "piece" : "pieces"} — books, attar, wear, watches, food and gifts.`)}
+                : `${results.length} thoughtfully chosen ${results.length === 1 ? "piece" : "pieces"}: books, attar, wear, watches, food and gifts.`)}
           </p>
         </div>
         <div className="flex items-center gap-2">

@@ -29,7 +29,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     headline: "সন্ধ্যার জন্য গভীর, শান্ত উদ",
     paragraphs: [
       "উদ আল লাইল শুরু হয় উষ্ণ জাফরানে, তারপর ধোঁয়াটে আগরে, আর শেষে নরম অ্যাম্বার ও মাস্কে। তেলভিত্তিক ও অ্যালকোহলমুক্ত, তাই ত্বকের কাছাকাছি থাকে আর জুম্মা থেকে রাত পর্যন্ত টেকে।",
-      "পাঠানোর আগে প্রতিটি বোতলের সিল আর পরিমাণ যাচাই করা হয়, তারপর আমাদের সিগনেচার স্লিভে প্যাক — নিজের জন্য বা উপহারে।",
+      "পাঠানোর আগে প্রতিটি বোতলের সিল আর পরিমাণ যাচাই করা হয়, তারপর আমাদের সিগনেচার স্লিভে প্যাক, নিজের জন্য বা উপহারে।",
     ],
     specs: [
       { label: "টপ নোট", value: "জাফরান, বারগামট" },
@@ -37,7 +37,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       { label: "বেস নোট", value: "অ্যাম্বার, হোয়াইট মাস্ক" },
       { label: "স্থায়িত্ব", value: "ত্বকে ৮–১০ ঘণ্টা" },
       { label: "পরিমাণ", value: "6ml রোল-অন" },
-      { label: "অ্যালকোহল", value: "নেই — খাঁটি তেল" },
+      { label: "অ্যালকোহল", value: "নেই, খাঁটি তেল" },
     ],
     images: [CAT.fragrance],
     returnsNote: "না খোলা বোতল ফেরতযোগ্য",
@@ -72,7 +72,7 @@ export const HOW_TO_USE_BY_CATEGORY: Record<string, string[]> = {
   ],
   foods: [
     "Store in a cool, dry place and keep sealed after opening.",
-    "Raw honey can crystallise naturally — warm the jar gently in water to loosen it.",
+    "Raw honey can crystallise naturally, warm the jar gently in water to loosen it.",
   ],
   "panjabi": [
     "একই রঙের কাপড়ের সাথে ঠান্ডা পানিতে হালকাভাবে ধুয়ে নিন।",

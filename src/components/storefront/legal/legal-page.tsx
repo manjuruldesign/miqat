@@ -79,7 +79,7 @@ function Blocks({ blocks }: { blocks: LegalBlock[] }) {
             <Bullet />
             <p className="min-w-0 flex-1">
               {b.label && <span className="font-medium text-[#181b25]">{b.label}</span>}
-              {b.label ? " — " : ""}
+              {b.label ? ": " : ""}
               {withLinks(b.text)}
             </p>
           </div>

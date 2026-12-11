@@ -16,7 +16,7 @@ export function CuratedSection({ products }: { products: StorefrontProduct[] }) 
             প্রতিদিনের জন্য বাছাই করা
           </h2>
           <p className="text-sm text-[var(--color-text-secondary,#525866)] md:text-base">
-            যেগুলো আমরা নিজেরাও ব্যবহার করি — পাঠানোর আগে প্রতিটি হাতে যাচাই করা।
+            যেগুলো আমরা নিজেরাও ব্যবহার করি, পাঠানোর আগে প্রতিটি হাতে যাচাই করা।
           </p>
         </div>
         <Link

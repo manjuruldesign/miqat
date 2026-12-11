@@ -4,20 +4,20 @@ import { PageHeader } from "@/components/storefront/account/ui";
 
 const FAQ = [
   { q: "অর্ডার কবে পৌঁছাবে?", a: "সারা বাংলাদেশে ২–৪ দিনে। পাঠানোর আগে ফোন করে কনফার্ম করি।" },
-  { q: "পণ্য হাতে পেয়ে টাকা দেওয়া যায়?", a: "হ্যাঁ — সারা বাংলাদেশে ক্যাশ অন ডেলিভারি আছে। বিকাশ, নগদ আর কার্ডও চলে।" },
+  { q: "পণ্য হাতে পেয়ে টাকা দেওয়া যায়?", a: "হ্যাঁ, সারা বাংলাদেশে ক্যাশ অন ডেলিভারি আছে। বিকাশ, নগদ আর কার্ডও চলে।" },
   { q: "রিটার্ন কীভাবে করব?", a: "ডেলিভারির ৭ দিনের মধ্যে জানান। না খোলা বা না পরা পণ্য ফেরত বা এক্সচেঞ্জ করা যায়।" },
 ];
 
 export default function HelpPage() {
   return (
     <>
-      <PageHeader title="সাহায্য" subtitle="সকাল ১০টা থেকে রাত ৮টা — সাধারণত এক ঘণ্টার মধ্যে উত্তর।" />
+      <PageHeader title="সাহায্য" subtitle="সকাল ১০টা থেকে রাত ৮টা, সাধারণত এক ঘণ্টার মধ্যে উত্তর।" />
       <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           { icon: Call, title: "কল করুন", body: "+880 1848-302978", href: "tel:+8801848302978" },
           { icon: Sms, title: "ইমেইল", body: "hellomiqat@gmail.com", href: "mailto:hellomiqat@gmail.com" },
           { icon: MessageText, title: "WhatsApp", body: "আমাদের পাওয়ার সবচেয়ে দ্রুত উপায়", href: "https://wa.me/8801848302978" },
-          { icon: Sms, title: "মেসেজ পাঠান", body: "যোগাযোগ ফর্ম — ২৪ ঘণ্টার মধ্যে উত্তর", href: "/contact" },
+          { icon: Sms, title: "মেসেজ পাঠান", body: "যোগাযোগ ফর্ম, ২৪ ঘণ্টার মধ্যে উত্তর", href: "/contact" },
         ].map((c) => {
           const IconC = c.icon;
           const inner = (
