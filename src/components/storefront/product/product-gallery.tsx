@@ -71,13 +71,13 @@ export function ProductGallery({
         )}
         {many && (
           <>
-            <button type="button" onClick={() => go(index - 1)} aria-label="আগের ছবি" className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] shadow-sm transition-colors hover:bg-white">
+            <button type="button" onClick={() => go(index - 1)} aria-label="আগের ছবি" className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] shadow-[0_2px_4px_0_rgba(27,28,29,0.04)] transition-colors hover:bg-white">
               <ArrowLeft2 size={18} variant="Linear" color="currentColor" />
             </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label="পরের ছবি" className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] shadow-sm transition-colors hover:bg-white">
+            <button type="button" onClick={() => go(index + 1)} aria-label="পরের ছবি" className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] shadow-[0_2px_4px_0_rgba(27,28,29,0.04)] transition-colors hover:bg-white">
               <ArrowRight2 size={18} variant="Linear" color="currentColor" />
             </button>
-            <span className="absolute bottom-4 right-4 rounded-full bg-black/40 px-3 py-0.5 text-sm font-medium leading-5 text-white">
+            <span className="absolute bottom-4 right-3 rounded-full bg-black/40 px-3 py-0.5 text-sm font-medium leading-5 text-white">
               {index + 1} / {images.length}
             </span>
           </>
