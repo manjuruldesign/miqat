@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { ArrowLeft2, ArrowRight2, BagHappy } from "@/lib/iconsax";
 
@@ -10,7 +10,10 @@ export function ProductGallery({
   images,
   alts = [],
   savePct,
+  actions,
 }: {
+  /** Share + wishlist, floated on the photo on mobile only. */
+  actions?: ReactNode;
   name: string;
   images: string[];
   /** Admin alt text per image; falls back to a generated description. */
@@ -65,6 +68,7 @@ export function ProductGallery({
             <BagHappy size={72} variant="Linear" />
           </span>
         )}
+        {actions && <div className="absolute right-3 top-3 z-10 lg:hidden">{actions}</div>}
         {savePct > 0 && (
           <span className="absolute left-4 top-4 rounded-full bg-[#89122e] px-3.5 py-1 text-base font-medium leading-6 tracking-[-0.1px] text-white">
             {savePct}% ছাড়

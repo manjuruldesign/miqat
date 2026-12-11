@@ -34,7 +34,7 @@ export function GiftBoxBanner({
       <div className="relative z-10 order-1 flex w-full flex-col items-start gap-8 px-5 pb-6 pt-12 md:max-w-[620px] md:px-10 md:py-16 lg:max-w-none lg:gap-10 lg:px-20 lg:py-20">
         <div className="flex w-full flex-col items-start gap-5 lg:max-w-[540px]">
           {/* Maroon ribbon-style badge with a gold sparkle and a slow shine sweep. */}
-          <span className="relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(135deg,#750d2e_0%,#a8173c_55%,#750d2e_100%)] py-2 pl-2 pr-4 text-sm font-medium leading-5 tracking-[-0.1px] text-white shadow-[0_8px_24px_-6px_rgba(117,13,46,0.55),inset_0_0_0_1px_rgba(249,214,92,0.45)]">
+          <span className="relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(135deg,#750d2e_0%,#a8173c_55%,#750d2e_100%)] py-2 pl-2 pr-4 text-sm font-medium leading-5 tracking-[-0.1px] text-white shadow-[inset_0_0_0_1px_rgba(249,214,92,0.45)]">
             <span aria-hidden className="flex size-6 items-center justify-center rounded-full bg-[linear-gradient(135deg,#f9d65c,#e8a93a)] text-[#5a1020]">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 1.5l2.47 6.53L21 10.5l-6.53 2.47L12 19.5l-2.47-6.53L3 10.5l6.53-2.47L12 1.5z" />

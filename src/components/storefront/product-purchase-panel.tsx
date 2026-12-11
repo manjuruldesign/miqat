@@ -3,9 +3,10 @@
 import { StarRating } from "@/components/ui/star-rating";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { addToCart, isViewerSignedIn, toggleWishlist, useBag } from "@/components/storefront/bag-store";
-import { Add, Heart, Minus, Money, Refresh2, Truck } from "@/lib/iconsax";
-import { AddedToCartModal, ShareModal, type AddedItem } from "@/components/storefront/product/bag-modals";
+import { addToCart } from "@/components/storefront/bag-store";
+import { ProductQuickActions } from "@/components/storefront/product/product-quick-actions";
+import { Add, Minus, Money, Refresh2, Truck } from "@/lib/iconsax";
+import { AddedToCartModal, type AddedItem } from "@/components/storefront/product/bag-modals";
 import type { ProductDetail } from "@/lib/storefront/listing";
 import { useDeliveryRules, useStoreConfig } from "@/components/storefront/store-config";
 
@@ -34,10 +35,8 @@ export function ProductPurchasePanel({
   rating: { average: number; count: number };
 }) {
   const [added, setAdded] = useState<AddedItem | null>(null);
-  const [sharing, setSharing] = useState(false);
   const router = useRouter();
   const { business } = useStoreConfig();
-  const { wishlist } = useBag();
   const firstInStock = product.variants.find((v) => v.inStock) ?? product.variants[0] ?? null;
   const [activeVariant, setActiveVariant] = useState(firstInStock?.id ?? null);
   const [quantity, setQuantity] = useState(1);
@@ -46,13 +45,6 @@ export function ProductPurchasePanel({
   const price = variant?.price ?? null;
   const onSale = product.compareAtPrice !== null && price !== null && product.compareAtPrice > price;
   const inStock = Boolean(variant?.inStock);
-  const liked = wishlist.some((w) => w.slug === product.slug);
-  const here = `/product/${product.slug}`;
-
-  function onLike() {
-    if (!isViewerSignedIn()) return router.push(`/login?next=${encodeURIComponent(here)}`);
-    toggleWishlist({ slug: product.slug, name: product.name, price, compareAt: product.compareAtPrice, image });
-  }
 
   function add(): boolean {
     if (!variant || price === null) return false;
@@ -130,34 +122,18 @@ export function ProductPurchasePanel({
               {onSale && <s className="text-lg leading-7 text-[#99a0ae]">{bdt(product.compareAtPrice!)}</s>}
             </div>
           </div>
-          <div className="flex shrink-0 gap-2">
-            <button
-              type="button"
-              onClick={() => setSharing(true)}
-              aria-label="শেয়ার করুন"
-              className="flex size-12 items-center justify-center rounded-full border border-[#e1e4ea] bg-white transition-colors hover:bg-[#f5f7fa]"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- exact supplied SVG (Figma 4455:21098) */}
-              <img src="/icons/share.svg" alt="" width={20} height={20} className="size-5" />
-            </button>
-            <button
-              type="button"
-              onClick={onLike}
-              aria-pressed={liked}
-              aria-label={liked ? "উইশলিস্ট থেকে সরান" : "উইশলিস্টে রাখুন"}
-              className={`flex size-12 items-center justify-center rounded-full transition-colors ${
-                liked ? "bg-[#89122e] text-white hover:bg-[#750d2e]" : "border border-[#e1e4ea] bg-white text-[#181b25] hover:text-[#89122e]"
-              }`}
-            >
-              <Heart size={20} variant={liked ? "Bold" : "Linear"} color="currentColor" />
-            </button>
+          {/* On mobile these float on the photo instead (see ProductGallery actions). */}
+          <div className="hidden lg:flex">
+            <ProductQuickActions
+              product={{ slug: product.slug, name: product.name, price, compareAt: product.compareAtPrice, image, rating: rating.average, reviews: rating.count }}
+            />
           </div>
         </div>
 
         <div className="h-px w-full bg-[#f2f5f8]" />
 
         {/* Options + quantity on one row */}
-        <div className="flex flex-wrap items-end gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end">
           {showSizes && (
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">{optionLabel}:</span>
@@ -172,7 +148,7 @@ export function ProductPurchasePanel({
                       aria-checked={on}
                       disabled={!v.inStock}
                       onClick={() => setActiveVariant(v.id)}
-                      className={`flex h-12 min-w-[76px] items-center gap-2 rounded-full bg-white pl-3 pr-4 text-sm font-medium tracking-[-0.1px] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+                      className={`flex h-12 min-w-[76px] items-center gap-2 whitespace-nowrap rounded-full bg-white pl-3 pr-4 text-sm font-medium tracking-[-0.1px] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                         on ? "border-[1.5px] border-[#89122e] text-[#750d2e]" : "border border-[#e1e4ea] text-[#181b25] hover:border-[#cacfd8]"
                       }`}
                     >
@@ -206,12 +182,12 @@ export function ProductPurchasePanel({
               <button
                 type="button"
                 onClick={onBuyNow}
-                className="flex h-14 flex-[1.4] items-center justify-center whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
+                className="flex h-14 w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#89122e] px-4 text-[15px] sm:w-auto sm:flex-[1.4] sm:px-5 sm:text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
               >
                 ক্যাশ অন ডেলিভারিতে অর্ডার করুন
               </button>
             ) : (
-              <span className="flex h-14 flex-[1.4] items-center justify-center rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white opacity-40">
+              <span className="flex h-14 w-full shrink-0 items-center sm:w-auto sm:flex-[1.4] justify-center rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white opacity-40">
                 স্টক শেষ
               </span>
             )}
@@ -219,7 +195,7 @@ export function ProductPurchasePanel({
               type="button"
               disabled={!inStock}
               onClick={onAdd}
-              className="flex h-14 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#dc696e] bg-white px-5 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] transition-colors hover:bg-[#fff5f0] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-14 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#dc696e] bg-white px-4 text-[15px] sm:w-auto sm:flex-1 sm:px-5 sm:text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] transition-colors hover:bg-[#fff5f0] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Add size={20} variant="Linear" />
               কার্টে যোগ করুন
@@ -229,7 +205,7 @@ export function ProductPurchasePanel({
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="mx-auto flex items-center justify-center gap-2 px-2 py-1.5 text-base font-medium leading-6 tracking-[-0.1px] text-[#128c4a] underline-offset-4 transition-colors hover:text-[#0e7a40] hover:underline"
+            className="mx-auto flex items-center justify-center gap-2 whitespace-nowrap px-2 py-1.5 text-sm font-medium sm:text-base leading-6 tracking-[-0.1px] text-[#128c4a] underline-offset-4 transition-colors hover:text-[#0e7a40] hover:underline"
           >
             <WhatsAppLogo className="size-5 shrink-0" />
             কোনো দ্বিধা? WhatsApp-এ কথা বলুন
@@ -254,23 +230,17 @@ export function ProductPurchasePanel({
       {/* Mobile: keep the order button in reach while scrolling */}
       {inStock && (
         <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-[#f2f5f8] bg-white px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))] lg:hidden">
-          <span className="text-lg font-medium text-[#d54033]">{price !== null ? bdt(price * quantity) : "—"}</span>
+          <span className="shrink-0 text-base font-medium text-[#d54033]">{price !== null ? bdt(price * quantity) : "—"}</span>
           <button
             type="button"
             onClick={onBuyNow}
-            className="flex h-12 flex-1 items-center justify-center rounded-full bg-[#89122e] px-5 text-base font-medium text-white"
+            className="flex h-12 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-[#89122e] px-3 text-sm font-medium text-white min-[400px]:text-[15px]"
           >
             ক্যাশ অন ডেলিভারিতে অর্ডার করুন
           </button>
         </div>
       )}
       {added && <AddedToCartModal item={added} onClose={() => setAdded(null)} />}
-      {sharing && (
-        <ShareModal
-          product={{ slug: product.slug, name: product.name, price, compareAt: product.compareAtPrice, image, rating: rating.average, reviews: rating.count }}
-          onClose={() => setSharing(false)}
-        />
-      )}
     </div>
   );
 }
