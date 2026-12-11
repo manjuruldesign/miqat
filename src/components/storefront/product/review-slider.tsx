@@ -84,7 +84,7 @@ export function ReviewSlider({
         <div className="flex transition-transform duration-500 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
           {reviews.map((r, k) => (
             <article key={r.id} aria-hidden={k !== i} className="flex w-full shrink-0 flex-col gap-4 rounded-[24px] bg-[#f9f9f9] px-5 py-4">
-              <p className="line-clamp-2 text-sm leading-6 text-[#525866]">{r.body}</p>
+              <p className="line-clamp-2 h-12 text-sm leading-6 text-[#525866]">{r.body}</p>
               <div className="flex items-end justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                   {/* eslint-disable-next-line @next/next/no-img-element -- exact Figma avatar (4600:129987) */}

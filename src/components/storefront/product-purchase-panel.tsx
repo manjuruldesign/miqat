@@ -244,7 +244,7 @@ export function ProductPurchasePanel({
               </span>
               <span className="flex min-w-0 flex-col font-medium tracking-[-0.1px]">
                 <span className="text-sm leading-5 text-[#181b25]">{title}</span>
-                <span className="text-xs leading-4 text-[#717784]">{text}</span>
+                <span className="truncate text-xs leading-4 text-[#717784]">{text}</span>
               </span>
             </li>
           ))}

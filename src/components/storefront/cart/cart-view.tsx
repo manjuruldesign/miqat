@@ -201,7 +201,7 @@ export function CartView({
             <ul className="grid gap-4 sm:grid-cols-3">
               {ideas.map((p) => (
                 <li key={p.slug} className="flex items-center gap-3 rounded-2xl bg-[#f5f7fa] p-3">
-                  <Link href={`/product/${p.slug}`} className="relative size-16 shrink-0 overflow-hidden rounded-[10px] bg-white">
+                  <Link href={`/product/${p.slug}`} className="relative size-16 shrink-0 overflow-hidden rounded-[10px] bg-[#f9f9f9]">
                     {p.image && <Image src={p.image} alt={p.name} fill sizes="64px" className="object-cover" />}
                   </Link>
                   <div className="flex min-w-0 flex-1 flex-col gap-1.5 font-medium tracking-[-0.1px]">
