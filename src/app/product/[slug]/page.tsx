@@ -104,7 +104,7 @@ export default async function ProductPage({ params }: Props) {
       ? [{ label: "অপশন", value: product.variants.map((v) => v.label).join(", ") }]
       : []),
     { label: "ডেলিভারি", value: "সারা বাংলাদেশে ২–৪ দিন" },
-    { label: "পেমেন্ট", value: "ক্যাশ অন ডেলিভারি, বিকাশ, নগদ বা কার্ড" },
+    { label: "পেমেন্ট", value: "ক্যাশ অন ডেলিভারি বা বিকাশ" },
   ];
 
   return (
