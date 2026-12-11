@@ -119,7 +119,7 @@ function Header({ title, sub, action }: { title: string; sub: string; action?: R
 
 function Thumb({ src, alt }: { src: string | null; alt: string }) {
   return (
-    <div className="relative size-[60px] shrink-0 overflow-hidden rounded-xl bg-[#f2f5f8]">
+    <div className="relative size-[60px] shrink-0 overflow-hidden rounded-xl bg-[#f9f9f9]">
       {src && <Image src={src} alt={alt} fill sizes="60px" className="object-cover" />}
     </div>
   );
@@ -258,7 +258,7 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
               />
               <ul className={`${card} flex max-h-[270px] flex-col overflow-y-auto px-5 py-2`}>
                 {cart.map((l, i) => (
-                  <li key={l.slug} className={`flex items-center gap-3.5 py-3 ${i > 0 ? "border-t border-[#f2f5f8]" : ""}`}>
+                  <li key={`${l.slug}|${l.variant}`} className={`flex items-center gap-3.5 py-3 ${i > 0 ? "border-t border-[#f2f5f8]" : ""}`}>
                     <Link href={`/product/${l.slug}`} onClick={close} className="flex min-w-0 flex-1 items-center gap-3.5">
                       <Thumb src={l.image} alt={l.name} />
                       <div className="flex min-w-0 flex-1 flex-col gap-1 tracking-[-0.1px]">
@@ -272,7 +272,7 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
                       <span className="text-base leading-6 tracking-[-0.1px] text-[#d54033]">{formatBDT(l.price * l.qty)}</span>
                       <button
                         type="button"
-                        onClick={() => removeFromCart(l.slug)}
+                        onClick={() => removeFromCart(l.slug, l.variant)}
                         aria-label={`${l.name} কার্ট থেকে সরান`}
                         className="text-xs leading-4 tracking-[-0.1px] text-[#717784] underline underline-offset-2 hover:text-[#d54033]"
                       >
@@ -289,10 +289,10 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
                     <Truck size={16} variant="Linear" color="#750d2e" className="shrink-0" />
                     {remaining > 0 ? (
                       <span>
-                        Add <span className="font-medium text-[#d54033]">{formatBDT(remaining)}</span> more for free delivery · {rules.freeLabel}
+                        আর <span className="font-medium text-[#d54033]">{formatBDT(remaining)}</span> কিনলে ডেলিভারি ফ্রি · {rules.freeLabel}
                       </span>
                     ) : (
-                      <span>You’ve unlocked free delivery · {rules.freeLabel}</span>
+                      <span>ডেলিভারি ফ্রি পাচ্ছেন · {rules.freeLabel}</span>
                     )}
                   </p>
                   <div className="h-1 w-full overflow-hidden rounded-[2px] bg-white">

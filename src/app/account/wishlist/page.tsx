@@ -17,7 +17,7 @@ export default async function WishlistPage() {
             href={`/product/${p.slug}`}
             className="group flex flex-col gap-3 rounded-[20px] border border-[#e1e4ea] p-3 transition-colors hover:border-[#f2a39e]"
           >
-            <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-[#f2f5f8]">
+            <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-[#f9f9f9]">
               <ProductThumb name={p.name} size={72} radius={36} />
             </div>
             <div className="flex flex-col gap-1 px-1 pb-1">

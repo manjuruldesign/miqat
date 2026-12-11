@@ -4,7 +4,14 @@ import { ArrowRight2, Box } from "@/lib/iconsax";
 import { DEFAULT_CONTENT, type BannerContent } from "@/lib/content/types";
 
 /** "Section — Gift Box Banner" (Figma 4333:14514). Full-bleed photo with copy on the left. */
-export function GiftBoxBanner({ banner = DEFAULT_CONTENT.banners.giftbox }: { banner?: BannerContent }) {
+export function GiftBoxBanner({
+  banner = DEFAULT_CONTENT.banners.giftbox,
+  showCombos = true,
+}: {
+  banner?: BannerContent;
+  /** The "কম্বোগুলো দেখুন" link jumps to the homepage bundles section; hide it where that section isn't on the page. */
+  showCombos?: boolean;
+}) {
   return (
     <section className="relative flex w-full flex-col overflow-hidden bg-[#e9d4b6] md:min-h-[520px] md:justify-center lg:min-h-[640px]">
       {/* Photo: full-bleed from md up, a cropped strip under the copy on mobile */}
@@ -45,6 +52,7 @@ export function GiftBoxBanner({ banner = DEFAULT_CONTENT.banners.giftbox }: { ba
             {banner.cta_label || "গিফট বক্স দেখুন"}
             <ArrowRight2 size={20} variant="Linear" />
           </Link>
+          {showCombos && (
           <Link
             href="#bundles"
             className="group inline-flex items-center gap-2 py-2 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] hover:text-[#750d2e]"
@@ -52,6 +60,7 @@ export function GiftBoxBanner({ banner = DEFAULT_CONTENT.banners.giftbox }: { ba
             কম্বোগুলো দেখুন
             <ArrowRight2 size={20} variant="Linear" className="transition-transform group-hover:translate-x-0.5" />
           </Link>
+          )}
         </div>
       </div>
     </section>

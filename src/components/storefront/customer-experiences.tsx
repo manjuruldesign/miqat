@@ -12,7 +12,7 @@ import type { CustomerStory } from "@/lib/storefront/customer-stories";
 function ProductChip({ story, dark }: { story: CustomerStory; dark?: boolean }) {
   const body = (
     <>
-      <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-[#f2f5f8]">
+      <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-[#f9f9f9]">
         {story.product.thumb && <Image src={story.product.thumb} alt="" fill sizes="40px" className="object-cover" />}
       </span>
       <span className="flex min-w-0 flex-col font-medium tracking-[-0.1px]">

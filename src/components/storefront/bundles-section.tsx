@@ -36,7 +36,7 @@ export function BundlesSection({ products }: { products: ShopProduct[] }) {
             <article key={p.slug} className="flex flex-col gap-4 rounded-3xl border border-[#e1e4ea] bg-white p-2 sm:flex-row sm:gap-6 sm:pr-6">
               <Link
                 href={`/product/${p.slug}`}
-                className="relative h-[200px] w-full shrink-0 overflow-hidden rounded-[20px] bg-[#f2f5f8] sm:h-auto sm:min-h-[200px] sm:w-[200px]"
+                className="relative h-[200px] w-full shrink-0 overflow-hidden rounded-[20px] bg-[#f9f9f9] sm:h-auto sm:min-h-[200px] sm:w-[200px]"
               >
                 {p.image && <Image src={p.image} alt={p.name} fill sizes="(min-width: 640px) 200px, 100vw" className="object-cover" />}
               </Link>

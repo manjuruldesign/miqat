@@ -40,17 +40,17 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       { label: "অ্যালকোহল", value: "নেই — খাঁটি তেল" },
     ],
     images: [CAT.fragrance],
-    returnsNote: "না খোলা বোতলে পুরো টাকা ফেরত",
+    returnsNote: "না খোলা বোতল ফেরতযোগ্য",
   },
-  "fresh-attar-daytime": { images: [CAT.fragrance], returnsNote: "না খোলা বোতলে পুরো টাকা ফেরত" },
-  "the-fragrance-duo-bundle": { images: [CAT.fragrance], returnsNote: "না খোলা বোতলে পুরো টাকা ফেরত" },
+  "fresh-attar-daytime": { images: [CAT.fragrance], returnsNote: "না খোলা বোতল ফেরতযোগ্য" },
+  "the-fragrance-duo-bundle": { images: [CAT.fragrance], returnsNote: "না খোলা বোতল ফেরতযোগ্য" },
   "the-seekers-journal": { images: ["/home/picks/the-seekers-journal.png"] },
   "raw-sundarbans-honey-500g": { images: ["/home/picks/raw-sundarbans-honey-500g.png"], returnsNote: "Sealed jars, full refund" },
   "velvet-prayer-mat-maroon": { images: ["/home/picks/velvet-prayer-mat-maroon.png"] },
   "medjool-dates-1kg": { images: [CAT.foods], returnsNote: "Sealed packs, full refund" },
   "the-iftar-table-bundle": { images: [CAT.foods] },
-  "charcoal-everyday-panjabi": { images: [CAT.fashion], returnsNote: "ট্যাগসহ না পরা হলে পুরো টাকা ফেরত" },
-  "cream-everyday-panjabi": { images: [CAT.fashion], returnsNote: "ট্যাগসহ না পরা হলে পুরো টাকা ফেরত" },
+  "charcoal-everyday-panjabi": { images: [CAT.fashion], returnsNote: "না পরা পণ্য ফেরতযোগ্য" },
+  "cream-everyday-panjabi": { images: [CAT.fashion], returnsNote: "না পরা পণ্য ফেরতযোগ্য" },
   "minimalist-field-watch": { images: [CAT.watches] },
   "miqat-classic-steel": { images: [CAT.watches] },
   "miqat-heritage-leather": { images: [CAT.watches] },
@@ -86,6 +86,13 @@ export const DEFAULT_HOW_TO_USE = [
   "পণ্য হাতে পেয়ে কিছু ঠিক না থাকলে ৭ দিনের মধ্যে মেসেজ করুন, আমরা ঠিক করে দেব।",
 ];
 
+/** Extra demo photos so the gallery slider shows while real product photos are not uploaded yet. */
+const DEMO_POOL = ["/home/hero-model.png", "/home/gift-box-banner.jpg", "/home/categories/fashion.png", "/home/categories/watches.png", "/home/categories/fragrance.png", "/home/categories/gifts.png"];
+
+/** Uploaded photos win; until then a product shows its demo image plus demo extras (4 in all). */
 export function productImages(slug: string, dbImages: string[]): string[] {
-  return dbImages.length ? dbImages : PRODUCT_CONTENT[slug]?.images ?? [];
+  if (dbImages.length) return dbImages;
+  const own = PRODUCT_CONTENT[slug]?.images ?? [];
+  if (!own.length) return [];
+  return [...own, ...DEMO_POOL.filter((src) => !own.includes(src))].slice(0, 4);
 }

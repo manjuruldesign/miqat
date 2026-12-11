@@ -194,7 +194,7 @@ export async function getProductBySlug(
       price: Number(v.selling_price),
       inStock: v.is_active,
     }))
-    .sort((a, b) => a.price - b.price);
+    .sort((a, b) => sizeRank(a.label) - sizeRank(b.label) || a.price - b.price);
 
   const sortedImages = ((data.product_images ?? []) as { url: string; alt_text: string | null; sort_order: number | null }[])
     .slice()
@@ -273,4 +273,11 @@ export async function getActiveProducts(supabase: SupabaseClient, limit = 9): Pr
     .order("created_at", { ascending: true })
     .limit(limit);
   return (data ?? []).map(mapRow);
+}
+
+/** Clothing sizes in wearing order (S, M, L, XL, XXL…); other options keep price order. */
+const SIZES = ["XS", "S", "M", "L", "XL", "XXL", "XXXL"];
+function sizeRank(label: string) {
+  const i = SIZES.indexOf(label.trim().toUpperCase());
+  return i < 0 ? 0 : i;
 }

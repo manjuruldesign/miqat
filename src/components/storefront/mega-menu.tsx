@@ -158,7 +158,7 @@ function FeaturedCard({ product, onNavigate }: { product: MegaFeatured; onNaviga
   const href = `/product/${product.slug}`;
   return (
     <div className="flex w-[248px] shrink-0 flex-col gap-3">
-      <div className="relative size-[248px] overflow-hidden rounded-[24px] bg-[#f3f3f4]">
+      <div className="relative size-[248px] overflow-hidden rounded-[24px] bg-[#f9f9f9]">
         <Link href={href} onClick={onNavigate} aria-label={product.name} className="group absolute inset-0">
           {product.image ? (
             <Image src={product.image} alt={product.name} fill sizes="248px" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />

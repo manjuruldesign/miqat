@@ -26,7 +26,7 @@ export function ProductCard({
 
   return (
     <Link href={href} className="group flex min-w-0 flex-1 flex-col gap-3">
-      <div className="relative flex aspect-[4/5] w-full flex-col items-start overflow-hidden rounded-[20px] bg-[var(--color-background-tertiary,#f2f5f8)] p-3 lg:aspect-auto lg:h-[316px]">
+      <div className="relative flex aspect-[4/5] w-full flex-col items-start overflow-hidden rounded-[20px] bg-[#f9f9f9] p-3 lg:aspect-auto lg:h-[316px]">
         {image ? (
           <Image src={image} alt={name} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
         ) : (

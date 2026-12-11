@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { SearchIcon } from "./nav-icons";
 import { useNavbarSearch } from "./navbar-search-context";
+import { XClose } from "@/components/ui/x-close";
 import { Add, ArrowRight2, BagHappy, CloseCircle, Clock, Flash, SearchNormal1 } from "@/lib/iconsax";
 import { productImages } from "@/lib/storefront/product-content";
 import type { ListingCategory } from "@/lib/storefront/listing";
@@ -221,11 +222,11 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
   return (
     <div
       ref={wrapRef}
-      className="absolute inset-x-3 top-1/2 z-[60] -translate-y-1/2 md:inset-x-8 lg:relative lg:inset-x-auto lg:top-auto lg:z-auto lg:-my-1 lg:mr-2 lg:min-w-0 lg:flex-1 lg:translate-y-0"
+      className="absolute inset-x-3 top-1/2 z-[60] -translate-y-1/2 md:inset-x-8 lg:relative lg:inset-x-auto lg:top-auto lg:z-auto lg:mr-2 lg:min-w-0 lg:flex-1 lg:translate-y-0"
     >
       {/* Field */}
       <div
-        className={`flex h-14 items-center gap-3 rounded-full border-[1.5px] bg-white pl-5 pr-4 transition-[border-color,box-shadow] lg:pr-5 ${
+        className={`flex h-10 items-center gap-2.5 rounded-full border-[1.5px] bg-white pl-3.5 pr-1 transition-[border-color,box-shadow] ${
           q ? "border-[#89122e] shadow-[0px_0px_0px_4px_rgba(137,18,46,0.12)]" : "border-[#e1e4ea]"
         }`}
       >
@@ -244,24 +245,18 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={onKeyDown}
           placeholder="পণ্য খুঁজুন..."
-          className="min-w-0 flex-1 bg-transparent text-base leading-6 tracking-[-0.1px] text-[#181b25] caret-[#89122e] placeholder:text-[#99a0ae] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="min-w-0 flex-1 bg-transparent text-[15px] leading-6 tracking-[-0.1px] text-[#181b25] caret-[#89122e] placeholder:text-[#99a0ae] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
-        <button
-          type="button"
+        <XClose
           onClick={() => {
             if (query) {
               setQuery("");
               inputRef.current?.focus();
             } else close();
           }}
-          aria-label={query ? "মুছে ফেলুন" : "বন্ধ করুন"}
-          className="shrink-0 text-[#525866] transition-colors hover:text-[#181b25]"
-        >
-          <CloseCircle size={20} variant="Linear" />
-        </button>
-        <button type="button" onClick={close} className="shrink-0 text-sm font-medium text-[#750d2e] lg:hidden">
-          বাতিল
-        </button>
+          label={query ? "মুছে ফেলুন" : "বন্ধ করুন"}
+          className="size-8 rounded-full"
+        />
       </div>
 
       {/* Panel */}
@@ -392,7 +387,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                       className={`flex items-start gap-3.5 rounded-[16px] p-2.5 transition-colors ${i === active ? "bg-[#f5f7fa]" : ""}`}
                     >
                       <button type="button" onClick={() => openProduct(r)} className="flex min-w-0 flex-1 items-start gap-3.5 text-left">
-                        <span className="relative size-[76px] shrink-0 overflow-hidden rounded-[12px] bg-[#f2f5f8]">
+                        <span className="relative size-[76px] shrink-0 overflow-hidden rounded-[12px] bg-[#f9f9f9]">
                           {img ? (
                             <Image src={img} alt="" fill sizes="76px" className="object-cover" />
                           ) : (

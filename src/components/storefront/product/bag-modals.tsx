@@ -33,7 +33,7 @@ export function AddedToCartModal({ item, onClose }: { item: AddedItem; onClose: 
       <div className="h-px w-full bg-[#f2f5f8]" />
       <div className="flex flex-col gap-5 overflow-y-auto p-6">
         <div className="flex items-center gap-4">
-          <span className="relative size-[88px] shrink-0 overflow-hidden rounded-[14px] bg-[#f2f5f8]">
+          <span className="relative size-[88px] shrink-0 overflow-hidden rounded-[14px] bg-[#f9f9f9]">
             {item.image && <Image src={item.image} alt="" fill sizes="88px" className="object-cover" />}
           </span>
           <div className="flex min-w-0 flex-1 flex-col items-start gap-1 tracking-[-0.1px]">
@@ -53,10 +53,10 @@ export function AddedToCartModal({ item, onClose }: { item: AddedItem; onClose: 
             <Truck size={18} variant="Linear" color="#750d2e" className="shrink-0" />
             {remaining > 0 ? (
               <span>
-                Add <span className="font-medium text-[#d54033]">{bdt(remaining)}</span> more for free delivery · {rules.freeLabel}
+                আর <span className="font-medium text-[#d54033]">{bdt(remaining)}</span> কিনলে ডেলিভারি ফ্রি · {rules.freeLabel}
               </span>
             ) : (
-              <span>You’ve unlocked free delivery · {rules.freeLabel}</span>
+              <span>ডেলিভারি ফ্রি পাচ্ছেন · {rules.freeLabel}</span>
             )}
           </p>
           <span className="h-1.5 w-full overflow-hidden rounded-[3px] bg-white">

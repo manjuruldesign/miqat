@@ -20,7 +20,7 @@ function PickCard({ product, liked, onLike }: { product: StorefrontProduct; like
 
   return (
     <li className="flex w-[72vw] max-w-[316px] shrink-0 snap-start flex-col gap-4 sm:w-[300px] lg:w-[316px]">
-      <div className="relative aspect-square w-full overflow-hidden rounded-[24px] bg-[#f3f3f4]">
+      <div className="relative aspect-square w-full overflow-hidden rounded-[24px] bg-[#f9f9f9]">
         <Link href={href} aria-label={product.name} className="group absolute inset-0">
           {image ? (
             <Image

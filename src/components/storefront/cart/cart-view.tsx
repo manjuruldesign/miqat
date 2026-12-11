@@ -105,10 +105,10 @@ export function CartView({
             <p className="min-w-0 flex-1 text-base leading-6 text-[#181b25]">
               {remaining > 0 ? (
                 <>
-                  Add <span className="font-medium text-[#d54033]">{bdt(remaining)}</span> more for free delivery {rules.freeLabel.toLowerCase().startsWith("inside") ? rules.freeLabel.charAt(0).toLowerCase() + rules.freeLabel.slice(1) : `to ${rules.freeLabel}`}
+                  আর <span className="font-medium text-[#d54033]">{bdt(remaining)}</span> কিনলে ডেলিভারি ফ্রি · {rules.freeLabel}
                 </>
               ) : (
-                `You’ve unlocked free delivery · ${rules.freeLabel}`
+                `ডেলিভারি ফ্রি পাচ্ছেন · ${rules.freeLabel}`
               )}
             </p>
             <span className="text-sm font-medium leading-5 text-[#d54033]">
@@ -124,8 +124,8 @@ export function CartView({
         {/* Items */}
         <ul className="flex flex-col rounded-[20px] border border-[#e1e4ea] px-4 py-2 md:px-6">
           {cart.map((l, i) => (
-            <li key={l.slug} className={`grid grid-cols-[80px_1fr] items-center gap-x-4 gap-y-3 py-5 sm:flex sm:gap-5 ${i ? "border-t border-[#f2f5f8]" : ""}`}>
-              <Link href={`/product/${l.slug}`} className="relative size-20 shrink-0 overflow-hidden rounded-[14px] bg-[#f2f5f8] md:size-24">
+            <li key={`${l.slug}|${l.variant}`} className={`grid grid-cols-[80px_1fr] items-center gap-x-4 gap-y-3 py-5 sm:flex sm:gap-5 ${i ? "border-t border-[#f2f5f8]" : ""}`}>
+              <Link href={`/product/${l.slug}`} className="relative size-20 shrink-0 overflow-hidden rounded-[14px] bg-[#f9f9f9] md:size-24">
                 {l.image && <Image src={l.image} alt={l.name} fill sizes="96px" className="object-cover" />}
               </Link>
               <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5 tracking-[-0.1px]">
@@ -138,13 +138,13 @@ export function CartView({
                   <button type="button" onClick={() => saveForLater(l.slug)} className="underline underline-offset-2 hover:text-[#181b25]">
                     পরে কিনব
                   </button>
-                  <button type="button" onClick={() => removeFromCart(l.slug)} className="underline underline-offset-2 hover:text-[#d54033]">
+                  <button type="button" onClick={() => removeFromCart(l.slug, l.variant)} className="underline underline-offset-2 hover:text-[#d54033]">
                     সরান
                   </button>
                 </div>
               </div>
               <div className="col-start-2 flex w-fit items-center rounded-full border border-[#e1e4ea]">
-                <button type="button" aria-label={`${l.name} কমান`} onClick={() => setCartQty(l.slug, l.qty - 1)} className="flex size-10 items-center justify-center text-lg font-medium text-[#717784] hover:text-[#181b25]">
+                <button type="button" aria-label={`${l.name} কমান`} onClick={() => setCartQty(l.slug, l.qty - 1, l.variant)} className="flex size-10 items-center justify-center text-lg font-medium text-[#717784] hover:text-[#181b25]">
                   −
                 </button>
                 <span aria-live="polite" className="flex size-10 items-center justify-center text-base font-medium text-[#181b25]">
@@ -154,7 +154,7 @@ export function CartView({
                   type="button"
                   aria-label={`${l.name} বাড়ান`}
                   disabled={l.qty >= 20}
-                  onClick={() => setCartQty(l.slug, l.qty + 1)}
+                  onClick={() => setCartQty(l.slug, l.qty + 1, l.variant)}
                   className="flex size-10 items-center justify-center text-lg font-medium text-[#717784] hover:text-[#181b25] disabled:opacity-30"
                 >
                   +
@@ -175,7 +175,7 @@ export function CartView({
         {/* Gift box */}
         {giftBox && giftBox.price !== null && !inCart.has(giftBox.slug) && (
           <div className="flex flex-wrap items-center gap-4 rounded-[20px] border border-[#e1e4ea] p-4">
-            <span className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-[#f2f5f8]">
+            <span className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-[#f9f9f9]">
               {giftBox.image && <Image src={giftBox.image} alt="" fill sizes="64px" className="object-cover" />}
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-1 tracking-[-0.1px]">
@@ -201,7 +201,7 @@ export function CartView({
             <ul className="grid gap-4 sm:grid-cols-3">
               {ideas.map((p) => (
                 <li key={p.slug} className="flex items-center gap-3 rounded-2xl bg-[#f5f7fa] p-3">
-                  <Link href={`/product/${p.slug}`} className="relative size-16 shrink-0 overflow-hidden rounded-[10px] bg-white">
+                  <Link href={`/product/${p.slug}`} className="relative size-16 shrink-0 overflow-hidden rounded-[10px] bg-[#f9f9f9]">
                     {p.image && <Image src={p.image} alt={p.name} fill sizes="64px" className="object-cover" />}
                   </Link>
                   <div className="flex min-w-0 flex-1 flex-col gap-1.5 font-medium tracking-[-0.1px]">
