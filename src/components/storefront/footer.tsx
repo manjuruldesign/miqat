@@ -2,6 +2,7 @@ import { getStoreConfigCached } from "@/lib/settings/store";
 import { telHref } from "@/lib/settings/types";
 import { MiqatLogo } from "@/components/icons";
 import Link from "next/link";
+import { WHOLESALE_LIVE } from "@/lib/storefront/partners";
 import { Call, Location, Sms } from "@/lib/iconsax";
 
 /** Footer link targets for pages that exist; the rest stay as placeholders. */
@@ -13,6 +14,9 @@ const FOOTER_HREFS: Record<string, string> = {
   "যোগাযোগ": "/contact",
   "আমাদের গল্প": "/our-story",
   "হোলসেল অর্ডার": "/partner-with-us/wholesale",
+  "প্রাইভেসি পলিসি": "/privacy-policy",
+  "রিটার্ন ও এক্সচেঞ্জ": "/returns-exchanges",
+  "শর্তাবলি": "/terms",
 };
 
 // Journal and most partner pages are left out until there is content and demand for them.
@@ -28,7 +32,8 @@ const LINK_COLUMNS = [
   },
   {
     title: "MIQAT",
-    links: ["আমাদের গল্প", "হোলসেল অর্ডার"],
+    // Wholesale link shows only while its page is live (see LIVE_PARTNER_KINDS).
+    links: ["আমাদের গল্প", ...(WHOLESALE_LIVE ? ["হোলসেল অর্ডার"] : []), "প্রাইভেসি পলিসি", "রিটার্ন ও এক্সচেঞ্জ", "শর্তাবলি"],
   },
 ];
 
@@ -59,17 +64,17 @@ export async function Footer() {
   return (
     <footer className="w-full bg-[#150106] px-5 md:px-10 lg:px-20">
       <div className="mx-auto w-full max-w-[1280px]">
-        {/* Brand + link columns: brand on the left, three equal columns grouped on the right */}
+        {/* Brand + link columns: brand on the left, three equal columns on the right, all top-aligned */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 pb-10 pt-12 md:grid-cols-3 md:pt-14 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))] lg:gap-x-12 lg:pb-12 lg:pt-16">
           <div className="col-span-2 flex flex-col gap-5 md:col-span-3 lg:col-span-1">
             <Link href="/" aria-label="MIQAT হোম" className="block w-fit">
               {/* Official logo, shown in white on the dark footer */}
-              <MiqatLogo height={64} className="brightness-0 invert" />
+              <MiqatLogo height={48} className="brightness-0 invert" />
             </Link>
             <p className="max-w-[400px] text-base leading-7 text-white/70">
               পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স — যত্ন করে বাছাই করা, সারা বাংলাদেশে পৌঁছে দেওয়া।
             </p>
-            <div className="flex flex-col gap-3 text-base text-white/80">
+            <div className="mt-3 flex flex-col gap-3 text-base text-white/80">
               <a href={telHref(b.phone)} className="flex w-fit items-center gap-2.5 transition-colors hover:text-white">
                 <Call size={18} variant="Linear" />
                 {b.phone}
@@ -86,7 +91,7 @@ export async function Footer() {
           </div>
 
           {columns.map((column) => (
-            <div key={column.title} className="flex flex-col gap-4 lg:pt-[84px]">
+            <div key={column.title} className="flex flex-col gap-4">
               <p className="text-lg font-medium leading-7 text-white">{column.title}</p>
               <div className="flex flex-col gap-3">
                 {column.links.map((link) => (
@@ -99,8 +104,9 @@ export async function Footer() {
           ))}
         </div>
 
-        {/* Social icons + legal links */}
-        <div className="flex flex-col gap-5 border-t border-white/10 py-6 md:flex-row md:items-center md:justify-between">
+        {/* Copyright on the left (under the logo column), social icons on the right */}
+        <div className="flex flex-col-reverse gap-5 border-t border-white/10 py-6 md:flex-row md:items-center md:justify-between">
+          <p className="text-sm text-white/60">© ২০২৬ {b.name}। সব অধিকার সংরক্ষিত।</p>
           <div className="flex gap-2">
             {SOCIAL_ICONS.filter((icon) => (socialHref[icon.label] ?? icon.href)).map((icon) => (
               <a
@@ -115,16 +121,7 @@ export async function Footer() {
               </a>
             ))}
           </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-            <Link href="/privacy-policy" className={muted}>প্রাইভেসি পলিসি</Link>
-            <Link href="/returns-exchanges" className={muted}>রিটার্ন ও এক্সচেঞ্জ</Link>
-            <Link href="/terms" className={muted}>শর্তাবলি</Link>
-          </div>
         </div>
-
-        <p className="border-t border-white/10 py-6 text-center text-sm text-white/60">
-          © ২০২৬ {b.name}। সর্বস্বত্ব সংরক্ষিত।
-        </p>
       </div>
     </footer>
   );

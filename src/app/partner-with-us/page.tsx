@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { partnerHref } from "@/lib/storefront/partners";
+import { WHOLESALE_LIVE, partnerHref } from "@/lib/storefront/partners";
 
 export default function Page() {
-  redirect(partnerHref("wholesale"));
+  redirect(WHOLESALE_LIVE ? partnerHref("wholesale") : "/");
 }
