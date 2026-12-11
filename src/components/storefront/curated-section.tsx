@@ -24,7 +24,7 @@ export function CuratedSection({ products }: { products: StorefrontProduct[] }) 
           className="flex shrink-0 items-center gap-2 rounded-full border border-[var(--color-neutral-200,#e1e4ea)] h-14 whitespace-nowrap px-5 text-sm md:text-base font-medium text-[var(--color-neutral-900,#181b25)] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)]"
         >
           সব পণ্য দেখুন
-          <ArrowRight size={20} variant="Linear" />
+          <ArrowRight data-motion="slide" size={20} variant="Linear" />
         </Link>
       </div>
 

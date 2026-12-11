@@ -386,7 +386,7 @@ export function PointsDashboard({ name }: { name: string }) {
                   className="flex flex-1 items-center justify-center gap-2 h-14 whitespace-nowrap rounded-full border border-white bg-[#89122e] px-4 text-base font-medium tracking-[-0.1px] text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3)] hover:bg-[#750d2e]"
                 >
                   Shop now
-                  <ArrowRight2 size={20} variant="Linear" />
+                  <ArrowRight2 data-motion="slide" size={20} variant="Linear" />
                 </Link>
               </div>
             </div>

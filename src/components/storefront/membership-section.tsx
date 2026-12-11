@@ -50,7 +50,7 @@ export function MembershipSection() {
             className="inline-flex items-center justify-center gap-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#a0173a]"
           >
             Join the community
-            <ArrowRight2 size={20} variant="Linear" />
+            <ArrowRight2 data-motion="slide" size={20} variant="Linear" />
           </Link>
           <Link
             href="/faqs#faq-points"

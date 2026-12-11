@@ -55,58 +55,42 @@ export async function Footer() {
   const hrefs: Record<string, string> = { ...FOOTER_HREFS, ...Object.fromEntries(menu.map((m) => [m.label, `/category/${m.slug}`])) };
   const place = [b.address, b.city, "বাংলাদেশ"].filter(Boolean).join(", ");
   const socialHref: Record<string, string> = { Facebook: b.facebook, Instagram: b.instagram, TikTok: b.tiktok, YouTube: b.youtube };
+  const muted = "text-white/70 transition-colors hover:text-white";
   return (
-    <footer className="w-full bg-[var(--color-greyscale-900,#0c0a20)] px-5 pt-12 md:px-10 md:pt-16 lg:px-20">
-      <div className="flex flex-col gap-10 border-b border-white/10 pb-12 md:pb-16 lg:flex-row lg:gap-20">
-        <div className="flex w-full flex-col gap-6 lg:w-[340px] lg:shrink-0">
-          <Link href="/" aria-label="MIQAT হোম" className="block w-fit">
-            <MiqatLogo height={48.5} />
-          </Link>
-          <p className="text-base text-[var(--color-text-disabled,#99a0ae)]">
-            পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স — যত্ন করে বাছাই করা,
-            সারা বাংলাদেশে পৌঁছে দেওয়া।
-          </p>
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-[10px] text-sm text-[var(--color-text-disabled,#99a0ae)]">
-              <Call size={18} variant="Linear" />
-              <a href={telHref(b.phone)} className="hover:text-white">{b.phone}</a>
-            </div>
-            <div className="flex items-center gap-[10px] text-sm text-[var(--color-text-disabled,#99a0ae)]">
-              <Sms size={18} variant="Linear" />
-              <a href={`mailto:${b.email}`} className="hover:text-white">{b.email}</a>
-            </div>
-            <div className="flex items-center gap-[10px] text-sm text-[var(--color-text-disabled,#99a0ae)]">
-              <Location size={18} variant="Linear" />
-              {place}
-            </div>
-          </div>
-          <div className="flex gap-3">
-            {SOCIAL_ICONS.filter((icon) => (socialHref[icon.label] ?? icon.href)).map((icon) => (
-              <a
-                key={icon.label}
-                href={socialHref[icon.label] || icon.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${icon.label}-এ MIQAT (নতুন ট্যাবে খুলবে)`}
-                className="flex size-10 items-center justify-center rounded-full bg-[#201e35] text-white transition-colors hover:bg-[#2c2947]"
-              >
-                <SocialIcon path={icon.path} />
+    <footer className="w-full bg-[#150106] px-5 md:px-10 lg:px-20">
+      <div className="mx-auto w-full max-w-[1280px]">
+        {/* Brand + link columns: brand on the left, three equal columns grouped on the right */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pb-10 pt-12 md:grid-cols-3 md:pt-14 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))] lg:gap-x-12 lg:pb-12 lg:pt-16">
+          <div className="col-span-2 flex flex-col gap-5 md:col-span-3 lg:col-span-1">
+            <Link href="/" aria-label="MIQAT হোম" className="block w-fit">
+              {/* Official logo, shown in white on the dark footer */}
+              <MiqatLogo height={64} className="brightness-0 invert" />
+            </Link>
+            <p className="max-w-[400px] text-base leading-7 text-white/70">
+              পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স — যত্ন করে বাছাই করা, সারা বাংলাদেশে পৌঁছে দেওয়া।
+            </p>
+            <div className="flex flex-col gap-3 text-base text-white/80">
+              <a href={telHref(b.phone)} className="flex w-fit items-center gap-2.5 transition-colors hover:text-white">
+                <Call size={18} variant="Linear" />
+                {b.phone}
               </a>
-            ))}
+              <a href={`mailto:${b.email}`} className="flex w-fit items-center gap-2.5 transition-colors hover:text-white">
+                <Sms size={18} variant="Linear" />
+                {b.email}
+              </a>
+              <span className="flex items-center gap-2.5">
+                <Location size={18} variant="Linear" />
+                {place}
+              </span>
+            </div>
           </div>
-        </div>
 
-        <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:flex lg:justify-between lg:gap-8">
           {columns.map((column) => (
-            <div key={column.title} className="flex flex-col gap-4">
-              <p className="text-base font-medium text-white">{column.title}</p>
+            <div key={column.title} className="flex flex-col gap-4 lg:pt-[84px]">
+              <p className="text-lg font-medium leading-7 text-white">{column.title}</p>
               <div className="flex flex-col gap-3">
                 {column.links.map((link) => (
-                  <Link
-                    key={link}
-                    href={hrefs[link] ?? "#"}
-                    className="text-sm text-[var(--color-text-disabled,#99a0ae)] hover:text-white"
-                  >
+                  <Link key={link} href={hrefs[link] ?? "#"} className={`w-fit text-base ${muted}`}>
                     {link}
                   </Link>
                 ))}
@@ -114,19 +98,33 @@ export async function Footer() {
             </div>
           ))}
         </div>
-      </div>
 
-      <div className="flex flex-col-reverse items-start gap-4 py-6 md:flex-row md:items-center md:justify-between">
-        <p className="text-sm text-[var(--color-text-disabled,#99a0ae)]">
+        {/* Social icons + legal links */}
+        <div className="flex flex-col gap-5 border-t border-white/10 py-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex gap-2">
+            {SOCIAL_ICONS.filter((icon) => (socialHref[icon.label] ?? icon.href)).map((icon) => (
+              <a
+                key={icon.label}
+                href={socialHref[icon.label] || icon.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${icon.label}-এ MIQAT (নতুন ট্যাবে খুলবে)`}
+                className="flex size-10 items-center justify-center rounded-full border border-white/15 text-white/80 hover:border-white/40 hover:bg-white/10 hover:text-white"
+              >
+                <SocialIcon path={icon.path} />
+              </a>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            <Link href="/privacy-policy" className={muted}>প্রাইভেসি পলিসি</Link>
+            <Link href="/returns-exchanges" className={muted}>রিটার্ন ও এক্সচেঞ্জ</Link>
+            <Link href="/terms" className={muted}>শর্তাবলি</Link>
+          </div>
+        </div>
+
+        <p className="border-t border-white/10 py-6 text-center text-sm text-white/60">
           © ২০২৬ {b.name}। সর্বস্বত্ব সংরক্ষিত।
         </p>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[var(--color-text-disabled,#99a0ae)]">
-          <Link href="/privacy-policy" className="hover:text-white">প্রাইভেসি পলিসি</Link>
-          <span className="size-[6px] rounded-full bg-[var(--color-text-disabled,#99a0ae)]" />
-          <Link href="/returns-exchanges" className="hover:text-white">রিটার্ন ও এক্সচেঞ্জ</Link>
-          <span className="size-[6px] rounded-full bg-[var(--color-text-disabled,#99a0ae)]" />
-          <Link href="/terms" className="hover:text-white">শর্তাবলি</Link>
-        </div>
       </div>
     </footer>
   );

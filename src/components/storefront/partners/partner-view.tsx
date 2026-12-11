@@ -46,7 +46,7 @@ export function PartnerView({ page, request }: { page: PartnerPage; request?: st
         <div className="mt-2 flex flex-wrap gap-3">
           <a href="#apply" className={btnPrimary}>
             {page.primary}
-            <ArrowRight2 size={20} variant="Linear" />
+            <ArrowRight2 data-motion="slide" size={20} variant="Linear" />
           </a>
           <a href={`#${page.secondary.anchor}`} className={btnSecondary}>
             {page.secondary.label}
@@ -234,7 +234,7 @@ export function PartnerView({ page, request }: { page: PartnerPage; request?: st
                 className="flex items-center justify-between gap-3 rounded-2xl border border-[#e1e4ea] px-5 py-4 text-base font-medium leading-6 text-[#181b25] transition-colors hover:border-[#89122e] hover:text-[#750d2e]"
               >
                 {o.nav}
-                <ArrowRight2 size={18} variant="Linear" />
+                <ArrowRight2 data-motion="slide" size={18} variant="Linear" />
               </Link>
             </li>
           ))}

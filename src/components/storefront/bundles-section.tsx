@@ -25,7 +25,7 @@ export function BundlesSection({ products }: { products: ShopProduct[] }) {
           className="flex h-14 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
         >
           সব গিফট বক্স
-          <ArrowRight size={20} variant="Linear" color="currentColor" />
+          <ArrowRight data-motion="slide" size={20} variant="Linear" color="currentColor" />
         </Link>
       </div>
 
@@ -64,7 +64,7 @@ export function BundlesSection({ products }: { products: ShopProduct[] }) {
                     className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#e1e4ea] bg-white px-4 py-3 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
                   >
                     দেখুন
-                    <ArrowRight2 size={18} variant="Linear" color="currentColor" />
+                    <ArrowRight2 data-motion="slide" size={18} variant="Linear" color="currentColor" />
                   </Link>
                 </div>
               </div>

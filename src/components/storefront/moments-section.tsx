@@ -59,7 +59,7 @@ export function MomentsSection() {
               <p className="max-w-[280px] text-sm text-[var(--color-neutral-200,#e1e4ea)]">{feature.copy}</p>
             </div>
             <span className="flex size-12 items-center justify-center rounded-full bg-white text-[var(--color-greyscale-900,#0c0a20)]">
-              <ArrowRight size={20} variant="Linear" />
+              <ArrowRight data-motion="slide" size={20} variant="Linear" />
             </span>
           </div>
         </Link>
@@ -77,7 +77,7 @@ export function MomentsSection() {
                   <p className="text-sm text-[var(--color-neutral-200,#e1e4ea)]">{moment.copy}</p>
                 </div>
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[var(--color-greyscale-900,#0c0a20)]">
-                  <ArrowRight size={18} variant="Linear" />
+                  <ArrowRight data-motion="slide" size={18} variant="Linear" />
                 </span>
               </div>
             </Link>

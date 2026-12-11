@@ -177,7 +177,7 @@ export function CustomerExperiences({ stories, samples = false }: { stories: Cus
         {page.count > 1 && (
           <div className="hidden shrink-0 items-center gap-3 sm:flex">
             <button type="button" aria-label="Previous reviews" disabled={page.index === 0} onClick={() => go(page.index - 1)} className={arrow(page.index > 0)}>
-              <ArrowRight2 size={22} variant="Linear" className="rotate-180" />
+              <ArrowRight2 data-motion="slide" size={22} variant="Linear" className="rotate-180" />
             </button>
             <button
               type="button"
@@ -186,7 +186,7 @@ export function CustomerExperiences({ stories, samples = false }: { stories: Cus
               onClick={() => go(page.index + 1)}
               className={arrow(page.index < page.count - 1)}
             >
-              <ArrowRight2 size={22} variant="Linear" />
+              <ArrowRight2 data-motion="slide" size={22} variant="Linear" />
             </button>
           </div>
         )}

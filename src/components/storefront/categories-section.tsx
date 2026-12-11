@@ -24,7 +24,7 @@ export function CategoriesSection({ categories }: { categories: Category[] }) {
         <Link href="/search" className="group flex items-center gap-3 text-base font-medium leading-[1.5] text-[#750d2f] md:text-lg">
           সব দেখুন
           <span className="flex size-6 items-center justify-center rounded-full bg-[#fff5f0] transition-transform group-hover:translate-x-0.5">
-            <ArrowRight size={16} variant="Linear" />
+            <ArrowRight data-motion="slide" size={16} variant="Linear" />
           </span>
         </Link>
       </div>

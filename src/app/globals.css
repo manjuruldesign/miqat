@@ -487,3 +487,66 @@ body {
 .admin-ui {
   --control-height: 3rem;
 }
+
+/*
+ * Interaction polish (Dec 2026): every button and pill link eases its colour,
+ * border, shadow and transform changes, and presses in slightly when clicked.
+ * Kept in @layer base so any element's own transition-* / scale utilities still win.
+ */
+@layer base {
+  :where(button, [role="button"], a[class*="rounded-full"], a[class*="rounded-xl"], label[class*="rounded-full"]) {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  :where(button:not(:disabled), [role="button"], a[class*="rounded-full"]):active {
+    transform: scale(0.96);
+  }
+  /* Icons inside buttons and pill links nudge on hover: arrows slide, plus/heart icons grow a touch. */
+  :where(button, a[class*="rounded-full"]) > svg {
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) {
+    :where(a[class*="rounded-full"], button):hover > svg[data-motion="slide"],
+    .group:hover svg[data-motion="slide"] {
+      transform: translateX(3px);
+    }
+    :where(a[class*="rounded-full"], button):hover > svg[data-motion="grow"],
+    .group:hover svg[data-motion="grow"] {
+      transform: scale(1.12);
+    }
+  }
+  /* Wishlist heart pops when it is switched on. */
+  [aria-pressed="true"][aria-label*="উইশলিস্ট"] svg {
+    animation: heartPop 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    :where(button, [role="button"], a):active {
+      transform: none;
+    }
+  }
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); }
+  70% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+/* Cart / wishlist count bumps when it changes. */
+@keyframes badgePop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* Gift box badge shine. */
+@keyframes badgeShine {
+  0%, 55% { transform: translateX(0) skewX(-20deg); }
+  100% { transform: translateX(450%) skewX(-20deg); }
+}

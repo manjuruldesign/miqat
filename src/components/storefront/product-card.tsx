@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight2, Bag } from "@/lib/iconsax";
+import { Add, Bag } from "@/lib/iconsax";
 
 function formatBDT(value: number) {
   return `৳${value.toLocaleString("en-US")}`;
@@ -48,9 +48,9 @@ export function ProductCard({
           </div>
           <span
             aria-hidden
-            className="flex size-9 items-center justify-center rounded-full border border-[var(--color-border-default,#e1e4ea)] bg-white text-[var(--color-greyscale-900,#0c0a20)]"
+            className="flex size-9 items-center justify-center rounded-full border border-[var(--color-border-default,#e1e4ea)] bg-white text-[var(--color-greyscale-900,#0c0a20)] transition-colors duration-200 group-hover:border-[#89122e] group-hover:bg-[#89122e] group-hover:text-white"
           >
-            <ArrowRight2 size={16} variant="Linear" />
+            <Add data-motion="grow" size={20} variant="Linear" />
           </span>
         </div>
       </div>

@@ -82,7 +82,7 @@ export function MobileNav({ categories = [] }: { categories?: ListingCategory[] 
                       <span>{n.label}</span>
                       <span className="flex items-center gap-2 text-sm text-[#717784]">
                         {count !== undefined && count}
-                        <ArrowRight2 size={16} variant="Linear" />
+                        <ArrowRight2 data-motion="slide" size={16} variant="Linear" />
                       </span>
                     </Link>
                   );

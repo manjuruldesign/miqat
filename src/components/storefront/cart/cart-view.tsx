@@ -300,7 +300,7 @@ export function CartView({
           className="flex items-center justify-center gap-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
         >
           চেকআউটে যান
-          <ArrowRight2 size={20} variant="Linear" color="currentColor" />
+          <ArrowRight2 data-motion="slide" size={20} variant="Linear" color="currentColor" />
         </Link>
       </SummaryShell>
     </div>

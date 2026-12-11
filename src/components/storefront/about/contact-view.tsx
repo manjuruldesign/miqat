@@ -144,7 +144,7 @@ export function ContactView({ topic }: { topic: ContactTopic }) {
               >
                 <q.icon size={20} variant="Linear" className="shrink-0 text-[#89122e]" />
                 <span className="flex-1 group-hover:underline">{q.label}</span>
-                <ArrowRight2 size={18} variant="Linear" className="text-[#525866] transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight2 data-motion="slide" size={18} variant="Linear" className="text-[#525866] transition-transform group-hover:translate-x-0.5" />
               </Link>
             ))}
             <Link href="/faqs" className="text-base font-medium leading-6 tracking-[-0.1px] text-[#750d2e] underline underline-offset-2">
@@ -169,7 +169,7 @@ export function ContactView({ topic }: { topic: ContactTopic }) {
         </div>
         <Link href={partnerHref("wholesale")} className={`${btnPrimary} shrink-0`}>
           হোলসেল অর্ডার
-          <ArrowRight2 size={20} variant="Linear" />
+          <ArrowRight2 data-motion="slide" size={20} variant="Linear" />
         </Link>
       </section>
     </div>

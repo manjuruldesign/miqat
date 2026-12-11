@@ -281,7 +281,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                     <span className="min-w-0 flex-1 truncate text-sm leading-5 tracking-[-0.1px] text-[#181b25]">
                       <Highlight text={s} query={q} />
                     </span>
-                    <ArrowRight2 size={14} variant="Linear" className="shrink-0 text-[#525866]" />
+                    <ArrowRight2 data-motion="slide" size={14} variant="Linear" className="shrink-0 text-[#525866]" />
                   </button>
                 ))}
               </div>
@@ -363,7 +363,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                   className="flex items-center gap-1.5 text-sm font-medium leading-5 tracking-[-0.1px] text-[#750d2e] hover:underline"
                 >
                   See all {count} {count === 1 ? "result" : "results"}
-                  <ArrowRight2 size={14} variant="Linear" />
+                  <ArrowRight2 data-motion="slide" size={14} variant="Linear" />
                 </button>
               )}
             </div>

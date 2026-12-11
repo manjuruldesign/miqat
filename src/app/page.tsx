@@ -20,6 +20,9 @@ import { isLive, type HomeSectionKey } from "@/lib/content/types";
 import { requestTime } from "@/lib/content/time";
 import { getStoreConfigCached } from "@/lib/settings/store";
 
+/** "গিফট বক্স ও কম্বো" section is hidden (Manjurul, Dec 2026). Set true to bring it back. */
+const SHOW_BUNDLES = false as boolean;
+
 export async function generateMetadata(): Promise<Metadata> {
   return seoFor("/", {});
 }
@@ -57,7 +60,7 @@ export default async function Home() {
     seasonal: () => (isLive(content.banners.seasonal, now) ? <RamadanBanner banner={content.banners.seasonal} /> : null),
     curated: () => (curated.length ? <CuratedSection products={curated} /> : null),
     membership: () => <MembershipSection />,
-    bundles: () => <BundlesSection products={bundles} />,
+    bundles: () => (SHOW_BUNDLES ? <BundlesSection products={bundles} /> : null),
     stories: () => <CustomerExperiences stories={CUSTOMER_STORIES} samples={STORIES_ARE_SAMPLES} />,
     giftbox: () => (isLive(content.banners.giftbox, now) ? <GiftBoxBanner banner={content.banners.giftbox} /> : null),
   };
