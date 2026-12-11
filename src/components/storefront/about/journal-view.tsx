@@ -279,7 +279,7 @@ export function JournalView() {
         </div>
         {subscribed ? (
           <p role="status" className="rounded-full bg-white/10 px-5 py-3 text-base font-medium text-white">
-            JazakAllah khair — you’re on the list.
+            JazakAllah khair, you’re on the list.
           </p>
         ) : (
           <form

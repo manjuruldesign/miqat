@@ -12,8 +12,8 @@ type Params = { q?: string; category?: string; moment?: string; sort?: string; p
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Params> }): Promise<Metadata> {
   const { q } = await searchParams;
-  if (q) return { title: `“${q}” — MIQAT` };
-  return seoFor("/search", { title: "সব পণ্য — MIQAT" });
+  if (q) return { title: `“${q}” | MIQAT` };
+  return seoFor("/search", { title: "সব পণ্য | MIQAT" });
 }
 
 /** Figma "Search & Filter / Hi-Fi" (4370:12598). */

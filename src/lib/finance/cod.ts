@@ -126,7 +126,7 @@ export async function getCodReconciliation(): Promise<CodReconciliation> {
     fee: Number(s.fee),
     writtenOff: Number(s.written_off),
     received: Number(s.received),
-    depositTo: accName.get(s.deposit_account_id) ?? "—",
+    depositTo: accName.get(s.deposit_account_id) ?? "-",
     orders: Array.isArray(s.fin_cod_settlement_lines) ? s.fin_cod_settlement_lines.length : 0,
     entryId: s.entry_id,
     entryNo: entryNo.get(s.entry_id) ?? null,

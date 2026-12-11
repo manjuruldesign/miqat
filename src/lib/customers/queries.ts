@@ -318,7 +318,7 @@ export async function getCustomerDetail(id: string): Promise<CustomerDetail | nu
       total: Number(o.total),
       placed_at: o.placed_at,
       shipping_address: o.shipping_address,
-      itemSummary: names.join(", ") || "—",
+      itemSummary: names.join(", ") || "-",
       itemCount: items.reduce((s, it) => s + it.quantity, 0),
     };
   });

@@ -32,7 +32,7 @@ export function AddBundleButton({ slug, name, price, compareAt, image, variant =
       type="button"
       onClick={onClick}
       disabled={disabled}
-      aria-label={`${label} — ${name}`}
+      aria-label={`${label}, ${name}`}
       className={`flex shrink-0 items-center justify-center gap-2 rounded-full text-base font-medium leading-6 tracking-[-0.1px] transition-colors ${cls}`}
     >
       <Add size={20} variant="Linear" color="currentColor" />

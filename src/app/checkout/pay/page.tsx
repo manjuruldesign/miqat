@@ -6,7 +6,7 @@ import { Footer } from "@/components/storefront/footer";
 import { getCategoriesCached } from "@/lib/storefront/cached";
 import { startOnlinePayment } from "@/lib/payments/actions";
 
-export const metadata: Metadata = { title: "পেমেন্ট — MIQAT", robots: { index: false } };
+export const metadata: Metadata = { title: "পেমেন্ট | MIQAT", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 /** Opens a fresh SSLCommerz payment for an unpaid order: "Try again", "Pay now" and staff payment links land here. */

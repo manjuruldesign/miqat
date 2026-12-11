@@ -222,7 +222,7 @@ export async function getOrderDetail(id: string): Promise<{ order: OrderDetail |
     return {
       id: it.id,
       variantId: it.variant_id,
-      skuCode: v?.sku_code ?? "—",
+      skuCode: v?.sku_code ?? "-",
       variantLabel: v?.variant_label ?? null,
       productName: p?.name ?? "Removed product",
       productSlug: p?.slug ?? null,

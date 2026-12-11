@@ -28,7 +28,7 @@ export function SplitAuthLayout({ children }: { children: React.ReactNode }) {
               আপনার পরিপাটি সাজ।
             </h2>
             <p className="max-w-[540px] text-base leading-6 opacity-80 xl:text-lg xl:leading-7">
-              পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স — যত্ন করে বাছাই করা, সারা বাংলাদেশে পৌঁছে দেওয়া।
+              রুচি আর বিশ্বাসে গড়া, যত্নে বাছাই করা প্রতিটি সংগ্রহ।
             </p>
           </div>
         </div>

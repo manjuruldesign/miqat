@@ -27,7 +27,7 @@ async function staff() {
   return { supabase, uid: user?.id ?? null };
 }
 type DB = Awaited<ReturnType<typeof staff>>["supabase"];
-const EXPIRED = { success: false as const, error: "Your session has expired — sign in again." };
+const EXPIRED = { success: false as const, error: "Your session has expired. Sign in again." };
 
 function refresh(id?: string) {
   revalidatePath("/admin/orders");
@@ -92,14 +92,14 @@ export async function changeOrderStatus(
   }
   if (next === "cancelled") {
     if (!opts.reason || !CANCEL_REASONS.includes(opts.reason)) return { success: false, error: "Choose why the order is cancelled." };
-    patch.cancel_reason = opts.detail?.trim() ? `${opts.reason} — ${opts.detail.trim()}` : opts.reason;
+    patch.cancel_reason = opts.detail?.trim() ? `${opts.reason}, ${opts.detail.trim()}` : opts.reason;
     patch.cancelled_at = now;
     patch.fulfillment_status = "unfulfilled";
     patch.shipment_status = "not_booked";
   }
   if (next === "returned") {
     if (!opts.reason || !RETURN_REASONS.includes(opts.reason)) return { success: false, error: "Choose why it came back." };
-    patch.return_reason = opts.detail?.trim() ? `${opts.reason} — ${opts.detail.trim()}` : opts.reason;
+    patch.return_reason = opts.detail?.trim() ? `${opts.reason}, ${opts.detail.trim()}` : opts.reason;
     patch.fulfillment_status = "returned";
     patch.shipment_status = "returned";
   }
@@ -231,7 +231,7 @@ function validateItems(items: NewOrderItem[], e: Record<string, string>) {
   if (items.length === 0) e.items = "Add at least one product.";
   const seen = new Set<string>();
   items.forEach((it, i) => {
-    if (seen.has(it.variant_id)) e[`items.${i}`] = "This product is already in the order — change its quantity instead.";
+    if (seen.has(it.variant_id)) e[`items.${i}`] = "This product is already in the order, change its quantity instead.";
     seen.add(it.variant_id);
     if (!Number.isInteger(it.quantity) || it.quantity < 1 || it.quantity > 99) e[`items.${i}.quantity`] = "1–99";
     if (!Number.isFinite(it.unit_price) || it.unit_price < 0) e[`items.${i}.unit_price`] = "Check the price.";
@@ -321,7 +321,7 @@ export async function updateOrder(
   if (input.address.trim().length < 8) e.address = "Enter the full delivery address.";
   if (!Number.isFinite(input.shipping_fee) || input.shipping_fee < 0) e.shipping_fee = "Check the delivery charge.";
   if (!Number.isFinite(input.discount) || input.discount < 0) e.discount = "Check the discount.";
-  if (!input.reason.trim()) e.reason = "Say why it changed — it's kept on the order.";
+  if (!input.reason.trim()) e.reason = "Say why it changed, it's kept on the order.";
   const subtotal = input.items.reduce((s, i) => s + i.unit_price * i.quantity, 0);
   if (input.discount > subtotal + input.shipping_fee) e.discount = "Discount can't be more than the order.";
   if (Object.keys(e).length) return { success: false, error: "Please fix the highlighted fields.", fieldErrors: e };
@@ -356,7 +356,7 @@ export async function updateOrder(
     const { error } = await supabase.rpc("confirm_order_stock", { p_order_id: id });
     if (error) {
       await supabase.from("orders").update({ status: "pending" }).eq("id", id);
-      note = ` Moved back to pending — ${await friendlyStockError(supabase, error.message)}`;
+      note = ` Moved back to pending, ${await friendlyStockError(supabase, error.message)}`;
     }
   }
   await log(supabase, id, "edit", `Order edited · total ৳${Math.round(total).toLocaleString("en-IN")}`, `${input.reason.trim()}${note}`);

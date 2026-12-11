@@ -43,7 +43,7 @@ export function ProductCard({
         <p className="truncate text-sm font-medium text-[var(--color-text-primary,#181b25)] group-hover:underline">{name}</p>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-[#d54033]">{price !== null ? formatBDT(price) : "—"}</span>
+            <span className="text-sm font-medium text-[#d54033]">{price !== null ? formatBDT(price) : "-"}</span>
             {onSale && <span className="text-xs text-[#99a0ae] line-through">{formatBDT(compareAtPrice!)}</span>}
           </div>
           <span

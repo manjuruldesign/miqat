@@ -58,7 +58,7 @@ export async function Footer() {
     c.title === SHOP ? { ...c, links: menu.map((m) => m.label) } : c
   ).filter((c) => c.links.length > 0);
   const hrefs: Record<string, string> = { ...FOOTER_HREFS, ...Object.fromEntries(menu.map((m) => [m.label, `/category/${m.slug}`])) };
-  const place = [b.address, b.city, "বাংলাদেশ"].filter(Boolean).join(", ");
+  const place = [b.address, b.city, "Bangladesh"].filter(Boolean).join(", ");
   const socialHref: Record<string, string> = { Facebook: b.facebook, Instagram: b.instagram, TikTok: b.tiktok, YouTube: b.youtube };
   const muted = "text-white/70 transition-colors hover:text-white";
   return (
@@ -66,15 +66,15 @@ export async function Footer() {
       <div className="mx-auto w-full max-w-[1280px]">
         {/* Brand + link columns: brand on the left, three equal columns on the right, all top-aligned */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 pb-10 pt-12 md:grid-cols-3 md:pt-14 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))] lg:gap-x-12 lg:pb-12 lg:pt-16">
-          <div className="col-span-2 flex flex-col gap-5 md:col-span-3 lg:col-span-1">
+          <div className="col-span-2 flex flex-col gap-6 md:col-span-3 lg:col-span-1">
             <Link href="/" aria-label="MIQAT হোম" className="block w-fit">
               {/* Official logo, shown in white on the dark footer */}
               <MiqatLogo height={48} className="brightness-0 invert" />
             </Link>
-            <p className="max-w-[400px] text-base leading-7 text-white/70">
-              পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স — যত্ন করে বাছাই করা, সারা বাংলাদেশে পৌঁছে দেওয়া।
+            <p className="max-w-[280px] text-base leading-7 text-white/70">
+              রুচি আর বিশ্বাসে গড়া, যত্নে বাছাই করা প্রতিটি সংগ্রহ।
             </p>
-            <div className="mt-3 flex flex-col gap-3 text-base text-white/80">
+            <div className="mt-4 flex flex-col gap-3 text-base text-white/80">
               <a href={telHref(b.phone)} className="flex w-fit items-center gap-2.5 transition-colors hover:text-white">
                 <Call size={18} variant="Linear" />
                 {b.phone}

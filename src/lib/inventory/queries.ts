@@ -90,9 +90,9 @@ export async function listBatches(filters: BatchListFilters = {}): Promise<{
     return {
       id: b.id,
       variantId: b.variant_id,
-      skuCode: variant?.sku_code ?? "—",
+      skuCode: variant?.sku_code ?? "-",
       variantLabel: variant?.variant_label ?? null,
-      productName: product?.name ?? "—",
+      productName: product?.name ?? "-",
       supplierName: supplier?.name ?? null,
       purchaseDate: b.purchase_date,
       purchaseQuantity: b.purchase_quantity,
@@ -130,8 +130,8 @@ export async function listVariantOptions(): Promise<{ rows: VariantOption[]; err
 
   const rows: VariantOption[] = (data ?? []).map((v) => {
     const product = one(v.products as { name: string } | { name: string }[] | null);
-    const parts = [product?.name ?? "—", v.variant_label, `(${v.sku_code})`].filter(Boolean);
-    return { id: v.id, label: parts.join(" — ").replace(" — (", " (") };
+    const parts = [product?.name ?? "-", v.variant_label, `(${v.sku_code})`].filter(Boolean);
+    return { id: v.id, label: parts.join(", ").replace(", (", " (") };
   });
 
   return { rows, error: null };
@@ -187,10 +187,10 @@ export async function getBatchDetail(id: string): Promise<{ batch: BatchDetail |
     batch: {
       id: data.id,
       variantId: data.variant_id,
-      variantLabel: [product?.name ?? "—", variant?.variant_label, `(${variant?.sku_code ?? "—"})`]
+      variantLabel: [product?.name ?? "-", variant?.variant_label, `(${variant?.sku_code ?? "-"})`]
         .filter(Boolean)
-        .join(" — ")
-        .replace(" — (", " ("),
+        .join(", ")
+        .replace(", (", " ("),
       supplierId: data.supplier_id,
       supplierName: supplier?.name ?? null,
       purchaseDate: data.purchase_date,

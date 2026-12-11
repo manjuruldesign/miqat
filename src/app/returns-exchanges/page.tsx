@@ -9,7 +9,7 @@ import { LegalPage } from "@/components/storefront/legal/legal-page";
 const doc = LEGAL_DOCS["returns-exchanges"];
 
 export async function generateMetadata(): Promise<Metadata> {
-  const base = { title: `${doc.title} — MIQAT`, description: doc.intro };
+  const base = { title: `${doc.title} | MIQAT`, description: doc.intro };
   return { ...base, ...(await seoFor("/returns-exchanges", { title: base.title, description: base.description })) };
 }
 

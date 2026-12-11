@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { CloseCircle, InfoCircle, TickCircle } from "@/lib/iconsax";
 import { formatBDT } from "@/lib/storefront/account";
 
-export const metadata: Metadata = { title: "পেমেন্ট — MIQAT", robots: { index: false } };
+export const metadata: Metadata = { title: "পেমেন্ট | MIQAT", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 type View = { tone: "ok" | "warn" | "bad"; title: string; body: string; retry: boolean };

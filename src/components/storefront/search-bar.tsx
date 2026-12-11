@@ -400,7 +400,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                           <span className="truncate text-base leading-6 text-[#181b25]">{r.name}</span>
                           <span className="truncate text-xs leading-4 text-[#717784]">{descriptor(r)}</span>
                           <span className="flex items-center gap-2">
-                            <span className="text-base leading-6 text-[#d54033]">{r.price !== null ? bdt(r.price) : "—"}</span>
+                            <span className="text-base leading-6 text-[#d54033]">{r.price !== null ? bdt(r.price) : "-"}</span>
                             {onSale && <s className="text-xs leading-4 text-[#99a0ae]">{bdt(r.compareAtPrice!)}</s>}
                           </span>
                         </span>
@@ -411,7 +411,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                           saveRecent(q);
                           close();
                         }}
-                        aria-label={`${r.name} — অপশন বেছে নিন`}
+                        aria-label={`${r.name}, অপশন বেছে নিন`}
                         className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#e1e4ea] bg-white text-[#181b25] transition-colors hover:border-[#89122e] hover:text-[#89122e]"
                       >
                         <Add size={16} variant="Linear" />

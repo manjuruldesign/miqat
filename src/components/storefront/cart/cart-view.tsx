@@ -292,7 +292,7 @@ export function CartView({
         {usable > 0 && (
           <p className="flex items-center gap-2.5 rounded-xl bg-[#fdf1f4] px-3.5 py-3 text-sm font-medium leading-5 tracking-[-0.1px] text-[#750d2e]">
             <Award size={18} variant="Linear" color="currentColor" className="shrink-0" />
-            আপনার {balance.toLocaleString("en-US")} পয়েন্ট আছে — চেকআউটে {bdt(usable)} পর্যন্ত ব্যবহার করুন
+            আপনার {balance.toLocaleString("en-US")} পয়েন্ট আছে, চেকআউটে {bdt(usable)} পর্যন্ত ব্যবহার করুন
           </p>
         )}
         <Link

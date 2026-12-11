@@ -172,7 +172,7 @@ export function ShareModal({ product, onClose }: { product: ShareProduct; onClos
   const text = `MIQAT-এ ${product.name}`;
   const enc = encodeURIComponent;
   const targets: { name: string; href?: string; copy?: boolean }[] = [
-    { name: "WhatsApp", href: `https://wa.me/?text=${enc(`${text} — ${url}`)}` },
+    { name: "WhatsApp", href: `https://wa.me/?text=${enc(`${text}, ${url}`)}` },
     { name: "Messenger", href: `fb-messenger://share/?link=${enc(url)}` },
     { name: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}` },
     { name: "Instagram", copy: true },
@@ -248,7 +248,7 @@ export function ShareModal({ product, onClose }: { product: ShareProduct; onClos
                 key={t.name}
                 type="button"
                 onClick={copy}
-                title="ইনস্টাগ্রামে সরাসরি শেয়ার হয় না — লিংক কপি হয়েছে, স্টোরি বা মেসেজে পেস্ট করুন"
+                title="ইনস্টাগ্রামে সরাসরি শেয়ার হয় না। লিংক কপি হয়েছে, স্টোরি বা মেসেজে পেস্ট করুন"
                 className="flex h-14 whitespace-nowrap items-center justify-center gap-2 rounded-full border border-[#e1e4ea] bg-white px-6 text-base font-medium text-[#181b25] hover:border-[#cacfd8]"
               >
                 <Logo name={t.name} />

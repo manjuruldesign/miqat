@@ -30,8 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const img = await sharingImageFor();
   return {
     metadataBase: new URL("https://miqat.bd"),
-    title: "MIQAT — পাঞ্জাবি, ঘড়ি, আতর ও গিফট বক্স",
-    description: "পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স — সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।",
+    title: "MIQAT | পাঞ্জাবি, ঘড়ি, আতর ও গিফট বক্স",
+    description: "পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।",
     // Default link-preview image from Content → Social sharing. No og:title here, so pages
     // without their own sharing tags fall back to their <title>.
     openGraph: {

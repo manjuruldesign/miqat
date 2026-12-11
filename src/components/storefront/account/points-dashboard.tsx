@@ -187,7 +187,7 @@ export function PointsDashboard({ name }: { name: string }) {
       <section className="flex w-full flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2 tracking-[-0.1px]">
           <h2 className="text-xl font-medium leading-[30px] text-[#181b25]">Redeem rewards</h2>
-          <p className="text-sm leading-5 text-[#717784]">Or use points directly at checkout — up to 20% of an order</p>
+          <p className="text-sm leading-5 text-[#717784]">Or use points directly at checkout, up to 20% of an order</p>
         </div>
         <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {VOUCHERS.map((v) => {

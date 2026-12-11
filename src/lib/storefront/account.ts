@@ -86,7 +86,7 @@ export type PointsHistoryRow = { date: string; label: string; delta: number; bal
 
 export const POINTS_HISTORY: PointsHistoryRow[] = [
   { date: "21 Nov 2026", label: "Order #MQ-23904 delivered", delta: 36, balance: 1240 },
-  { date: "18 Nov 2026", label: "Review — The Gifting Edit", delta: 20, balance: 1204 },
+  { date: "18 Nov 2026", label: "Review, The Gifting Edit", delta: 20, balance: 1204 },
   { date: "5 Nov 2026", label: "Order #MQ-22311 delivered", delta: 40, balance: 1184 },
   { date: "2 Nov 2026", label: "Free delivery voucher redeemed", delta: -150, balance: 1144 },
   { date: "14 Mar 2026", label: "Birthday bonus", delta: 100, balance: 1294 },

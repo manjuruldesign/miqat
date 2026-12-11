@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = getPartnerPage((await params).slug);
   if (!page) return {};
-  const title = `${page.metaTitle} — MIQAT`;
+  const title = `${page.metaTitle} | MIQAT`;
   return { title, description: page.description, ...(await sharingMeta(`/partner-with-us/${(await params).slug}`, { title, description: page.description })) };
 }
 

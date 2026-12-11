@@ -291,7 +291,7 @@ export default function ForgotPasswordPage() {
           পাসওয়ার্ড ভুলে গেছেন?
         </h1>
         <p className="w-full text-[length:var(--text-md)] leading-[var(--leading-md)] text-[#6d6c79]">
-          চিন্তা নেই, অ্যাকাউন্টের ইমেইল দিন — রিসেট কোড পাঠিয়ে দেব।
+          চিন্তা নেই, অ্যাকাউন্টের ইমেইল দিন, রিসেট কোড পাঠিয়ে দেব।
         </p>
       </div>
 

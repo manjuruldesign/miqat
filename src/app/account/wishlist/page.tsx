@@ -9,7 +9,7 @@ export default async function WishlistPage() {
   const products = await getActiveProducts(supabase, WISHLIST_COUNT);
   return (
     <>
-      <PageHeader title="উইশলিস্ট" subtitle="পরে কেনার জন্য সেভ করা পণ্য — ছাড় এলে জানাব।" />
+      <PageHeader title="উইশলিস্ট" subtitle="পরে কেনার জন্য সেভ করা পণ্য, ছাড় এলে জানাব।" />
       <div className="grid w-full grid-cols-2 gap-4 md:grid-cols-3">
         {products.map((p) => (
           <Link

@@ -8,7 +8,7 @@ import { getAccountViewer } from "@/lib/storefront/account-viewer";
 import { getSavedDelivery } from "@/lib/storefront/saved-address";
 import { sslConfig } from "@/lib/payments/sslcommerz";
 
-export const metadata: Metadata = { title: "চেকআউট — MIQAT" };
+export const metadata: Metadata = { title: "চেকআউট | MIQAT" };
 
 /** Items come from the shopper's bag (navbar cart); the order is priced again on the server. */
 export default async function CheckoutPage() {

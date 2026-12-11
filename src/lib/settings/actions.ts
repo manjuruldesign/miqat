@@ -40,7 +40,7 @@ function validate(key: SettingsKey, raw: unknown): { value: unknown; errors: Rec
       if (!EMAIL_RE.test(v.email)) e.email = "Enter a valid contact email.";
       if (!bdMobile(v.phone)) e.phone = "Use an 11-digit Bangladesh mobile number.";
       if (v.whatsapp && !bdMobile(v.whatsapp)) e.whatsapp = "Use an 11-digit Bangladesh mobile number, or leave it empty.";
-      if (!v.address) e.address = "Address is required — couriers use it as the pickup address.";
+      if (!v.address) e.address = "Address is required, couriers use it as the pickup address.";
       if (!v.city) e.city = "City / area is required.";
       if (v.postcode && !/^\d{4}$/.test(v.postcode)) e.postcode = "Bangladesh postcodes are 4 digits.";
       for (const k of ["facebook", "instagram", "tiktok", "youtube"] as const)
@@ -159,7 +159,7 @@ export async function saveSettings<K extends SettingsKey>(key: K, raw: SettingsM
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { success: false, error: "Your session has expired — sign in again." };
+  if (!user) return { success: false, error: "Your session has expired. Sign in again." };
   const { data: me } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
   if (me?.role !== "admin") return { success: false, error: "Only admins can change settings. Ask an admin to make this change." };
 
@@ -204,7 +204,7 @@ export async function updateMyName(name: string): Promise<SettingsResult> {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { success: false, error: "Your session has expired — sign in again." };
+  if (!user) return { success: false, error: "Your session has expired. Sign in again." };
   const { error } = await supabase.rpc("update_my_staff_name", { p_name: n });
   if (error) return { success: false, error: error.message };
   revalidatePath("/admin", "layout");

@@ -131,7 +131,7 @@ export function formatTaka(amount: number, opts: { sign?: boolean } = {}) {
 }
 
 export function pct(n: number | null) {
-  if (n === null || !Number.isFinite(n)) return "—";
+  if (n === null || !Number.isFinite(n)) return "-";
   return `${n.toFixed(1)}%`;
 }
 

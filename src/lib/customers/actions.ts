@@ -26,7 +26,7 @@ async function staff() {
   return { supabase, uid: user?.id ?? null };
 }
 
-const EXPIRED = { success: false as const, error: "Your session has expired — sign in again." };
+const EXPIRED = { success: false as const, error: "Your session has expired. Sign in again." };
 
 function refresh(id?: string) {
   revalidatePath("/admin/customers", "layout");

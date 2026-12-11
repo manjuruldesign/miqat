@@ -68,7 +68,7 @@ export function ContactView({ topic }: { topic: ContactTopic }) {
       <PageHero
         crumbs={[{ label: "হোম", href: "/" }, { label: "সাহায্য", href: "/faqs" }, { label: "যোগাযোগ" }]}
         title="আমরা আছি আপনার পাশে"
-        description="অর্ডার, পণ্য বা উপহার নিয়ে প্রশ্ন? মেসেজ করুন, একজন মানুষই উত্তর দেবেন — সাধারণত কয়েক ঘণ্টার মধ্যে।"
+        description="অর্ডার, পণ্য বা উপহার নিয়ে প্রশ্ন? মেসেজ করুন, একজন মানুষই উত্তর দেবেন, সাধারণত কয়েক ঘণ্টার মধ্যে।"
         image={ABOUT_IMAGES.contactHero}
         imageAlt="A MIQAT gift box and a handwritten card"
       >

@@ -31,7 +31,7 @@ export async function setReviewStatus(
   status: AdminReviewStatus
 ): Promise<Result> {
   const { supabase, userId } = await staffClient();
-  if (!userId) return { success: false, error: "Your session has expired — sign in again." };
+  if (!userId) return { success: false, error: "Your session has expired. Sign in again." };
 
   const { error } = await supabase
     .from("product_reviews")
@@ -73,7 +73,7 @@ export async function addOfflineReview(productId: string, input: OfflineReviewIn
   if (Object.keys(errors).length) return { success: false, error: "Please fix the highlighted fields.", fieldErrors: errors };
 
   const { supabase, userId } = await staffClient();
-  if (!userId) return { success: false, error: "Your session has expired — sign in again." };
+  if (!userId) return { success: false, error: "Your session has expired. Sign in again." };
 
   const { error } = await supabase.from("product_reviews").insert({
     product_id: productId,

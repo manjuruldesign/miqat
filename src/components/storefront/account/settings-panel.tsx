@@ -15,7 +15,7 @@ function sinceLabel(iso: string) {
 }
 
 const NOTIFICATIONS: { key: keyof Omit<Prefs, "language">; title: string; body: string }[] = [
-  { key: "orderUpdates", title: "অর্ডার আপডেট", body: "কনফার্মেশন, পাঠানো আর ডেলিভারি — SMS-এ" },
+  { key: "orderUpdates", title: "অর্ডার আপডেট", body: "কনফার্মেশন, পাঠানো আর ডেলিভারি, SMS-এ" },
   { key: "whatsapp", title: "হোয়াটসঅ্যাপ মেসেজ", body: "ডেলিভারির রিমাইন্ডার আর সাপোর্টের উত্তর হোয়াটসঅ্যাপে" },
   { key: "restocks", title: "নতুন কালেকশন ও রিস্টক", body: "ঈদ বা নতুন কালেকশন এলে সবার আগে জানুন" },
   { key: "offers", title: "অফার", body: "মাঝে মাঝে বিশেষ অফারের খবর" },
@@ -74,14 +74,14 @@ export function SettingsPanel({
       return;
     }
     const { error } = await createClient().auth.updateUser({ data: { notification_prefs: next } });
-    toast(error ? "এই ডিভাইসে সেভ হয়েছে — অ্যাকাউন্টে সিঙ্ক হয়নি" : message);
+    toast(error ? "এই ডিভাইসে সেভ হয়েছে, অ্যাকাউন্টে সিঙ্ক হয়নি" : message);
   }
 
   function setLanguage(language: Prefs["language"]) {
     if (language === prefs.language) return;
     save(
       { ...prefs, language },
-      language === "bn" ? "Saved — we’ll switch you to বাংলা when the Bangla site launches" : "Language set to English"
+      language === "bn" ? "Saved. We’ll switch you to বাংলা when the Bangla site launches" : "Language set to English"
     );
   }
 
@@ -149,7 +149,7 @@ export function SettingsPanel({
             </div>
           </div>
           <p className="text-sm leading-5 text-[#525866]">
-            ফোন হারিয়েছেন বা অন্যের কম্পিউটারে লগইন করেছিলেন? বাকি সব জায়গা থেকে লগআউট করুন — এখানে লগইন থাকবেন।
+            ফোন হারিয়েছেন বা অন্যের কম্পিউটারে লগইন করেছিলেন? বাকি সব জায়গা থেকে লগআউট করুন, এখানে লগইন থাকবেন।
           </p>
           <div className="flex gap-3">
             <Button size="md" block onClick={() => setDialog(null)}>
@@ -163,7 +163,7 @@ export function SettingsPanel({
               onClick={async () => {
                 const { error } = await createClient().auth.signOut({ scope: "others" });
                 setDialog(null);
-                toast(error ? "অন্য ডিভাইস থেকে লগআউট হয়নি — আবার চেষ্টা করুন" : "অন্য সব ডিভাইস থেকে লগআউট হয়েছে");
+                toast(error ? "অন্য ডিভাইস থেকে লগআউট হয়নি, আবার চেষ্টা করুন" : "অন্য সব ডিভাইস থেকে লগআউট হয়েছে");
               }}
             >
               অন্য ডিভাইস থেকে লগআউট

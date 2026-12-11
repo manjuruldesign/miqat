@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductCached(slug);
   if (!product) return {};
-  const title = product.seoTitle ?? `${product.name} — MIQAT`;
+  const title = product.seoTitle ?? `${product.name} | MIQAT`;
   const description =
     product.seoDescription ?? product.subtitle ?? PRODUCT_CONTENT[slug]?.subtitle ?? product.description ?? undefined;
   const ogImage = product.ogImageUrl ?? productImages(slug, product.images)[0] ?? (await sharingImageFor())?.image_url ?? null;

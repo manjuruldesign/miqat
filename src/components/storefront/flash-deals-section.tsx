@@ -61,13 +61,13 @@ function PickCard({ product, liked, onLike }: { product: StorefrontProduct; like
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className={`text-[22px] font-medium leading-8 tracking-[-0.1px] md:text-2xl text-[#d54033]`}>
-              {product.price !== null ? bdt(product.price) : "—"}
+              {product.price !== null ? bdt(product.price) : "-"}
             </span>
             {onSale && <s className="text-base leading-[1.2] text-[#99a0ae] md:text-lg">{bdt(compare)}</s>}
           </div>
           <Link
             href={href}
-            aria-label={`${product.name} — অপশন বেছে নিন`}
+            aria-label={`${product.name}, অপশন বেছে নিন`}
             className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#e4e3e5] bg-white text-[#0c0a20] hover:border-[#89122e] hover:bg-[#89122e] hover:text-white"
           >
             <Add data-motion="grow" size={20} variant="Linear" />

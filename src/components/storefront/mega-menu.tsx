@@ -193,7 +193,7 @@ function FeaturedCard({ product, onNavigate }: { product: MegaFeatured; onNaviga
         <div className="flex items-center justify-between pl-0.5 pr-1">
           <div className="flex items-center gap-2 tracking-[-0.1px]">
             <span className="text-lg font-medium leading-7 text-[#d54033]">
-              {product.price !== null ? formatBDT(product.price) : "—"}
+              {product.price !== null ? formatBDT(product.price) : "-"}
             </span>
             {onSale && <s className="text-sm leading-5 text-[#99a0ae]">{formatBDT(product.compareAtPrice!)}</s>}
           </div>

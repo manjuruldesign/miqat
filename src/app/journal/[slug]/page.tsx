@@ -19,9 +19,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticle(slug);
-  if (!article || !hasDetail(article)) return { title: "Journal — MIQAT" };
+  if (!article || !hasDetail(article)) return { title: "Journal | MIQAT" };
   return {
-    title: `${article.title} — MIQAT journal`,
+    title: `${article.title} | MIQAT journal`,
     description: article.dek ?? article.excerpt,
     ...(await sharingMeta(`/journal/${slug}`, { title: article.title, description: article.dek ?? article.excerpt }, await sharingImageFor("/journal"))),
   };
