@@ -387,7 +387,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                       className={`flex items-start gap-3.5 rounded-[16px] p-2.5 transition-colors ${i === active ? "bg-[#f5f7fa]" : ""}`}
                     >
                       <button type="button" onClick={() => openProduct(r)} className="flex min-w-0 flex-1 items-start gap-3.5 text-left">
-                        <span className="relative size-[76px] shrink-0 overflow-hidden rounded-[12px] bg-[#f2f5f8]">
+                        <span className="relative size-[76px] shrink-0 overflow-hidden rounded-[12px] bg-[#f9f9f9]">
                           {img ? (
                             <Image src={img} alt="" fill sizes="76px" className="object-cover" />
                           ) : (

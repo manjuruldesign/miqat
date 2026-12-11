@@ -199,7 +199,7 @@ export function ProductPurchasePanel({
 
       {/* Actions + trust */}
       <div className="flex flex-col gap-2 rounded-[28px] bg-white p-2">
-        <div className="flex flex-col gap-2 p-3">
+        <div className="flex flex-col gap-4 p-3">
           {/* Order sits on the right on desktop (first on mobile) */}
           <div className="flex flex-col gap-3 sm:flex-row-reverse">
             {inStock ? (
@@ -236,7 +236,7 @@ export function ProductPurchasePanel({
           </a>
         </div>
 
-        <ul className="grid overflow-hidden rounded-[24px] bg-[#f5f7fa] sm:grid-cols-3">
+        <ul className="grid overflow-hidden rounded-[24px] bg-[#f9f9f9] sm:grid-cols-3">
           {trust.map(({ Icon, title, text }, i) => (
             <li key={title} className={`flex items-center gap-3 px-4 py-3 ${i > 0 ? "border-t border-[#eceff3] sm:border-l sm:border-t-0" : ""}`}>
               <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-[#89122e]">

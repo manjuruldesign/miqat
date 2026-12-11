@@ -37,7 +37,8 @@ export function ProductGallery({
 
   return (
     <div className="flex w-full flex-col gap-3 lg:sticky lg:top-24 lg:w-[min(580px,44vw)] lg:shrink-0 lg:self-start">
-      <div className="relative aspect-square w-full overflow-hidden rounded-[24px] bg-[#f2f5f8]">
+      {/* Figma 4600:128721: 580×566 on desktop so the column lines up with the buy box + reviews. */}
+      <div className="relative aspect-square w-full overflow-hidden rounded-[32px] bg-[#f9f9f9] lg:aspect-[580/566]">
         {images.length ? (
           <div
             ref={track}
@@ -71,21 +72,18 @@ export function ProductGallery({
         )}
         {many && (
           <>
-            <button type="button" onClick={() => go(index - 1)} aria-label="আগের ছবি" className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] shadow-[0_2px_4px_0_rgba(27,28,29,0.04)] transition-colors hover:bg-white">
+            <button type="button" onClick={() => go(index - 1)} aria-label="আগের ছবি" className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] transition-colors hover:bg-white">
               <ArrowLeft2 size={18} variant="Linear" color="currentColor" />
             </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label="পরের ছবি" className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] shadow-[0_2px_4px_0_rgba(27,28,29,0.04)] transition-colors hover:bg-white">
+            <button type="button" onClick={() => go(index + 1)} aria-label="পরের ছবি" className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] transition-colors hover:bg-white">
               <ArrowRight2 size={18} variant="Linear" color="currentColor" />
             </button>
-            <span className="absolute bottom-4 right-3 rounded-full bg-black/40 px-3 py-0.5 text-sm font-medium leading-5 text-white">
-              {index + 1} / {images.length}
-            </span>
           </>
         )}
       </div>
 
       {many && (
-        <div className={`grid gap-2 ${images.length >= 4 ? "grid-cols-4" : images.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+        <div className={`grid gap-[13px] ${images.length >= 4 ? "grid-cols-4" : images.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
           {images.slice(0, 4).map((src, i) => (
             <button
               key={src + i}
@@ -93,7 +91,7 @@ export function ProductGallery({
               onClick={() => go(i)}
               aria-label={`ছবি ${i + 1}`}
               aria-current={i === index}
-              className={`relative aspect-square w-full overflow-hidden rounded-[16px] bg-[#f2f5f8] transition-opacity ${
+              className={`relative aspect-[135/131] w-full overflow-hidden rounded-[22px] bg-[#f9f9f9] transition-opacity ${
                 i === index ? "ring-2 ring-[#89122e] ring-offset-1" : "opacity-80 hover:opacity-100"
               }`}
             >

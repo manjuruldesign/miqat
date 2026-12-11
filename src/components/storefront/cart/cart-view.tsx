@@ -125,7 +125,7 @@ export function CartView({
         <ul className="flex flex-col rounded-[20px] border border-[#e1e4ea] px-4 py-2 md:px-6">
           {cart.map((l, i) => (
             <li key={`${l.slug}|${l.variant}`} className={`grid grid-cols-[80px_1fr] items-center gap-x-4 gap-y-3 py-5 sm:flex sm:gap-5 ${i ? "border-t border-[#f2f5f8]" : ""}`}>
-              <Link href={`/product/${l.slug}`} className="relative size-20 shrink-0 overflow-hidden rounded-[14px] bg-[#f2f5f8] md:size-24">
+              <Link href={`/product/${l.slug}`} className="relative size-20 shrink-0 overflow-hidden rounded-[14px] bg-[#f9f9f9] md:size-24">
                 {l.image && <Image src={l.image} alt={l.name} fill sizes="96px" className="object-cover" />}
               </Link>
               <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5 tracking-[-0.1px]">
@@ -175,7 +175,7 @@ export function CartView({
         {/* Gift box */}
         {giftBox && giftBox.price !== null && !inCart.has(giftBox.slug) && (
           <div className="flex flex-wrap items-center gap-4 rounded-[20px] border border-[#e1e4ea] p-4">
-            <span className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-[#f2f5f8]">
+            <span className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-[#f9f9f9]">
               {giftBox.image && <Image src={giftBox.image} alt="" fill sizes="64px" className="object-cover" />}
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-1 tracking-[-0.1px]">

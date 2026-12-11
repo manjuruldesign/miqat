@@ -469,7 +469,7 @@ export function CheckoutView({ firstName, saved, onlineReady = false }: { firstN
               <li key={`${i.slug}|${i.variant}`} className="flex items-center gap-3">
                 <div className="relative shrink-0">
                   {i.image ? (
-                    <span className="relative block size-14 overflow-hidden rounded-[10px] bg-[#f2f5f8]">
+                    <span className="relative block size-14 overflow-hidden rounded-[10px] bg-[#f9f9f9]">
                       <Image src={i.image} alt="" fill sizes="56px" className="object-cover" />
                     </span>
                   ) : (

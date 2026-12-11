@@ -53,7 +53,7 @@ export function ReviewSlider({
       onBlur={() => setPaused(false)}
       className="flex w-full flex-col gap-3 rounded-[32px] border border-[#e1e4ea] bg-white p-2"
     >
-      <div className="flex items-center justify-between gap-3 pl-3 pr-1 pt-1">
+      <div className="flex items-center justify-between gap-3 pl-3 pr-2 pt-1">
         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm leading-5">
           <Star />
           <span className="font-medium text-[#181b25]">{average.toFixed(1)}</span>
@@ -71,7 +71,7 @@ export function ReviewSlider({
                 type="button"
                 aria-label={label}
                 onClick={() => setI((x) => (x + step + n) % n)}
-                className="flex size-9 items-center justify-center rounded-full border border-[#e1e4ea] text-[#181b25] transition-colors hover:border-[#89122e] hover:text-[#89122e]"
+                className="flex size-8 items-center justify-center rounded-full border border-[#e1e4ea] text-[#181b25] transition-colors hover:border-[#89122e] hover:text-[#89122e]"
               >
                 <Icon size={16} variant="Linear" color="currentColor" />
               </button>
@@ -83,7 +83,7 @@ export function ReviewSlider({
       <div className="relative overflow-hidden" aria-live={paused ? "polite" : "off"}>
         <div className="flex transition-transform duration-500 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
           {reviews.map((r, k) => (
-            <article key={r.id} aria-hidden={k !== i} className="flex w-full shrink-0 flex-col gap-4 rounded-[24px] bg-[#f9f9fa] p-4">
+            <article key={r.id} aria-hidden={k !== i} className="flex w-full shrink-0 flex-col gap-4 rounded-[24px] bg-[#f9f9f9] px-5 py-4">
               <p className="line-clamp-2 text-sm leading-6 text-[#525866]">{r.body}</p>
               <div className="flex items-end justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">

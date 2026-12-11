@@ -119,7 +119,7 @@ function Header({ title, sub, action }: { title: string; sub: string; action?: R
 
 function Thumb({ src, alt }: { src: string | null; alt: string }) {
   return (
-    <div className="relative size-[60px] shrink-0 overflow-hidden rounded-xl bg-[#f2f5f8]">
+    <div className="relative size-[60px] shrink-0 overflow-hidden rounded-xl bg-[#f9f9f9]">
       {src && <Image src={src} alt={alt} fill sizes="60px" className="object-cover" />}
     </div>
   );

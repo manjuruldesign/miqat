@@ -137,7 +137,7 @@ function ProductTile({ p }: { p: ShopProduct }) {
 
   return (
     <li className="flex min-w-0 flex-col gap-3">
-      <div className="relative aspect-[304/384] w-full overflow-hidden rounded-[20px] bg-[#f2f5f8]">
+      <div className="relative aspect-[304/384] w-full overflow-hidden rounded-[20px] bg-[#f9f9f9]">
         <Link href={href} aria-label={p.name} className="group absolute inset-0">
           {p.image ? (
             <Image src={p.image} alt={p.name} fill sizes="(min-width:1024px) 304px, 50vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
