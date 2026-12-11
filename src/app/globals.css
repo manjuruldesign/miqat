@@ -544,3 +544,9 @@ body {
   60% { transform: scale(1.25); }
   100% { transform: scale(1); }
 }
+
+/* Gift box badge shine. */
+@keyframes badgeShine {
+  0%, 55% { transform: translateX(0) skewX(-20deg); }
+  100% { transform: translateX(450%) skewX(-20deg); }
+}
