@@ -71,7 +71,7 @@ export async function Footer() {
               {/* Official logo, shown in white on the dark footer */}
               <MiqatLogo height={48} className="brightness-0 invert" />
             </Link>
-            <p className="max-w-[280px] text-base leading-7 text-white/70">
+            <p className="max-w-[280px] text-balance text-base leading-7 text-white/70">
               রুচি আর বিশ্বাসে গড়া, যত্নে বাছাই করা প্রতিটি সংগ্রহ।
             </p>
             <div className="mt-4 flex flex-col gap-3 text-base text-white/80">
