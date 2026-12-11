@@ -9,7 +9,6 @@ import { Call, Location, Sms } from "@/lib/iconsax";
 const FOOTER_HREFS: Record<string, string> = {
   "সাধারণ জিজ্ঞাসা": "/faqs",
   "অর্ডার ট্র্যাক করুন": "/account/orders",
-  "রিটার্ন ও রিফান্ড": "/returns-exchanges",
   "ডেলিভারি তথ্য": "/terms#delivery",
   "যোগাযোগ": "/contact",
   "আমাদের গল্প": "/our-story",
@@ -23,10 +22,6 @@ const FOOTER_HREFS: Record<string, string> = {
 const SHOP = "কেনাকাটা";
 const LINK_COLUMNS = [
   {
-    title: "গ্রাহক সেবা",
-    links: ["সাধারণ জিজ্ঞাসা", "অর্ডার ট্র্যাক করুন", "রিটার্ন ও রিফান্ড", "ডেলিভারি তথ্য", "যোগাযোগ"],
-  },
-  {
     title: SHOP,
     links: [] as string[], // filled from Admin → Products → Categories
   },
@@ -34,6 +29,11 @@ const LINK_COLUMNS = [
     title: "MIQAT",
     // Wholesale link shows only while its page is live (see LIVE_PARTNER_KINDS).
     links: ["আমাদের গল্প", ...(WHOLESALE_LIVE ? ["হোলসেল অর্ডার"] : []), "প্রাইভেসি পলিসি", "রিটার্ন ও এক্সচেঞ্জ", "শর্তাবলি"],
+  },
+  {
+    // Returns live under MIQAT (রিটার্ন ও এক্সচেঞ্জ), so it is not repeated here.
+    title: "গ্রাহক সেবা",
+    links: ["সাধারণ জিজ্ঞাসা", "অর্ডার ট্র্যাক করুন", "ডেলিভারি তথ্য", "যোগাযোগ"],
   },
 ];
 
