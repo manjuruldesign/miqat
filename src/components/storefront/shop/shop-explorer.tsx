@@ -14,19 +14,23 @@ const PAGE_SIZE = 12;
 const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
 type SortKey = "featured" | "newest" | "price-asc" | "price-desc" | "name";
+/** Filter and sort controls are in English (Manjurul, Dec 2026); the rest of the storefront stays Bangla. */
+const FILTER_CATEGORY_LABEL: Record<string, string> = { panjabi: "Panjabi", watches: "Watches", attar: "Attar", "gift-box": "Gift box" };
+const FILTER_MOMENT_LABEL: Record<string, string> = { jumuah: "Jumuah", eid: "Eid", wedding: "Wedding & nikah", gifting: "Gifting", everyday: "Everyday" };
+
 const SORTS: { key: SortKey; label: string }[] = [
-  { key: "featured", label: "বাছাই করা" },
-  { key: "newest", label: "নতুন" },
-  { key: "price-asc", label: "দাম: কম থেকে বেশি" },
-  { key: "price-desc", label: "দাম: বেশি থেকে কম" },
-  { key: "name", label: "নাম: A থেকে Z" },
+  { key: "featured", label: "Featured" },
+  { key: "newest", label: "Newest" },
+  { key: "price-asc", label: "Price: low to high" },
+  { key: "price-desc", label: "Price: high to low" },
+  { key: "name", label: "Name: A to Z" },
 ];
 
 type Offer = "sale" | "bundles" | "gift";
 const OFFERS: { key: Offer; label: string; test: (p: ShopProduct) => boolean }[] = [
-  { key: "sale", label: "ছাড়ে", test: (p) => p.compareAt !== null && p.price !== null && p.compareAt > p.price },
-  { key: "bundles", label: "কম্বো", test: (p) => p.isBundle },
-  { key: "gift", label: "উপহারের জন্য তৈরি", test: (p) => p.readyToGift },
+  { key: "sale", label: "On sale", test: (p) => p.compareAt !== null && p.price !== null && p.compareAt > p.price },
+  { key: "bundles", label: "Combos", test: (p) => p.isBundle },
+  { key: "gift", label: "Ready to gift", test: (p) => p.readyToGift },
 ];
 
 const CATEGORY_ORDER = ["panjabi", "watches", "attar", "gift-box"];
@@ -83,7 +87,7 @@ function PriceRange({
             if (!Number.isNaN(n)) set(n);
           }}
           className="w-full min-w-0 bg-transparent outline-none"
-          aria-label={`${label} দাম`}
+          aria-label={`${label} price`}
         />
       </span>
     </label>
@@ -99,7 +103,7 @@ function PriceRange({
           max={hi}
           step={50}
           value={value[0]}
-          aria-label="সর্বনিম্ন দাম"
+          aria-label="Minimum price"
           onChange={(e) => onChange([Math.min(Number(e.target.value), value[1]), value[1]])}
           className={thumb}
         />
@@ -109,14 +113,14 @@ function PriceRange({
           max={hi}
           step={50}
           value={value[1]}
-          aria-label="সর্বোচ্চ দাম"
+          aria-label="Maximum price"
           onChange={(e) => onChange([value[0], Math.max(Number(e.target.value), value[0])])}
           className={thumb}
         />
       </div>
       <div className="flex w-full gap-3">
-        {field("সর্বনিম্ন", value[0], (n) => onChange([Math.min(n, value[1]), value[1]]))}
-        {field("সর্বোচ্চ", value[1], (n) => onChange([value[0], Math.max(n, value[0])]))}
+        {field("Min", value[0], (n) => onChange([Math.min(n, value[1]), value[1]]))}
+        {field("Max", value[1], (n) => onChange([value[0], Math.max(n, value[0])]))}
       </div>
     </>
   );
@@ -336,20 +340,20 @@ export function ShopExplorer({
   }
 
   const count = (test: (p: ShopProduct) => boolean) => scope.filter(test).length;
-  const categoryOptions = CATEGORY_ORDER.map((slug) => ({ slug, label: CATEGORY_LABEL[slug], n: count((p) => p.categorySlug === slug) })).filter(
+  const categoryOptions = CATEGORY_ORDER.map((slug) => ({ slug, label: FILTER_CATEGORY_LABEL[slug] ?? CATEGORY_LABEL[slug], n: count((p) => p.categorySlug === slug) })).filter(
     (c) => c.n > 0
   );
   const outCount = count((p) => !p.inStock);
 
   const filters = (
     <>
-      <Group title="ক্যাটাগরি">
+      <Group title="Category">
         {categoryOptions.map((c) => (
           <CheckRow key={c.slug} label={c.label} count={c.n} checked={cats.has(c.slug)} onChange={() => toggle(cats, c.slug, setCats)} />
         ))}
       </Group>
       {bounds[1] > bounds[0] && (
-        <Group title="দাম">
+        <Group title="Price">
           <PriceRange
             bounds={bounds}
             value={price}
@@ -360,7 +364,7 @@ export function ShopExplorer({
           />
         </Group>
       )}
-      <Group title="উপলক্ষ">
+      <Group title="Occasion">
         <div className="flex flex-wrap gap-2">
           {MOMENTS.map((m) => {
             const on = moments.has(m);
@@ -374,29 +378,29 @@ export function ShopExplorer({
                   on ? "border-[#89122e] bg-[#fdf1f4] font-medium text-[#750d2e]" : "border-[#e1e4ea] text-[#525866] hover:border-[#cacfd8]"
                 }`}
               >
-                {MOMENT_LABEL[m]}
+                {FILTER_MOMENT_LABEL[m] ?? MOMENT_LABEL[m]}
               </button>
             );
           })}
         </div>
       </Group>
-      <Group title="অফার">
+      <Group title="Offers">
         {OFFERS.map((o) => (
           <CheckRow key={o.key} label={o.label} count={count(o.test)} checked={offers.has(o.key)} onChange={() => toggle(offers, o.key, setOffers)} />
         ))}
       </Group>
-      <Group title="স্টক">
-        <CheckRow label="স্টকে আছে" count={count((p) => p.inStock)} checked={stock.has("in")} onChange={() => toggle(stock, "in", setStock)} />
-        {outCount > 0 && <CheckRow label="স্টকে নেই" count={outCount} checked={stock.has("out")} onChange={() => toggle(stock, "out", setStock)} />}
+      <Group title="Availability">
+        <CheckRow label="In stock" count={count((p) => p.inStock)} checked={stock.has("in")} onChange={() => toggle(stock, "in", setStock)} />
+        {outCount > 0 && <CheckRow label="Out of stock" count={outCount} checked={stock.has("out")} onChange={() => toggle(stock, "out", setStock)} />}
       </Group>
     </>
   );
 
   const header = (
     <div className="flex items-center justify-between gap-2 border-b border-[#e1e4ea] bg-[#f5f7fa] px-5 py-3 font-medium tracking-[-0.1px]">
-      <span className="text-lg leading-7 text-[#181b25]">ফিল্টার</span>
+      <span className="text-lg leading-7 text-[#181b25]">Filters</span>
       <button type="button" onClick={clearAll} disabled={activeCount === 0} className="text-sm leading-5 text-[#750d2e] hover:underline disabled:text-[#99a0ae] disabled:no-underline">
-        সব মুছুন
+        Clear all
       </button>
     </div>
   );
@@ -431,7 +435,7 @@ export function ShopExplorer({
               aria-expanded={sortOpen}
               className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] pl-5 pr-4 text-sm leading-5 tracking-[-0.1px] transition-colors hover:border-[#cacfd8]"
             >
-              <span className="text-[#717784]">সাজান:</span>
+              <span className="text-[#717784]">Sort by:</span>
               <span className="font-medium text-[#181b25]">{SORTS.find((s) => s.key === sort)!.label}</span>
               <ArrowDown2 size={16} variant="Linear" color="#525866" className={`transition-transform ${sortOpen ? "rotate-180" : ""}`} />
             </button>
@@ -540,16 +544,16 @@ export function ShopExplorer({
       {/* Mobile filter drawer */}
       {drawer && (
         <div className="fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
-          <button type="button" aria-label="ফিল্টার বন্ধ করুন" onClick={() => setDrawer(false)} className="absolute inset-0 bg-[#0c0a20]/40" />
+          <button type="button" aria-label="Close filters" onClick={() => setDrawer(false)} className="absolute inset-0 bg-[#0c0a20]/40" />
           <div className="absolute inset-y-0 right-0 flex w-[min(360px,92vw)] flex-col bg-white shadow-xl">
             <div className="flex items-center justify-between border-b border-[#e1e4ea] px-5 py-3">
-              <span className="text-lg font-medium leading-7 text-[#181b25]">ফিল্টার</span>
-              <XClose label="ফিল্টার বন্ধ করুন" onClick={() => setDrawer(false)} />
+              <span className="text-lg font-medium leading-7 text-[#181b25]">Filters</span>
+              <XClose label="Close filters" onClick={() => setDrawer(false)} />
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto">{filters}</div>
             <div className="flex gap-2.5 border-t border-[#e1e4ea] p-4">
               <button type="button" onClick={clearAll} className="h-14 whitespace-nowrap flex-1 rounded-full border border-[#e1e4ea] px-4 text-sm font-medium text-[#181b25]">
-                সব মুছুন
+                Clear all
               </button>
               <button type="button" onClick={() => setDrawer(false)} className="h-14 whitespace-nowrap flex-1 rounded-full bg-[#89122e] px-4 text-sm font-medium text-white">
                 Show {results.length} {results.length === 1 ? "result" : "results"}

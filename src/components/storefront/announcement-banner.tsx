@@ -1,10 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { XClose } from "@/components/ui/x-close";
 import Link from "next/link";
 
 const DISMISS_KEY = "miqat_announcement_dismissed";
+
+/*
+ * Dismissal lives in sessionStorage (closed = hidden for the rest of this visit) and is
+ * mirrored in module state, which survives client-side page changes. The navbar remounts on
+ * every page, so reading storage in an effect made the bar flash; useSyncExternalStore gives
+ * the right answer on the first client render instead.
+ */
+let dismissedId: string | null | undefined;
+const listeners = new Set<() => void>();
+function readDismissed(): string | null {
+  if (dismissedId === undefined) {
+    try {
+      dismissedId = window.sessionStorage.getItem(DISMISS_KEY);
+    } catch {
+      dismissedId = null; // private browsing / storage disabled
+    }
+  }
+  return dismissedId;
+}
+function dismiss(id: string) {
+  dismissedId = id;
+  try {
+    window.sessionStorage.setItem(DISMISS_KEY, id);
+  } catch {
+    // ignore
+  }
+  listeners.forEach((l) => l());
+}
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => listeners.delete(l);
+};
 
 /** Short stable id for the current message, so a new announcement shows even if an old one was closed. */
 const idOf = (text: string) => String([...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7));
@@ -14,13 +46,14 @@ const HIDE_AFTER = 48;
 const SHOW_BELOW = 4;
 
 /**
- * Top announcement banner — dismissible. The close choice is remembered in
- * localStorage so the banner stays hidden across visits once closed.
+ * Top announcement banner — shows when a visitor lands and stays until they close it;
+ * once closed it stays hidden for the rest of that browser session.
  * It also slides away while the visitor scrolls down and comes back at the top of the page.
  */
 export function AnnouncementBanner({ badge, text, link }: { badge: string; text: string; link: string }) {
   const id = idOf(text);
-  const [dismissed, setDismissed] = useState(false);
+  // Server render: hidden (we can't know yet). First client render: the real answer, no flash.
+  const dismissed = useSyncExternalStore(subscribe, () => readDismissed() === id, () => true);
   const [scrolledAway, setScrolledAway] = useState(false);
 
   useEffect(() => {
@@ -41,26 +74,11 @@ export function AnnouncementBanner({ badge, text, link }: { badge: string; text:
     };
   }, []);
 
-  useEffect(() => {
-    const t = setTimeout(() => {
-      try {
-        if (window.localStorage.getItem(DISMISS_KEY) === id) setDismissed(true);
-      } catch {
-        // ignore (private browsing / storage disabled)
-      }
-    }, 0);
-    return () => clearTimeout(t);
-  }, [id]);
 
   if (dismissed || !text) return null;
 
   function handleDismiss() {
-    setDismissed(true);
-    try {
-      window.localStorage.setItem(DISMISS_KEY, id);
-    } catch {
-      // ignore (private browsing / storage disabled)
-    }
+    dismiss(id);
   }
 
   return (

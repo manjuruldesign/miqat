@@ -156,7 +156,7 @@ function GuestMenu({
                 role="menuitem"
                 href="/signup"
                 onClick={() => setOpen(false)}
-                className="flex h-14 whitespace-nowrap items-center justify-center rounded-full bg-[#89122e] text-sm font-medium text-white transition-colors hover:bg-[#750d2e]"
+                className="flex h-11 whitespace-nowrap items-center justify-center rounded-full bg-[#89122e] text-sm font-medium text-white transition-colors hover:bg-[#750d2e]"
               >
                 অ্যাকাউন্ট খুলুন
               </Link>
@@ -164,7 +164,7 @@ function GuestMenu({
                 role="menuitem"
                 href="/login"
                 onClick={() => setOpen(false)}
-                className="flex h-14 whitespace-nowrap items-center justify-center rounded-full border border-[#e1e4ea] bg-white text-sm font-medium text-[#181b25] transition-colors hover:bg-[#f5f7fa]"
+                className="flex h-11 whitespace-nowrap items-center justify-center rounded-full border border-[#e1e4ea] bg-white text-sm font-medium text-[#181b25] transition-colors hover:bg-[#f5f7fa]"
               >
                 লগইন
               </Link>

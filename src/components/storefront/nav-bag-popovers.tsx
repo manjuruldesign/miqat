@@ -126,15 +126,20 @@ function Thumb({ src, alt }: { src: string | null; alt: string }) {
 }
 
 const secondaryBtn =
-  "flex h-14 flex-1 items-center justify-center rounded-full border border-[#e1e4ea] bg-white px-4 text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]";
+  "flex h-11 flex-1 items-center justify-center rounded-full border border-[#e1e4ea] bg-white px-4 text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]";
 const primaryBtn =
-  "flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-[#89122e] px-4 text-sm font-medium leading-5 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]";
+  "flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#89122e] px-4 text-sm font-medium leading-5 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e] disabled:cursor-not-allowed disabled:bg-[#f9d4cc] disabled:text-white disabled:opacity-100 disabled:shadow-none disabled:hover:bg-[#f9d4cc]";
 const linkCls = "shrink-0 text-sm font-medium leading-5 tracking-[-0.1px] text-[#750d2e] underline underline-offset-2 hover:text-[#89122e]";
 
-function Empty({ title, text, children }: { title: string; text: string; children: ReactNode }) {
+function Empty({ title, text, icon, children }: { title: string; text: string; icon?: ReactNode; children: ReactNode }) {
   return (
     <>
       <div className={`${card} flex flex-col items-center gap-1 px-5 py-8 text-center tracking-[-0.1px]`}>
+        {icon && (
+          <span aria-hidden className="mb-3 flex size-14 items-center justify-center rounded-full bg-[#fdf1f4] text-[#89122e]">
+            {icon}
+          </span>
+        )}
         <p className="text-base font-medium leading-6 text-[#181b25]">{title}</p>
         <p className="max-w-[280px] text-sm leading-5 text-[#717784]">{text}</p>
       </div>
@@ -159,12 +164,12 @@ function WishlistPreview({ signedIn }: { signedIn: boolean }) {
       {open && (
         <Panel label="উইশলিস্ট" top={top}>
           {!signedIn ? (
-            <Empty title="পছন্দের পণ্য সেভ করুন" text="উইশলিস্ট রাখতে লগইন করুন। সেভ করা পণ্যে ছাড় এলে আমরা জানাব।">
+            <Empty icon={<HeartIcon size={26} />} title="পছন্দের পণ্য সেভ করুন" text="উইশলিস্ট রাখতে লগইন করুন। সেভ করা পণ্যে ছাড় এলে আমরা জানাব।">
               <Link href="/login?next=/account/wishlist" onClick={close} className={secondaryBtn}>লগইন</Link>
               <Link href="/signup?next=/account/wishlist" onClick={close} className={primaryBtn}>অ্যাকাউন্ট খুলুন</Link>
             </Empty>
           ) : n === 0 ? (
-            <Empty title="উইশলিস্ট খালি" text="যেকোনো পণ্যের হার্ট চাপুন, পরে দেখার জন্য এখানে থাকবে।">
+            <Empty icon={<HeartIcon size={26} />} title="উইশলিস্ট খালি" text="যেকোনো পণ্যের হার্ট চাপুন, পরে দেখার জন্য এখানে থাকবে।">
               <Link href="/search" onClick={close} className={primaryBtn}>পণ্য দেখুন</Link>
             </Empty>
           ) : (
@@ -246,7 +251,7 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
       {open && (
         <Panel label="কার্ট" top={top}>
           {cart.length === 0 ? (
-            <Empty title="কার্ট খালি" text="পছন্দের পণ্য যোগ করুন, এখানে অপেক্ষা করবে।">
+            <Empty icon={<BagIcon size={26} />} title="কার্ট খালি" text="পছন্দের পণ্য যোগ করুন, এখানে অপেক্ষা করবে।">
               <Link href="/search" onClick={close} className={primaryBtn}>পণ্য দেখুন</Link>
             </Empty>
           ) : (
@@ -307,11 +312,11 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
                   </div>
                   <p className="text-lg font-medium leading-7 text-[#d54033]">{formatBDT(subtotal)}</p>
                 </div>
-                <div className="flex gap-2.5">
+                <div className="flex gap-2.5 border-t border-[#f2f5f8] pt-3.5">
                   <Link href="/cart" onClick={close} className={secondaryBtn}>কার্ট দেখুন</Link>
                   <Link href="/checkout" onClick={close} className={primaryBtn}>
                     চেকআউট
-                    <ArrowRight2 size={20} variant="Linear" color="currentColor" />
+                    <ArrowRight2 size={18} variant="Linear" color="currentColor" />
                   </Link>
                 </div>
               </div>
