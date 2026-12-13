@@ -79,7 +79,7 @@ export function FaqView() {
         title="সাধারণ জিজ্ঞাসা"
         description="অর্ডার, ডেলিভারি, পেমেন্ট আর রিটার্ন নিয়ে দ্রুত উত্তর।"
         image={ABOUT_IMAGES.faqHero}
-        imageAlt="A MIQAT gift box with attar beside a lantern"
+        imageAlt="A MIQAT gift box beside a lantern"
       >
         <form
           role="search"

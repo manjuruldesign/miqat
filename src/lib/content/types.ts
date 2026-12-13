@@ -96,25 +96,16 @@ export const DEFAULT_CONTENT: ContentMap = {
     // Membership (points) and sample customer stories stay hidden until they are real.
     sections: (Object.keys(HOME_SECTION_INFO) as HomeSectionKey[]).map((key) => ({ key, visible: key !== "membership" && key !== "stories" })),
     hero: {
-      heading: "জুম্মা থেকে ঈদ,\nআপনার পরিপাটি সাজ।",
-      subheading: "পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স। যত্ন করে বাছাই করা, হাতে যাচাই করে পাঠানো।",
+      heading: "বিশেষ মুহূর্তের জন্য,\nযত্নে বাছাই করা সময়।",
+      subheading: "হাতে বাছাই করা কয়েকটি মডেল আর দুজনের জন্য কাপল গিফট বক্স। যাচাই করে, যত্নে প্যাক করে পাঠানো।",
       cta_label: "কালেকশন দেখুন",
       cta_href: "/search",
       image_url: "/home/hero-model.png",
       image_alt: "মেরুন MIQAT পাঞ্জাবি পরে চামড়ার চেয়ারে বসা একজন",
     },
     category_slugs: ["watches", "gift-box"],
-    picks_slugs: ["charcoal-everyday-panjabi", "miqat-classic-steel", "oud-al-layl-attar-6ml", "signature-gift-box", "cream-everyday-panjabi"],
-    curated_slugs: [
-      "miqat-heritage-leather",
-      "fresh-attar-daytime",
-      "the-fragrance-duo-bundle",
-      "minimalist-field-watch",
-      "cream-everyday-panjabi",
-      "oud-al-layl-attar-6ml",
-      "charcoal-everyday-panjabi",
-      "signature-gift-box",
-    ],
+    picks_slugs: ["miqat-classic-steel", "miqat-heritage-leather", "minimalist-field-watch", "signature-gift-box"],
+    curated_slugs: ["miqat-heritage-leather", "minimalist-field-watch", "miqat-classic-steel", "signature-gift-box"],
   },
   announcement: {
     enabled: true,
@@ -128,8 +119,8 @@ export const DEFAULT_CONTENT: ContentMap = {
     seasonal: {
       enabled: true,
       eyebrow: "ঈদ কালেকশন ১৪৪৮",
-      heading: "ঈদের পাঞ্জাবি, আগেভাগেই বেছে নিন।",
-      body: "নতুন পাঞ্জাবি, মানানসই আতর আর ঘড়ি, ভিড়ের আগেই অর্ডার করুন, সময়মতো হাতে পান।",
+      heading: "ঈদের উপহার, আগেভাগেই বেছে নিন।",
+      body: "প্রিয়জনের জন্য বাছাই করা মডেল আর কাপল গিফট বক্স। ভিড়ের আগেই অর্ডার করুন, সময়মতো হাতে পান।",
       cta_label: "ঈদ কালেকশন দেখুন",
       cta_href: "/search?moment=eid",
       image_url: "",
@@ -142,7 +133,7 @@ export const DEFAULT_CONTENT: ContentMap = {
       enabled: true,
       eyebrow: "ভালোবাসায় মোড়ানো উপহার",
       heading: "এমন উপহার দিন, যা মনে থাকে।",
-      body: "আতর, ঘড়ি আর পাঞ্জাবি দিয়ে সাজানো সেট। আমাদের সিগনেচার বক্সে হাতে প্যাক করা, দেওয়ার জন্য তৈরি। বিয়ের উপহারে নিকাহনামাও যোগ করা যায়।",
+      body: "দুজনের জন্য মানানসই জোড়া, আমাদের সিগনেচার বক্সে হাতে প্যাক করা, দেওয়ার জন্য তৈরি। বিয়ের উপহারে নিকাহনামাও যোগ করা যায়।",
       cta_label: "গিফট বক্স দেখুন",
       cta_href: "/category/gift-box",
       image_url: "/home/gift-box-banner.jpg",
@@ -157,9 +148,9 @@ export const DEFAULT_CONTENT: ContentMap = {
 
 /** Storefront pages whose search title/description can be set from Content → Pages & SEO. */
 export const SITE_PAGES: { path: string; name: string; type: string; defaultTitle: string; defaultDescription: string }[] = [
-  { path: "/", name: "Homepage", type: "Home", defaultTitle: "MIQAT | পাঞ্জাবি, ঘড়ি, আতর ও গিফট বক্স", defaultDescription: "পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স, সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।" },
+  { path: "/", name: "Homepage", type: "Home", defaultTitle: "MIQAT | সিগনেচার কালেকশন ও কাপল গিফট বক্স", defaultDescription: "প্রিয়জনের জন্য বাছাই করা প্রিমিয়াম ঘড়ি আর কাপল গিফট বক্স। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।" },
   { path: "/search", name: "Shop all", type: "Catalog", defaultTitle: "সব পণ্য | MIQAT", defaultDescription: "" },
-  { path: "/our-story", name: "Our story", type: "Brand page", defaultTitle: "আমাদের গল্প | MIQAT", defaultDescription: "MIQAT যত্ন করে বাছাই করা পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স পৌঁছে দেয় সারা বাংলাদেশে।" },
+  { path: "/our-story", name: "Our story", type: "Brand page", defaultTitle: "আমাদের গল্প | MIQAT", defaultDescription: "MIQAT যত্ন করে বাছাই করা প্রিমিয়াম ঘড়ি আর কাপল গিফট বক্স পৌঁছে দেয় সারা বাংলাদেশে।" },
   { path: "/journal", name: "Journal", type: "Brand page", defaultTitle: "Journal | MIQAT", defaultDescription: "Reading lists, guides and gentle reminders for living your faith a little more fully, every day." },
   { path: "/faqs", name: "FAQs", type: "Help", defaultTitle: "সাধারণ জিজ্ঞাসা | MIQAT", defaultDescription: "অর্ডার, ডেলিভারি, পেমেন্ট আর রিটার্ন নিয়ে দ্রুত উত্তর।" },
   { path: "/contact", name: "Contact", type: "Help", defaultTitle: "যোগাযোগ | MIQAT", defaultDescription: "অর্ডার, পণ্য বা উপহার নিয়ে প্রশ্ন? কল, হোয়াটসঅ্যাপ, ইমেইল বা মেসেজ করুন।" },

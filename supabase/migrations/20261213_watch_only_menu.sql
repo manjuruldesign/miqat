@@ -1,7 +1,7 @@
 -- MIQAT is a watch brand from Dec 2026: the store menu shows two categories only.
--- Data only. Panjabi and attar are hidden from the menu (header, mobile menu, footer, homepage tiles,
--- search shortcuts); their categories and products stay in the database untouched.
--- Same effect as Admin -> Products -> Store menu, so it can be undone there.
+-- Data only, nothing is deleted. Panjabi and attar are hidden from the menu (header, mobile menu, footer,
+-- homepage tiles, search shortcuts) and their products are archived, so they leave search, listings and
+-- product pages. Undo from Admin: Products -> Store menu, and set each product back to active.
 
 update public.categories
 set show_in_menu = false, show_dropdown = false, updated_at = now()
@@ -27,3 +27,9 @@ where slug = 'gift-box';
 
 update public.categories set sort_order = 2, updated_at = now() where slug = 'panjabi';
 update public.categories set sort_order = 3, updated_at = now() where slug = 'attar';
+
+-- Panjabi and attar products: archived, not deleted (orders and history keep pointing at them).
+update public.products
+set status = 'archived', updated_at = now()
+where status = 'active'
+  and category_id in (select id from public.categories where slug in ('panjabi', 'attar'));

@@ -416,7 +416,7 @@ export function ShopExplorer({
             {subtitle ??
               (q
                 ? `${results.length} ${results.length === 1 ? "piece matches" : "pieces match"} your search.`
-                : `${results.length} thoughtfully chosen ${results.length === 1 ? "piece" : "pieces"}: books, attar, wear, watches, food and gifts.`)}
+                : `${results.length} thoughtfully chosen ${results.length === 1 ? "piece" : "pieces"}.`)}
           </p>
         </div>
         <div className="flex items-center gap-2">

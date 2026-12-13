@@ -29,6 +29,7 @@ export function CategoriesSection({ categories }: { categories: Category[] }) {
         </Link>
       </div>
 
+      {categories.length <= 2 ? <WideTiles categories={categories} /> : (
       <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-4 sm:gap-x-4 lg:gap-6">
         {categories.map((category) => {
           const tile = TILE[category.slug];
@@ -55,6 +56,48 @@ export function CategoriesSection({ categories }: { categories: Category[] }) {
           );
         })}
       </ul>
+      )}
     </section>
+  );
+}
+
+/**
+ * Two categories (watch brand, Dec 2026): one wide card each, side by side from sm up, so the row is
+ * full instead of half empty. The artwork stays at its own size (176px source) instead of being stretched.
+ */
+function WideTiles({ categories }: { categories: Category[] }) {
+  return (
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:gap-6">
+      {categories.map((category) => {
+        const tile = TILE[category.slug];
+        const label = category.name || tile?.label;
+        return (
+          <li key={category.id} className="min-w-0">
+            <Link
+              href={`/category/${category.slug}`}
+              className="group flex items-center gap-4 rounded-[18px] bg-[#f9f9f9] p-3 pr-5 lg:gap-6 lg:rounded-[24px] lg:p-4 lg:pr-8"
+            >
+              <span className="relative block size-24 shrink-0 overflow-hidden rounded-[14px] bg-white md:size-32 lg:size-[176px] lg:rounded-[18px]">
+                {tile && (
+                  <Image
+                    src={tile.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 176px, 128px"
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                  />
+                )}
+              </span>
+              <span className="min-w-0 flex-1 text-base font-medium leading-[1.4] text-[#0c0a20] md:text-lg lg:text-[22px]">
+                {label}
+              </span>
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-[#750d2f] transition-transform group-hover:translate-x-0.5 lg:size-10">
+                <ArrowRight data-motion="slide" size={18} variant="Linear" />
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
