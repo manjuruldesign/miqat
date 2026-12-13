@@ -153,11 +153,10 @@ export interface MenuCategory {
   dropdown?: boolean;
 }
 
+/** Fallback when the categories table can't be read. MIQAT is a watch brand (Dec 2026): two entries only. */
 export const DEFAULT_MENU: MenuCategory[] = [
-  { slug: "panjabi", label: "পাঞ্জাবি" },
-  { slug: "watches", label: "ঘড়ি" },
-  { slug: "attar", label: "আতর" },
-  { slug: "gift-box", label: "গিফট বক্স" },
+  { slug: "watches", label: "সিগনেচার কালেকশন" },
+  { slug: "gift-box", label: "কাপল গিফট বক্স" },
 ];
 
 export interface StoreConfig {

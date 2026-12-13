@@ -103,7 +103,7 @@ export const DEFAULT_CONTENT: ContentMap = {
       image_url: "/home/hero-model.png",
       image_alt: "মেরুন MIQAT পাঞ্জাবি পরে চামড়ার চেয়ারে বসা একজন",
     },
-    category_slugs: ["panjabi", "watches", "attar", "gift-box"],
+    category_slugs: ["watches", "gift-box"],
     picks_slugs: ["charcoal-everyday-panjabi", "miqat-classic-steel", "oud-al-layl-attar-6ml", "signature-gift-box", "cream-everyday-panjabi"],
     curated_slugs: [
       "miqat-heritage-leather",

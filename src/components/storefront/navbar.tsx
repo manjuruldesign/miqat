@@ -1,4 +1,5 @@
 import { getSiteContentCached } from "@/lib/content/store";
+import { getStoreConfigCached } from "@/lib/settings/store";
 import { isLive } from "@/lib/content/types";
 import { requestTime } from "@/lib/content/time";
 import { MiqatLogo } from "@/components/icons";
@@ -61,8 +62,16 @@ async function getMegaFeatured(): Promise<Record<string, MegaFeatured>> {
 const EMPTY_SEED: BagSeed = { cart: [], wishlist: [] };
 
 export async function Navbar({ categories = [] }: { categories?: ListingCategory[] }) {
-  const [viewer, featured, content] = await Promise.all([getViewer(), getMegaFeatured(), getSiteContentCached()]);
+  const [viewer, featured, content, storeConfig] = await Promise.all([
+    getViewer(),
+    getMegaFeatured(),
+    getSiteContentCached(),
+    getStoreConfigCached(),
+  ]);
   const a = content.announcement;
+  // Search shortcuts follow the store menu, so categories hidden from the menu (panjabi, attar) don't come back as chips.
+  const menuSlugs = new Set(storeConfig.menu.map((m) => m.slug));
+  const menuCategories = categories.filter((c) => menuSlugs.has(c.slug));
   const seed = EMPTY_SEED;
   return (
     <header className="sticky top-0 z-50 w-full">
@@ -83,14 +92,14 @@ export async function Navbar({ categories = [] }: { categories?: ListingCategory
           <MegaMenuNav featured={featured} />
         </HideWhileSearching>
 
-        <SearchBar categories={categories} />
+        <SearchBar categories={menuCategories} />
 
         <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2 lg:flex-1 lg:basis-0 lg:group-data-[search-open]/nav:flex-none lg:group-data-[search-open]/nav:basis-auto">
           <SearchTrigger />
           <NavBag signedIn={viewer.signedIn} seed={seed} />
 
           <AccountMenu viewer={viewer} />
-          <MobileNav categories={categories} />
+          <MobileNav categories={menuCategories} />
         </div>
       </NavbarRow>
     </header>

@@ -15,7 +15,7 @@ const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
 type SortKey = "featured" | "newest" | "price-asc" | "price-desc" | "name";
 /** Filter and sort controls are in English (Manjurul, Dec 2026); the rest of the storefront stays Bangla. */
-const FILTER_CATEGORY_LABEL: Record<string, string> = { panjabi: "Panjabi", watches: "Watches", attar: "Attar", "gift-box": "Gift box" };
+const FILTER_CATEGORY_LABEL: Record<string, string> = { watches: "Signature collection", "gift-box": "Couple gift box" };
 const FILTER_MOMENT_LABEL: Record<string, string> = { jumuah: "Jumuah", eid: "Eid", wedding: "Wedding & nikah", gifting: "Gifting", everyday: "Everyday" };
 
 const SORTS: { key: SortKey; label: string }[] = [
@@ -33,7 +33,8 @@ const OFFERS: { key: Offer; label: string; test: (p: ShopProduct) => boolean }[]
   { key: "gift", label: "Ready to gift", test: (p) => p.readyToGift },
 ];
 
-const CATEGORY_ORDER = ["panjabi", "watches", "attar", "gift-box"];
+/** Watch brand (Dec 2026): panjabi and attar are retired, so they no longer appear as filters. */
+const CATEGORY_ORDER = ["watches", "gift-box"];
 
 /* ---------------------------------------------------------------- pieces */
 

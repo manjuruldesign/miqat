@@ -5,9 +5,9 @@ import { productImages } from "./product-content";
 /** Short labels used across the navbar, footer and filters. */
 export const CATEGORY_LABEL: Record<string, string> = {
   panjabi: "পাঞ্জাবি",
-  watches: "ঘড়ি",
+  watches: "সিগনেচার কালেকশন",
   attar: "আতর",
-  "gift-box": "গিফট বক্স",
+  "gift-box": "কাপল গিফট বক্স",
 };
 
 export const CATEGORY_IMAGE: Record<string, string> = {
