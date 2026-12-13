@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COMPARE_AT } from "./compare-at";
 import { productImages } from "./product-content";
+import { CUSTOM_FRAME_CATEGORY } from "./custom-frames-shared";
 
 /** Short labels used across the navbar, footer and filters. */
 export const CATEGORY_LABEL: Record<string, string> = {
@@ -103,7 +104,9 @@ export async function getShopCatalog(supabase: SupabaseClient): Promise<ShopProd
     .eq("status", "active")
     .order("created_at", { ascending: true });
 
-  const rows = ((data ?? []) as Row[]).slice().sort((a, b) => rank(a.slug) - rank(b.slug));
+  // Custom frame designs are ordered from /custom-frames with a names list, not added to the bag.
+  const isFrame = (r: Row) => (Array.isArray(r.categories) ? r.categories[0] : r.categories)?.slug === CUSTOM_FRAME_CATEGORY;
+  const rows = ((data ?? []) as Row[]).filter((r) => !isFrame(r)).sort((a, b) => rank(a.slug) - rank(b.slug));
   return rows.map((r) => {
     const c = Array.isArray(r.categories) ? r.categories[0] : r.categories;
     const prices = (r.product_variants ?? []).filter((v) => v.is_active).map((v) => Number(v.selling_price));

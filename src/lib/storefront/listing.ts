@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COMPARE_AT } from "./compare-at";
 import { productImages } from "./product-content";
+import { CUSTOM_FRAME_CATEGORY } from "./custom-frames-shared";
 
 export type ListingProduct = {
   id: string;
@@ -40,7 +41,8 @@ export async function getCategoriesWithCounts(
     counts.set(row.category_id, (counts.get(row.category_id) ?? 0) + 1);
   }
 
-  return (categories ?? []).map((c) => ({
+  // The custom frame category has its own page and is linked from the gift box menu.
+  return (categories ?? []).filter((c) => c.slug !== CUSTOM_FRAME_CATEGORY).map((c) => ({
     id: c.id,
     name: c.name,
     slug: c.slug,
