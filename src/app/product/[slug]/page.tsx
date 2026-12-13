@@ -1,6 +1,7 @@
 import { getCategoriesCached, getProductCached, getRelatedCached, getReviewsCached } from "@/lib/storefront/cached";
 import { sharingImageFor } from "@/lib/content/store";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { PRINT_KINDS, kindForCategory } from "@/lib/storefront/custom-frames-shared";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
@@ -69,6 +70,9 @@ export default async function ProductPage({ params }: Props) {
 
   const product = await getProductCached(slug);
   if (!product) notFound();
+  // Frame designs need a names list, so they are ordered from their own page.
+  const printKind = kindForCategory(product.categorySlug);
+  if (printKind) redirect(`${PRINT_KINDS[printKind].path}/${slug}`);
 
   const [categories, related, { reviews, summary }, siteContent] = await Promise.all([
     getCategoriesCached(),

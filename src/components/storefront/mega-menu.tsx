@@ -3,13 +3,15 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Add, Bag2, BagHappy, Candle, ColorSwatch, Crown1, Diamonds, Drop, Gift, Heart, Moon, ShoppingBag, Star1, Watch, ArrowDown2 } from "@/lib/iconsax";
+import { Add, Bag2, BagHappy, Candle, ColorSwatch, Crown1, Diamonds, DocumentText, Drop, Edit2, Gift, Heart, Moon, ShoppingBag, Star1, Watch, ArrowDown2 } from "@/lib/iconsax";
+import { CUSTOM_FRAME_LABEL, CUSTOM_FRAME_PATH, NIKAHNAMA_LABEL, NIKAHNAMA_PATH } from "@/lib/storefront/custom-frames-shared";
 import type { Icon } from "iconsax-react";
 import type { ListingCategory } from "@/lib/storefront/listing";
 import { useStoreConfig } from "@/components/storefront/store-config";
 import { StarRating } from "@/components/ui/star-rating";
 
-type SubItem = { label: string; icon: Icon };
+/** href defaults to the category page. */
+type SubItem = { label: string; icon: Icon; href?: string };
 
 import type { MegaFeatured } from "@/lib/storefront/mega-featured";
 
@@ -49,6 +51,8 @@ const MEGA_MENU: Record<string, MegaMenuEntry> = {
   },
   "gift-box": {
     subItems: [
+      { label: CUSTOM_FRAME_LABEL, icon: Edit2, href: CUSTOM_FRAME_PATH },
+      { label: NIKAHNAMA_LABEL, icon: DocumentText, href: NIKAHNAMA_PATH },
       { label: "ঈদ গিফট বক্স", icon: Star1 },
       { label: "বিয়ের গিফট বক্স", icon: Diamonds },
       { label: "পাঞ্জাবি + ঘড়ি কম্বো", icon: Gift },
@@ -130,7 +134,7 @@ export function MegaMenuNav({
                     return (
                       <Link
                         key={sub.label}
-                        href={`/category/${item.slug}`}
+                        href={sub.href ?? `/category/${item.slug}`}
                         onClick={() => setOpen(null)}
                         className="flex w-full items-center gap-2 rounded-2xl p-4 text-[#525866] transition-colors hover:bg-[#f5f7fa] hover:text-[#181b25]"
                       >
