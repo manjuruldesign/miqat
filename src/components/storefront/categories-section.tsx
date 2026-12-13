@@ -7,9 +7,9 @@ type Category = { id: string; name: string; slug: string };
 /** Short labels and artwork from the Figma "Categories Section" (4333:14008). */
 const TILE: Record<string, { label: string; image: string }> = {
   panjabi: { label: "পাঞ্জাবি", image: "/home/categories/fashion.png" },
-  watches: { label: "সিগনেচার কালেকশন", image: "/home/categories/watches.png" },
+  watches: { label: "Signature collection", image: "/home/categories/watches.png" },
   attar: { label: "আতর", image: "/home/categories/fragrance.png" },
-  "gift-box": { label: "কাপল গিফট বক্স", image: "/home/categories/gifts.png" },
+  "gift-box": { label: "Couple gift box", image: "/home/categories/gifts.png" },
 };
 
 export function CategoriesSection({ categories }: { categories: Category[] }) {

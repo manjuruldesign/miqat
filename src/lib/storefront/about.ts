@@ -33,8 +33,8 @@ export const STORY_VALUES = [
 ] as const;
 
 export const STORY_CARRY = [
-  { image: "carryWatches", title: "সিগনেচার কালেকশন", text: "সাদামাটা, প্রতিদিনের", href: "/category/watches" },
-  { image: "carryGifts", title: "কাপল গিফট বক্স", text: "দুজনের জন্য মানানসই জোড়া", href: "/category/gift-box" },
+  { image: "carryWatches", title: "Signature collection", text: "সাদামাটা, প্রতিদিনের", href: "/category/watches" },
+  { image: "carryGifts", title: "Couple gift box", text: "দুজনের জন্য মানানসই জোড়া", href: "/category/gift-box" },
 ] as const;
 
 export const STORY_STEPS = [

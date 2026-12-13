@@ -8,8 +8,8 @@ set show_in_menu = false, show_dropdown = false, updated_at = now()
 where slug in ('panjabi', 'attar');
 
 update public.categories
-set name = 'সিগনেচার কালেকশন',
-    menu_label = 'সিগনেচার কালেকশন',
+set name = 'Signature collection',
+    menu_label = 'Signature collection',
     description = 'হাতে বাছাই করা কয়েকটি মডেল, প্রতিদিন আর বিশেষ দিনের জন্য।',
     show_in_menu = true,
     sort_order = 0,
@@ -17,8 +17,8 @@ set name = 'সিগনেচার কালেকশন',
 where slug = 'watches';
 
 update public.categories
-set name = 'কাপল গিফট বক্স',
-    menu_label = 'কাপল গিফট বক্স',
+set name = 'Couple gift box',
+    menu_label = 'Couple gift box',
     description = 'দুজনের জন্য মানানসই জোড়া, গিফট বক্সে যত্নে প্যাক করা।',
     show_in_menu = true,
     sort_order = 1,
