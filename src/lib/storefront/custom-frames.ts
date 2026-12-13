@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/public";
 import { CATALOG_TAG } from "@/lib/storefront/cached";
 
-import { CUSTOM_FRAME_CATEGORY } from "@/lib/storefront/custom-frames-shared";
+import { PRINT_KINDS, type PrintKind } from "@/lib/storefront/custom-frames-shared";
 
 export * from "@/lib/storefront/custom-frames-shared";
 
@@ -59,18 +59,19 @@ function toDesign(r: Row): FrameDesign {
 const SELECT =
   "id, name, slug, subtitle, description, compare_at_price, specs, created_at, categories!inner(slug), product_variants(selling_price, is_active), product_images(url, sort_order)";
 
-/** Active designs in the custom frame category, oldest first (so the owner controls the order by adding). */
-export async function getFrameDesigns(supabase: SupabaseClient): Promise<FrameDesign[]> {
+/** Active designs of one kind, oldest first (so the owner controls the order by adding). */
+export async function getPrintDesigns(supabase: SupabaseClient, kind: PrintKind): Promise<FrameDesign[]> {
   const { data } = await supabase
     .from("products")
     .select(SELECT)
     .eq("status", "active")
-    .eq("categories.slug", CUSTOM_FRAME_CATEGORY)
+    .eq("categories.slug", PRINT_KINDS[kind].category)
     .order("created_at", { ascending: true });
   return ((data ?? []) as Row[]).map(toDesign);
 }
 
-export const getFrameDesignsCached = unstable_cache(() => getFrameDesigns(createPublicClient()), ["frame-designs-v1"], {
-  revalidate: 300,
-  tags: [CATALOG_TAG],
-});
+export const getPrintDesignsCached = unstable_cache(
+  (kind: PrintKind) => getPrintDesigns(createPublicClient(), kind),
+  ["print-designs-v1"],
+  { revalidate: 300, tags: [CATALOG_TAG] }
+);

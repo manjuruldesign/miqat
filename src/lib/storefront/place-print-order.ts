@@ -1,13 +1,23 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { MAX_FRAME_NAMES, MAX_NAME_LENGTH } from "@/lib/storefront/custom-frames-shared";
+import {
+  MAX_DETAIL_LENGTH,
+  MAX_FRAME_NAMES,
+  MAX_NAME_LENGTH,
+  MAX_NIKAHNAMA_COPIES,
+  type PrintKind,
+} from "@/lib/storefront/custom-frames-shared";
 
-export type PlaceFrameOrderInput = {
+export type PlacePrintOrderInput = {
+  kind: PrintKind;
   design: string;
+  /** Frame: one name per frame. Nikahnama: empty. */
   names: string[];
-  institution: string;
-  year: string;
+  /** Frame: institution, year. Nikahnama: groom, groom_father, bride, bride_father, date, venue, mahr. */
+  details: Record<string, string>;
+  /** Nikahnama only. */
+  copies: number;
   instructions: string;
   name: string;
   phone: string;
@@ -16,18 +26,26 @@ export type PlaceFrameOrderInput = {
   zone: string;
 };
 
-export type PlaceFrameOrderResult =
+export type PlacePrintOrderResult =
   | { ok: true; id: string; number: string; subtotal: number; shippingFee: number; total: number }
   | { ok: false; error: string };
 
 const FALLBACK = "অর্ডার করা যায়নি। আবার চেষ্টা করুন, অথবা আমাদের ফোন দিন।";
 
-/** Places a custom frame order (cash on delivery) and stores the names list with it. */
-export async function placeFrameOrder(input: PlaceFrameOrderInput): Promise<PlaceFrameOrderResult> {
-  const names = input.names.map((n) => n.trim()).filter(Boolean);
-  if (names.length === 0) return { ok: false, error: "অন্তত একটি নাম লিখুন।" };
-  if (names.length > MAX_FRAME_NAMES) return { ok: false, error: `এক অর্ডারে সর্বোচ্চ ${MAX_FRAME_NAMES}টি নাম দেওয়া যায়।` };
-  if (names.some((n) => n.length > MAX_NAME_LENGTH)) return { ok: false, error: "একটি নাম অনেক লম্বা হয়ে গেছে।" };
+/** Places a frame or nikahnama order (cash on delivery) and stores what to print with it. */
+export async function placePrintOrder(input: PlacePrintOrderInput): Promise<PlacePrintOrderResult> {
+  const names = input.kind === "frame" ? input.names.map((n) => n.trim()).filter(Boolean) : [];
+  if (input.kind === "frame") {
+    if (names.length === 0) return { ok: false, error: "অন্তত একটি নাম লিখুন।" };
+    if (names.length > MAX_FRAME_NAMES) return { ok: false, error: `এক অর্ডারে সর্বোচ্চ ${MAX_FRAME_NAMES}টি নাম দেওয়া যায়।` };
+    if (names.some((n) => n.length > MAX_NAME_LENGTH)) return { ok: false, error: "একটি নাম অনেক লম্বা হয়ে গেছে।" };
+  } else {
+    const d = input.details;
+    if (!d.groom?.trim() || !d.bride?.trim() || !d.date?.trim()) return { ok: false, error: "বর, কনের নাম আর বিয়ের তারিখ লিখুন।" };
+    if (!Number.isInteger(input.copies) || input.copies < 1 || input.copies > MAX_NIKAHNAMA_COPIES)
+      return { ok: false, error: `১ থেকে ${MAX_NIKAHNAMA_COPIES}টি কপি বেছে নিন।` };
+  }
+  if (Object.values(input.details).some((v) => v.length > MAX_DETAIL_LENGTH)) return { ok: false, error: "কিছু তথ্য অনেক লম্বা হয়ে গেছে।" };
 
   try {
     const supabase = await createClient();
@@ -36,11 +54,12 @@ export async function placeFrameOrder(input: PlaceFrameOrderInput): Promise<Plac
       fn: string,
       args: Record<string, unknown>
     ) => Promise<{ data: unknown; error: { message: string } | null }>;
-    const { data, error } = await rpc("place_frame_order", {
+    const { data, error } = await rpc("place_print_order", {
+      p_kind: input.kind,
       p_design: input.design,
       p_names: names,
-      p_institution: input.institution,
-      p_year: input.year,
+      p_details: input.details,
+      p_copies: input.kind === "nikahnama" ? input.copies : null,
       p_instructions: input.instructions,
       p_name: input.name,
       p_phone: input.phone,
@@ -72,6 +91,8 @@ const ERRORS: [string, string][] = [
   ["Add at least one name", "অন্তত একটি নাম লিখুন।"],
   ["Too many names", `এক অর্ডারে সর্বোচ্চ ${MAX_FRAME_NAMES}টি নাম দেওয়া যায়।`],
   ["A name is too long", "একটি নাম অনেক লম্বা হয়ে গেছে।"],
+  ["Add the groom, bride and date", "বর, কনের নাম আর বিয়ের তারিখ লিখুন।"],
+  ["Choose between 1 and 10 copies", `১ থেকে ${MAX_NIKAHNAMA_COPIES}টি কপি বেছে নিন।`],
   ["Name, phone and address are required", "আপনার নাম, ফোন নম্বর আর ঠিকানা দিন।"],
   ["Some details are too long", "কিছু তথ্য অনেক লম্বা হয়ে গেছে।"],
   ["Too many orders from this number", "এই নম্বর থেকে অনেকগুলো অর্ডার হয়েছে। অর্ডার করতে আমাদের ফোন দিন।"],

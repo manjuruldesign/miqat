@@ -3,8 +3,8 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Add, Bag2, BagHappy, Candle, ColorSwatch, Crown1, Diamonds, Drop, Edit2, Gift, Heart, Moon, ShoppingBag, Star1, Watch, ArrowDown2 } from "@/lib/iconsax";
-import { CUSTOM_FRAME_LABEL, CUSTOM_FRAME_PATH } from "@/lib/storefront/custom-frames-shared";
+import { Add, Bag2, BagHappy, Candle, ColorSwatch, Crown1, Diamonds, DocumentText, Drop, Edit2, Gift, Heart, Moon, ShoppingBag, Star1, Watch, ArrowDown2 } from "@/lib/iconsax";
+import { CUSTOM_FRAME_LABEL, CUSTOM_FRAME_PATH, NIKAHNAMA_LABEL, NIKAHNAMA_PATH } from "@/lib/storefront/custom-frames-shared";
 import type { Icon } from "iconsax-react";
 import type { ListingCategory } from "@/lib/storefront/listing";
 import { useStoreConfig } from "@/components/storefront/store-config";
@@ -52,6 +52,7 @@ const MEGA_MENU: Record<string, MegaMenuEntry> = {
   "gift-box": {
     subItems: [
       { label: CUSTOM_FRAME_LABEL, icon: Edit2, href: CUSTOM_FRAME_PATH },
+      { label: NIKAHNAMA_LABEL, icon: DocumentText, href: NIKAHNAMA_PATH },
       { label: "ঈদ গিফট বক্স", icon: Star1 },
       { label: "বিয়ের গিফট বক্স", icon: Diamonds },
       { label: "পাঞ্জাবি + ঘড়ি কম্বো", icon: Gift },

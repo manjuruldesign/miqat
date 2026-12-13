@@ -5,13 +5,17 @@ import { XClose } from "@/components/ui/x-close";
 
 import Link from "next/link";
 import { WHOLESALE_LIVE } from "@/lib/storefront/partners";
-import { CUSTOM_FRAME_LABEL, CUSTOM_FRAME_PATH } from "@/lib/storefront/custom-frames-shared";
+import { CUSTOM_FRAME_LABEL, CUSTOM_FRAME_PATH, NIKAHNAMA_LABEL, NIKAHNAMA_PATH } from "@/lib/storefront/custom-frames-shared";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight2, Bag, HambergerMenu, Headphone, Heart, User} from "@/lib/iconsax";
 import type { ListingCategory } from "@/lib/storefront/listing";
 
+const GIFT_PRINT_LINKS = [
+  { href: CUSTOM_FRAME_PATH, label: CUSTOM_FRAME_LABEL },
+  { href: NIKAHNAMA_PATH, label: NIKAHNAMA_LABEL },
+];
 
 const ACCOUNT = [
   { href: "/account", label: "আমার অ্যাকাউন্ট", icon: User },
@@ -73,7 +77,6 @@ export function MobileNav({ categories = [] }: { categories?: ListingCategory[] 
                 {menu.map((n) => {
                   const count = categories.find((c) => c.slug === n.slug)?.count;
                   const active = pathname === `/category/${n.slug}`;
-                  const framesActive = pathname.startsWith(CUSTOM_FRAME_PATH);
                   return (
                     <Fragment key={n.slug}>
                     <Link
@@ -88,17 +91,22 @@ export function MobileNav({ categories = [] }: { categories?: ListingCategory[] 
                         <ArrowRight2 data-motion="slide" size={16} variant="Linear" />
                       </span>
                     </Link>
-                    {n.slug === "gift-box" && (
-                      <Link
-                        href={CUSTOM_FRAME_PATH}
-                        className={`ml-4 flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] ${
-                          framesActive ? "bg-[#fdf1f4] font-medium text-[#750d2e]" : "text-[#525866] hover:bg-[#f9f9fb] hover:text-[#181b25]"
-                        }`}
-                      >
-                        <span>{CUSTOM_FRAME_LABEL}</span>
-                        <ArrowRight2 data-motion="slide" size={16} variant="Linear" />
-                      </Link>
-                    )}
+                    {n.slug === "gift-box" &&
+                      GIFT_PRINT_LINKS.map((l) => {
+                        const subActive = pathname.startsWith(l.href);
+                        return (
+                          <Link
+                            key={l.href}
+                            href={l.href}
+                            className={`ml-4 flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] ${
+                              subActive ? "bg-[#fdf1f4] font-medium text-[#750d2e]" : "text-[#525866] hover:bg-[#f9f9fb] hover:text-[#181b25]"
+                            }`}
+                          >
+                            <span>{l.label}</span>
+                            <ArrowRight2 data-motion="slide" size={16} variant="Linear" />
+                          </Link>
+                        );
+                      })}
                     </Fragment>
                   );
                 })}

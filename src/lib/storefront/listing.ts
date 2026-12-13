@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COMPARE_AT } from "./compare-at";
 import { productImages } from "./product-content";
-import { CUSTOM_FRAME_CATEGORY } from "./custom-frames-shared";
+import { CUSTOM_PRINT_CATEGORIES } from "./custom-frames-shared";
 
 export type ListingProduct = {
   id: string;
@@ -42,7 +42,7 @@ export async function getCategoriesWithCounts(
   }
 
   // The custom frame category has its own page and is linked from the gift box menu.
-  return (categories ?? []).filter((c) => c.slug !== CUSTOM_FRAME_CATEGORY).map((c) => ({
+  return (categories ?? []).filter((c) => !CUSTOM_PRINT_CATEGORIES.includes(c.slug)).map((c) => ({
     id: c.id,
     name: c.name,
     slug: c.slug,

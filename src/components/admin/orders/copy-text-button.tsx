@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
-export function CopyNamesButton({ names }: { names: string[] }) {
+export function CopyTextButton({ text, label }: { text: string; label: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <Button
@@ -12,7 +12,7 @@ export function CopyNamesButton({ names }: { names: string[] }) {
       size="small"
       onClick={async () => {
         try {
-          await navigator.clipboard.writeText(names.join("\n"));
+          await navigator.clipboard.writeText(text);
           setCopied(true);
           setTimeout(() => setCopied(false), 2000);
         } catch {
@@ -20,7 +20,7 @@ export function CopyNamesButton({ names }: { names: string[] }) {
         }
       }}
     >
-      {copied ? "Copied" : "Copy names"}
+      {copied ? "Copied" : label}
     </Button>
   );
 }
