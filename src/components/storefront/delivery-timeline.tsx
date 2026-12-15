@@ -71,14 +71,6 @@ function addDays(from: Date, days: number): Date {
 }
 
 const fmt = new Intl.DateTimeFormat("bn-BD", { day: "numeric", month: "long", timeZone: "UTC" });
-const fmtDay = new Intl.DateTimeFormat("bn-BD", { weekday: "long", timeZone: "UTC" });
-const fmtDate = new Intl.DateTimeFormat("bn-BD", { day: "numeric", timeZone: "UTC" });
-/** "১৮ থেকে ২০ ডিসেম্বর" in one month, "৩০ ডিসেম্বর থেকে ২ জানুয়ারি" across two. */
-const range = (a: Date, b: Date) => {
-  if (a.getTime() === b.getTime()) return fmt.format(a);
-  const sameMonth = a.getUTCMonth() === b.getUTCMonth() && a.getUTCFullYear() === b.getUTCFullYear();
-  return `${sameMonth ? fmtDate.format(a) : fmt.format(a)} থেকে ${fmt.format(b)}`;
-};
 const bnNumber = (n: number) => n.toLocaleString("bn-BD");
 
 export function DeliveryTimeline() {
@@ -150,35 +142,31 @@ export function DeliveryTimeline() {
 
   const packed = today ? addDays(today, PACK_DAYS) : null;
   // One estimate for all of Bangladesh, from Admin.
-  const etaMin = Math.min(...rules.zones.map((z) => z.eta_min));
   const etaMax = Math.max(...rules.zones.map((z) => z.eta_max));
-  const doorstep = today ? range(addDays(today, etaMin), addDays(today, etaMax)) : null;
+  const doorstep = today ? fmt.format(addDays(today, etaMax)) : null;
 
   const steps = [
     {
       icon: ShoppingCart,
       title: "আজ অর্ডার করুন",
-      date: today ? `${fmtDay.format(today)}, ${fmt.format(today)}` : null,
-      note: "পণ্য হাতে পেয়ে টাকা দিন",
+      date: today ? fmt.format(today) : null,
     },
     {
       icon: Box,
       title: "প্যাক করে courier-এ",
       date: packed ? fmt.format(packed) : null,
-      note: "যত্নে প্যাক করে পাঠানো হবে",
     },
     {
       icon: Home,
       title: "আপনার দরজায়",
       date: doorstep,
-      note: "সারা বাংলাদেশে পৌঁছে দেওয়া হবে",
     },
   ];
 
   return (
     <section
       ref={ref}
-      className="delivery-timeline flex w-full flex-col gap-10 bg-[#161616] px-5 py-12 text-white md:px-10 md:py-16 lg:flex-row lg:items-center lg:gap-16 lg:px-20 lg:py-20"
+      className="delivery-timeline flex w-full flex-col justify-center gap-10 bg-[#161616] px-5 py-12 text-white md:min-h-[520px] md:px-10 md:py-16 lg:min-h-[640px] lg:flex-row lg:items-center lg:gap-16 lg:px-20 lg:py-20"
     >
       <div className="flex flex-col gap-3 lg:w-[38%]">
         <h2 className="font-display text-[26px] font-medium leading-[1.45] text-white md:text-[32px]">
@@ -218,7 +206,6 @@ export function DeliveryTimeline() {
                   <p className="delivery-step-date mt-1 text-[20px] font-medium leading-[1.4] md:text-[22px]" aria-live="polite">
                     {s.date ?? <span className="inline-block h-5 w-28 animate-pulse rounded bg-white/10" />}
                   </p>
-                  {s.note && <p className="delivery-step-note mt-2 max-w-[220px] text-[13px] leading-[1.55]">{s.note}</p>}
                 </div>
               </li>
             );
