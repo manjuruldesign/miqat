@@ -564,3 +564,55 @@ body {
     animation-name: none;
   }
 }
+
+/* Delivery timeline: truck drives along the track and the steps light up one by one when the section is in view. */
+.delivery-timeline .delivery-track-fill {
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 2.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.delivery-timeline .delivery-truck {
+  left: 50%;
+  top: 0%;
+  transition: top 2.4s cubic-bezier(0.4, 0, 0.2, 1), left 2.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.delivery-timeline[data-in-view="true"] .delivery-track-fill {
+  transform: scaleY(1);
+}
+.delivery-timeline[data-in-view="true"] .delivery-truck {
+  top: 100%;
+}
+.delivery-timeline .delivery-step-dot {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+  transition-delay: calc(var(--step) * 1.1s);
+}
+.delivery-timeline[data-in-view="true"] .delivery-step-dot {
+  background-color: #89122e;
+  border-color: #89122e;
+  color: #fff;
+  transform: scale(1.06);
+}
+@media (min-width: 768px) {
+  .delivery-timeline .delivery-track-fill {
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .delivery-timeline[data-in-view="true"] .delivery-track-fill {
+    transform: scaleX(1);
+  }
+  .delivery-timeline .delivery-truck {
+    top: 50%;
+    left: 0%;
+  }
+  .delivery-timeline[data-in-view="true"] .delivery-truck {
+    top: 50%;
+    left: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .delivery-timeline .delivery-track-fill,
+  .delivery-timeline .delivery-truck,
+  .delivery-timeline .delivery-step-dot {
+    transition: none;
+  }
+}

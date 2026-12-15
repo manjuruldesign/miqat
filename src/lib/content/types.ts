@@ -7,9 +7,10 @@ export type HomeSectionKey =
   | "moments"
   | "seasonal"
   | "curated"
+  | "delivery"
+  | "stories"
   | "membership"
   | "bundles"
-  | "stories"
   | "giftbox";
 
 export const HOME_SECTION_INFO: Record<HomeSectionKey, { label: string; source: string; detail: string }> = {
@@ -19,9 +20,10 @@ export const HOME_SECTION_INFO: Record<HomeSectionKey, { label: string; source: 
   moments: { label: "Shop by moment", source: "Built-in", detail: "Jumu'ah, Eid, wedding, gifting…" },
   seasonal: { label: "Seasonal banner", source: "Banners", detail: "Countdown campaign (Eid)" },
   curated: { label: "Curated for you", source: "Catalog", detail: "Products picked by hand" },
+  delivery: { label: "Delivery timeline", source: "Built-in", detail: "Order, pack, doorstep dates" },
+  stories: { label: "Customer experiences", source: "Built-in", detail: "Real customer reviews (hidden while empty)" },
   membership: { label: "Membership", source: "Built-in", detail: "MIQAT points explainer" },
   bundles: { label: "Bundles", source: "Catalog", detail: "Bundle products" },
-  stories: { label: "Customer experiences", source: "Built-in", detail: "Customer stories" },
   giftbox: { label: "Gift box banner", source: "Banners", detail: "Full-width photo banner" },
 };
 
@@ -93,8 +95,8 @@ export type ContentKey = keyof ContentMap;
 
 export const DEFAULT_CONTENT: ContentMap = {
   homepage: {
-    // Membership (points) and sample customer stories stay hidden until they are real.
-    sections: (Object.keys(HOME_SECTION_INFO) as HomeSectionKey[]).map((key) => ({ key, visible: key !== "membership" && key !== "stories" })),
+    // Membership (points) stays hidden until it is real. Customer stories show once real reviews are added.
+    sections: (Object.keys(HOME_SECTION_INFO) as HomeSectionKey[]).map((key) => ({ key, visible: key !== "membership" })),
     hero: {
       heading: "জুম্মা থেকে ঈদ,\nআপনার পরিপাটি সাজ।",
       subheading: "পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স। যত্ন করে বাছাই করা, হাতে যাচাই করে পাঠানো।",

@@ -8,6 +8,7 @@ import { StrapExplorer } from "@/components/storefront/strap-explorer";
 import { MomentsSection } from "@/components/storefront/moments-section";
 import { RamadanBanner } from "@/components/storefront/ramadan-banner";
 import { CuratedSection } from "@/components/storefront/curated-section";
+import { DeliveryTimeline } from "@/components/storefront/delivery-timeline";
 import { BundlesSection } from "@/components/storefront/bundles-section";
 import { CustomerExperiences } from "@/components/storefront/customer-experiences";
 import { CUSTOMER_STORIES, STORIES_ARE_SAMPLES } from "@/lib/storefront/customer-stories";
@@ -50,6 +51,7 @@ export default async function Home() {
     moments: () => <MomentsSection products={(bundles ?? []).filter((p) => p.categorySlug === "watches" && p.inStock)} />,
     seasonal: () => (isLive(content.banners.seasonal, now) ? <RamadanBanner banner={content.banners.seasonal} /> : null),
     curated: () => (curated.length ? <CuratedSection products={curated} /> : null),
+    delivery: () => <DeliveryTimeline />,
     membership: () => <MembershipSection />,
     bundles: () => (SHOW_BUNDLES ? <BundlesSection products={bundles} /> : null),
     stories: () => <CustomerExperiences stories={CUSTOMER_STORIES} samples={STORIES_ARE_SAMPLES} />,
