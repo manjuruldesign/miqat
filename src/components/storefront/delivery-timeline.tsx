@@ -166,46 +166,49 @@ export function DeliveryTimeline() {
   return (
     <section
       ref={ref}
-      className="delivery-timeline flex w-full flex-col justify-center gap-10 bg-[#161616] px-5 py-12 text-white md:min-h-[520px] md:px-10 md:py-16 lg:min-h-[640px] lg:flex-row lg:items-center lg:gap-16 lg:px-20 lg:py-20"
+      className="delivery-timeline relative flex w-full flex-col justify-center gap-10 overflow-hidden px-5 py-12 text-white md:min-h-[520px] md:px-10 md:py-16 lg:min-h-[640px] lg:flex-row lg:items-center lg:gap-16 lg:px-20 lg:py-20"
     >
-      <div className="flex flex-col gap-3 lg:w-[38%]">
-        <h2 className="font-display text-[26px] font-medium leading-[1.45] text-white md:text-[32px]">
+      <div className="relative flex flex-col gap-4 lg:w-[36%]">
+        <span aria-hidden className="h-[2px] w-10 rounded-full bg-[#b08d57]" />
+        <h2 className="font-display text-[26px] font-medium leading-[1.45] text-white md:text-[34px]">
           আজকের অর্ডার,
           <br />
           কয়েক দিনেই আপনার হাতে
         </h2>
-        <p className="max-w-[460px] text-base leading-[1.7] text-white/60">
+        <p className="max-w-[440px] text-base leading-[1.7] text-white/60">
           আজ অর্ডার করলে কবে হাতে পাবেন, নিচে আজকের তারিখ ধরে দেখানো হলো। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি, ডেলিভারি চার্জ ৳{bnNumber(rules.flatFee)}।
         </p>
       </div>
 
-      <div className="relative flex-1">
-        {/* The road: a dashed line from the first step to the last (above the steps on wide screens,
-            down the left on phones). The travelled part turns brand red; the truck rides on --p (0 to 1). */}
-        <div className="delivery-road pointer-events-none absolute left-[22px] top-[22px] bottom-[60px] w-[2px] md:bottom-auto md:left-[calc(100%/6)] md:right-[calc(100%/6)] md:top-[14px] md:h-[2px] md:w-auto" aria-hidden>
-          <div className="delivery-dash absolute inset-0" />
-          <div className="delivery-dash delivery-dash-done absolute inset-0" />
-          <div className="delivery-truck-rail absolute inset-0">
-            <span className="delivery-truck absolute">
-              <TruckMark />
+      {/* The route card. The road runs through the three stop markers; the truck drives on it
+          (left to right on wide screens, top to bottom on phones) and rides on --p (0 to 1). */}
+      <div className="delivery-card relative flex-1 rounded-[28px] border border-white/10 px-5 py-8 md:px-8 md:py-10 lg:px-10 lg:py-12">
+        <ol className="relative grid auto-rows-[112px] pl-[76px] md:auto-rows-auto md:grid-cols-3 md:pl-0 md:pt-[52px]">
+          <li aria-hidden className="delivery-road pointer-events-none absolute left-[43px] top-[7px] h-[224px] w-[2px] md:left-[calc(100%/6)] md:right-[calc(100%/6)] md:top-[59px] md:h-[2px] md:w-auto">
+            <span className="delivery-dash absolute inset-0" />
+            <span className="delivery-dash-done absolute inset-0" />
+            <span className="delivery-truck-rail absolute inset-0">
+              <span className="delivery-truck absolute">
+                <TruckMark />
+              </span>
             </span>
-          </div>
-        </div>
-
-        <ol className="relative grid gap-10 pl-16 md:grid-cols-3 md:gap-6 md:pl-0 md:pt-14">
+          </li>
           {steps.map((s, i) => {
             const Icon = s.icon;
-            const on = i < lit;
+            const state = i < lit - 1 ? "past" : i === lit - 1 ? "current" : "future";
             return (
-              <li key={s.title} data-lit={on ? "true" : "false"} className="delivery-step flex flex-col gap-4 md:items-center md:text-center">
-                <span className="delivery-step-dot flex size-12 shrink-0 items-center justify-center rounded-full border">
-                  <Icon size={20} />
-                </span>
-                <div className="flex flex-col md:items-center">
-                  <p className="delivery-step-title text-sm font-medium leading-[1.5]">{s.title}</p>
-                  <p className="delivery-step-date mt-1 text-[20px] font-medium leading-[1.4] md:text-[22px]" aria-live="polite">
-                    {s.date ?? <span className="inline-block h-5 w-28 animate-pulse rounded bg-white/10" />}
-                  </p>
+              <li key={s.title} data-state={state} className="delivery-step relative flex flex-col md:items-center md:text-center">
+                <span aria-hidden className="delivery-step-dot absolute -left-10 top-0 size-4 rounded-full md:static md:mb-7" />
+                <div className="flex items-start gap-4 md:flex-col md:items-center md:gap-4">
+                  <span className="delivery-step-icon flex size-11 shrink-0 items-center justify-center rounded-2xl border">
+                    <Icon size={20} />
+                  </span>
+                  <div className="flex flex-col md:items-center">
+                    <p className="delivery-step-title text-sm font-medium leading-[1.5]">{s.title}</p>
+                    <p className="delivery-step-date mt-1 font-display text-[22px] font-medium leading-[1.35] md:text-[26px] lg:text-[30px]" aria-live="polite">
+                      {s.date ?? <span className="inline-block h-6 w-28 animate-pulse rounded bg-white/10" />}
+                    </p>
+                  </div>
                 </div>
               </li>
             );
