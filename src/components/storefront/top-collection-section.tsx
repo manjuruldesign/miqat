@@ -12,22 +12,16 @@ export function TopCollectionSection({ products }: { products: ShopProduct[] }) 
   if (products.length === 0) return null;
 
   return (
-    <section className="w-full bg-white px-5 py-10 md:px-10 md:py-14 lg:px-20 lg:py-16">
-      <div className="mb-6 flex items-end justify-between gap-4 md:mb-10">
-        <div className="flex flex-col gap-2">
-          <h2 className="font-display text-[28px] font-medium leading-tight tracking-[-0.4px] text-[var(--color-text-primary,#181b25)] md:text-[36px] lg:text-[44px]">
-            সবার পছন্দের সংগ্রহ
-          </h2>
-          <p className="text-sm text-[var(--color-text-secondary,#525866)] md:text-base">
-            যা মানুষ বারবার বেছে নিচ্ছে, নিজের জন্য আর প্রিয়জনের জন্য।
-          </p>
-        </div>
-        <Link
-          href="/search"
-          className="group flex shrink-0 items-center gap-2 whitespace-nowrap border-b border-current pb-1 text-sm font-medium text-[var(--color-text-primary,#181b25)] md:text-base"
-        >
+    <section className="flex w-full flex-col gap-6 bg-white px-5 pb-8 pt-12 md:gap-10 md:px-10 md:pb-10 md:pt-16 lg:gap-12 lg:px-20 lg:pb-12 lg:pt-20">
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:text-[28px]">
+          Top collections
+        </h2>
+        <Link href="/search" className="group flex items-center gap-3 text-base font-medium leading-[1.5] text-[#750d2f] md:text-lg">
           সব দেখুন
-          <ArrowRight data-motion="slide" size={18} variant="Linear" />
+          <span className="flex size-6 items-center justify-center rounded-full bg-[#fff5f0] transition-transform group-hover:translate-x-0.5">
+            <ArrowRight data-motion="slide" size={16} variant="Linear" />
+          </span>
         </Link>
       </div>
 
