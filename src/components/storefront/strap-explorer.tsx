@@ -7,7 +7,6 @@ import { Bag } from "@/lib/iconsax";
 import type { ShopProduct } from "@/lib/storefront/shop-catalog";
 import { LAUNCH_OFFER_LABEL } from "@/lib/storefront/offers";
 import { hasStrap, strapHref } from "@/lib/storefront/straps";
-import { CardAddLink, CardWishlistButton } from "./card-actions";
 
 type Strap = {
   key: string;
@@ -88,44 +87,37 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
               <ul className="grid flex-1 grid-cols-2 gap-3 sm:gap-4">
                 {items.map((p) => (
                   <li key={p.id} className="flex min-w-0">
-                    <div className="flex w-full flex-col gap-2 md:gap-3">
-                      <div className="relative flex w-full flex-col lg:flex-1">
-                        <Link href={`/product/${p.slug}`} aria-label={p.name} className="group relative block aspect-square w-full overflow-hidden rounded-[16px] bg-[#f4f4f4] lg:aspect-auto lg:min-h-[240px] lg:flex-1">
-                          {p.image ? (
-                            <Image
-                              src={p.image}
-                              alt={p.name}
-                              fill
-                              sizes="(min-width: 1024px) 22vw, 50vw"
-                              className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-                            />
-                          ) : (
-                            <span className="absolute inset-0 flex items-center justify-center text-[#cacfd8]">
-                              <Bag size={32} variant="Linear" />
-                            </span>
-                          )}
-                          {p.offerEndsAt && (
-                            <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-[#89122e] px-2 py-0.5 text-[10px] font-medium text-white md:text-xs">
-                              {LAUNCH_OFFER_LABEL}
-                            </span>
-                          )}
-                        </Link>
-                        <CardWishlistButton
-                          item={{ slug: p.slug, name: p.name, price: p.price, compareAt: p.compareAt, image: p.image }}
-                          className="absolute right-2 top-2 md:right-3 md:top-3"
-                        />
-                      </div>
-                      <Link href={`/product/${p.slug}`} className="line-clamp-2 text-xs font-medium text-[#181b25] hover:underline md:text-sm">{p.name}</Link>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="flex min-w-0 flex-wrap items-center gap-x-2">
-                          <span className="text-xs font-medium text-[#d54033] md:text-sm">{p.price !== null ? formatBDT(p.price) : "-"}</span>
-                          {p.price !== null && p.compareAt !== null && p.compareAt > p.price && (
+                    <Link href={`/product/${p.slug}`} className="group flex w-full flex-col gap-2 md:gap-3">
+                      <span className="relative block aspect-square w-full overflow-hidden rounded-[16px] bg-[#f4f4f4] lg:aspect-auto lg:min-h-[240px] lg:flex-1">
+                        {p.image ? (
+                          <Image
+                            src={p.image}
+                            alt={p.name}
+                            fill
+                            sizes="(min-width: 1024px) 22vw, 50vw"
+                            className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                          />
+                        ) : (
+                          <span className="absolute inset-0 flex items-center justify-center text-[#cacfd8]">
+                            <Bag size={32} variant="Linear" />
+                          </span>
+                        )}
+                        {p.offerEndsAt && (
+                          <span className="absolute left-2 top-2 rounded-full bg-[#89122e] px-2 py-0.5 text-[10px] font-medium text-white md:text-xs">
+                            {LAUNCH_OFFER_LABEL}
+                          </span>
+                        )}
+                      </span>
+                      <span className="line-clamp-2 text-xs font-medium text-[#181b25] group-hover:underline md:text-sm">{p.name}</span>
+                      {p.price !== null && (
+                        <span className="flex flex-wrap items-center gap-x-2">
+                          <span className="text-xs font-medium text-[#d54033] md:text-sm">{formatBDT(p.price)}</span>
+                          {p.compareAt !== null && p.compareAt > p.price && (
                             <s className="text-xs text-[#99a0ae]">{formatBDT(p.compareAt)}</s>
                           )}
                         </span>
-                        <CardAddLink slug={p.slug} name={p.name} />
-                      </div>
-                    </div>
+                      )}
+                    </Link>
                   </li>
                 ))}
               </ul>

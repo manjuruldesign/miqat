@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Bag } from "@/lib/iconsax";
 import { LAUNCH_OFFER_LABEL } from "@/lib/storefront/offers";
-import { CardAddLink, CardWishlistButton } from "./card-actions";
 
 function formatBDT(value: number) {
   return `৳${value.toLocaleString("en-US")}`;
@@ -41,46 +40,37 @@ export function TopCollectionSection({ products, title = "Top collections" }: { 
         {products.map((p) => {
           const onSale = p.price !== null && p.compareAt !== null && p.compareAt > p.price;
           return (
-            <div key={p.id} className="flex min-w-0 flex-col gap-3 md:gap-4">
+            <Link key={p.id} href={`/product/${p.slug}`} className="group flex min-w-0 flex-col gap-3 md:gap-4">
               <div className="relative aspect-square w-full overflow-hidden rounded-[20px] bg-[#f4f4f4]">
-                <Link href={`/product/${p.slug}`} aria-label={p.name} className="group absolute inset-0">
-                  {p.image ? (
-                    <Image
-                      src={p.image}
-                      alt={p.name}
-                      fill
-                      sizes="(min-width: 1024px) 33vw, 50vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <span className="absolute inset-0 flex items-center justify-center text-[#cacfd8]">
-                      <Bag size={56} variant="Linear" />
-                    </span>
-                  )}
-                </Link>
+                {p.image ? (
+                  <Image
+                    src={p.image}
+                    alt={p.name}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, 50vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <span className="absolute inset-0 flex items-center justify-center text-[#cacfd8]">
+                    <Bag size={56} variant="Linear" />
+                  </span>
+                )}
                 {onSale && (
-                  <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-[var(--color-primary-500,#89122e)] px-3 py-1 text-xs font-medium text-white md:left-4 md:top-4">
+                  <span className="absolute left-3 top-3 rounded-full bg-[var(--color-primary-500,#89122e)] px-3 py-1 text-xs font-medium text-white md:left-4 md:top-4">
                     {p.offerEndsAt ? LAUNCH_OFFER_LABEL : "ছাড়"}
                   </span>
                 )}
-                <CardWishlistButton
-                  item={{ slug: p.slug, name: p.name, price: p.price, compareAt: p.compareAt, image: p.image }}
-                  className="absolute right-3 top-3 md:right-4 md:top-4"
-                />
               </div>
               <div className="flex flex-col gap-1">
-                <Link href={`/product/${p.slug}`} className="truncate text-sm font-medium text-[var(--color-text-primary,#181b25)] hover:underline md:text-lg">
+                <p className="truncate text-sm font-medium text-[var(--color-text-primary,#181b25)] group-hover:underline md:text-lg">
                   {p.name}
-                </Link>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span className="text-sm font-medium text-[#d54033] md:text-base">{p.price !== null ? formatBDT(p.price) : "-"}</span>
-                    {onSale && <span className="text-xs text-[#99a0ae] line-through md:text-sm">{formatBDT(p.compareAt!)}</span>}
-                  </div>
-                  <CardAddLink slug={p.slug} name={p.name} />
+                </p>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-medium text-[#d54033] md:text-base">{p.price !== null ? formatBDT(p.price) : "-"}</span>
+                  {onSale && <span className="text-xs text-[#99a0ae] line-through md:text-sm">{formatBDT(p.compareAt!)}</span>}
                 </div>
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>

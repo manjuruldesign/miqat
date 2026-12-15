@@ -11,7 +11,6 @@ import { CATEGORY_LABEL, MOMENTS, MOMENT_LABEL, type Moment, type ShopProduct } 
 import { isViewerSignedIn, toggleWishlist, useBag } from "@/components/storefront/bag-store";
 import { LAUNCH_OFFER_LABEL } from "@/lib/storefront/offers";
 import { STRAP_TYPES, hasStrap } from "@/lib/storefront/straps";
-import { CardAddLink } from "@/components/storefront/card-actions";
 
 const PAGE_SIZE = 12;
 const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
@@ -174,13 +173,10 @@ function ProductTile({ p }: { p: ShopProduct }) {
         <Link href={href} className="truncate text-sm leading-5 text-[#181b25] hover:text-[#750d2e]">
           {p.name}
         </Link>
-        <div className="flex items-center justify-between gap-2">
-          <p className="flex min-w-0 items-center gap-2 whitespace-nowrap">
-            <span className="text-sm leading-5 text-[#d54033]">{p.price !== null ? bdt(p.price) : "-"}</span>
-            {onSale && <s className="text-xs leading-4 text-[#99a0ae]">{bdt(p.compareAt!)}</s>}
-          </p>
-          <CardAddLink slug={p.slug} name={p.name} />
-        </div>
+        <p className="flex items-center gap-2 whitespace-nowrap">
+          <span className="text-sm leading-5 text-[#d54033]">{p.price !== null ? bdt(p.price) : "-"}</span>
+          {onSale && <s className="text-xs leading-4 text-[#99a0ae]">{bdt(p.compareAt!)}</s>}
+        </p>
       </div>
     </li>
   );
