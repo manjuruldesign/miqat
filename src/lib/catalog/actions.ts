@@ -51,6 +51,16 @@ function contentColumns(input: ProductFormInput) {
 }
 
 /**
+ * Saves the launch-offer end time on its own, so products still save before the database update that adds the
+ * column is applied. Clearing it never fails a save; setting it explains what is missing.
+ */
+async function saveOfferEnd(supabase: Awaited<ReturnType<typeof createClient>>, productId: string, value: string | null) {
+  const { error } = await supabase.from("products").update({ offer_ends_at: value }).eq("id", productId);
+  if (error && value) return "The launch offer end date needs the database update (20261216_launch_offer_end_date) first. Everything else was saved.";
+  return null;
+}
+
+/**
  * Makes product_images match the form: removes photos taken out, inserts new
  * ones, and rewrites sort order (first photo = cover). Runs before any status
  * change so the publish trigger counts the final set.
@@ -123,6 +133,11 @@ function validate(
     if (!Number.isFinite(cap) || cap <= 0) errors.compare_at_price = "Previous price must be greater than 0.";
     else if (Number.isFinite(minPrice) && cap <= minPrice)
       errors.compare_at_price = "Previous price must be higher than the selling price, or leave it empty.";
+  }
+  const offerEnd = input.content.offer_ends_at;
+  if (offerEnd) {
+    if (Number.isNaN(Date.parse(offerEnd))) errors.offer_ends_at = "Pick a valid date and time.";
+    else if (cap == null) errors.offer_ends_at = "Add the regular price as the previous price first. The selling price is the offer price.";
   }
   if (input.seo.seo_title.trim().length > SEO_TITLE_MAX)
     errors.seo_title = `Keep the meta title to ${SEO_TITLE_MAX} characters or fewer.`;
@@ -205,6 +220,14 @@ export async function createProduct(input: ProductFormInput): Promise<ActionResu
     if (error) {
       revalidatePath("/admin/products");
       return { success: false, error: `Product saved as a draft. ${error.message}` };
+    }
+  }
+
+  if (input.content.offer_ends_at) {
+    const offerError = await saveOfferEnd(supabase, product.id, input.content.offer_ends_at);
+    if (offerError) {
+      revalidatePath("/admin/products");
+      return { success: false, error: offerError };
     }
   }
 
@@ -306,6 +329,13 @@ export async function updateProduct(id: string, input: ProductFormInput): Promis
     .update({ status: input.status })
     .eq("id", id);
   if (statusError) return { success: false, error: statusError.message };
+
+  const offerError = await saveOfferEnd(supabase, id, input.content.offer_ends_at);
+  if (offerError) {
+    revalidatePath("/admin/products");
+    revalidateTag("catalog", "max");
+    return { success: false, error: offerError };
+  }
 
   revalidatePath("/admin/products");
 

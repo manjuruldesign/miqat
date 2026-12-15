@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COMPARE_AT } from "./compare-at";
+import { applyOffer, fetchOfferEnds } from "./offers";
 import { productImages } from "./product-content";
 import { CUSTOM_PRINT_CATEGORIES } from "./custom-frames-shared";
 
@@ -68,6 +69,8 @@ export type ShopProduct = {
   categoryLabel: string | null;
   price: number | null;
   compareAt: number | null;
+  /** Launch offer end time while the offer runs (badge shows), else null. */
+  offerEndsAt: string | null;
   image: string | null;
   inStock: boolean;
   isBundle: boolean;
@@ -98,6 +101,7 @@ export function coverImage(images: { url: string; sort_order: number | null }[] 
 
 /** The whole active catalog — small enough to filter in the browser. */
 export async function getShopCatalog(supabase: SupabaseClient): Promise<ShopProduct[]> {
+  const offers = fetchOfferEnds(supabase);
   const { data } = await supabase
     .from("products")
     .select(
@@ -109,10 +113,16 @@ export async function getShopCatalog(supabase: SupabaseClient): Promise<ShopProd
   // Frame and nikahnama designs are ordered from their own pages with names or couple details, not added to the bag.
   const isPrint = (r: Row) => CUSTOM_PRINT_CATEGORIES.includes((Array.isArray(r.categories) ? r.categories[0] : r.categories)?.slug ?? "");
   const rows = ((data ?? []) as Row[]).filter((r) => !isPrint(r)).sort((a, b) => rank(a.slug) - rank(b.slug));
+  const offerEnds = await offers;
   return rows.map((r) => {
     const c = Array.isArray(r.categories) ? r.categories[0] : r.categories;
     const prices = (r.product_variants ?? []).filter((v) => v.is_active).map((v) => Number(v.selling_price));
-    const price = prices.length ? Math.min(...prices) : null;
+    const offer = applyOffer(
+      prices.length ? Math.min(...prices) : null,
+      r.compare_at_price != null ? Number(r.compare_at_price) : COMPARE_AT[r.slug] ?? null,
+      offerEnds[r.slug],
+    );
+    const price = offer.price;
     const cat = c?.slug ?? null;
     const isBundle = r.slug.endsWith("-bundle");
     return {
@@ -123,7 +133,8 @@ export async function getShopCatalog(supabase: SupabaseClient): Promise<ShopProd
       categorySlug: cat,
       categoryLabel: cat ? CATEGORY_LABEL[cat] ?? c?.name ?? null : null,
       price,
-      compareAt: r.compare_at_price != null ? Number(r.compare_at_price) : COMPARE_AT[r.slug] ?? null,
+      compareAt: offer.compareAt,
+      offerEndsAt: offer.offerEndsAt,
       image:
         coverImage(r.product_images) ??
         productImages(r.slug, [])[0] ??

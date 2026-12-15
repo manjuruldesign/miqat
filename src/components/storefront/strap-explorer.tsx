@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Bag } from "@/lib/iconsax";
 import type { ShopProduct } from "@/lib/storefront/shop-catalog";
+import { LAUNCH_OFFER_LABEL } from "@/lib/storefront/offers";
 
 type Strap = {
   key: string;
@@ -115,6 +116,11 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
                         ) : (
                           <span className="absolute inset-0 flex items-center justify-center text-[#cacfd8]">
                             <Bag size={32} variant="Linear" />
+                          </span>
+                        )}
+                        {p.offerEndsAt && (
+                          <span className="absolute left-2 top-2 rounded-full bg-[#89122e] px-2 py-0.5 text-[10px] font-medium text-white md:text-xs">
+                            {LAUNCH_OFFER_LABEL}
                           </span>
                         )}
                       </span>

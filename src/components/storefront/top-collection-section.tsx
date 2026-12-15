@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Bag } from "@/lib/iconsax";
+import { LAUNCH_OFFER_LABEL } from "@/lib/storefront/offers";
 
 function formatBDT(value: number) {
   return `৳${value.toLocaleString("en-US")}`;
@@ -12,6 +13,8 @@ type CollectionProduct = {
   name: string;
   price: number | null;
   compareAt: number | null;
+  /** Set while a launch offer runs: the badge reads "Launch offer". */
+  offerEndsAt?: string | null;
   image: string | null;
 };
 
@@ -54,7 +57,7 @@ export function TopCollectionSection({ products, title = "Top collections" }: { 
                 )}
                 {onSale && (
                   <span className="absolute left-3 top-3 rounded-full bg-[var(--color-primary-500,#89122e)] px-3 py-1 text-xs font-medium text-white md:left-4 md:top-4">
-                    ছাড়
+                    {p.offerEndsAt ? LAUNCH_OFFER_LABEL : "ছাড়"}
                   </span>
                 )}
               </div>

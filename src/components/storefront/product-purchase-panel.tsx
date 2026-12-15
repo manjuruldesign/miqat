@@ -9,6 +9,7 @@ import { Add, Minus, Money, Refresh2, Truck } from "@/lib/iconsax";
 import { AddedToCartModal, type AddedItem } from "@/components/storefront/product/bag-modals";
 import type { ProductDetail } from "@/lib/storefront/listing";
 import { useDeliveryRules, useStoreConfig } from "@/components/storefront/store-config";
+import { LAUNCH_OFFER_LABEL, offerEndLabel } from "@/lib/storefront/offers";
 
 const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
@@ -120,7 +121,13 @@ export function ProductPurchasePanel({
             <div className="flex flex-wrap items-center gap-x-3 tracking-[-0.1px]">
               <span className="text-[28px] font-medium leading-9 text-[#d54033]">{price !== null ? bdt(price) : "-"}</span>
               {onSale && <s className="text-lg leading-7 text-[#99a0ae]">{bdt(product.compareAtPrice!)}</s>}
+              {onSale && product.offerEndsAt && (
+                <span className="rounded-full bg-[#89122e] px-3 py-1 text-xs font-medium text-white">{LAUNCH_OFFER_LABEL}</span>
+              )}
             </div>
+            {onSale && product.offerEndsAt && (
+              <p className="text-sm leading-5 text-[#525866]">অফার চলবে {offerEndLabel(product.offerEndsAt)} পর্যন্ত, তারপর আগের দাম।</p>
+            )}
           </div>
           {/* On mobile these float on the photo instead (see ProductGallery actions). */}
           <div className="hidden lg:flex">

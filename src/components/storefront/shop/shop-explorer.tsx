@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowDown2, ArrowLeft2, ArrowRight2, Bag, Filter, Heart} from "@/lib/iconsax";
 import { CATEGORY_LABEL, MOMENTS, MOMENT_LABEL, type Moment, type ShopProduct } from "@/lib/storefront/shop-catalog";
 import { isViewerSignedIn, toggleWishlist, useBag } from "@/components/storefront/bag-store";
+import { LAUNCH_OFFER_LABEL } from "@/lib/storefront/offers";
 
 const PAGE_SIZE = 12;
 const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
@@ -152,7 +153,7 @@ function ProductTile({ p }: { p: ShopProduct }) {
           )}
         </Link>
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3">
-          {onSale ? <span className="flex h-7 items-center rounded-full bg-[#89122e] px-3 text-sm font-medium text-white">{off}% off</span> : <span />}
+          {onSale ? <span className="flex h-7 items-center rounded-full bg-[#89122e] px-3 text-sm font-medium text-white">{p.offerEndsAt ? LAUNCH_OFFER_LABEL : `${off}% off`}</span> : <span />}
           <button
             type="button"
             onClick={like}

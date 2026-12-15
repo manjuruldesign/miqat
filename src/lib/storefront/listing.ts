@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COMPARE_AT } from "./compare-at";
+import { applyOffer, fetchOfferEnds, offerEnded, type OfferEnds } from "./offers";
 import { productImages } from "./product-content";
 import { CUSTOM_PRINT_CATEGORIES } from "./custom-frames-shared";
 
@@ -11,6 +12,8 @@ export type ListingProduct = {
   categoryName: string | null;
   price: number | null;
   compareAtPrice: number | null;
+  /** Launch offer end time while the offer runs, else null. */
+  offerEndsAt: string | null;
   /** Admin-uploaded cover photo, else the static fallback (may be null). */
   image: string | null;
   /** Any active, sellable variant exists for this product. */
@@ -72,10 +75,11 @@ function mapRow(row: {
   product_variants: { selling_price: number; is_active: boolean }[] | null;
   compare_at_price?: number | null;
   product_images?: { url: string; sort_order: number | null }[] | null;
-}): ListingProduct {
+}, offerEnds: OfferEnds = {}): ListingProduct {
   const variants = row.product_variants ?? [];
   const activePrices = variants.filter((v) => v.is_active).map((v) => Number(v.selling_price));
-  const price = activePrices.length > 0 ? Math.min(...activePrices) : null;
+  const offer = applyOffer(activePrices.length > 0 ? Math.min(...activePrices) : null, compareAt(row.slug, row.compare_at_price), offerEnds[row.slug]);
+  const price = offer.price;
   const category = row.categories;
   const categoryName = Array.isArray(category) ? category[0]?.name ?? null : category?.name ?? null;
 
@@ -86,7 +90,8 @@ function mapRow(row: {
     categoryId: row.category_id,
     categoryName,
     price,
-    compareAtPrice: compareAt(row.slug, row.compare_at_price),
+    compareAtPrice: offer.compareAt,
+    offerEndsAt: offer.offerEndsAt,
     image: coverOf(row.product_images) ?? productImages(row.slug, [])[0] ?? null,
     inStock: activePrices.length > 0,
   };
@@ -103,7 +108,8 @@ export async function getProductsByCategory(
     .eq("category_id", categoryId)
     .eq("status", "active");
 
-  return (data ?? []).map(mapRow);
+  const offerEnds = await fetchOfferEnds(supabase);
+  return (data ?? []).map((row) => mapRow(row, offerEnds));
 }
 
 /** Active products matching a free-text query (name match), for /search. */
@@ -122,9 +128,10 @@ export async function searchProducts(
 
   // Name matches first, matching the search panel's ordering.
   const lower = safe.toLowerCase();
+  const offerEnds = await fetchOfferEnds(supabase);
   return (data ?? [])
     .sort((a, b) => Number(!a.name.toLowerCase().includes(lower)) - Number(!b.name.toLowerCase().includes(lower)))
-    .map(mapRow);
+    .map((row) => mapRow(row, offerEnds));
 }
 
 export type ProductVariantOption = {
@@ -143,6 +150,8 @@ export type ProductDetail = {
   categoryName: string | null;
   categorySlug: string | null;
   compareAtPrice: number | null;
+  /** Launch offer end time while the offer runs (badge and end date show), else null. */
+  offerEndsAt: string | null;
   variants: ProductVariantOption[];
   /** Image URLs from product_images, in sort order (may be empty). */
   images: string[];
@@ -181,6 +190,10 @@ export async function getProductBySlug(
 
   if (!data) return null;
 
+  const offerEnds = (await fetchOfferEnds(supabase, [data.slug]))[data.slug];
+  const regular = compareAt(data.slug, data.compare_at_price);
+  const ended = offerEnded(offerEnds);
+
   const category = data.categories as { name: string; slug: string } | { name: string; slug: string }[] | null;
   const categoryObj = Array.isArray(category) ? category[0] ?? null : category;
 
@@ -193,7 +206,8 @@ export async function getProductBySlug(
     .map((v) => ({
       id: v.id,
       label: v.variant_label ?? "Default",
-      price: Number(v.selling_price),
+      // Offer over: no option sells below the regular price.
+      price: ended && regular !== null ? Math.max(Number(v.selling_price), regular) : Number(v.selling_price),
       inStock: v.is_active,
     }))
     .sort((a, b) => sizeRank(a.label) - sizeRank(b.label) || a.price - b.price);
@@ -210,7 +224,11 @@ export async function getProductBySlug(
     categoryId: data.category_id,
     categoryName: categoryObj?.name ?? null,
     categorySlug: categoryObj?.slug ?? null,
-    compareAtPrice: compareAt(data.slug, data.compare_at_price),
+    ...(() => {
+      const low = variants.filter((v) => v.inStock).map((v) => v.price);
+      const offer = applyOffer(low.length ? Math.min(...low) : null, regular, offerEnds);
+      return { compareAtPrice: ended ? null : regular, offerEndsAt: offer.offerEndsAt };
+    })(),
     variants,
     images: sortedImages.map((i) => i.url),
     imageAlts: sortedImages.map((i) => i.alt_text ?? null),
@@ -251,7 +269,8 @@ export async function getRelatedProducts(
           .limit(limit)
       ).data ?? []
     : [];
-  if (same.length >= limit) return same.map(mapRow);
+  const offerEnds = await fetchOfferEnds(supabase);
+  if (same.length >= limit) return same.map((row) => mapRow(row, offerEnds));
 
   // Top up with other active products so the rail is never half-empty.
   const { data: others } = await supabase
@@ -263,7 +282,7 @@ export async function getRelatedProducts(
     .limit(limit * 3);
   const seen = new Set(same.map((p) => p.id));
   const fill = (others ?? []).filter((p) => !seen.has(p.id) && !p.slug.endsWith("-bundle")).slice(0, limit - same.length);
-  return [...same, ...fill].map(mapRow);
+  return [...same, ...fill].map((row) => mapRow(row, offerEnds));
 }
 
 /** A slice of the active catalog (used for the account wishlist). */
@@ -274,7 +293,8 @@ export async function getActiveProducts(supabase: SupabaseClient, limit = 9): Pr
     .eq("status", "active")
     .order("created_at", { ascending: true })
     .limit(limit);
-  return (data ?? []).map(mapRow);
+  const offerEnds = await fetchOfferEnds(supabase);
+  return (data ?? []).map((row) => mapRow(row, offerEnds));
 }
 
 /** Clothing sizes in wearing order (S, M, L, XL, XXL…); other options keep price order. */
