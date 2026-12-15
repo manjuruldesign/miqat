@@ -73,6 +73,31 @@ function addDays(from: Date, days: number): Date {
 const fmt = new Intl.DateTimeFormat("bn-BD", { day: "numeric", month: "long", timeZone: "UTC" });
 const bnNumber = (n: number) => n.toLocaleString("bn-BD");
 
+/**
+ * The same three dates as the homepage timeline (today, handed to the courier, at the door), for other
+ * blocks such as the product page. Null until the visitor's device has worked out today.
+ */
+export function useDeliveryDates() {
+  const rules = useDeliveryRules();
+  const [today, setToday] = useState<Date | null>(null);
+  useEffect(() => {
+    const tick = () => setToday((prev) => {
+      const next = dhakaToday();
+      return prev && prev.getTime() === next.getTime() ? prev : next;
+    });
+    tick();
+    const id = window.setInterval(tick, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+  const etaMax = Math.max(...rules.zones.map((z) => z.eta_max));
+  return {
+    today: today ? fmt.format(today) : null,
+    packed: today ? fmt.format(addDays(today, PACK_DAYS)) : null,
+    doorstep: today ? fmt.format(addDays(today, etaMax)) : null,
+    flatFee: rules.flat ? bnNumber(rules.flatFee) : null,
+  };
+}
+
 export function DeliveryTimeline() {
   const rules = useDeliveryRules();
   const ref = useRef<HTMLElement>(null);

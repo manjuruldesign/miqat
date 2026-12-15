@@ -21,6 +21,7 @@ import { isLive } from "@/lib/content/types";
 import { requestTime } from "@/lib/content/time";
 import { ReviewSlider, SAMPLE_REVIEWS } from "@/components/storefront/product/review-slider";
 import { ProductDetailsTabs } from "@/components/storefront/product/product-details-tabs";
+import { ProductDeliveryEstimate } from "@/components/storefront/product/product-delivery-estimate";
 import { PairsWellWith } from "@/components/storefront/product/pairs-well-with";
 import { detailKeysFor } from "@/lib/storefront/reviews";
 import { CATEGORY_LABEL } from "@/lib/storefront/shop-catalog";
@@ -157,6 +158,7 @@ export default async function ProductPage({ params }: Props) {
                 image={images[0] ?? null}
                 rating={{ average: summary.average, count: summary.count }}
               />
+              <ProductDeliveryEstimate />
               {reviews.length > 0 ? (
                 <ReviewSlider
                   reviews={reviews.filter((r) => r.body.trim()).slice(0, 8)}
