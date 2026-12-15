@@ -9,7 +9,6 @@ import type { ShopProduct } from "@/lib/storefront/shop-catalog";
 const MOMENTS = [
   {
     key: "jumuah",
-    tag: "সবচেয়ে জনপ্রিয়",
     title: "জুম্মার জন্য",
     watch: "miqat-heritage-leather",
     feature: true,
@@ -62,9 +61,6 @@ export function MomentsSection({ products }: { products: ShopProduct[] }) {
         >
           <div className="relative flex w-full items-end justify-between">
             <div className="flex flex-col gap-[10px]">
-              <span className="w-fit rounded-full border border-white/24 bg-white/16 px-[10px] py-1 text-xs font-medium text-white">
-                {feature.tag}
-              </span>
               <p className="font-display text-[26px] font-medium leading-[34px] md:text-[30px] md:leading-[38px] text-white">{feature.title}</p>
               {feature.watchName && <p className="text-sm font-medium text-white">{feature.watchName}</p>}
             </div>
