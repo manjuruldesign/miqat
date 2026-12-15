@@ -183,7 +183,7 @@ export function DeliveryTimeline() {
       {/* The route card. The road runs through the three stop markers; the truck drives on it
           (left to right on wide screens, top to bottom on phones) and rides on --p (0 to 1). */}
       <div className="delivery-card relative flex-1 rounded-[28px] border border-white/10 px-5 py-8 md:px-8 md:py-10 lg:px-10 lg:py-12">
-        <ol className="relative grid auto-rows-[112px] pl-[76px] md:auto-rows-auto md:grid-cols-3 md:pl-0 md:pt-[52px]">
+        <ol className="relative grid grid-rows-[112px_112px_auto] pl-[76px] md:grid-cols-3 md:grid-rows-none md:pl-0 md:pt-[52px]">
           <li aria-hidden className="delivery-road pointer-events-none absolute left-[43px] top-[7px] h-[224px] w-[2px] md:left-[calc(100%/6)] md:right-[calc(100%/6)] md:top-[59px] md:h-[2px] md:w-auto">
             <span className="delivery-dash absolute inset-0" />
             <span className="delivery-dash-done absolute inset-0" />
