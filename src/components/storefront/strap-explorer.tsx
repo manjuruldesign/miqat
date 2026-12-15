@@ -58,13 +58,14 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
   return (
     <section
       aria-labelledby="strap-title"
-      className="flex w-full flex-col gap-6 bg-white px-5 pb-8 pt-12 md:gap-10 md:px-10 md:pb-10 md:pt-16 lg:gap-12 lg:px-20 lg:pb-12 lg:pt-20"
+      className="flex w-full flex-col gap-6 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] px-5 pb-14 pt-12 md:gap-10 md:px-10 md:pb-16 md:pt-16 lg:gap-12 lg:px-20 lg:pb-20 lg:pt-20"
     >
       <h2 id="strap-title" className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:text-[28px]">
         Shop by strap
       </h2>
 
-      <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+      {/* White card on the soft gradient, like the old weekly picks. */}
+      <div className="grid gap-6 rounded-[24px] bg-white p-4 md:rounded-[32px] md:p-6 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:p-8">
         <div
           className={`relative flex aspect-[4/3] w-full flex-col justify-end overflow-hidden rounded-[24px] p-6 transition-[background] duration-500 md:p-10 lg:aspect-auto lg:min-h-[520px] ${strap.gradient}`}
         >
