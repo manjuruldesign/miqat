@@ -74,6 +74,8 @@ export type ShopProduct = {
   readyToGift: boolean;
   moments: Moment[];
   createdAt: string;
+  /** Labels of the active variants, e.g. "Brown leather". */
+  variantLabels: string[];
 };
 
 type Row = {
@@ -83,7 +85,7 @@ type Row = {
   description: string | null;
   created_at: string;
   categories: { name: string; slug: string } | { name: string; slug: string }[] | null;
-  product_variants: { selling_price: number; is_active: boolean }[] | null;
+  product_variants: { selling_price: number; is_active: boolean; variant_label: string | null }[] | null;
   compare_at_price: number | null;
   product_images: { url: string; sort_order: number | null }[] | null;
 };
@@ -99,7 +101,7 @@ export async function getShopCatalog(supabase: SupabaseClient): Promise<ShopProd
   const { data } = await supabase
     .from("products")
     .select(
-      "id, name, slug, description, created_at, compare_at_price, categories(name, slug), product_variants(selling_price, is_active), product_images(url, sort_order)"
+      "id, name, slug, description, created_at, compare_at_price, categories(name, slug), product_variants(selling_price, is_active, variant_label), product_images(url, sort_order)"
     )
     .eq("status", "active")
     .order("created_at", { ascending: true });
@@ -131,6 +133,7 @@ export async function getShopCatalog(supabase: SupabaseClient): Promise<ShopProd
       readyToGift: isBundle || cat === "gift-box",
       moments: momentsFor(r.slug, cat),
       createdAt: r.created_at,
+      variantLabels: (r.product_variants ?? []).filter((v) => v.is_active && v.variant_label).map((v) => v.variant_label as string),
     };
   });
 }

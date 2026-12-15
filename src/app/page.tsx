@@ -4,7 +4,7 @@ import { Navbar } from "@/components/storefront/navbar";
 import { Hero } from "@/components/storefront/hero";
 import { PromiseMarquee } from "@/components/storefront/promise-marquee";
 import { TopCollectionSection } from "@/components/storefront/top-collection-section";
-import { FlashDealsSection } from "@/components/storefront/flash-deals-section";
+import { StrapExplorer } from "@/components/storefront/strap-explorer";
 import { MomentsSection } from "@/components/storefront/moments-section";
 import { RamadanBanner } from "@/components/storefront/ramadan-banner";
 import { CuratedSection } from "@/components/storefront/curated-section";
@@ -29,8 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const content = await getSiteContentCached();
   const home = content.homepage;
-  const [flashDeals, curated, bundles, categoriesWithCounts] = await Promise.all([
-    getProductsBySlugCached(home.picks_slugs),
+  const [curated, bundles, categoriesWithCounts] = await Promise.all([
     getProductsBySlugCached(home.curated_slugs),
     getShopCatalogCached(),
     getCategoriesCached(),
@@ -47,7 +46,7 @@ export default async function Home() {
       </>
     ),
     categories: () => <TopCollectionSection products={(bundles ?? []).filter((p) => p.inStock).slice(0, 6)} />,
-    picks: () => (flashDeals.length ? <FlashDealsSection products={flashDeals} /> : null),
+    picks: () => <StrapExplorer products={(bundles ?? []).filter((p) => p.categorySlug === "watches")} />,
     moments: () => <MomentsSection />,
     seasonal: () => (isLive(content.banners.seasonal, now) ? <RamadanBanner banner={content.banners.seasonal} /> : null),
     curated: () => (curated.length ? <CuratedSection products={curated} /> : null),
