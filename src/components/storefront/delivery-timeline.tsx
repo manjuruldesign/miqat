@@ -6,17 +6,12 @@ import { useDeliveryRules } from "@/components/storefront/store-config";
 
 /**
  * Delivery timeline: dates are worked out in the visitor's browser, from the day they visit, in Dhaka time.
- * Delivery days for this section are kept here, in one place (the owner's estimate). Admin → Settings → Delivery
- * still says 2 to 4 days everywhere; changing it there needs a live settings update.
+ * Delivery days come from Admin → Settings → Delivery: one estimate for the whole country (the widest range
+ * across active zones), so this section always matches checkout and the bag.
  */
 const TIME_ZONE = "Asia/Dhaka";
 /** Days from order to handing the parcel to the courier. */
 const PACK_DAYS = 1;
-/** Days from order to the door, per area. */
-const DELIVERY_ESTIMATE = [
-  { label: "ঢাকার ভেতরে", min: 1, max: 4 },
-  { label: "ঢাকার বাইরে", min: 3, max: 6 },
-];
 /** Weekdays the courier does not count (0 = Sunday … 5 = Friday). Empty for now; add 5 to skip Fridays. */
 const SKIP_WEEKDAYS: number[] = [];
 
@@ -39,7 +34,14 @@ function addDays(from: Date, days: number): Date {
 
 const fmt = new Intl.DateTimeFormat("bn-BD", { day: "numeric", month: "long", timeZone: "UTC" });
 const fmtDay = new Intl.DateTimeFormat("bn-BD", { weekday: "long", timeZone: "UTC" });
-const range = (a: Date, b: Date) => (a.getTime() === b.getTime() ? fmt.format(a) : `${fmt.format(a)} থেকে ${fmt.format(b)}`);
+const fmtDate = new Intl.DateTimeFormat("bn-BD", { day: "numeric", timeZone: "UTC" });
+/** "১৮ থেকে ২০ ডিসেম্বর" in one month, "৩০ ডিসেম্বর থেকে ২ জানুয়ারি" across two. */
+const range = (a: Date, b: Date) => {
+  if (a.getTime() === b.getTime()) return fmt.format(a);
+  const sameMonth = a.getUTCMonth() === b.getUTCMonth() && a.getUTCFullYear() === b.getUTCFullYear();
+  return `${sameMonth ? fmtDate.format(a) : fmt.format(a)} থেকে ${fmt.format(b)}`;
+};
+const bnNumber = (n: number) => n.toLocaleString("bn-BD");
 
 export function DeliveryTimeline() {
   const rules = useDeliveryRules();
@@ -80,10 +82,10 @@ export function DeliveryTimeline() {
   }, []);
 
   const packed = today ? addDays(today, PACK_DAYS) : null;
-  const zones = DELIVERY_ESTIMATE.map((z) => ({
-    label: z.label,
-    when: today ? range(addDays(today, z.min), addDays(today, z.max)) : null,
-  }));
+  // One estimate for all of Bangladesh, from Admin.
+  const etaMin = Math.min(...rules.zones.map((z) => z.eta_min));
+  const etaMax = Math.max(...rules.zones.map((z) => z.eta_max));
+  const doorstep = today ? range(addDays(today, etaMin), addDays(today, etaMax)) : null;
 
   const steps = [
     {
@@ -101,9 +103,8 @@ export function DeliveryTimeline() {
     {
       icon: Home,
       title: "আপনার দরজায়",
-      date: zones.length === 1 ? zones[0].when : null,
-      note: zones.length === 1 ? zones[0].label : null,
-      zones: zones.length > 1 ? zones : null,
+      date: doorstep,
+      note: "সারা বাংলাদেশে পৌঁছে দেওয়া হবে",
     },
   ];
 
@@ -115,11 +116,13 @@ export function DeliveryTimeline() {
     >
       <div className="flex flex-col gap-4 lg:w-[38%]">
         <h2 className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] md:text-[28px]">
-          Ordered today, on your wrist soon
+          আজকের অর্ডার,
+          <br />
+          কয়েক দিনেই আপনার হাতে
         </h2>
         <span className="h-px w-16 bg-[#b84050]" aria-hidden />
         <p className="text-base leading-[1.6] text-white/70">
-          আজ অর্ডার করলে কবে হাতে পাবেন, নিচে আজকের তারিখ ধরে দেখানো হলো। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি, ডেলিভারি চার্জ ৳{rules.flatFee}।
+          আজ অর্ডার করলে কবে হাতে পাবেন, নিচে আজকের তারিখ ধরে দেখানো হলো। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি, ডেলিভারি চার্জ ৳{bnNumber(rules.flatFee)}।
         </p>
       </div>
 
@@ -147,12 +150,6 @@ export function DeliveryTimeline() {
                       {s.date ?? <span className="inline-block h-5 w-28 animate-pulse rounded bg-white/10" />}
                     </p>
                   )}
-                  {s.zones?.map((z) => (
-                    <p key={z.label} className="text-sm leading-[1.5] text-white/80">
-                      <span className="text-white/60">{z.label}: </span>
-                      <span className="font-medium text-[#f0c7cc]">{z.when ?? "…"}</span>
-                    </p>
-                  ))}
                   {s.note && <p className="text-sm leading-[1.5] text-white/60">{s.note}</p>}
                 </div>
               </li>
