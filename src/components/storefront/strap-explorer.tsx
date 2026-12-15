@@ -40,7 +40,7 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
   const strap = STRAPS.find((s) => s.key === activeKey) ?? STRAPS[0];
   const items = products
     .filter((p) => p.inStock && hasStrap(p, strap.key))
-    .slice(0, 3);
+    .slice(0, 2);
 
   return (
     <section
@@ -82,19 +82,19 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
             })}
           </div>
 
-          <div id="strap-panel" role="tabpanel" className="flex flex-col gap-6 md:gap-8">
+          <div id="strap-panel" role="tabpanel" className="flex flex-1 flex-col gap-6 md:gap-8">
             {items.length > 0 ? (
-              <ul className="grid grid-cols-3 gap-2 sm:gap-4">
+              <ul className="grid flex-1 grid-cols-2 gap-3 sm:gap-4">
                 {items.map((p) => (
-                  <li key={p.id} className="min-w-0">
-                    <Link href={`/product/${p.slug}`} className="group flex flex-col gap-2 md:gap-3">
-                      <span className="relative block aspect-square w-full overflow-hidden rounded-[16px] bg-[#f4f4f4]">
+                  <li key={p.id} className="flex min-w-0">
+                    <Link href={`/product/${p.slug}`} className="group flex w-full flex-col gap-2 md:gap-3">
+                      <span className="relative block aspect-square w-full overflow-hidden rounded-[16px] bg-[#f4f4f4] lg:aspect-auto lg:min-h-[240px] lg:flex-1">
                         {p.image ? (
                           <Image
                             src={p.image}
                             alt={p.name}
                             fill
-                            sizes="(min-width: 1024px) 15vw, 33vw"
+                            sizes="(min-width: 1024px) 22vw, 50vw"
                             className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                           />
                         ) : (
