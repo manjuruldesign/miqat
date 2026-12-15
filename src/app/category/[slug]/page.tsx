@@ -10,7 +10,7 @@ import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
 import { ShopPromoBanner } from "@/components/storefront/shop/shop-promo-banner";
 import { ShopExplorer } from "@/components/storefront/shop/shop-explorer";
 
-type Params = { sort?: string; page?: string; moment?: string; offer?: string };
+type Params = { sort?: string; page?: string; moment?: string; offer?: string; strap?: string };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -47,7 +47,7 @@ export default async function CategoryPage({
             catalog={catalog}
             title={label}
             subtitle={category.description ?? undefined}
-            initial={{ category: category.slug, sort: sp.sort, moment: sp.moment, offer: sp.offer, page: Number(sp.page) || 1 }}
+            initial={{ category: category.slug, sort: sp.sort, moment: sp.moment, offer: sp.offer, strap: sp.strap, page: Number(sp.page) || 1 }}
           />
         </div>
         <GiftBoxBanner />

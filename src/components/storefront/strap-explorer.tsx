@@ -3,43 +3,30 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Bag } from "@/lib/iconsax";
+import { Bag } from "@/lib/iconsax";
 import type { ShopProduct } from "@/lib/storefront/shop-catalog";
 import { LAUNCH_OFFER_LABEL } from "@/lib/storefront/offers";
+import { hasStrap, strapHref } from "@/lib/storefront/straps";
 
 type Strap = {
   key: string;
   tab: string;
   title: string;
-  label: string;
-  description: string;
-  /** Matched against the product name and its variant labels. */
-  match: RegExp;
   gradient: string;
 };
 
-/**
- * Strap types shown as tabs. There is no strap field on products yet, so a watch
- * belongs to a strap when its name or a variant label says so (for example
- * "Brown leather" or "Stainless bracelet").
- */
+/** Strap types shown as tabs. Which watch has which strap is worked out in lib/storefront/straps.ts. */
 const STRAPS: Strap[] = [
   {
     key: "leather",
     tab: "Leather",
     title: "Leather",
-    label: "উষ্ণ, ক্লাসিক লুক",
-    description: "চামড়ার strap হাতে নরম লাগে আর পরতে পরতে নিজের মতো করে বসে যায়। অফিস, দাওয়াত বা জুমার দিন, সব জায়গায় মানিয়ে যায়।",
-    match: /leather|চামড়া/i,
     gradient: "bg-[radial-gradient(120%_120%_at_0%_0%,#7b5539_0%,#4b2d1b_55%,#24140b_100%)]",
   },
   {
     key: "stainless",
     tab: "Stainless steel",
     title: "Stainless steel",
-    label: "মজবুত, ঝকঝকে ফিনিশ",
-    description: "স্টিলের strap মজবুত, পরিষ্কার রাখা সহজ আর প্রতিদিনের ব্যবহারে ঝকঝকে দেখায়। একটু ফর্মাল, একটু আধুনিক।",
-    match: /stainless|bracelet|chain|mesh|metal strap|স্টিল/i,
     gradient: "bg-[radial-gradient(120%_120%_at_0%_0%,#a3a9b0_0%,#5d636a_55%,#272a2e_100%)]",
   },
 ];
@@ -52,28 +39,26 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
   const [activeKey, setActiveKey] = useState(STRAPS[0].key);
   const strap = STRAPS.find((s) => s.key === activeKey) ?? STRAPS[0];
   const items = products
-    .filter((p) => p.inStock && strap.match.test(`${p.name} ${p.variantLabels.join(" ")}`))
+    .filter((p) => p.inStock && hasStrap(p, strap.key))
     .slice(0, 3);
 
   return (
     <section
-      aria-labelledby="strap-title"
+      aria-label="Shop by strap"
       className="flex w-full flex-col gap-6 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] px-5 pb-14 pt-12 md:gap-10 md:px-10 md:pb-16 md:pt-16 lg:gap-12 lg:px-20 lg:pb-20 lg:pt-20"
     >
-      <h2 id="strap-title" className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:text-[28px]">
-        Shop by strap
-      </h2>
-
       {/* White card on the soft gradient, like the old weekly picks. */}
       <div className="grid gap-6 rounded-[24px] bg-white p-4 md:rounded-[32px] md:p-6 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:p-8">
-        <div
-          className={`relative flex aspect-[4/3] w-full flex-col justify-end overflow-hidden rounded-[24px] p-6 transition-[background] duration-500 md:p-10 lg:aspect-auto lg:min-h-[520px] ${strap.gradient}`}
+        {/* The big card opens the watches page filtered to this strap. */}
+        <Link
+          href={strapHref(strap.key)}
+          aria-label={`${strap.title} strap watches`}
+          className={`group relative flex aspect-[4/3] w-full flex-col justify-end overflow-hidden rounded-[24px] p-6 transition-[background] duration-500 md:p-10 lg:aspect-auto lg:min-h-[520px] ${strap.gradient}`}
         >
-          <p className="font-display text-[48px] font-medium leading-[0.95] tracking-[-1px] text-white md:text-[72px] lg:text-[88px]">
+          <p className="font-display text-[48px] font-medium leading-[0.95] tracking-[-1px] text-white transition-transform duration-300 group-hover:translate-x-1 md:text-[72px] lg:text-[88px]">
             {strap.title}
           </p>
-          <span className="mt-4 w-fit rounded-md border border-white/60 px-3 py-1 text-sm font-medium text-white">{strap.label}</span>
-        </div>
+        </Link>
 
         <div className="flex min-w-0 flex-col gap-6 md:gap-8">
           <div role="tablist" aria-label="Strap" className="flex flex-wrap gap-2">
@@ -98,8 +83,6 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
           </div>
 
           <div id="strap-panel" role="tabpanel" className="flex flex-col gap-6 md:gap-8">
-            <p className="text-base leading-[1.6] text-[#525866] md:text-lg">{strap.description}</p>
-
             {items.length > 0 ? (
               <ul className="grid grid-cols-3 gap-2 sm:gap-4">
                 {items.map((p) => (
@@ -143,16 +126,6 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
                 এই strap-এর কালেকশন শিগগিরই আসছে।
               </p>
             )}
-
-            <Link
-              href="/category/watches"
-              className="group flex w-fit items-center gap-3 text-base font-medium leading-[1.5] text-[#750d2f] md:text-lg"
-            >
-              সব দেখুন
-              <span className="flex size-6 items-center justify-center rounded-full bg-[#fff5f0] transition-transform group-hover:translate-x-0.5">
-                <ArrowRight data-motion="slide" size={16} variant="Linear" />
-              </span>
-            </Link>
           </div>
         </div>
       </div>

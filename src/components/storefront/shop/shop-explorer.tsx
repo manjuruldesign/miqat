@@ -10,6 +10,7 @@ import { ArrowDown2, ArrowLeft2, ArrowRight2, Bag, Filter, Heart} from "@/lib/ic
 import { CATEGORY_LABEL, MOMENTS, MOMENT_LABEL, type Moment, type ShopProduct } from "@/lib/storefront/shop-catalog";
 import { isViewerSignedIn, toggleWishlist, useBag } from "@/components/storefront/bag-store";
 import { LAUNCH_OFFER_LABEL } from "@/lib/storefront/offers";
+import { STRAP_TYPES, hasStrap } from "@/lib/storefront/straps";
 
 const PAGE_SIZE = 12;
 const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
@@ -228,7 +229,7 @@ export function ShopExplorer({
   catalog: ShopProduct[];
   title: string;
   subtitle?: string;
-  initial: { q?: string; category?: string; moment?: string; sort?: string; page?: number; offer?: string };
+  initial: { q?: string; category?: string; moment?: string; sort?: string; page?: number; offer?: string; strap?: string };
 }) {
   const q = (initial.q ?? "").trim().toLowerCase();
   const scope = useMemo(
@@ -253,6 +254,7 @@ export function ShopExplorer({
     new Set(MOMENTS.filter((m) => m === initial.moment?.toLowerCase()))
   );
   const [offers, setOffers] = useState<Set<Offer>>(new Set(OFFERS.filter((o) => o.key === initial.offer).map((o) => o.key)));
+  const [straps, setStraps] = useState<Set<string>>(new Set(STRAP_TYPES.filter((s) => s.key === initial.strap).map((s) => s.key)));
   const [stock, setStock] = useState<Set<"in" | "out">>(new Set());
   const [sort, setSort] = useState<SortKey>(SORTS.some((s) => s.key === initial.sort) ? (initial.sort as SortKey) : "featured");
   const [page, setPage] = useState(Math.max(1, initial.page ?? 1));
@@ -270,13 +272,14 @@ export function ShopExplorer({
   };
 
   const priceActive = price[0] !== bounds[0] || price[1] !== bounds[1];
-  const activeCount = cats.size + moments.size + offers.size + stock.size + (priceActive ? 1 : 0);
+  const activeCount = cats.size + moments.size + offers.size + straps.size + stock.size + (priceActive ? 1 : 0);
 
   function clearAll() {
     setCats(new Set());
     setPrice(bounds);
     setMoments(new Set());
     setOffers(new Set());
+    setStraps(new Set());
     setStock(new Set());
     setPage(1);
   }
@@ -287,6 +290,7 @@ export function ShopExplorer({
       if (priceActive && p.price !== null && (p.price < price[0] || p.price > price[1])) return false;
       if (moments.size && !p.moments.some((m) => moments.has(m))) return false;
       for (const o of OFFERS) if (offers.has(o.key) && !o.test(p)) return false;
+      if (straps.size && ![...straps].some((k) => hasStrap(p, k))) return false;
       if (stock.size && !((stock.has("in") && p.inStock) || (stock.has("out") && !p.inStock))) return false;
       return true;
     });
@@ -296,7 +300,7 @@ export function ShopExplorer({
     if (sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     if (sort === "newest") list = [...list].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     return list;
-  }, [scope, cats, price, priceActive, moments, offers, stock, sort]);
+  }, [scope, cats, price, priceActive, moments, offers, straps, stock, sort]);
 
   // The bundles promo takes one slot on page 1, so page 1 holds one product fewer.
   const promoOn = results.length >= 5 && !offers.has("bundles");
@@ -314,12 +318,13 @@ export function ShopExplorer({
     if (cats.size === 1) sp.set("category", [...cats][0]);
     if (moments.size === 1) sp.set("moment", [...moments][0]);
     if (offers.size === 1) sp.set("offer", [...offers][0]);
+    if (straps.size === 1) sp.set("strap", [...straps][0]);
     if (sort !== "featured") sp.set("sort", sort);
     if (current > 1) sp.set("page", String(current));
     const qs = sp.toString();
     const path = window.location.pathname;
     window.history.replaceState(null, "", qs ? `${path}?${qs}` : path);
-  }, [initial.q, cats, moments, offers, sort, current]);
+  }, [initial.q, cats, moments, offers, straps, sort, current]);
 
   useEffect(() => {
     if (!sortOpen) return;
@@ -345,6 +350,10 @@ export function ShopExplorer({
     (c) => c.n > 0
   );
   const outCount = count((p) => !p.inStock);
+  // Strap shows when some products here have one, or when the link asked for one.
+  const strapOptions = STRAP_TYPES.map((s) => ({ key: s.key, label: s.label, n: count((p) => hasStrap(p, s.key)) })).filter(
+    (s) => s.n > 0 || straps.has(s.key)
+  );
 
   const filters = (
     <>
@@ -385,6 +394,13 @@ export function ShopExplorer({
           })}
         </div>
       </Group>
+      {strapOptions.length > 0 && (
+        <Group title="Strap">
+          {strapOptions.map((s) => (
+            <CheckRow key={s.key} label={s.label} count={s.n} checked={straps.has(s.key)} onChange={() => toggle(straps, s.key, setStraps)} />
+          ))}
+        </Group>
+      )}
       <Group title="Offers">
         {OFFERS.map((o) => (
           <CheckRow key={o.key} label={o.label} count={count(o.test)} checked={offers.has(o.key)} onChange={() => toggle(offers, o.key, setOffers)} />
@@ -474,6 +490,22 @@ export function ShopExplorer({
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col gap-6">
+          {straps.size > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              {[...straps].map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => toggle(straps, k, setStraps)}
+                  aria-label={`Remove strap filter ${STRAP_TYPES.find((s) => s.key === k)?.label}`}
+                  className="flex items-center gap-2 rounded-full border border-[#89122e] bg-[#fdf1f4] py-1.5 pl-3 pr-2 text-sm font-medium leading-5 text-[#750d2e]"
+                >
+                  Strap: {STRAP_TYPES.find((s) => s.key === k)?.label}
+                  <span aria-hidden className="text-base leading-none">×</span>
+                </button>
+              ))}
+            </div>
+          )}
           {shown.length === 0 ? (
             <div className="flex flex-col items-center gap-3 rounded-[20px] border border-dashed border-[#e1e4ea] px-6 py-20 text-center">
               <p className="text-xl font-medium leading-[30px] text-[#181b25]">এই ফিল্টারে কোনো পণ্য নেই</p>
