@@ -3,6 +3,7 @@ import type { ListingCategory } from "@/lib/storefront/listing";
 import { getCategoriesCached, getProductsBySlugCached, getShopCatalogCached } from "@/lib/storefront/cached";
 import { Navbar } from "@/components/storefront/navbar";
 import { Hero } from "@/components/storefront/hero";
+import { PromiseMarquee } from "@/components/storefront/promise-marquee";
 import { CategoriesSection } from "@/components/storefront/categories-section";
 import { FlashDealsSection } from "@/components/storefront/flash-deals-section";
 import { MomentsSection } from "@/components/storefront/moments-section";
@@ -53,7 +54,12 @@ export default async function Home() {
 
   // Order and visibility come from Admin → Content → Homepage; banners also respect their schedule.
   const render: Record<HomeSectionKey, () => React.ReactNode> = {
-    hero: () => <Hero content={home.hero} />,
+    hero: () => (
+      <>
+        <Hero content={home.hero} />
+        <PromiseMarquee />
+      </>
+    ),
     categories: () => <CategoriesSection categories={homepageCategories} />,
     picks: () => (flashDeals.length ? <FlashDealsSection products={flashDeals} /> : null),
     moments: () => <MomentsSection />,

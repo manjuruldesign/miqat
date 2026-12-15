@@ -551,8 +551,16 @@ body {
   100% { transform: translateX(450%) skewX(-20deg); }
 }
 
-/* Homepage hero slider: the active bar fills while its slide is on screen. */
-@keyframes heroProgress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+/* Homepage promise strip under the hero: scrolls right to left without stopping. */
+@keyframes promiseMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.promise-marquee-track {
+  animation: promiseMarquee 60s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .promise-marquee-track {
+    animation-name: none;
+  }
 }
