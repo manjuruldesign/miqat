@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Box, Home, ShoppingCart, Truck } from "@/lib/iconsax";
+import { Box, Home, ShoppingCart } from "@/lib/iconsax";
 import { useDeliveryRules } from "@/components/storefront/store-config";
 
 /**
@@ -14,6 +14,24 @@ const TIME_ZONE = "Asia/Dhaka";
 const PACK_DAYS = 1;
 /** Weekdays the courier does not count (0 = Sunday … 5 = Friday). Empty for now; add 5 to skip Fridays. */
 const SKIP_WEEKDAYS: number[] = [];
+/** Steps on the line, and how long the truck takes to drive from the first to the last. */
+const STEP_COUNT = 3;
+const DRIVE_MS = 2400;
+/** Smooth start and stop (ease-in-out cubic, close to cubic-bezier(0.65, 0, 0.35, 1)). */
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/** Small delivery truck, drawn for MIQAT: brand-red box, white cab, facing right. */
+function TruckMark() {
+  return (
+    <svg width="44" height="26" viewBox="0 0 44 26" fill="none" aria-hidden>
+      <rect x="1" y="2" width="26" height="16" rx="2" fill="#89122e" />
+      <path d="M28 6h7.5a2 2 0 0 1 1.6.8l4.4 5.9a2 2 0 0 1 .5 1.3V18H28V6Z" fill="#fff" />
+      <path d="M31 8.5h4l2.6 3.5H31V8.5Z" fill="#161616" />
+      <circle cx="8" cy="20" r="3.6" fill="#161616" stroke="#fff" strokeWidth="2" />
+      <circle cx="35" cy="20" r="3.6" fill="#161616" stroke="#fff" strokeWidth="2" />
+    </svg>
+  );
+}
 
 /** Today's date in Dhaka, as a UTC-noon Date so adding days never crosses a time-zone edge. */
 function dhakaToday(): Date {
@@ -47,7 +65,7 @@ export function DeliveryTimeline() {
   const rules = useDeliveryRules();
   const ref = useRef<HTMLElement>(null);
   const [today, setToday] = useState<Date | null>(null);
-  const [inView, setInView] = useState(false);
+  const [lit, setLit] = useState(0);
 
   // Real-time dates: set on the visitor's device, and refreshed each minute so they roll over at midnight.
   useEffect(() => {
@@ -60,25 +78,48 @@ export function DeliveryTimeline() {
     return () => window.clearInterval(id);
   }, []);
 
-  // Play once when the section scrolls into view.
+  // Play once when the section scrolls into view: the truck drives along the line on one eased
+  // requestAnimationFrame loop (transform only), and each step lights up as the truck reaches it.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    const play = () => {
+      if (reduce) {
+        el.style.setProperty("--p", "1");
+        setLit(STEP_COUNT);
+        return;
+      }
+      const t0 = performance.now();
+      const frame = (now: number) => {
+        const t = Math.min(1, (now - t0) / DRIVE_MS);
+        const p = ease(t);
+        el.style.setProperty("--p", p.toFixed(4));
+        const reached = Math.min(STEP_COUNT, Math.floor(p * (STEP_COUNT - 1) + 0.02) + 1);
+        setLit((prev) => (prev === reached ? prev : reached));
+        if (t < 1) raf = requestAnimationFrame(frame);
+      };
+      raf = requestAnimationFrame(frame);
+    };
     if (!("IntersectionObserver" in window)) {
-      setInView(true);
-      return;
+      play();
+      return () => cancelAnimationFrame(raf);
     }
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setInView(true);
           io.disconnect();
+          play();
         }
       },
-      { threshold: 0.35 },
+      { threshold: 0.4 },
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   const packed = today ? addDays(today, PACK_DAYS) : null;
@@ -111,7 +152,6 @@ export function DeliveryTimeline() {
   return (
     <section
       ref={ref}
-      data-in-view={inView ? "true" : "false"}
       className="delivery-timeline flex w-full flex-col gap-10 bg-[#161616] px-5 py-12 text-white md:px-10 md:py-16 lg:flex-row lg:items-center lg:gap-16 lg:px-20 lg:py-20"
     >
       <div className="flex flex-col gap-4 lg:w-[38%]">
@@ -127,30 +167,33 @@ export function DeliveryTimeline() {
       </div>
 
       <div className="relative flex-1">
-        {/* Track with the truck: horizontal on wide screens, vertical on phones. */}
-        <div className="pointer-events-none absolute left-[22px] top-[22px] h-[calc(100%-44px)] w-[2px] bg-white/15 md:left-[calc(100%/6)] md:right-[calc(100%/6)] md:top-[22px] md:h-[2px] md:w-auto" aria-hidden>
-          <div className="delivery-track-fill absolute inset-0 bg-[#b84050]" />
-          <div className="delivery-truck absolute flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#89122e] shadow-md">
-            <Truck size={18} />
+        {/* The road: a dashed line from the first step to the last (above the steps on wide screens,
+            down the left on phones). The travelled part turns brand red; the truck rides on --p (0 to 1). */}
+        <div className="delivery-road pointer-events-none absolute left-[22px] top-[22px] bottom-[60px] w-[2px] md:bottom-auto md:left-[calc(100%/6)] md:right-[calc(100%/6)] md:top-[14px] md:h-[2px] md:w-auto" aria-hidden>
+          <div className="delivery-dash absolute inset-0" />
+          <div className="delivery-dash delivery-dash-done absolute inset-0" />
+          <div className="delivery-truck-rail absolute inset-0">
+            <span className="delivery-truck absolute">
+              <TruckMark />
+            </span>
           </div>
         </div>
 
-        <ol className="relative grid gap-8 md:grid-cols-3 md:gap-6">
+        <ol className="relative grid gap-10 pl-16 md:grid-cols-3 md:gap-6 md:pl-0 md:pt-14">
           {steps.map((s, i) => {
             const Icon = s.icon;
+            const on = i < lit;
             return (
-              <li key={s.title} className="delivery-step flex gap-4 md:flex-col md:items-center md:text-center" style={{ ["--step" as string]: i }}>
-                <span className="delivery-step-dot relative z-10 flex size-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#161616] text-white/60">
+              <li key={s.title} data-lit={on ? "true" : "false"} className="delivery-step flex flex-col gap-3 md:items-center md:text-center">
+                <span className="delivery-step-dot flex size-12 shrink-0 items-center justify-center rounded-full border">
                   <Icon size={20} />
                 </span>
                 <div className="flex flex-col gap-1">
-                  <p className="text-base font-medium leading-[1.4]">{s.title}</p>
-                  {s.date !== undefined && (
-                    <p className="text-lg font-medium leading-[1.4] text-[#f0c7cc]" aria-live="polite">
-                      {s.date ?? <span className="inline-block h-5 w-28 animate-pulse rounded bg-white/10" />}
-                    </p>
-                  )}
-                  {s.note && <p className="text-sm leading-[1.5] text-white/60">{s.note}</p>}
+                  <p className="delivery-step-title text-base font-medium leading-[1.4]">{s.title}</p>
+                  <p className="delivery-step-date text-lg font-medium leading-[1.4]" aria-live="polite">
+                    {s.date ?? <span className="inline-block h-5 w-28 animate-pulse rounded bg-white/10" />}
+                  </p>
+                  {s.note && <p className="delivery-step-note text-sm leading-[1.5]">{s.note}</p>}
                 </div>
               </li>
             );

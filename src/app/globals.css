@@ -565,54 +565,78 @@ body {
   }
 }
 
-/* Delivery timeline: truck drives along the track and the steps light up one by one when the section is in view. */
-.delivery-timeline .delivery-track-fill {
-  transform-origin: top;
-  transform: scaleY(0);
-  transition: transform 2.4s cubic-bezier(0.4, 0, 0.2, 1);
+/* Delivery timeline: a truck drives along a dashed road; steps rise and light up as it reaches them.
+   --p (0 to 1) is set on the section by one requestAnimationFrame loop (2.4s, ease-in-out), so only
+   transform and clip-path move. */
+.delivery-timeline { --p: 0; }
+.delivery-timeline .delivery-dash {
+  background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 0 8px, transparent 8px 16px);
+}
+.delivery-timeline .delivery-dash-done {
+  background: #b84050;
+  clip-path: inset(0 0 calc((1 - var(--p)) * 100%) 0);
+}
+.delivery-timeline .delivery-truck-rail {
+  transform: translate3d(0, calc(var(--p) * 100%), 0);
+  will-change: transform;
 }
 .delivery-timeline .delivery-truck {
   left: 50%;
-  top: 0%;
-  transition: top 2.4s cubic-bezier(0.4, 0, 0.2, 1), left 2.4s cubic-bezier(0.4, 0, 0.2, 1);
+  top: 0;
+  transform: translate(-50%, -50%) rotate(90deg);
 }
-.delivery-timeline[data-in-view="true"] .delivery-track-fill {
-  transform: scaleY(1);
+/* A light bounce while it drives, like a real road. */
+.delivery-timeline .delivery-truck svg {
+  display: block;
+  animation: delivery-bump 0.5s ease-in-out infinite alternate;
 }
-.delivery-timeline[data-in-view="true"] .delivery-truck {
-  top: 100%;
+@keyframes delivery-bump {
+  to { transform: translateY(-1.5px); }
+}
+.delivery-timeline .delivery-step {
+  opacity: 0.35;
+  transform: translateY(8px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.delivery-timeline .delivery-step[data-lit="true"] {
+  opacity: 1;
+  transform: none;
 }
 .delivery-timeline .delivery-step-dot {
-  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
-  transition-delay: calc(var(--step) * 1.1s);
-}
-.delivery-timeline[data-in-view="true"] .delivery-step-dot {
-  background-color: #89122e;
-  border-color: #89122e;
+  border-color: rgba(255, 255, 255, 0.18);
+  background-color: #1e1e1e;
   color: #fff;
-  transform: scale(1.06);
+  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
 }
+.delivery-timeline .delivery-step[data-lit="true"] .delivery-step-dot {
+  border-color: #89122e;
+  background-color: #89122e;
+}
+.delivery-timeline .delivery-step-title { color: #fff; }
+.delivery-timeline .delivery-step-date { color: #f0c7cc; }
+.delivery-timeline .delivery-step-note { color: rgba(255, 255, 255, 0.65); }
 @media (min-width: 768px) {
-  .delivery-timeline .delivery-track-fill {
-    transform-origin: left;
-    transform: scaleX(0);
+  .delivery-timeline .delivery-dash {
+    background-image: repeating-linear-gradient(to right, rgba(255, 255, 255, 0.25) 0 8px, transparent 8px 16px);
   }
-  .delivery-timeline[data-in-view="true"] .delivery-track-fill {
-    transform: scaleX(1);
+  .delivery-timeline .delivery-dash-done {
+    clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
+  }
+  .delivery-timeline .delivery-truck-rail {
+    transform: translate3d(calc(var(--p) * 100%), 0, 0);
   }
   .delivery-timeline .delivery-truck {
+    left: 0;
     top: 50%;
-    left: 0%;
-  }
-  .delivery-timeline[data-in-view="true"] .delivery-truck {
-    top: 50%;
-    left: 100%;
+    transform: translate(-50%, -78%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .delivery-timeline .delivery-track-fill,
-  .delivery-timeline .delivery-truck,
+  .delivery-timeline .delivery-step,
   .delivery-timeline .delivery-step-dot {
     transition: none;
+  }
+  .delivery-timeline .delivery-truck svg {
+    animation: none;
   }
 }
