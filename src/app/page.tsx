@@ -1,10 +1,9 @@
 import { Fragment } from "react";
-import type { ListingCategory } from "@/lib/storefront/listing";
 import { getCategoriesCached, getProductsBySlugCached, getShopCatalogCached } from "@/lib/storefront/cached";
 import { Navbar } from "@/components/storefront/navbar";
 import { Hero } from "@/components/storefront/hero";
 import { PromiseMarquee } from "@/components/storefront/promise-marquee";
-import { CategoriesSection } from "@/components/storefront/categories-section";
+import { TopCollectionSection } from "@/components/storefront/top-collection-section";
 import { FlashDealsSection } from "@/components/storefront/flash-deals-section";
 import { MomentsSection } from "@/components/storefront/moments-section";
 import { RamadanBanner } from "@/components/storefront/ramadan-banner";
@@ -19,7 +18,6 @@ import type { Metadata } from "next";
 import { getSiteContentCached, seoFor } from "@/lib/content/store";
 import { isLive, type HomeSectionKey } from "@/lib/content/types";
 import { requestTime } from "@/lib/content/time";
-import { getStoreConfigCached } from "@/lib/settings/store";
 
 /** "গিফট বক্স ও কম্বো" section is hidden (Manjurul, Dec 2026). Set true to bring it back. */
 const SHOW_BUNDLES = false as boolean;
@@ -31,25 +29,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const content = await getSiteContentCached();
   const home = content.homepage;
-  const [flashDeals, curated, bundles, categoriesWithCounts, storeConfig] = await Promise.all([
+  const [flashDeals, curated, bundles, categoriesWithCounts] = await Promise.all([
     getProductsBySlugCached(home.picks_slugs),
     getProductsBySlugCached(home.curated_slugs),
     getShopCatalogCached(),
     getCategoriesCached(),
-    getStoreConfigCached(),
   ]);
 
-  const categoriesBySlug = new Map((categoriesWithCounts ?? []).map((c) => [c.slug, c]));
-  // Categories switched off in Admin → Products → Categories never show as homepage tiles.
-  const inMenu = new Set(storeConfig.menu.map((m) => m.slug));
-  const homepageCategories = home.category_slugs
-    .filter((slug) => inMenu.has(slug))
-    .map((slug) => {
-      const c = categoriesBySlug.get(slug);
-      const label = storeConfig.menu.find((m) => m.slug === slug)?.label;
-      return c && label ? { ...c, name: label } : c;
-    })
-    .filter((c): c is ListingCategory => Boolean(c));
   const now = requestTime();
 
   // Order and visibility come from Admin → Content → Homepage; banners also respect their schedule.
@@ -60,7 +46,7 @@ export default async function Home() {
         <PromiseMarquee />
       </>
     ),
-    categories: () => <CategoriesSection categories={homepageCategories} />,
+    categories: () => <TopCollectionSection products={(bundles ?? []).filter((p) => p.inStock).slice(0, 6)} />,
     picks: () => (flashDeals.length ? <FlashDealsSection products={flashDeals} /> : null),
     moments: () => <MomentsSection />,
     seasonal: () => (isLive(content.banners.seasonal, now) ? <RamadanBanner banner={content.banners.seasonal} /> : null),
