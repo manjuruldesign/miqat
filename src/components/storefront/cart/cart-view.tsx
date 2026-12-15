@@ -1,5 +1,6 @@
 "use client";
 
+import { watchCount } from "@/lib/storefront/bag";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -48,7 +49,7 @@ export function CartView({
   const count = cartCount(cart);
   const subtotal = cartSubtotal(cart);
   const savings = cart.reduce((s, l) => s + (l.compareAt && l.compareAt > l.price ? (l.compareAt - l.price) * l.qty : 0), 0);
-  const fee = rules.fee(zone, subtotal);
+  const fee = rules.fee(zone, subtotal, watchCount(cart));
   const total = subtotal + fee;
   const remaining = Math.max(0, FREE_DELIVERY_MIN - subtotal);
   const usable = Math.max(0, Math.min(balance, Math.floor((subtotal * rules.maxPointsShare) / 100)));
@@ -61,7 +62,7 @@ export function CartView({
   }).toString()}`;
 
   const addSuggestion = (p: ShopProduct) =>
-    addToCart({ slug: p.slug, name: p.name.split(" · ")[0], variant: p.name.split(" · ")[1] ?? "", price: p.price!, compareAt: p.compareAt, image: p.image });
+    addToCart({ slug: p.slug, name: p.name.split(" · ")[0], variant: p.name.split(" · ")[1] ?? "", price: p.price!, compareAt: p.compareAt, image: p.image, category: p.categorySlug });
 
   const banner = (
     <FlowBanner

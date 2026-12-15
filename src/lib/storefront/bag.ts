@@ -11,6 +11,8 @@ export type CartLine = {
   compareAt?: number | null;
   image: string | null;
   qty: number;
+  /** Category slug, e.g. "watches"; used for the 2-watch free-delivery rule. Older bag lines may lack it. */
+  category?: string | null;
 };
 
 export type WishItem = {
@@ -26,6 +28,12 @@ export type BagSeed = { cart: CartLine[]; wishlist: WishItem[] };
 /** Free delivery inside Dhaka from this subtotal (Figma 4433:10888). */
 /** 0 = no standing free-delivery threshold (free delivery runs as occasional campaigns). */
 export const FREE_DELIVERY_MIN = 0;
+
+/** Delivery is free when the order has at least this many watches (same rule as the order function). */
+export const FREE_DELIVERY_WATCHES = 2;
+/** Watches in the bag, counted by quantity. */
+export const watchCount = (lines: { category?: string | null; qty: number }[]) =>
+  lines.reduce((n, l) => n + (l.category === "watches" ? l.qty : 0), 0);
 
 /** Demo bag — same three items as the checkout page. */
 export const DEMO_CART = [

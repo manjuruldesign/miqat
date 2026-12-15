@@ -51,7 +51,7 @@ export function ProductPurchasePanel({
     if (!variant || price === null) return false;
     const [base] = product.name.split(" · ");
     const label = variant.label && variant.label !== "Default" ? variant.label : "";
-    addToCart({ slug: product.slug, name: base, variant: label, price, compareAt: product.compareAtPrice, image }, quantity);
+    addToCart({ slug: product.slug, name: base, variant: label, price, compareAt: product.compareAtPrice, image, category: product.categorySlug }, quantity);
     setAdded({ name: base, meta: label, qty: quantity, price, compareAt: product.compareAtPrice, image });
     return true;
   }
@@ -64,7 +64,7 @@ export function ProductPurchasePanel({
     if (!variant || price === null) return;
     const [base] = product.name.split(" · ");
     const label = variant.label && variant.label !== "Default" ? variant.label : "";
-    addToCart({ slug: product.slug, name: base, variant: label, price, compareAt: product.compareAtPrice, image }, quantity);
+    addToCart({ slug: product.slug, name: base, variant: label, price, compareAt: product.compareAtPrice, image, category: product.categorySlug }, quantity);
     router.push("/checkout");
   }
 

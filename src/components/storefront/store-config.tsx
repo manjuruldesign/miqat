@@ -2,6 +2,7 @@
 
 import { createContext, useContext } from "react";
 import { DEFAULT_STORE_CONFIG, type StoreConfig } from "@/lib/settings/types";
+import { FREE_DELIVERY_WATCHES } from "@/lib/storefront/bag";
 
 const StoreConfigContext = createContext<StoreConfig>(DEFAULT_STORE_CONFIG);
 
@@ -38,8 +39,11 @@ export function useDeliveryRules() {
     /** e.g. "Inside Dhaka" — where free delivery applies. */
     freeLabel: flat ? "সারা বাংলাদেশ" : freeZones.map((z) => z.label).join(" বা "),
     hasFreeDelivery: freeMin > 0 && freeZones.length > 0,
-    fee: (key: string, subtotal: number) => {
+    /** Watches needed for free delivery. */
+    freeWatches: FREE_DELIVERY_WATCHES,
+    fee: (key: string, subtotal: number, watches = 0) => {
       const z = zoneFor(key);
+      if (watches >= FREE_DELIVERY_WATCHES) return 0;
       return z.free_eligible && freeMin > 0 && subtotal >= freeMin ? 0 : z.fee;
     },
     eta: (key: string) => {

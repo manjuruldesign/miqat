@@ -1,5 +1,6 @@
 "use client";
 
+import { watchCount } from "@/lib/storefront/bag";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import Link from "next/link";
@@ -184,7 +185,8 @@ export function CheckoutView({ firstName, saved, onlineReady = false }: { firstN
 
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
   const savings = items.reduce((s, i) => s + (i.compareAt && i.compareAt > i.price ? (i.compareAt - i.price) * i.qty : 0), 0);
-  const deliveryFee = feeFor(delivery, subtotal);
+  const watches = watchCount(cart);
+  const deliveryFee = feeFor(delivery, subtotal, watches);
   const maxPoints = Math.max(0, Math.min(balance, Math.floor((subtotal * rules.maxPointsShare) / 100)));
   const pointsUsed = usePointsOn ? Math.min(points ?? maxPoints, maxPoints) : 0;
   const voucherOff = voucher ? (voucher.amount === -1 ? deliveryFee : voucher.amount) : 0;
@@ -377,7 +379,7 @@ export function CheckoutView({ firstName, saved, onlineReady = false }: { firstN
               {rules.zones.map((d) => {
                 const k = d.key;
                 const active = delivery === k;
-                const fee = feeFor(k, subtotal);
+                const fee = feeFor(k, subtotal, watches);
                 return (
                   <button key={k} type="button" role="radio" aria-checked={active} onClick={() => setDelivery(k)} className={optionClass(active)}>
                     <Radio checked={active} />

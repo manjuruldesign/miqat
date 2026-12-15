@@ -19,7 +19,7 @@ import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
 import { getSiteContentCached } from "@/lib/content/store";
 import { isLive } from "@/lib/content/types";
 import { requestTime } from "@/lib/content/time";
-import { ReviewSlider, SAMPLE_REVIEWS } from "@/components/storefront/product/review-slider";
+import { FreeDeliveryProgress } from "@/components/storefront/product/free-delivery-progress";
 import { ProductDetailsTabs } from "@/components/storefront/product/product-details-tabs";
 import { ProductDeliveryEstimate } from "@/components/storefront/product/product-delivery-estimate";
 import { PairsWellWith } from "@/components/storefront/product/pairs-well-with";
@@ -32,8 +32,6 @@ type Props = { params: Promise<{ slug: string }> };
 /** Breadcrumb is hidden to save space above the fold; set true to bring it back. */
 const SHOW_BREADCRUMB = false as boolean;
 
-/** Sample reviews show the layout on preview deployments only; the live site shows real reviews or nothing. */
-const SHOW_SAMPLE_REVIEWS = process.env.VERCEL_ENV !== "production";
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductCached(slug);
@@ -159,15 +157,7 @@ export default async function ProductPage({ params }: Props) {
                 rating={{ average: summary.average, count: summary.count }}
               />
               <ProductDeliveryEstimate />
-              {reviews.length > 0 ? (
-                <ReviewSlider
-                  reviews={reviews.filter((r) => r.body.trim()).slice(0, 8)}
-                  average={summary.average}
-                  count={summary.count}
-                />
-              ) : SHOW_SAMPLE_REVIEWS ? (
-                <ReviewSlider reviews={SAMPLE_REVIEWS} average={4.9} count={126} sold={340} />
-              ) : null}
+              <FreeDeliveryProgress />
             </div>
           </div>
         </div>
