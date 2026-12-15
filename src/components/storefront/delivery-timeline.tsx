@@ -6,11 +6,17 @@ import { useDeliveryRules } from "@/components/storefront/store-config";
 
 /**
  * Delivery timeline: dates are worked out in the visitor's browser, from the day they visit, in Dhaka time.
- * Delivery days come from Admin → Settings → Delivery (eta_min / eta_max per zone), so there is one place to change them.
+ * Delivery days for this section are kept here, in one place (the owner's estimate). Admin → Settings → Delivery
+ * still says 2 to 4 days everywhere; changing it there needs a live settings update.
  */
 const TIME_ZONE = "Asia/Dhaka";
 /** Days from order to handing the parcel to the courier. */
 const PACK_DAYS = 1;
+/** Days from order to the door, per area. */
+const DELIVERY_ESTIMATE = [
+  { label: "ঢাকার ভেতরে", min: 1, max: 4 },
+  { label: "ঢাকার বাইরে", min: 3, max: 6 },
+];
 /** Weekdays the courier does not count (0 = Sunday … 5 = Friday). Empty for now; add 5 to skip Fridays. */
 const SKIP_WEEKDAYS: number[] = [];
 
@@ -74,9 +80,9 @@ export function DeliveryTimeline() {
   }, []);
 
   const packed = today ? addDays(today, PACK_DAYS) : null;
-  const zones = rules.zones.map((z) => ({
+  const zones = DELIVERY_ESTIMATE.map((z) => ({
     label: z.label,
-    when: today ? range(addDays(today, z.eta_min), addDays(today, z.eta_max)) : null,
+    when: today ? range(addDays(today, z.min), addDays(today, z.max)) : null,
   }));
 
   const steps = [

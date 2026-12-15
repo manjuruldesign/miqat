@@ -143,8 +143,6 @@ export function CustomerExperiences({ stories, samples = false }: { stories: Cus
     return () => ro.disconnect();
   }, [measure]);
 
-  if (stories.length === 0) return null;
-
   const go = (i: number) => track.current?.scrollTo({ left: i * track.current.clientWidth, behavior: "smooth" });
   const arrow = (active: boolean) =>
     `flex size-10 items-center justify-center rounded-full transition-colors md:size-12 ${
@@ -197,7 +195,14 @@ export function CustomerExperiences({ stories, samples = false }: { stories: Cus
         onScroll={measure}
         className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:gap-6 md:px-0 [&::-webkit-scrollbar]:hidden"
       >
-        {stories.map((s) => (s.kind === "text" ? <TextCard key={s.id} story={s} /> : <ReelCard key={s.id} story={s} />))}
+        {stories.length === 0 ? (
+          // Stays visible with no reviews yet; real ones are added in customer-stories.ts. Never sample text.
+          <li className="w-full rounded-[24px] bg-white px-6 py-10 text-center text-base leading-6 text-[#525866]">
+            আমাদের ক্রেতাদের রিভিউ শিগগিরই এখানে দেখা যাবে।
+          </li>
+        ) : (
+          stories.map((s) => (s.kind === "text" ? <TextCard key={s.id} story={s} /> : <ReelCard key={s.id} story={s} />))
+        )}
       </ul>
 
       {page.count > 1 && (

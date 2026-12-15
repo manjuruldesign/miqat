@@ -21,7 +21,7 @@ export const HOME_SECTION_INFO: Record<HomeSectionKey, { label: string; source: 
   seasonal: { label: "Seasonal banner", source: "Banners", detail: "Countdown campaign (Eid)" },
   curated: { label: "Curated for you", source: "Catalog", detail: "Products picked by hand" },
   delivery: { label: "Delivery timeline", source: "Built-in", detail: "Order, pack, doorstep dates" },
-  stories: { label: "Customer experiences", source: "Built-in", detail: "Real customer reviews (hidden while empty)" },
+  stories: { label: "Customer experiences", source: "Built-in", detail: "Real customer reviews (shows a note until reviews are added)" },
   membership: { label: "Membership", source: "Built-in", detail: "MIQAT points explainer" },
   bundles: { label: "Bundles", source: "Catalog", detail: "Bundle products" },
   giftbox: { label: "Gift box banner", source: "Banners", detail: "Full-width photo banner" },
