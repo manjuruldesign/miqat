@@ -10,22 +10,24 @@ import type { CustomerStory } from "@/lib/storefront/customer-stories";
 
 
 function ProductChip({ story, dark }: { story: CustomerStory; dark?: boolean }) {
+  if (!story.product) return null;
+  const product = story.product;
   const body = (
     <>
       <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-[#f9f9f9]">
-        {story.product.thumb && <Image src={story.product.thumb} alt="" fill sizes="40px" className="object-cover" />}
+        {product.thumb && <Image src={product.thumb} alt="" fill sizes="40px" className="object-cover" />}
       </span>
       <span className="flex min-w-0 flex-col font-medium tracking-[-0.1px]">
         <span className={`text-xs leading-4 ${dark ? "text-[#cacfd8]" : "text-[#717784]"}`}>Purchased</span>
-        <span className={`truncate text-sm leading-5 ${dark ? "text-white" : "text-[#181b25]"}`}>{story.product.name}</span>
+        <span className={`truncate text-sm leading-5 ${dark ? "text-white" : "text-[#181b25]"}`}>{product.name}</span>
       </span>
     </>
   );
   const cls = `relative flex w-full items-center gap-[10px] rounded-xl py-2 pl-2 pr-3 ${
     dark ? "border border-white/10 bg-white/[0.14] backdrop-blur-sm" : "bg-[#fdf1f4]"
   }`;
-  return story.product.slug ? (
-    <Link href={`/product/${story.product.slug}`} className={`${cls} transition-opacity hover:opacity-90`}>
+  return product.slug ? (
+    <Link href={`/product/${product.slug}`} className={`${cls} transition-opacity hover:opacity-90`}>
       {body}
     </Link>
   ) : (
@@ -39,7 +41,7 @@ function Customer({ story, dark }: { story: CustomerStory; dark?: boolean }) {
       <UserAvatar size={40} />
       <span className="flex flex-col font-medium tracking-[-0.1px]">
         <span className={`text-sm leading-5 ${dark ? "text-white" : "text-[#181b25]"}`}>{story.name}</span>
-        <span className={`text-xs leading-4 ${dark ? "text-[#e1e4ea]" : "text-[#717784]"}`}>{story.city}</span>
+        {story.city && <span className={`text-xs leading-4 ${dark ? "text-[#e1e4ea]" : "text-[#717784]"}`}>{story.city}</span>}
       </span>
     </div>
   );
@@ -55,7 +57,7 @@ function TextCard({ story }: { story: Extract<CustomerStory, { kind: "text" }> }
       <QuoteUp size={72} variant="Bold" aria-hidden className="absolute right-4 top-[19px] rotate-180 text-[#f2a39e]/60" />
       <figure className="relative flex flex-col gap-5">
         <StarRating value={story.rating} size={18} gap={4} />
-        <blockquote className="text-base leading-6 tracking-[-0.1px] text-[#525866]">{story.quote}</blockquote>
+        <blockquote className="text-base leading-7 text-[#525866]">{story.quote}</blockquote>
       </figure>
       <div className="relative flex flex-col gap-4">
         <ProductChip story={story} />
@@ -83,7 +85,7 @@ function ReelCard({ story }: { story: Extract<CustomerStory, { kind: "reel" }> }
         <>
           <Image
             src={story.poster}
-            alt={`${story.name} talking about ${story.product.name}`}
+            alt={story.product ? `${story.name} talking about ${story.product.name}` : `${story.name}’s video review`}
             fill
             sizes="300px"
             className="object-cover"
