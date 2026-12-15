@@ -57,7 +57,7 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
   return (
     <section
       aria-labelledby="strap-title"
-      className="flex w-full flex-col gap-6 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] px-5 pb-14 pt-8 md:gap-10 md:px-10 md:pb-16 md:pt-10 lg:gap-12 lg:px-20 lg:pb-20 lg:pt-12"
+      className="flex w-full flex-col gap-6 bg-white px-5 pb-8 pt-12 md:gap-10 md:px-10 md:pb-10 md:pt-16 lg:gap-12 lg:px-20 lg:pb-12 lg:pt-20"
     >
       <h2 id="strap-title" className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:text-[28px]">
         Shop by strap
@@ -74,7 +74,7 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
         </div>
 
         <div className="flex min-w-0 flex-col gap-6 md:gap-8">
-          <div role="tablist" aria-label="Strap" className="flex overflow-x-auto border-b border-[#e4e3e5]">
+          <div role="tablist" aria-label="Strap" className="flex flex-wrap gap-2">
             {STRAPS.map((s) => {
               const selected = s.key === strap.key;
               return (
@@ -85,8 +85,8 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
                   aria-selected={selected}
                   aria-controls="strap-panel"
                   onClick={() => setActiveKey(s.key)}
-                  className={`relative -mb-px shrink-0 whitespace-nowrap px-4 py-3 text-base font-medium transition-colors md:px-6 ${
-                    selected ? "border-b-2 border-[#750d2f] text-[#0c0a20]" : "border-b-2 border-transparent text-[#6d6c79] hover:text-[#0c0a20]"
+                  className={`h-11 shrink-0 whitespace-nowrap rounded-full px-5 text-sm font-medium transition-colors md:text-base ${
+                    selected ? "bg-[#750d2f] text-white hover:bg-[#89122e]" : "bg-[#f3f3f4] text-[#0c0a20] hover:bg-[#e9e9eb]"
                   }`}
                 >
                   {s.tab}
@@ -125,7 +125,7 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
                 ))}
               </ul>
             ) : (
-              <p className="rounded-[16px] bg-white px-5 py-8 text-center text-sm text-[#6d6c79] md:text-base">
+              <p className="rounded-[16px] bg-[#f9f9f9] px-5 py-8 text-center text-sm text-[#6d6c79] md:text-base">
                 এই strap-এর কালেকশন শিগগিরই আসছে।
               </p>
             )}
@@ -135,7 +135,7 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
               className="group flex w-fit items-center gap-3 text-base font-medium leading-[1.5] text-[#750d2f] md:text-lg"
             >
               সব দেখুন
-              <span className="flex size-6 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5">
+              <span className="flex size-6 items-center justify-center rounded-full bg-[#fff5f0] transition-transform group-hover:translate-x-0.5">
                 <ArrowRight data-motion="slide" size={16} variant="Linear" />
               </span>
             </Link>
