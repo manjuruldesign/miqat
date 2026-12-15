@@ -612,9 +612,19 @@ body {
   border-color: #89122e;
   background-color: #89122e;
 }
-.delivery-timeline .delivery-step-title { color: #fff; }
-.delivery-timeline .delivery-step-date { color: #f0c7cc; }
-.delivery-timeline .delivery-step-note { color: rgba(255, 255, 255, 0.65); }
+/* Date first, the step name a quiet label above it, the note muted below. */
+.delivery-timeline .delivery-step-title { color: rgba(255, 255, 255, 0.6); }
+.delivery-timeline .delivery-step-date { color: #fff; }
+.delivery-timeline .delivery-step-note { color: rgba(255, 255, 255, 0.5); }
+/* Between loops the truck and the red line fade out, reset to the start, then fade back in. */
+.delivery-timeline .delivery-truck-rail,
+.delivery-timeline .delivery-dash-done {
+  transition: opacity 0.45s ease;
+}
+.delivery-timeline[data-resetting="true"] .delivery-truck-rail,
+.delivery-timeline[data-resetting="true"] .delivery-dash-done {
+  opacity: 0;
+}
 @media (min-width: 768px) {
   .delivery-timeline .delivery-dash {
     background-image: repeating-linear-gradient(to right, rgba(255, 255, 255, 0.25) 0 8px, transparent 8px 16px);

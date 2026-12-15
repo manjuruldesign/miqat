@@ -17,6 +17,9 @@ const SKIP_WEEKDAYS: number[] = [];
 /** Steps on the line, and how long the truck takes to drive from the first to the last. */
 const STEP_COUNT = 3;
 const DRIVE_MS = 2400;
+/** Pause at the door before the loop restarts, and each half of the fade-out / reset. */
+const HOLD_MS = 1800;
+const RESET_MS = 450;
 /** Smooth start and stop (ease-in-out cubic, close to cubic-bezier(0.65, 0, 0.35, 1)). */
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -78,47 +81,66 @@ export function DeliveryTimeline() {
     return () => window.clearInterval(id);
   }, []);
 
-  // Play once when the section scrolls into view: the truck drives along the line on one eased
-  // requestAnimationFrame loop (transform only), and each step lights up as the truck reaches it.
+  // Loops while the section is on screen: the truck drives along the line on one eased
+  // requestAnimationFrame loop (transform only), each step lights up as the truck reaches it, it waits
+  // at the door, fades out, resets and drives again. Reduced motion: the end state, no loop.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
-    const play = () => {
-      if (reduce) {
-        el.style.setProperty("--p", "1");
-        setLit(STEP_COUNT);
-        return;
-      }
+    let timer = 0;
+    let running = false;
+    const setP = (p: number) => el.style.setProperty("--p", p.toFixed(4));
+    const drive = () => {
+      el.dataset.resetting = "false";
       const t0 = performance.now();
       const frame = (now: number) => {
         const t = Math.min(1, (now - t0) / DRIVE_MS);
         const p = ease(t);
-        el.style.setProperty("--p", p.toFixed(4));
+        setP(p);
         const reached = Math.min(STEP_COUNT, Math.floor(p * (STEP_COUNT - 1) + 0.02) + 1);
         setLit((prev) => (prev === reached ? prev : reached));
         if (t < 1) raf = requestAnimationFrame(frame);
+        else timer = window.setTimeout(reset, HOLD_MS);
       };
       raf = requestAnimationFrame(frame);
     };
+    const reset = () => {
+      el.dataset.resetting = "true";
+      setLit(0);
+      timer = window.setTimeout(() => {
+        setP(0);
+        timer = window.setTimeout(drive, RESET_MS);
+      }, RESET_MS);
+    };
+    const start = () => {
+      if (running) return;
+      running = true;
+      if (reduce) {
+        setP(1);
+        setLit(STEP_COUNT);
+        return;
+      }
+      setP(0);
+      drive();
+    };
+    const stop = () => {
+      if (!running || reduce) return;
+      running = false;
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
     if (!("IntersectionObserver" in window)) {
-      play();
-      return () => cancelAnimationFrame(raf);
+      start();
+      return stop;
     }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          io.disconnect();
-          play();
-        }
-      },
-      { threshold: 0.4 },
-    );
+    const io = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()), { threshold: 0.4 });
     io.observe(el);
     return () => {
       io.disconnect();
       cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
     };
   }, []);
 
@@ -154,14 +176,13 @@ export function DeliveryTimeline() {
       ref={ref}
       className="delivery-timeline flex w-full flex-col gap-10 bg-[#161616] px-5 py-12 text-white md:px-10 md:py-16 lg:flex-row lg:items-center lg:gap-16 lg:px-20 lg:py-20"
     >
-      <div className="flex flex-col gap-4 lg:w-[38%]">
-        <h2 className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] md:text-[28px]">
+      <div className="flex flex-col gap-3 lg:w-[38%]">
+        <h2 className="font-display text-[26px] font-medium leading-[1.45] text-white md:text-[32px]">
           আজকের অর্ডার,
           <br />
           কয়েক দিনেই আপনার হাতে
         </h2>
-        <span className="h-px w-16 bg-[#b84050]" aria-hidden />
-        <p className="text-base leading-[1.6] text-white/70">
+        <p className="max-w-[460px] text-base leading-[1.7] text-white/60">
           আজ অর্ডার করলে কবে হাতে পাবেন, নিচে আজকের তারিখ ধরে দেখানো হলো। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি, ডেলিভারি চার্জ ৳{bnNumber(rules.flatFee)}।
         </p>
       </div>
@@ -184,16 +205,16 @@ export function DeliveryTimeline() {
             const Icon = s.icon;
             const on = i < lit;
             return (
-              <li key={s.title} data-lit={on ? "true" : "false"} className="delivery-step flex flex-col gap-3 md:items-center md:text-center">
+              <li key={s.title} data-lit={on ? "true" : "false"} className="delivery-step flex flex-col gap-4 md:items-center md:text-center">
                 <span className="delivery-step-dot flex size-12 shrink-0 items-center justify-center rounded-full border">
                   <Icon size={20} />
                 </span>
-                <div className="flex flex-col gap-1">
-                  <p className="delivery-step-title text-base font-medium leading-[1.4]">{s.title}</p>
-                  <p className="delivery-step-date text-lg font-medium leading-[1.4]" aria-live="polite">
+                <div className="flex flex-col md:items-center">
+                  <p className="delivery-step-title text-sm font-medium leading-[1.5]">{s.title}</p>
+                  <p className="delivery-step-date mt-1 text-[20px] font-medium leading-[1.4] md:text-[22px]" aria-live="polite">
                     {s.date ?? <span className="inline-block h-5 w-28 animate-pulse rounded bg-white/10" />}
                   </p>
-                  {s.note && <p className="delivery-step-note text-sm leading-[1.5]">{s.note}</p>}
+                  {s.note && <p className="delivery-step-note mt-2 max-w-[220px] text-[13px] leading-[1.55]">{s.note}</p>}
                 </div>
               </li>
             );
