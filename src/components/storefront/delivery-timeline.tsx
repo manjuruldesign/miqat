@@ -182,9 +182,9 @@ export function DeliveryTimeline() {
 
       {/* The route card. The road runs through the three stop markers; the truck drives on it
           (left to right on wide screens, top to bottom on phones) and rides on --p (0 to 1). */}
-      <div className="delivery-card relative flex-1 rounded-[28px] border border-white/10 px-5 py-8 md:px-8 md:py-10 lg:px-10 lg:py-12">
+      <div className="delivery-card relative flex-1 md:rounded-[28px] md:border md:border-white/10 md:px-8 md:py-10 lg:px-10 lg:py-12">
         <ol className="relative grid grid-rows-[112px_112px_auto] pl-[76px] md:grid-cols-3 md:grid-rows-none md:pl-0 md:pt-[52px]">
-          <li aria-hidden className="delivery-road pointer-events-none absolute left-[43px] top-[7px] h-[224px] w-[2px] md:left-[calc(100%/6)] md:right-[calc(100%/6)] md:top-[59px] md:h-[2px] md:w-auto">
+          <li aria-hidden className="delivery-road pointer-events-none absolute left-[27px] top-[28px] h-[224px] w-[2px] md:left-[calc(100%/6)] md:right-[calc(100%/6)] md:top-[59px] md:h-[2px] md:w-auto">
             <span className="delivery-dash absolute inset-0" />
             <span className="delivery-dash-done absolute inset-0" />
             <span className="delivery-truck-rail absolute inset-0">
@@ -198,13 +198,13 @@ export function DeliveryTimeline() {
             const state = i < lit - 1 ? "past" : i === lit - 1 ? "current" : "future";
             return (
               <li key={s.title} data-state={state} className="delivery-step relative flex flex-col md:items-center md:text-center">
-                <span aria-hidden className="delivery-step-dot absolute -left-10 top-0 size-4 rounded-full md:static md:mb-7" />
-                <div className="flex items-start gap-4 md:flex-col md:items-center md:gap-4">
-                  <span className="delivery-step-icon flex size-11 shrink-0 items-center justify-center rounded-2xl border">
+                <span aria-hidden className="delivery-step-dot hidden size-4 rounded-full md:mb-7 md:block" />
+                <div className="flex min-h-14 items-center md:min-h-0 md:flex-col md:items-center md:gap-4">
+                  <span className="delivery-step-icon absolute -left-[76px] top-0 flex size-14 shrink-0 items-center justify-center rounded-full border md:static md:size-11 md:rounded-2xl">
                     <Icon size={20} />
                   </span>
                   <div className="flex flex-col md:items-center">
-                    <p className="delivery-step-title text-sm font-medium leading-[1.5]">{s.title}</p>
+                    <p className="delivery-step-title text-[15px] font-medium leading-[1.5] md:text-sm">{s.title}</p>
                     <p className="delivery-step-date mt-1 font-display text-[22px] font-medium leading-[1.35] md:text-[26px] lg:text-[30px]" aria-live="polite">
                       {s.date ?? <span className="inline-block h-6 w-28 animate-pulse rounded bg-white/10" />}
                     </p>

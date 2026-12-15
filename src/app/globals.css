@@ -585,10 +585,12 @@ body {
   background-size: 22px 22px;
   mask-image: radial-gradient(70% 80% at 70% 50%, #000 0%, transparent 85%);
 }
+@media (min-width: 768px) {
 .delivery-timeline .delivery-card {
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 60%);
   box-shadow: inset 0 1px 0 rgba(176, 141, 87, 0.25), 0 30px 80px -40px rgba(0, 0, 0, 0.8);
   backdrop-filter: blur(2px);
+}
 }
 .delivery-timeline .delivery-dash {
   background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 0 6px, transparent 6px 12px);
@@ -601,11 +603,11 @@ body {
   transform: translate3d(0, calc(var(--p) * 100%), 0);
   will-change: transform;
 }
-/* Phones: the truck faces down and drives just left of the road. */
+/* Phones: the truck faces down and drives on the line between the step circles (the circles sit on top). */
 .delivery-timeline .delivery-truck {
-  left: 0;
+  left: 50%;
   top: 0;
-  transform: translate(calc(-100% - 4px), -50%) rotate(90deg);
+  transform: translate(-50%, -50%) rotate(90deg);
 }
 .delivery-timeline .delivery-truck svg {
   display: block;
@@ -649,6 +651,27 @@ body {
 .delivery-timeline .delivery-step[data-state="current"] .delivery-step-title { color: rgba(255, 255, 255, 0.75); }
 .delivery-timeline .delivery-step[data-state="current"] .delivery-step-date { color: #c9a66b; }
 
+/* Phones: filled brand circles on a solid line, like a simple vertical list. */
+@media (max-width: 767px) {
+  .delivery-timeline .delivery-dash {
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.14);
+  }
+  .delivery-timeline .delivery-step-icon {
+    border-color: transparent;
+    background: #4a0c1f;
+    color: rgba(255, 255, 255, 0.7);
+    z-index: 1;
+  }
+  .delivery-timeline .delivery-step-icon svg { width: 24px; height: 24px; }
+  .delivery-timeline .delivery-step[data-state="past"] .delivery-step-icon { border-color: transparent; background: #6b0f2a; color: #fff; }
+  .delivery-timeline .delivery-step[data-state="current"] .delivery-step-icon {
+    border-color: #b08d57;
+    background: #6b0f2a;
+    color: #fff;
+    box-shadow: 0 0 0 6px rgba(176, 141, 87, 0.16), 0 0 24px 4px rgba(176, 141, 87, 0.3);
+  }
+}
 @media (min-width: 768px) {
   .delivery-timeline .delivery-dash {
     background-image: repeating-linear-gradient(to right, rgba(255, 255, 255, 0.22) 0 6px, transparent 6px 12px);
