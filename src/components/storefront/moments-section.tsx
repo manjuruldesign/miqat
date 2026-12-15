@@ -1,43 +1,58 @@
 import Link from "next/link";
 import { ArrowRight } from "@/lib/iconsax";
+import type { ShopProduct } from "@/lib/storefront/shop-catalog";
 
+/**
+ * Each occasion points at the one watch that suits it best. Change `watch` to a
+ * product slug to re-pick; if that product is not live, the card opens the watches page.
+ */
 const MOMENTS = [
   {
     key: "jumuah",
     tag: "সবচেয়ে জনপ্রিয়",
     title: "জুম্মার জন্য",
-    copy: "পাঞ্জাবি, আতর আর একটা ঘড়ি, জুম্মার দিনের জন্য পরিপাটি।",
+    watch: "miqat-heritage-leather",
+    copy: "কালো চামড়ার strap আর শান্ত ডায়াল, জুম্মার দিনের পরিপাটি সাজে মানায়।",
     feature: true,
     gradient: "from-[#2a1620] via-[#4a2432] to-[#89122e]",
   },
   {
     key: "eid",
     title: "ঈদের জন্য",
-    copy: "নতুন পাঞ্জাবি আর পছন্দের আতর",
+    watch: "miqat-classic-steel",
+    copy: "কালো বা বাদামি strap, ঈদের নতুন সাজের সাথে মিলিয়ে নিন",
     gradient: "from-[#1c1430] via-[#2c2040] to-[#1a144f]",
   },
   {
     key: "wedding",
     title: "বিয়ে ও নিকাহ",
-    copy: "বরের সেট আর বিয়ের উপহার",
+    watch: "miqat-heritage-leather",
+    copy: "ফর্মাল লুক, বরের জন্য বা বিয়ের উপহারে",
     gradient: "from-[#2a1818] via-[#4a2828] to-[#750d2f]",
   },
   {
     key: "gifting",
     title: "উপহারের জন্য",
-    copy: "গিফট বক্সে সাজানো, দেওয়ার জন্য তৈরি",
+    watch: "miqat-classic-steel",
+    copy: "চেনা ক্লাসিক ডিজাইন, যে কাউকে দেওয়া যায়",
     gradient: "from-[#181818] via-[#2a2420] to-[#403020]",
   },
   {
     key: "everyday",
     title: "প্রতিদিনের জন্য",
-    copy: "প্রতিদিন পরার ঘড়ি আর আতর",
+    watch: "minimalist-field-watch",
+    copy: "সাদামাটা field ডিজাইন, অফিস থেকে বাজার, রোজ পরার জন্য",
     gradient: "from-[#201614] via-[#3a241a] to-[#5c3418]",
   },
 ];
 
-export function MomentsSection() {
-  const [feature, ...rest] = MOMENTS;
+export function MomentsSection({ products }: { products: ShopProduct[] }) {
+  const live = new Map(products.map((p) => [p.slug, p]));
+  const cards = MOMENTS.map((m) => {
+    const watch = live.get(m.watch);
+    return { ...m, href: watch ? `/product/${watch.slug}` : "/category/watches", watchName: watch?.name ?? null };
+  });
+  const [feature, ...rest] = cards;
 
   return (
     <section className="w-full px-5 py-10 md:px-10 md:py-14 lg:px-20 lg:py-16">
@@ -47,7 +62,7 @@ export function MomentsSection() {
 
       <div className="flex flex-col gap-4 md:gap-6 lg:flex-row">
         <Link
-          href={`/search?moment=${feature.key}`}
+          href={feature.href}
           className={`group relative flex h-[360px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-6 md:h-[420px] md:p-8 lg:h-[600px] lg:flex-1 ${feature.gradient}`}
         >
           <div className="relative flex w-full items-end justify-between">
@@ -56,6 +71,7 @@ export function MomentsSection() {
                 {feature.tag}
               </span>
               <p className="font-display text-[26px] font-medium leading-[34px] md:text-[30px] md:leading-[38px] text-white">{feature.title}</p>
+              {feature.watchName && <p className="text-sm font-medium text-white">{feature.watchName}</p>}
               <p className="max-w-[280px] text-sm text-[var(--color-neutral-200,#e1e4ea)]">{feature.copy}</p>
             </div>
             <span className="flex size-12 items-center justify-center rounded-full bg-white text-[var(--color-greyscale-900,#0c0a20)]">
@@ -68,12 +84,13 @@ export function MomentsSection() {
           {rest.map((moment) => (
             <Link
               key={moment.key}
-              href={`/search?moment=${moment.key}`}
+              href={moment.href}
               className={`group relative flex min-h-[180px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-5 md:min-h-[220px] md:p-6 lg:h-full ${moment.gradient}`}
             >
               <div className="relative flex w-full items-end justify-between gap-2">
                 <div className="flex flex-col gap-1">
                   <p className="text-lg font-medium leading-7 text-white md:text-xl md:leading-[30px]">{moment.title}</p>
+                  {moment.watchName && <p className="text-sm font-medium text-white">{moment.watchName}</p>}
                   <p className="text-sm text-[var(--color-neutral-200,#e1e4ea)]">{moment.copy}</p>
                 </div>
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[var(--color-greyscale-900,#0c0a20)]">

@@ -47,7 +47,7 @@ export default async function Home() {
     ),
     categories: () => <TopCollectionSection products={(bundles ?? []).filter((p) => p.inStock).slice(0, 6)} />,
     picks: () => <StrapExplorer products={(bundles ?? []).filter((p) => p.categorySlug === "watches")} />,
-    moments: () => <MomentsSection />,
+    moments: () => <MomentsSection products={(bundles ?? []).filter((p) => p.categorySlug === "watches" && p.inStock)} />,
     seasonal: () => (isLive(content.banners.seasonal, now) ? <RamadanBanner banner={content.banners.seasonal} /> : null),
     curated: () => (curated.length ? <CuratedSection products={curated} /> : null),
     membership: () => <MembershipSection />,
