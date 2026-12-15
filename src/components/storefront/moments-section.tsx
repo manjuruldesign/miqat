@@ -12,7 +12,6 @@ const MOMENTS = [
     tag: "সবচেয়ে জনপ্রিয়",
     title: "জুম্মার জন্য",
     watch: "miqat-heritage-leather",
-    copy: "কালো চামড়ার strap আর শান্ত ডায়াল, জুম্মার দিনের পরিপাটি সাজে মানায়।",
     feature: true,
     gradient: "from-[#2a1620] via-[#4a2432] to-[#89122e]",
   },
@@ -20,28 +19,24 @@ const MOMENTS = [
     key: "eid",
     title: "ঈদের জন্য",
     watch: "miqat-classic-steel",
-    copy: "কালো বা বাদামি strap, ঈদের নতুন সাজের সাথে মিলিয়ে নিন",
     gradient: "from-[#1c1430] via-[#2c2040] to-[#1a144f]",
   },
   {
     key: "wedding",
     title: "বিয়ে ও নিকাহ",
     watch: "miqat-heritage-leather",
-    copy: "ফর্মাল লুক, বরের জন্য বা বিয়ের উপহারে",
     gradient: "from-[#2a1818] via-[#4a2828] to-[#750d2f]",
   },
   {
     key: "gifting",
     title: "উপহারের জন্য",
     watch: "miqat-classic-steel",
-    copy: "চেনা ক্লাসিক ডিজাইন, যে কাউকে দেওয়া যায়",
     gradient: "from-[#181818] via-[#2a2420] to-[#403020]",
   },
   {
     key: "everyday",
     title: "প্রতিদিনের জন্য",
     watch: "minimalist-field-watch",
-    copy: "সাদামাটা field ডিজাইন, অফিস থেকে বাজার, রোজ পরার জন্য",
     gradient: "from-[#201614] via-[#3a241a] to-[#5c3418]",
   },
 ];
@@ -56,8 +51,8 @@ export function MomentsSection({ products }: { products: ShopProduct[] }) {
 
   return (
     <section className="w-full px-5 py-10 md:px-10 md:py-14 lg:px-20 lg:py-16">
-      <h2 className="mb-6 font-display text-[24px] md:mb-9 md:text-[28px] font-medium tracking-[-0.28px] text-[var(--color-text-primary,#181b25)]">
-        উপলক্ষ অনুযায়ী কিনুন
+      <h2 className="mb-6 font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:mb-9 md:text-[28px]">
+        Shop by occasion
       </h2>
 
       <div className="flex flex-col gap-4 md:gap-6 lg:flex-row">
@@ -72,7 +67,6 @@ export function MomentsSection({ products }: { products: ShopProduct[] }) {
               </span>
               <p className="font-display text-[26px] font-medium leading-[34px] md:text-[30px] md:leading-[38px] text-white">{feature.title}</p>
               {feature.watchName && <p className="text-sm font-medium text-white">{feature.watchName}</p>}
-              <p className="max-w-[280px] text-sm text-[var(--color-neutral-200,#e1e4ea)]">{feature.copy}</p>
             </div>
             <span className="flex size-12 items-center justify-center rounded-full bg-white text-[var(--color-greyscale-900,#0c0a20)]">
               <ArrowRight data-motion="slide" size={20} variant="Linear" />
@@ -91,7 +85,6 @@ export function MomentsSection({ products }: { products: ShopProduct[] }) {
                 <div className="flex flex-col gap-1">
                   <p className="text-lg font-medium leading-7 text-white md:text-xl md:leading-[30px]">{moment.title}</p>
                   {moment.watchName && <p className="text-sm font-medium text-white">{moment.watchName}</p>}
-                  <p className="text-sm text-[var(--color-neutral-200,#e1e4ea)]">{moment.copy}</p>
                 </div>
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[var(--color-greyscale-900,#0c0a20)]">
                   <ArrowRight data-motion="slide" size={18} variant="Linear" />
