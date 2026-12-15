@@ -550,3 +550,9 @@ body {
   0%, 55% { transform: translateX(0) skewX(-20deg); }
   100% { transform: translateX(450%) skewX(-20deg); }
 }
+
+/* Homepage hero slider: the active bar fills while its slide is on screen. */
+@keyframes heroProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
