@@ -14,14 +14,31 @@ const TIME_ZONE = "Asia/Dhaka";
 const PACK_DAYS = 1;
 /** Weekdays the courier does not count (0 = Sunday … 5 = Friday). Empty for now; add 5 to skip Fridays. */
 const SKIP_WEEKDAYS: number[] = [];
-/** Steps on the line, and how long the truck takes to drive from the first to the last. */
 const STEP_COUNT = 3;
-const DRIVE_MS = 2400;
-/** Pause at the door before the loop restarts, and each half of the fade-out / reset. */
-const HOLD_MS = 1800;
-const RESET_MS = 450;
-/** Smooth start and stop (ease-in-out cubic, close to cubic-bezier(0.65, 0, 0.35, 1)). */
+/** Smooth start and stop (ease-in-out cubic). */
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+/**
+ * One loop of the truck, in order: [from, to, ms]. from === to is a stop. Positions run 0 (step 1),
+ * 0.5 (step 2), 1 (step 3). About 9 seconds in all.
+ */
+const LEGS: [number, number, number][] = [
+  [0, 0.5, 2200], // step 1 to step 2
+  [0.5, 0.5, 1000], // short stop at step 2
+  [0.5, 1, 2200], // step 2 to step 3
+  [1, 1, 1500], // stop at the door
+  [1, 0, 1600], // back to step 1
+  [0, 0, 700], // wait, then again
+];
+const CYCLE_MS = LEGS.reduce((sum, [, , ms]) => sum + ms, 0);
+/** Truck position at a point in the loop, and whether it is driving back. */
+function truckAt(ms: number): { p: number; back: boolean } {
+  let t = ms;
+  for (const [from, to, len] of LEGS) {
+    if (t < len) return { p: from + (to - from) * ease(t / len), back: to < from };
+    t -= len;
+  }
+  return { p: 0, back: false };
+}
 
 /** Small delivery truck, drawn for MIQAT: brand-red box, white cab, facing right. */
 function TruckMark() {
@@ -81,55 +98,43 @@ export function DeliveryTimeline() {
     return () => window.clearInterval(id);
   }, []);
 
-  // Loops while the section is on screen: the truck drives along the line on one eased
-  // requestAnimationFrame loop (transform only), each step lights up as the truck reaches it, it waits
-  // at the door, fades out, resets and drives again. Reduced motion: the end state, no loop.
+  // Loops while the section is on screen, on one requestAnimationFrame clock (transform only):
+  // step 1 to step 2, short stop, step 2 to step 3, stop at the door, drive back to step 1, wait, repeat.
+  // Steps light up as the truck reaches them and go back to the first one on the return. Reduced motion:
+  // the end state, no loop.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
-    let timer = 0;
     let running = false;
-    const setP = (p: number) => el.style.setProperty("--p", p.toFixed(4));
-    const drive = () => {
-      el.dataset.resetting = "false";
-      const t0 = performance.now();
-      const frame = (now: number) => {
-        const t = Math.min(1, (now - t0) / DRIVE_MS);
-        const p = ease(t);
-        setP(p);
-        const reached = Math.min(STEP_COUNT, Math.floor(p * (STEP_COUNT - 1) + 0.02) + 1);
-        setLit((prev) => (prev === reached ? prev : reached));
-        if (t < 1) raf = requestAnimationFrame(frame);
-        else timer = window.setTimeout(reset, HOLD_MS);
-      };
+    let startedAt = 0;
+    let pausedAt = 0;
+    const frame = (now: number) => {
+      const { p, back } = truckAt((now - startedAt) % CYCLE_MS);
+      el.style.setProperty("--p", p.toFixed(4));
+      el.dataset.back = back ? "true" : "false";
+      const reached = back ? 1 : Math.min(STEP_COUNT, Math.floor(p * (STEP_COUNT - 1) + 0.02) + 1);
+      setLit((prev) => (prev === reached ? prev : reached));
       raf = requestAnimationFrame(frame);
-    };
-    const reset = () => {
-      el.dataset.resetting = "true";
-      setLit(0);
-      timer = window.setTimeout(() => {
-        setP(0);
-        timer = window.setTimeout(drive, RESET_MS);
-      }, RESET_MS);
     };
     const start = () => {
       if (running) return;
       running = true;
       if (reduce) {
-        setP(1);
+        el.style.setProperty("--p", "1");
         setLit(STEP_COUNT);
         return;
       }
-      setP(0);
-      drive();
+      // Resume where it stopped when the section scrolls back into view.
+      startedAt = performance.now() - pausedAt;
+      raf = requestAnimationFrame(frame);
     };
     const stop = () => {
       if (!running || reduce) return;
       running = false;
+      pausedAt = (performance.now() - startedAt) % CYCLE_MS;
       cancelAnimationFrame(raf);
-      window.clearTimeout(timer);
     };
     if (!("IntersectionObserver" in window)) {
       start();
@@ -140,7 +145,6 @@ export function DeliveryTimeline() {
     return () => {
       io.disconnect();
       cancelAnimationFrame(raf);
-      window.clearTimeout(timer);
     };
   }, []);
 
@@ -155,7 +159,7 @@ export function DeliveryTimeline() {
       icon: ShoppingCart,
       title: "আজ অর্ডার করুন",
       date: today ? `${fmtDay.format(today)}, ${fmt.format(today)}` : null,
-      note: "ক্যাশ অন ডেলিভারি, পণ্য হাতে পেয়ে টাকা দিন",
+      note: "পণ্য হাতে পেয়ে টাকা দিন",
     },
     {
       icon: Box,
