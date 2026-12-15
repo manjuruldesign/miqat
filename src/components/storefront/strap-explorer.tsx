@@ -119,7 +119,14 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
                         )}
                       </span>
                       <span className="line-clamp-2 text-xs font-medium text-[#181b25] group-hover:underline md:text-sm">{p.name}</span>
-                      {p.price !== null && <span className="text-xs font-medium text-[#d54033] md:text-sm">{formatBDT(p.price)}</span>}
+                      {p.price !== null && (
+                        <span className="flex flex-wrap items-center gap-x-2">
+                          <span className="text-xs font-medium text-[#d54033] md:text-sm">{formatBDT(p.price)}</span>
+                          {p.compareAt !== null && p.compareAt > p.price && (
+                            <s className="text-xs text-[#99a0ae]">{formatBDT(p.compareAt)}</s>
+                          )}
+                        </span>
+                      )}
                     </Link>
                   </li>
                 ))}
