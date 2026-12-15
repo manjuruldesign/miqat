@@ -1,21 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Bag } from "@/lib/iconsax";
-import type { ShopProduct } from "@/lib/storefront/shop-catalog";
 
 function formatBDT(value: number) {
   return `৳${value.toLocaleString("en-US")}`;
 }
 
-/** Homepage "top collection": six products in large cards, three per row on desktop. */
-export function TopCollectionSection({ products }: { products: ShopProduct[] }) {
+type CollectionProduct = {
+  id: string;
+  slug: string;
+  name: string;
+  price: number | null;
+  compareAt: number | null;
+  image: string | null;
+};
+
+/** Homepage product row: large cards, three per row on desktop. Used by Top collections and Everyday picks. */
+export function TopCollectionSection({ products, title = "Top collections" }: { products: CollectionProduct[]; title?: string }) {
   if (products.length === 0) return null;
 
   return (
     <section className="flex w-full flex-col gap-6 bg-white px-5 pb-8 pt-12 md:gap-10 md:px-10 md:pb-10 md:pt-16 lg:gap-12 lg:px-20 lg:pb-12 lg:pt-20">
       <div className="flex items-center justify-between gap-4">
         <h2 className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:text-[28px]">
-          Top collections
+          {title}
         </h2>
         <Link href="/search" className="group flex items-center gap-3 text-base font-medium leading-[1.5] text-[#750d2f] md:text-lg">
           সব দেখুন
