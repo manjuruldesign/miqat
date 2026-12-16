@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { addToCart } from "@/components/storefront/bag-store";
 import { ProductQuickActions } from "@/components/storefront/product/product-quick-actions";
-import { Add, Minus, Money, Refresh2, Truck } from "@/lib/iconsax";
+import { Add, Minus, Money, Truck } from "@/lib/iconsax";
 import { AddedToCartModal, type AddedItem } from "@/components/storefront/product/bag-modals";
 import type { ProductDetail } from "@/lib/storefront/listing";
 import { useDeliveryRules, useStoreConfig } from "@/components/storefront/store-config";
@@ -25,7 +25,6 @@ const stepBtn =
 export function ProductPurchasePanel({
   product,
   subtitle,
-  returnsNote,
   image,
   rating,
 }: {
@@ -82,7 +81,11 @@ export function ProductPurchasePanel({
   const trust = [
     { Icon: Truck, title: `Delivery in ${rules.eta(rules.zones[0]?.key ?? "inside")} days`, text: deliveryText },
     { Icon: Money, title: "Cash on delivery", text: "Pay when it reaches you" },
-    { Icon: Refresh2, title: "Easy returns in 7 days", text: returnsNote },
+  ];
+  const isWatch = product.categorySlug === "watches";
+  const bundles = [
+    { qty: 1, label: "1 watch" },
+    { qty: rules.freeWatches, label: `${rules.freeWatches} watches` },
   ];
   // What the options are: strap for watches, size for panjabi and attar.
   const optionLabel = product.categorySlug === "watches" ? "Strap" : product.categorySlug === "panjabi" || product.categorySlug === "attar" ? "Size" : "Type";
@@ -103,7 +106,7 @@ export function ProductPurchasePanel({
 
   return (
     <div className="flex w-full min-w-0 flex-col gap-4 overflow-hidden rounded-[32px] border border-[#f2f5f8] bg-[linear-gradient(180deg,rgba(255,245,240,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] p-2">
-      <div className="flex flex-col gap-4 px-3 pt-3 md:px-6 md:pt-6">
+      <div className="-mb-2 flex flex-col gap-4 px-3 pt-3 md:px-6 md:pt-6">
         <div className="flex items-start gap-4">
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <div className="flex flex-col gap-1 tracking-[-0.1px]">
@@ -173,11 +176,56 @@ export function ProductPurchasePanel({
               </div>
             </div>
           )}
-          <div className="flex flex-col gap-2">
-            <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">Quantity:</span>
-            {stepper}
-          </div>
+          {!isWatch && (
+            <div className="flex flex-col gap-2">
+              <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">Quantity:</span>
+              {stepper}
+            </div>
+          )}
         </div>
+
+        {/* Watches: bundle picker in place of the quantity stepper */}
+        {isWatch && (
+          <div className="flex flex-col gap-2">
+            <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">Bundle and save:</span>
+            <div role="radiogroup" aria-label="Bundle and save" className="grid grid-cols-2 gap-2">
+              {bundles.map((b) => {
+                const on = quantity === b.qty;
+                return (
+                  <button
+                    key={b.qty}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    onClick={() => setQuantity(b.qty)}
+                    className={`flex min-h-[88px] flex-col items-start gap-2 rounded-[20px] bg-white p-4 text-left transition-colors ${
+                      on ? "border-[1.5px] border-[#89122e]" : "border border-[#e1e4ea] hover:border-[#cacfd8]"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25]">
+                      <span
+                        aria-hidden
+                        className={`flex size-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px] ${on ? "border-[#89122e]" : "border-[#cacfd8]"}`}
+                      >
+                        {on && <span className="size-2 rounded-full bg-[#89122e]" />}
+                      </span>
+                      {b.label}
+                    </span>
+                    {b.qty === 1 ? (
+                      <span className="text-sm leading-5 text-[#717784]">Standard price</span>
+                    ) : (
+                      <span className="flex items-center gap-1.5 rounded-full bg-[#e9f7ef] px-2.5 py-1 text-xs font-medium leading-4 text-[#128c4a]">
+                        <Truck size={14} variant="Linear" />
+                        Free delivery
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-xs leading-4 text-[#717784]">Mix any watches. Free delivery is applied at checkout.</p>
+          </div>
+        )}
       </div>
 
       {/* Actions + trust */}
@@ -219,7 +267,7 @@ export function ProductPurchasePanel({
           </a>
         </div>
 
-        <ul className="grid overflow-hidden rounded-[24px] bg-[#f9f9f9] sm:grid-cols-3">
+        <ul className="grid overflow-hidden rounded-[24px] bg-[#f9f9f9] sm:grid-cols-2">
           {trust.map(({ Icon, title, text }, i) => (
             <li key={title} className={`flex items-center gap-3 px-4 py-3 ${i > 0 ? "border-t border-[#eceff3] sm:border-l sm:border-t-0" : ""}`}>
               <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-[#89122e]">
@@ -227,7 +275,7 @@ export function ProductPurchasePanel({
               </span>
               <span className="flex min-w-0 flex-col font-medium tracking-[-0.1px]">
                 <span className="text-sm leading-5 text-[#181b25]">{title}</span>
-                <span className="truncate text-xs leading-4 text-[#717784]">{text}</span>
+                <span className="text-xs leading-4 text-[#717784]">{text}</span>
               </span>
             </li>
           ))}
