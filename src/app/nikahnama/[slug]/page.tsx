@@ -5,7 +5,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  return printDesignMetadata("nikahnama", slug, "ডিজাইন বেছে নিন, বর-কনের নাম আর তারিখ লিখে দিন, আমরা প্রিন্ট করে পৌঁছে দেব।");
+  return printDesignMetadata("nikahnama", slug, "Choose a design, add the couple's names and date, and we'll print and deliver it.");
 }
 
 export default async function NikahnamaDesignPage({ params }: Props) {

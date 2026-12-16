@@ -26,24 +26,24 @@ export const ABOUT_IMAGES: Record<string, string | null> = {
 /* ------------------------------ Our story ------------------------------ */
 
 export const STORY_VALUES = [
-  { icon: "heart", title: "যত্ন করে বাছাই", text: "অনেক পণ্যের চেয়ে কম কিন্তু ভরসার পণ্য রাখাই আমাদের পছন্দ।" },
-  { icon: "shield", title: "উৎস নিয়ে সৎ", text: "পণ্য কোথা থেকে আসে আর তাতে কী আছে, আমরা খোলাখুলি জানাই।" },
-  { icon: "star", title: "হালাল ও খাঁটি", text: "অ্যালকোহলমুক্ত আতর আর এমন পণ্য, যাতে আমাদের নাম দিতে দ্বিধা নেই।" },
-  { icon: "moon", title: "প্রতিদিনের জন্য", text: "শুধু রমজান আর ঈদ নয়, প্রতিদিনের ব্যবহারের পণ্য।" },
+  { icon: "heart", title: "Chosen with care", text: "We'd rather stock fewer products we trust than many we don't." },
+  { icon: "shield", title: "Honest about sources", text: "We tell you openly where a product comes from and what's in it." },
+  { icon: "star", title: "Halal and pure", text: "Alcohol-free attar and products we're proud to put our name on." },
+  { icon: "moon", title: "For every day", text: "Not just for Ramadan and Eid, but for everyday use." },
 ] as const;
 
 export const STORY_CARRY = [
-  { image: "carryWear", title: "পাঞ্জাবি", text: "জুম্মা, ঈদ আর প্রতিদিনের জন্য", href: "/category/panjabi" },
-  { image: "carryWatches", title: "ঘড়ি", text: "সাদামাটা, প্রতিদিনের", href: "/category/watches" },
-  { image: "carryAttar", title: "আতর", text: "অ্যালকোহলমুক্ত তেল", href: "/category/attar" },
-  { image: "carryGifts", title: "গিফট বক্স", text: "সেট আর কম্বো", href: "/category/gift-box" },
+  { image: "carryWear", title: "Panjabi", text: "For Jumu'ah, Eid and every day", href: "/category/panjabi" },
+  { image: "carryWatches", title: "Watches", text: "Simple, for every day", href: "/category/watches" },
+  { image: "carryAttar", title: "Attar", text: "Alcohol-free oils", href: "/category/attar" },
+  { image: "carryGifts", title: "Gift box", text: "Sets and combos", href: "/category/gift-box" },
 ] as const;
 
 export const STORY_STEPS = [
-  { icon: "book", title: "সংগ্রহ", text: "চেনা কারিগর আর সরবরাহকারীর কাছ থেকে।" },
-  { icon: "shield", title: "হাতে যাচাই", text: "প্যাক করার আগে প্রতিটি পণ্য।" },
-  { icon: "box", title: "যত্নে প্যাক", text: "সুরক্ষিত প্যাকেটে, চাইলে গিফট বক্সে।" },
-  { icon: "truck", title: "ডেলিভারি", text: "খুলনা থেকে সারা দেশে ২–৪ দিনে।" },
+  { icon: "book", title: "Sourced", text: "From makers and suppliers we know." },
+  { icon: "shield", title: "Checked by hand", text: "Every product, before it's packed." },
+  { icon: "box", title: "Packed with care", text: "In a safe pack, or a gift box if you like." },
+  { icon: "truck", title: "Delivered", text: "From Khulna to anywhere in the country in 2 to 4 days." },
 ] as const;
 
 /* ------------------------------- Journal ------------------------------- */
@@ -252,113 +252,113 @@ export type Faq = { q: string; a: string };
 export const FAQ_GROUPS: { id: FaqTopicId; title: string; icon: string; items: Faq[] }[] = [
   {
     id: "orders",
-    title: "অর্ডার",
+    title: "Orders",
     icon: "bag",
     items: [
       {
-        q: "কীভাবে অর্ডার করব?",
-        a: "পণ্য কার্টে যোগ করুন, চেকআউটে গিয়ে ডেলিভারির তথ্য দিন আর পেমেন্ট পদ্ধতি বাছুন। SMS-এ কনফার্মেশন পাবেন। ক্যাশ অন ডেলিভারি হলে পাঠানোর আগে আমরা ফোন করে কনফার্ম করতে পারি।",
+        q: "How do I order?",
+        a: "Add products to your cart, enter your delivery details at checkout and choose how to pay. You'll get a confirmation by SMS. For cash on delivery, we may call to confirm before we ship.",
       },
       {
-        q: "অর্ডার বদলানো বা বাতিল করা যায়?",
-        a: "পাঠানোর আগে পর্যন্ত বিনা খরচে বাতিল করতে পারবেন, আমার অর্ডার থেকে বা আমাদের ফোন করে। পাঠানোর পর এটা রিটার্ন হিসেবে ধরা হয়। পণ্য বা ঠিকানা বদলাতে যত দ্রুত সম্ভব কল বা হোয়াটসঅ্যাপ করুন।",
+        q: "Can I change or cancel an order?",
+        a: "You can cancel for free until it ships, from My orders or by calling us. After it ships, it counts as a return. To change a product or address, call or WhatsApp us as soon as you can.",
       },
       {
-        q: "অর্ডার করতে কি অ্যাকাউন্ট লাগবে?",
-        a: "হ্যাঁ। অ্যাকাউন্ট থাকলে অর্ডার ট্র্যাক করা, ঠিকানা সেভ রাখা আর উইশলিস্ট রাখা যায়। খুলতে এক মিনিটও লাগে না।",
+        q: "Do I need an account to order?",
+        a: "Yes. An account lets you track orders, save addresses and keep a wishlist. It takes less than a minute to create.",
       },
     ],
   },
   {
     id: "delivery",
-    title: "ডেলিভারি",
+    title: "Delivery",
     icon: "truck",
     items: [
       {
-        q: "ডেলিভারি চার্জ কত?",
-        a: "সারা বাংলাদেশে একই ডেলিভারি চার্জ, ৳120। আমরা খুলনা থেকে পাঠাই।",
+        q: "How much is delivery?",
+        a: "One flat fee of ৳120 anywhere in Bangladesh. We ship from Khulna.",
       },
       {
-        q: "ডেলিভারিতে কত দিন লাগে?",
-        a: "সাধারণত সারা বাংলাদেশে ২–৪ কর্মদিবস। রমজান, ঈদ আর সরকারি ছুটিতে একটু বেশি সময় লাগতে পারে।",
+        q: "How long does delivery take?",
+        a: "Usually 2 to 4 working days anywhere in Bangladesh. It can take a little longer during Ramadan, Eid and public holidays.",
       },
       {
-        q: "অর্ডার কীভাবে ট্র্যাক করব?",
-        a: "অ্যাকাউন্টের আমার অর্ডার পেজে প্রতিটি অর্ডারের সর্বশেষ অবস্থা দেখতে পাবেন। অর্ডার এগোলে SMS-এও জানাই।",
+        q: "How do I track my order?",
+        a: "The My orders page in your account shows the latest status of every order. We also send SMS updates as it moves along.",
       },
       {
-        q: "বাংলাদেশের বাইরে ডেলিভারি দেন?",
-        a: "এখনো না। আপাতত শুধু বাংলাদেশের ভেতরে ডেলিভারি দিই।",
+        q: "Do you deliver outside Bangladesh?",
+        a: "Not yet. For now we only deliver within Bangladesh.",
       },
     ],
   },
   {
     id: "payment",
-    title: "পেমেন্ট",
+    title: "Payment",
     icon: "wallet",
     items: [
-      { q: "কোন কোন পদ্ধতিতে পেমেন্ট করা যায়?", a: "দুইভাবে: ক্যাশ অন ডেলিভারি আর বিকাশ।" },
+      { q: "How can I pay?", a: "Two ways: cash on delivery and bKash." },
       {
-        q: "বিকাশে পেমেন্ট কি নিরাপদ?",
-        a: "হ্যাঁ। পেমেন্ট হয় বিকাশের নিজস্ব সুরক্ষিত পেজে, আপনার পিন বা OTP আমরা কখনো দেখি না, চাইও না।",
+        q: "Is paying with bKash safe?",
+        a: "Yes. You pay on bKash's own secure page. We never see or ask for your PIN or OTP.",
       },
       {
-        q: "সব জায়গায় কি ক্যাশ অন ডেলিভারি আছে?",
-        a: "হ্যাঁ, সারা বাংলাদেশে ক্যাশ অন ডেলিভারি আছে। কুরিয়ারকে অর্ডারের ঠিক টাকাটা দিন। পাঠানোর আগে আমরা ফোন করে কনফার্ম করতে পারি।",
+        q: "Is cash on delivery available everywhere?",
+        a: "Yes, cash on delivery is available all over Bangladesh. Please pay the courier the exact order amount. We may call to confirm before we ship.",
       },
     ],
   },
   {
     id: "returns",
-    title: "রিটার্ন",
+    title: "Returns",
     icon: "refresh",
     items: [
       {
-        q: "রিটার্ন পলিসি কী?",
-        a: "ডেলিভারির ৭ দিনের মধ্যে রিটার্ন বা এক্সচেঞ্জ চাইতে পারবেন। পাঞ্জাবি ট্যাগসহ না পরা অবস্থায় থাকতে হবে। খোলা আতর ত্রুটিপূর্ণ না হলে ফেরত নেওয়া যায় না।",
+        q: "What is the return policy?",
+        a: "You can ask for a return or exchange within 7 days of delivery. Panjabis must be unworn with tags on. Opened attar can't be returned unless it's faulty.",
       },
       {
-        q: "পাঞ্জাবির সাইজ না মিললে কী করব?",
-        a: "৭ দিনের মধ্যে জানান। স্টকে থাকলে অন্য সাইজের সাথে এক্সচেঞ্জ করে দেব, পণ্য না পরা আর ট্যাগসহ থাকতে হবে।",
+        q: "What if my panjabi doesn't fit?",
+        a: "Tell us within 7 days. If it's in stock, we'll exchange it for another size. It must be unworn with tags on.",
       },
       {
-        q: "পণ্য ক্ষতিগ্রস্ত অবস্থায় এলে কী করব?",
-        a: "ডেলিভারির ৪৮ ঘণ্টার মধ্যে পণ্য আর প্যাকেটের ছবিসহ জানান। আমরা বিনা খরচে পিকআপ করে বদলে দেব বা ডেলিভারি চার্জসহ পুরো টাকা ফেরত দেব।",
+        q: "What if my product arrives damaged?",
+        a: "Tell us within 48 hours of delivery with photos of the product and packaging. We'll pick it up for free and replace it, or refund the full amount including delivery.",
       },
       {
-        q: "রিফান্ড কবে পাব?",
-        a: "রিটার্ন পেয়ে যাচাইয়ের পর ৭ কর্মদিবসের মধ্যে রিফান্ড প্রসেস করি। বিকাশে দেখাতে আরও কয়েক দিন লাগতে পারে।",
+        q: "When will I get my refund?",
+        a: "We process refunds within 7 working days after we receive and check the return. It can take a few more days to show in bKash.",
       },
     ],
   },
   {
     id: "products",
-    title: "পণ্য",
+    title: "Products",
     icon: "box",
     items: [
-      { q: "আপনাদের আতর কি অ্যালকোহলমুক্ত?", a: "হ্যাঁ। আমাদের সব আতর তেলভিত্তিক আর অ্যালকোহলমুক্ত।" },
+      { q: "Is your attar alcohol-free?", a: "Yes. All our attar is oil-based and alcohol-free." },
       {
-        q: "পাঞ্জাবির সঠিক সাইজ কীভাবে বুঝব?",
-        a: "প্রতিটি পাঞ্জাবির পেজে সাইজের মাপ দেওয়া থাকে। নিশ্চিত না হলে হোয়াটসঅ্যাপে আপনার উচ্চতা আর বুকের মাপ পাঠান, আমরা সাইজ বলে দেব।",
+        q: "How do I find my panjabi size?",
+        a: "Every panjabi page lists its size measurements. If you're not sure, WhatsApp us your height and chest size and we'll suggest a size.",
       },
       {
-        q: "ঘড়িতে কি ওয়ারেন্টি আছে?",
-        a: "প্রতিটি ঘড়ি পাঠানোর আগে চালু করে যাচাই করা হয়। হাতে পেয়ে কোনো সমস্যা থাকলে ৭ দিনের মধ্যে জানান, আমরা বদলে দেব।",
+        q: "Do watches come with a warranty?",
+        a: "Every watch is started and checked before it ships. If there's a problem when it arrives, tell us within 7 days and we'll replace it.",
       },
       {
-        q: "গিফট র‍্যাপিং করে দেন?",
-        a: "হ্যাঁ। কার্ট থেকে আমাদের সিগনেচার গিফট বক্স যোগ করতে পারেন, অথবা রেডি গিফট বক্স কম্বো বেছে নিন। বিয়ের উপহারে নিকাহনামাও যোগ করা যায়।",
+        q: "Do you gift wrap?",
+        a: "Yes. Add our signature gift box from the cart, or pick a ready gift box combo. For wedding gifts you can add a nikahnama too.",
       },
     ],
   },
   {
     id: "points",
-    title: "অ্যাকাউন্ট",
+    title: "Account",
     icon: "award",
     items: [
       {
-        q: "পাসওয়ার্ড ভুলে গেলে কী করব?",
-        a: "লগইন পেজে “পাসওয়ার্ড ভুলে গেছেন” চাপুন আর ইমেইল দিন। নতুন পাসওয়ার্ড সেট করার লিংক পাঠিয়ে দেব।",
+        q: "What if I forget my password?",
+        a: "Tap “Forgot password?” on the login page and enter your email. We'll send you a code to set a new password.",
       },
     ],
   },

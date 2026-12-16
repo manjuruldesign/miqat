@@ -15,10 +15,10 @@ function sinceLabel(iso: string) {
 }
 
 const NOTIFICATIONS: { key: keyof Omit<Prefs, "language">; title: string; body: string }[] = [
-  { key: "orderUpdates", title: "অর্ডার আপডেট", body: "কনফার্মেশন, পাঠানো আর ডেলিভারি, SMS-এ" },
-  { key: "whatsapp", title: "হোয়াটসঅ্যাপ মেসেজ", body: "ডেলিভারির রিমাইন্ডার আর সাপোর্টের উত্তর হোয়াটসঅ্যাপে" },
-  { key: "restocks", title: "নতুন কালেকশন ও রিস্টক", body: "ঈদ বা নতুন কালেকশন এলে সবার আগে জানুন" },
-  { key: "offers", title: "অফার", body: "মাঝে মাঝে বিশেষ অফারের খবর" },
+  { key: "orderUpdates", title: "Order updates", body: "Confirmation, dispatch and delivery, by SMS" },
+  { key: "whatsapp", title: "WhatsApp messages", body: "Delivery reminders and support replies on WhatsApp" },
+  { key: "restocks", title: "New collections and restocks", body: "Be first to know when Eid or new collections land" },
+  { key: "offers", title: "Offers", body: "News about special offers, now and then" },
 ];
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -74,7 +74,7 @@ export function SettingsPanel({
       return;
     }
     const { error } = await createClient().auth.updateUser({ data: { notification_prefs: next } });
-    toast(error ? "এই ডিভাইসে সেভ হয়েছে, অ্যাকাউন্টে সিঙ্ক হয়নি" : message);
+    toast(error ? "Saved on this device, not synced to your account" : message);
   }
 
   function setLanguage(language: Prefs["language"]) {
@@ -87,7 +87,7 @@ export function SettingsPanel({
 
   return (
     <>
-      <Section title="নোটিফিকেশন">
+      <Section title="Notifications">
         {NOTIFICATIONS.map((n, i) => (
           <Row key={n.key} first={i === 0} title={n.title} body={n.body}>
             <Toggle
@@ -99,31 +99,31 @@ export function SettingsPanel({
         ))}
       </Section>
 
-      <Section title="লগইন ও নিরাপত্তা">
+      <Section title="Login and security">
         <Row
           first
-          title="ফোন নম্বর"
-          body={phone ? `+880 ${phone} · অর্ডার কনফার্ম করতে এই নম্বরে কল করি` : "অর্ডার কনফার্ম করতে একটি নম্বর যোগ করুন"}
+          title="Phone number"
+          body={phone ? `+880 ${phone} · We call this number to confirm orders` : "Add a number so we can confirm orders"}
         >
-          <Button onClick={() => router.push("/account")}>{phone ? "বদলান" : "যোগ করুন"}</Button>
+          <Button onClick={() => router.push("/account")}>{phone ? "Change" : "Add"}</Button>
         </Row>
-        <Row title="পাসওয়ার্ড" body={changedAt ? sinceLabel(changedAt) : "অন্তত ৮ অক্ষর, যা অন্য কোথাও ব্যবহার করেন না"}>
-          <Button onClick={() => (signedIn ? setDialog("password") : router.push("/forgot-password"))}>আপডেট</Button>
+        <Row title="Password" body={changedAt ? sinceLabel(changedAt) : "At least 8 characters, not used anywhere else"}>
+          <Button onClick={() => (signedIn ? setDialog("password") : router.push("/forgot-password"))}>Update</Button>
         </Row>
-        <Row title="লগইন করা ডিভাইস" body="এই ব্রাউজার আর অন্য যেখানে লগইন করেছেন">
-          <Button onClick={() => setDialog("devices")}>দেখুন</Button>
+        <Row title="Logged-in devices" body="This browser and anywhere else you're logged in">
+          <Button onClick={() => setDialog("devices")}>View</Button>
         </Row>
       </Section>
 
       <section className="flex w-full flex-col items-start justify-between gap-4 rounded-[20px] border border-[#f8c09f] px-6 py-5 md:flex-row md:items-center">
         <div className="flex flex-1 flex-col gap-0.5 tracking-[-0.1px]">
-          <p className="text-base font-medium leading-6 text-[#710610]">অ্যাকাউন্ট মুছুন</p>
+          <p className="text-base font-medium leading-6 text-[#710610]">Delete account</p>
           <p className="text-sm leading-5 text-[#717784]">
-            প্রোফাইল আর ঠিকানা মুছে যাবে। রিটার্নের জন্য অর্ডারের রেকর্ড থাকবে।
+            Your profile and addresses will be deleted. Order records are kept for returns.
           </p>
         </div>
         <Button variant="danger" onClick={() => setDialog("delete")}>
-          অ্যাকাউন্ট মুছুন
+          Delete account
         </Button>
       </section>
 
@@ -133,27 +133,27 @@ export function SettingsPanel({
         onChanged={(iso) => {
           setChangedAt(iso);
           setDialog(null);
-          toast("পাসওয়ার্ড আপডেট হয়েছে");
+          toast("Password updated");
         }}
       />
 
       <Modal open={dialog === "devices"} onClose={() => setDialog(null)} labelledBy="devices-title">
         <div className="flex flex-col gap-5 p-8">
           <h2 id="devices-title" className="text-2xl font-medium leading-8 text-[#181b25]">
-            লগইন করা ডিভাইস
+            Logged-in devices
           </h2>
           <div className="flex flex-col rounded-2xl bg-[#f5f7fa] px-5">
             <div className="flex items-center justify-between py-4 text-sm">
-              <span className="font-medium text-[#181b25]">এই ব্রাউজার</span>
-              <span className="rounded-full bg-[#ebf8cc] px-2 py-0.5 text-xs font-medium text-[#1d4b03]">বর্তমান</span>
+              <span className="font-medium text-[#181b25]">This browser</span>
+              <span className="rounded-full bg-[#ebf8cc] px-2 py-0.5 text-xs font-medium text-[#1d4b03]">Current</span>
             </div>
           </div>
           <p className="text-sm leading-5 text-[#525866]">
-            ফোন হারিয়েছেন বা অন্যের কম্পিউটারে লগইন করেছিলেন? বাকি সব জায়গা থেকে লগআউট করুন, এখানে লগইন থাকবেন।
+            Lost your phone or logged in on someone else's computer? Log out everywhere else and stay logged in here.
           </p>
           <div className="flex gap-3">
             <Button size="md" block onClick={() => setDialog(null)}>
-              ঠিক আছে
+              OK
             </Button>
             <Button
               size="md"
@@ -163,10 +163,10 @@ export function SettingsPanel({
               onClick={async () => {
                 const { error } = await createClient().auth.signOut({ scope: "others" });
                 setDialog(null);
-                toast(error ? "অন্য ডিভাইস থেকে লগআউট হয়নি, আবার চেষ্টা করুন" : "অন্য সব ডিভাইস থেকে লগআউট হয়েছে");
+                toast(error ? "Couldn't log out other devices, please try again" : "Logged out of all other devices");
               }}
             >
-              অন্য ডিভাইস থেকে লগআউট
+              Log out other devices
             </Button>
           </div>
         </div>
@@ -175,21 +175,21 @@ export function SettingsPanel({
       <Modal open={dialog === "delete"} onClose={() => setDialog(null)} labelledBy="delete-title">
         <div className="flex flex-col gap-5 p-8">
           <h2 id="delete-title" className="pr-8 text-2xl font-medium leading-8 text-[#181b25]">
-            MIQAT অ্যাকাউন্ট মুছবেন?
+            Delete your MIQAT account?
           </h2>
           <p className="text-base leading-6 text-[#525866]">
-            প্রোফাইল আর সেভ করা ঠিকানা মুছে যাবে। রিটার্নের জন্য অর্ডারের রেকর্ড থাকবে। ভুল করে কিছু না মোছে,
-            তাই আমাদের সাপোর্ট টিম অ্যাকাউন্ট মোছার কাজটি করে।
+            Your profile and saved addresses will be deleted. Order records are kept for returns. So nothing is deleted by mistake,
+            our support team handles account deletion.
           </p>
           <div className="flex gap-3">
             <Button size="md" block onClick={() => setDialog(null)}>
-              অ্যাকাউন্ট রাখুন
+              Keep account
             </Button>
             <a
               href="mailto:hellomiqat@gmail.com?subject=Delete%20my%20MIQAT%20account"
               className="flex h-14 whitespace-nowrap flex-1 items-center justify-center rounded-full bg-[#c42c15] px-4 text-base font-medium text-white hover:bg-[#a92410]"
             >
-              সাপোর্টে ইমেইল করুন
+              Email support
             </a>
           </div>
         </div>
@@ -221,8 +221,8 @@ function PasswordDialog({
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (password.length < 8) return setError("অন্তত ৮ অক্ষর দিন।");
-    if (password !== confirm) return setError("দুটি পাসওয়ার্ড মেলেনি।");
+    if (password.length < 8) return setError("Use at least 8 characters.");
+    if (password !== confirm) return setError("The passwords don't match.");
     setBusy(true);
     const iso = new Date().toISOString();
     const { error: err } = await createClient().auth.updateUser({ password, data: { password_changed_at: iso } });
@@ -238,20 +238,20 @@ function PasswordDialog({
     <Modal open={open} onClose={close} labelledBy="password-title">
       <form onSubmit={submit} className="flex flex-col gap-5 p-8">
         <h2 id="password-title" className="pr-8 text-2xl font-medium leading-8 text-[#181b25]">
-          পাসওয়ার্ড আপডেট
+          Update password
         </h2>
         <div className="flex flex-col gap-1.5">
-          <FieldLabel>নতুন পাসওয়ার্ড</FieldLabel>
+          <FieldLabel>New password</FieldLabel>
           <TextInput
             type="password"
             autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="অন্তত ৮ অক্ষর"
+            placeholder="At least 8 characters"
           />
         </div>
         <div className="flex flex-col gap-1.5">
-          <FieldLabel>নতুন পাসওয়ার্ড আবার দিন</FieldLabel>
+          <FieldLabel>Confirm new password</FieldLabel>
           <TextInput
             type="password"
             autoComplete="new-password"
@@ -262,10 +262,10 @@ function PasswordDialog({
         {error && <p className="text-sm leading-5 text-[#c42c15]">{error}</p>}
         <div className="flex gap-3">
           <Button size="md" block onClick={close}>
-            বাতিল
+            Cancel
           </Button>
           <Button size="md" variant="primary" block type="submit" disabled={busy}>
-            {busy ? "সেভ হচ্ছে…" : "পাসওয়ার্ড সেভ করুন"}
+            {busy ? "Saving…" : "Save password"}
           </Button>
         </div>
       </form>

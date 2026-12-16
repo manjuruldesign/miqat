@@ -55,7 +55,7 @@ export async function PrintDesignPage({ kind, slug }: { kind: PrintKind; slug: s
           className="flex w-fit items-center gap-1 text-sm leading-5 text-[#717784] hover:text-[#181b25]"
         >
           <ArrowLeft2 size={16} variant="Linear" />
-          সব ডিজাইন
+          All designs
         </Link>
 
         <div className="flex w-full flex-col gap-8 lg:flex-row lg:items-start">
@@ -70,7 +70,7 @@ export async function PrintDesignPage({ kind, slug }: { kind: PrintKind; slug: s
                 <p className="flex items-center gap-2">
                   <span className="text-2xl font-medium leading-8 text-[#d54033]">{bdt(design.price)}</span>
                   {onSale && <s className="text-base leading-6 text-[#99a0ae]">{bdt(design.compareAt!)}</s>}
-                  <span className="text-sm leading-5 text-[#717784]">প্রতি {unit}</span>
+                  <span className="text-sm leading-5 text-[#717784]">per {unit === "frames" ? "frame" : "copy"}</span>
                 </p>
               )}
             </div>
@@ -95,7 +95,7 @@ export async function PrintDesignPage({ kind, slug }: { kind: PrintKind; slug: s
               <PrintOrderForm kind={kind} design={{ slug: design.slug, name: design.name, price: design.price }} />
             ) : (
               <p className="rounded-[20px] border border-dashed border-[#e1e4ea] p-5 text-sm leading-5 text-[#717784]">
-                এই ডিজাইনের দাম এখনো ঠিক হয়নি। অর্ডার করতে আমাদের ফোন দিন।
+                This design doesn't have a price yet. Call us to order.
               </p>
             )}
           </div>

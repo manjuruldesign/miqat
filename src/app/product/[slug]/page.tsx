@@ -21,7 +21,6 @@ import { isLive } from "@/lib/content/types";
 import { requestTime } from "@/lib/content/time";
 import { FreeDeliveryProgress } from "@/components/storefront/product/free-delivery-progress";
 import { ProductDetailsTabs } from "@/components/storefront/product/product-details-tabs";
-import { ProductDeliveryEstimate } from "@/components/storefront/product/product-delivery-estimate";
 import { PairsWellWith } from "@/components/storefront/product/pairs-well-with";
 import { detailKeysFor } from "@/lib/storefront/reviews";
 import { CATEGORY_LABEL } from "@/lib/storefront/shop-catalog";
@@ -156,7 +155,6 @@ export default async function ProductPage({ params }: Props) {
                 image={images[0] ?? null}
                 rating={{ average: summary.average, count: summary.count }}
               />
-              <ProductDeliveryEstimate />
               <FreeDeliveryProgress />
             </div>
           </div>

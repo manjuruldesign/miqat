@@ -30,22 +30,22 @@ export type PlacePrintOrderResult =
   | { ok: true; id: string; number: string; subtotal: number; shippingFee: number; total: number }
   | { ok: false; error: string };
 
-const FALLBACK = "অর্ডার করা যায়নি। আবার চেষ্টা করুন, অথবা আমাদের ফোন দিন।";
+const FALLBACK = "We couldn't place the order. Please try again, or call us.";
 
 /** Places a frame or nikahnama order (cash on delivery) and stores what to print with it. */
 export async function placePrintOrder(input: PlacePrintOrderInput): Promise<PlacePrintOrderResult> {
   const names = input.kind === "frame" ? input.names.map((n) => n.trim()).filter(Boolean) : [];
   if (input.kind === "frame") {
-    if (names.length === 0) return { ok: false, error: "অন্তত একটি নাম লিখুন।" };
-    if (names.length > MAX_FRAME_NAMES) return { ok: false, error: `এক অর্ডারে সর্বোচ্চ ${MAX_FRAME_NAMES}টি নাম দেওয়া যায়।` };
-    if (names.some((n) => n.length > MAX_NAME_LENGTH)) return { ok: false, error: "একটি নাম অনেক লম্বা হয়ে গেছে।" };
+    if (names.length === 0) return { ok: false, error: "Add at least one name." };
+    if (names.length > MAX_FRAME_NAMES) return { ok: false, error: `You can add up to ${MAX_FRAME_NAMES} names per order.` };
+    if (names.some((n) => n.length > MAX_NAME_LENGTH)) return { ok: false, error: "One of the names is too long." };
   } else {
     const d = input.details;
-    if (!d.groom?.trim() || !d.bride?.trim() || !d.date?.trim()) return { ok: false, error: "বর, কনের নাম আর বিয়ের তারিখ লিখুন।" };
+    if (!d.groom?.trim() || !d.bride?.trim() || !d.date?.trim()) return { ok: false, error: "Add the groom's and bride's names and the wedding date." };
     if (!Number.isInteger(input.copies) || input.copies < 1 || input.copies > MAX_NIKAHNAMA_COPIES)
-      return { ok: false, error: `১ থেকে ${MAX_NIKAHNAMA_COPIES}টি কপি বেছে নিন।` };
+      return { ok: false, error: `Choose between 1 and ${MAX_NIKAHNAMA_COPIES} copies.` };
   }
-  if (Object.values(input.details).some((v) => v.length > MAX_DETAIL_LENGTH)) return { ok: false, error: "কিছু তথ্য অনেক লম্বা হয়ে গেছে।" };
+  if (Object.values(input.details).some((v) => v.length > MAX_DETAIL_LENGTH)) return { ok: false, error: "Some details are too long." };
 
   try {
     const supabase = await createClient();
@@ -87,17 +87,17 @@ export async function placePrintOrder(input: PlacePrintOrderInput): Promise<Plac
 }
 
 const ERRORS: [string, string][] = [
-  ["That design is no longer available", "এই ডিজাইনটি এখন পাওয়া যাচ্ছে না। আরেকটি ডিজাইন বেছে নিন।"],
-  ["Add at least one name", "অন্তত একটি নাম লিখুন।"],
-  ["Too many names", `এক অর্ডারে সর্বোচ্চ ${MAX_FRAME_NAMES}টি নাম দেওয়া যায়।`],
-  ["A name is too long", "একটি নাম অনেক লম্বা হয়ে গেছে।"],
-  ["Add the groom, bride and date", "বর, কনের নাম আর বিয়ের তারিখ লিখুন।"],
-  ["Choose between 1 and 10 copies", `১ থেকে ${MAX_NIKAHNAMA_COPIES}টি কপি বেছে নিন।`],
-  ["Name, phone and address are required", "আপনার নাম, ফোন নম্বর আর ঠিকানা দিন।"],
-  ["Some details are too long", "কিছু তথ্য অনেক লম্বা হয়ে গেছে।"],
-  ["Too many orders from this number", "এই নম্বর থেকে অনেকগুলো অর্ডার হয়েছে। অর্ডার করতে আমাদের ফোন দিন।"],
-  ["That payment method isn't available", "ক্যাশ অন ডেলিভারি এখন চালু নেই। অর্ডার করতে আমাদের ফোন দিন।"],
-  ["We don't deliver to that area", "এই এলাকায় এখন ডেলিভারি দিচ্ছি না।"],
-  ["An item in your bag is no longer available", "এই ডিজাইনটি এখন পাওয়া যাচ্ছে না। আরেকটি ডিজাইন বেছে নিন।"],
+  ["That design is no longer available", "This design isn't available right now. Please choose another."],
+  ["Add at least one name", "Add at least one name."],
+  ["Too many names", `You can add up to ${MAX_FRAME_NAMES} names per order.`],
+  ["A name is too long", "One of the names is too long."],
+  ["Add the groom, bride and date", "Add the groom's and bride's names and the wedding date."],
+  ["Choose between 1 and 10 copies", `Choose between 1 and ${MAX_NIKAHNAMA_COPIES} copies.`],
+  ["Name, phone and address are required", "Enter your name, phone number and address."],
+  ["Some details are too long", "Some details are too long."],
+  ["Too many orders from this number", "Too many orders from this number. Please call us to order."],
+  ["That payment method isn't available", "Cash on delivery isn't available right now. Please call us to order."],
+  ["We don't deliver to that area", "We don't deliver to this area right now."],
+  ["An item in your bag is no longer available", "This design isn't available right now. Please choose another."],
 ];
 const friendly = (m: string) => ERRORS.find(([k]) => m.includes(k))?.[1] ?? FALLBACK;

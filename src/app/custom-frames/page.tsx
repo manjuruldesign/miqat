@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { PrintGalleryPage, printGalleryMetadata, type PrintGalleryCopy } from "@/components/storefront/custom-frames/print-gallery-page";
 
 const COPY: PrintGalleryCopy = {
-  description: "সমাপনী, হিফজ আর বিশেষ দিনের হাদিয়া: ডিজাইন বেছে নিন, নামগুলো লিখে দিন, আমরা ফ্রেমে বাঁধিয়ে পৌঁছে দেব।",
-  heading: "স্মরণীয় দিনের হাদিয়া, প্রিয় মানুষের নামে",
+  description: "Hadiya for graduations, hifz and special days: choose a design, write the names, and we'll frame and deliver them.",
+  heading: "A gift for a day to remember, in their name",
   intro:
-    "দাওরা, হিফজ বা স্নাতক সমাপনী, কিংবা পরিবারের বিশেষ কোনো দিন। ডিজাইন বেছে নিন, নামগুলো লিখে দিন। প্রিন্টের আগে আমরা WhatsApp-এ প্রিভিউ পাঠাব, আপনি ঠিক বললে তবেই ফ্রেমে বাঁধাই।",
-  gridHint: "প্রতিটি দাম এক ফ্রেমের। যতগুলো নাম, ততগুলো ফ্রেম।",
+    "Dawrah, hifz or graduation, or a special family day. Choose a design and write the names. We send a preview on WhatsApp before printing, and frame it only once you approve.",
+  gridHint: "Each price is for one frame. One frame per name.",
 };
 
 export function generateMetadata(): Promise<Metadata> {
