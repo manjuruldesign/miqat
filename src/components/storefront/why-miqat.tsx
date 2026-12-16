@@ -1,84 +1,56 @@
-import Image from "next/image";
-import type { ComponentType, SVGProps } from "react";
-import { Money, ShieldTick, TickCircle, Truck, Refresh2 } from "@/lib/iconsax";
-
-type Icon = ComponentType<SVGProps<SVGSVGElement> & { size?: number; variant?: string; color?: string }>;
+import { Money } from "@/lib/iconsax";
 
 /**
- * Why buy from Miqat, as a bento of the promises the store really keeps.
- * Every number here is a policy fact (warranty, replacement window, delivery), never a sales claim.
+ * Why buy from Miqat, told as the journey of one order: from our hands to the customer's door and after.
+ * A dark band with a brass timeline, so it reads differently from the occasion cards above it.
+ * Every value is a policy fact (delivery, payment, replacement, warranty), never a sales claim.
  */
-function Stat({ icon: Icon, value, unit, title, text, tone }: { icon: Icon; value: string; unit: string; title: string; text: string; tone: "cream" | "ink" }) {
-  const dark = tone === "ink";
-  return (
-    <div className={`flex flex-col justify-between gap-8 rounded-[28px] p-6 md:p-8 ${dark ? "bg-[#161616] text-white" : "bg-[#f5f2ec] text-[#181b25]"}`}>
-      <span className={`flex size-11 items-center justify-center rounded-full ${dark ? "bg-white/10 text-[#d9c09a]" : "bg-white text-[#89122e]"}`}>
-        <Icon size={22} variant="Linear" color="currentColor" />
-      </span>
-      <div className="flex flex-col gap-3">
-        <p className="flex items-baseline gap-2 font-display font-medium">
-          <span className={`text-[56px] leading-none tracking-[-2px] md:text-[64px] ${dark ? "text-[#d9c09a]" : "text-[#89122e]"}`}>{value}</span>
-          <span className="text-lg leading-6">{unit}</span>
-        </p>
-        <div className="flex flex-col gap-1">
-          <p className="text-base font-medium leading-6">{title}</p>
-          <p className={`text-sm leading-5 ${dark ? "text-white/70" : "text-[#525866]"}`}>{text}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
+const STEPS = [
+  { value: "Genuine", unit: "", title: "Checked by hand", text: "Real brands, never copies. We start and check each watch before it's packed." },
+  { value: "2-4", unit: "days", title: "From Khulna to you", text: "Packed with care and sent all over Bangladesh. Free delivery on 2 or more watches." },
+  { value: "৳0", unit: "upfront", title: "Pay at your door", text: "Open the box, check your watch, then pay the courier. Not right? Pay only the ৳120 delivery." },
+  { value: "7", unit: "days", title: "Free replacement", text: "Faulty, wrong or damaged on arrival? We collect it and send a new one." },
+  { value: "12", unit: "months", title: "Warranty", text: "Movement or factory fault later on? We replace it." },
+];
 
 export function WhyMiqat() {
   return (
-    <section className="flex w-full flex-col gap-6 bg-white px-5 py-12 md:gap-10 md:px-10 md:py-16 lg:gap-12 lg:px-20 lg:py-20">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-4 lg:grid-rows-2">
-        {/* Pay at your door: the biggest promise gets the biggest tile. */}
-        <div className="relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[28px] bg-[#6b0f2a] p-6 text-white md:col-span-2 md:p-10 lg:row-span-2">
-          <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-[360px] rounded-full border border-white/10" />
-          <div aria-hidden className="pointer-events-none absolute -right-8 -top-8 size-[220px] rounded-full border border-white/10" />
-          <div className="relative flex flex-col gap-4">
-            {/* The section's heading lives inside this tile (Manjurul, Dec 16: no title above the cards). */}
-            <h2 className="font-display text-[20px] font-medium leading-[1.2] md:text-[24px]">The Miqat promise</h2>
-          <span className="flex w-fit items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium leading-5">
+    <section className="w-full bg-white px-5 py-12 md:px-10 md:py-16 lg:px-20 lg:py-20">
+      <div className="relative overflow-hidden rounded-[32px] bg-[#161616] px-6 py-10 text-white md:px-10 md:py-14 lg:px-14 lg:py-16">
+        <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-24 size-[420px] rounded-full bg-[#89122e]/40 blur-[120px]" />
+
+        <div className="relative flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <h2 className="max-w-[560px] font-display text-[28px] font-medium leading-[1.15] tracking-[-0.5px] md:text-[40px]">
+            From our hands <span className="text-[#d9c09a]">to yours.</span>
+          </h2>
+          <span className="flex w-fit items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium leading-5 text-white/80">
             <Money size={18} variant="Linear" color="currentColor" />
             Cash on delivery all over Bangladesh
           </span>
-          </div>
-          <div className="relative flex flex-col gap-4">
-            <p className="font-display font-medium">
-              <span className="block text-[88px] leading-none tracking-[-4px] text-[#d9c09a] md:text-[120px]">৳0</span>
-              <span className="mt-3 block text-[24px] leading-[1.2] md:text-[32px]">to pay before it reaches you.</span>
-            </p>
-            <p className="max-w-[440px] text-base leading-6 text-white/75">
-              Open the box, check your watch, then pay the courier. Not right? Hand it back and pay only the ৳120 delivery.
-            </p>
-          </div>
         </div>
 
-        {/* Checked by hand: a real photo instead of an icon. */}
-        <div className="flex min-h-[320px] flex-col overflow-hidden rounded-[28px] bg-[#e5e5e5] md:col-span-2 lg:col-span-1">
-          <div className="relative min-h-[200px] flex-1">
-            <Image
-              src="/demo/moveon/poedagar-821-steel-black-1-v4.jpg"
-              alt="A Poedagar 821 on a plain grey background"
-              fill
-              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="m-3 mt-0 flex flex-col gap-1 rounded-[20px] bg-white p-4">
-            <p className="flex items-center gap-2 text-base font-medium leading-6 text-[#181b25]">
-              <TickCircle size={18} variant="Bold" color="#89122e" />
-              Checked by hand
-            </p>
-            <p className="text-sm leading-5 text-[#525866]">Genuine brands only, never copies.</p>
-          </div>
-        </div>
-
-        <Stat icon={ShieldTick} value="12" unit="months" title="Warranty" text="Movement or factory fault? We replace it." tone="ink" />
-        <Stat icon={Refresh2} value="7" unit="days" title="Free replacement" text="Faulty, wrong or damaged on arrival. We collect it and send a new one." tone="cream" />
-        <Stat icon={Truck} value="2-4" unit="days" title="To your door" text="Packed and sent from Khulna. Free delivery on 2 or more watches." tone="cream" />
+        <ol className="relative mt-10 grid grid-cols-1 gap-0 md:mt-14 lg:grid-cols-5 lg:gap-6">
+          {/* The brass line the steps hang on: down the side on mobile, across on desktop. */}
+          <span aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px bg-gradient-to-b from-[#d9c09a] to-[#d9c09a]/10 lg:bottom-auto lg:left-0 lg:right-0 lg:top-[7px] lg:h-px lg:w-auto lg:bg-gradient-to-r" />
+          {STEPS.map((s, i) => (
+            <li key={s.title} className="relative flex gap-5 pb-8 last:pb-0 lg:flex-col lg:gap-6 lg:pb-0">
+              <span className="relative z-10 mt-1 flex size-[15px] shrink-0 items-center justify-center rounded-full border border-[#d9c09a] bg-[#161616] lg:mt-0">
+                <span className="size-[5px] rounded-full bg-[#d9c09a]" />
+              </span>
+              <div className="flex flex-col gap-3">
+                <span className="text-xs font-medium uppercase leading-4 tracking-[1.5px] text-white/40">Step {i + 1}</span>
+                <p className="flex items-baseline gap-2 font-display font-medium">
+                  <span className={`leading-none text-[#d9c09a] ${s.value.length > 4 ? "text-[32px] tracking-[-1px] md:text-[34px]" : "text-[48px] tracking-[-2px] md:text-[56px]"}`}>{s.value}</span>
+                  {s.unit && <span className="text-base leading-6 text-white/80">{s.unit}</span>}
+                </p>
+                <div className="flex flex-col gap-1">
+                  <p className="text-base font-medium leading-6">{s.title}</p>
+                  <p className="text-sm leading-5 text-white/60">{s.text}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
