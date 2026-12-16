@@ -48,7 +48,7 @@ export default async function Home() {
       </>
     ),
     categories: () => (
-      <TopCollectionSection title="Shop the watches" products={(bundles ?? []).filter((p) => p.categorySlug === "watches" && p.inStock).slice(0, 3)} />
+      <TopCollectionSection title="Top collections" products={(bundles ?? []).filter((p) => p.categorySlug === "watches" && p.inStock).slice(0, 3)} />
     ),
     // Removed from the homepage (Manjurul, Dec 16). The component stays in why-miqat.tsx.
     why: () => null,
