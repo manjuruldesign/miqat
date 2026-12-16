@@ -15,8 +15,18 @@ type Params = { sort?: string; page?: string; moment?: string; offer?: string; s
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const title = `${CATEGORY_LABEL[slug] ?? "Products"} | MIQAT`;
-  return { title, ...(await sharingMeta(`/category/${slug}`, { title }, await sharingImageFor("/search"))) };
+  const label = CATEGORY_LABEL[slug] ?? "Products";
+  const title = slug === "watches" ? "Genuine watches price in Bangladesh | MIQAT" : `${label} | MIQAT`;
+  const description =
+    slug === "watches"
+      ? "Genuine brand watches for men, checked by hand before they ship. Cash on delivery all over Bangladesh."
+      : `${label} from MIQAT. Cash on delivery all over Bangladesh.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/category/${slug}` },
+    ...(await sharingMeta(`/category/${slug}`, { title, description }, await sharingImageFor("/search"))),
+  };
 }
 
 /** Category pages share the search & filter layout, with the category pre-selected. */

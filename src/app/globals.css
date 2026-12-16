@@ -169,9 +169,9 @@
   --shadow-focus-error: 0px 0px 0px 3px #fef2f3, inset 0px 0px 0px 1px #ec778d;
 
   /* ---- Typography ---- */
-  /* Google Sans Flex, self-hosted via next/font/local (see src/app/layout.tsx)
-     from the licensed variable-font file under src/fonts. --font-google-sans-flex
-     is the CSS variable next/font generates; the system stack stays as a
+  /* Google Sans Flex, served as Latin WOFF2 via next/font/google (see
+     src/app/layout.tsx). --font-google-sans-flex is the CSS variable next/font
+     generates; the system stack stays as a
      fallback for the brief moment before the font file loads. */
   --font-display: var(--font-google-sans-flex), var(--font-bangla), ui-sans-serif, system-ui,
     -apple-system, "Segoe UI", Roboto, sans-serif;
