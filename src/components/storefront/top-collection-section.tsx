@@ -37,10 +37,10 @@ export function TopCollectionSection({ products, title = "Top collections" }: { 
       </div>
 
       <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-4 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-12">
-        {products.map((p) => {
+        {products.map((p, i) => {
           const onSale = p.price !== null && p.compareAt !== null && p.compareAt > p.price;
           return (
-            <Link key={p.id} href={`/product/${p.slug}`} className="group flex min-w-0 flex-col gap-3 md:gap-4 [&:nth-child(n+3)]:hidden lg:[&:nth-child(3)]:flex">
+            <Link key={p.id} href={`/product/${p.slug}`} className={`group min-w-0 flex-col gap-3 md:gap-4 ${i >= 2 ? "hidden lg:flex" : "flex"}`}>
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-[#f4f4f4]">
                 {p.image ? (
                   <Image
