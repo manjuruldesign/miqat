@@ -117,7 +117,7 @@ export const DEFAULT_CONTENT: ContentMap = {
   announcement: {
     enabled: true,
     badge: "New",
-    text: "Cash on delivery all over Bangladesh | Free Shipping on all Orders above ৳3990 | Easy Returns & Exchanges",
+    text: "Cash on delivery all over Bangladesh | Free Delivery when you buy 2 Watches | Easy Returns & Exchanges",
     link: "",
     starts_at: null,
     ends_at: null,

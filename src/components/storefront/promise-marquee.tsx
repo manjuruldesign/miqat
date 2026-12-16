@@ -19,6 +19,7 @@ export function PromiseMarquee() {
     { icon: Money, text: "Cash on delivery all over Bangladesh" },
     { icon: ShieldTick, text: "Genuine watches, checked by hand" },
     { icon: Truck, text: `Delivery in ${rules.eta(rules.zones[0]?.key ?? "inside")} days` },
+    { icon: Truck, text: `Free delivery when you buy ${rules.freeWatches} watches` },
     { icon: Gift, text: "Add a gift box to any watch" },
   ];
 
