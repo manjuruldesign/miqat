@@ -22,19 +22,19 @@ const CAT = {
 /** DEMO (watch-only store): only watches and the gift box are on sale; the rest are hidden in code. */
 export const PRODUCT_CONTENT: Record<string, ProductContent> = {
   "minimalist-field-watch": {
-    subtitle: "A clean field dial on a leather strap, easy to read at a glance.",
+    subtitle: "An easy-read field dial on leather.",
     images: [CAT.watches],
   },
   "miqat-classic-steel": {
-    subtitle: "A simple steel case and a clean dial that goes with everything.",
+    subtitle: "A clean steel case for every day.",
     images: [CAT.watches],
   },
   "miqat-heritage-leather": {
-    subtitle: "A classic dial on a leather strap, for the days you dress up.",
+    subtitle: "A classic dial for dressed-up days.",
     images: [CAT.watches],
   },
   "signature-gift-box": {
-    subtitle: "Our gift box, packed by hand. Add it to any watch you give.",
+    subtitle: "Our hand-packed box for any watch.",
     images: [CAT.gifts],
   },
 };
@@ -54,7 +54,7 @@ export const DEFAULT_HOW_TO_USE = [
 ];
 
 /** Extra demo photos so the gallery slider shows while real product photos are not uploaded yet. */
-const DEMO_POOL = ["/home/categories/watches.png", "/home/gift-box-banner.jpg", "/home/categories/gifts.png"];
+const DEMO_POOL = ["/home/categories/watches.png", "/home/gift-box-banner.jpg", "/home/categories/gifts.png", "/home/gift-box-detail.jpg"];
 
 /** Uploaded photos win; until then a product shows its demo image plus demo extras (4 in all). */
 export function productImages(slug: string, dbImages: string[]): string[] {
