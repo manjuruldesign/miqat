@@ -46,7 +46,7 @@ export default async function Home() {
         <PromiseMarquee />
       </>
     ),
-    categories: () => <TopCollectionSection products={(bundles ?? []).filter((p) => p.inStock).slice(0, 6)} />,
+    categories: () => <TopCollectionSection products={(bundles ?? []).filter((p) => p.inStock).slice(0, 3)} />,
     picks: () => <StrapExplorer products={(bundles ?? []).filter((p) => p.categorySlug === "watches")} />,
     moments: () => <MomentsSection products={(bundles ?? []).filter((p) => p.categorySlug === "watches" && p.inStock)} />,
     seasonal: () => (isLive(content.banners.seasonal, now) ? <RamadanBanner banner={content.banners.seasonal} /> : null),
