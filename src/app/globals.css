@@ -660,9 +660,16 @@ body {
   }
 }
 
-/* DEMO (Unbounded font): page and section headings in Unbounded, Bangla in wide Anek Bangla. */
-h1,
-h2 {
+/* DEMO (Unbounded font): all storefront text in Unbounded; any Bangla left (from the database) falls back
+   to wide Anek Bangla. Admin keeps the original font. */
+body:not(:has(.admin-ui)) {
+  --font-display: var(--font-unbounded), var(--font-anek-bangla), var(--font-google-sans-flex), var(--font-bangla),
+    ui-sans-serif, system-ui, sans-serif;
+}
+
+/* DEMO: headings keep the wider cut and tighter spacing. */
+body:not(:has(.admin-ui)) h1,
+body:not(:has(.admin-ui)) h2 {
   font-family: var(--font-unbounded), var(--font-anek-bangla), var(--font-display);
   font-stretch: 112%;
   letter-spacing: -0.02em;

@@ -70,32 +70,32 @@ export function ProductPurchasePanel({
 
   const waNumber = (business.whatsapp || "+880 1848-302978").replace(/\D/g, "").replace(/^0/, "880");
   const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
-    `আসসালামু আলাইকুম, আমি ${product.name.split(" · ")[0]} সম্পর্কে জানতে চাই`
+    `Assalamu alaikum, I'd like to know about ${product.name.split(" · ")[0]}`
   )}`;
 
   const showSizes = product.variants.length > 1 || (product.variants[0] && product.variants[0].label !== "Default");
 
   const rules = useDeliveryRules();
   const deliveryText = rules.flat
-    ? `সারা বাংলাদেশে ${bdt(rules.flatFee)}`
+    ? `${bdt(rules.flatFee)} all over Bangladesh`
     : rules.zones.map((z) => `${z.label} ${bdt(z.fee)}`).join(" · ");
   const trust = [
-    { Icon: Truck, title: `${rules.eta(rules.zones[0]?.key ?? "inside")} দিনে ডেলিভারি`, text: deliveryText },
-    { Icon: Money, title: "ক্যাশ অন ডেলিভারি", text: "পণ্য হাতে পেয়ে টাকা দিন" },
-    { Icon: Refresh2, title: "৭ দিনে সহজ রিটার্ন", text: returnsNote },
+    { Icon: Truck, title: `Delivery in ${rules.eta(rules.zones[0]?.key ?? "inside")} days`, text: deliveryText },
+    { Icon: Money, title: "Cash on delivery", text: "Pay when it reaches you" },
+    { Icon: Refresh2, title: "Easy returns in 7 days", text: returnsNote },
   ];
   // What the options are: strap for watches, size for panjabi and attar.
-  const optionLabel = product.categorySlug === "watches" ? "স্ট্র্যাপ" : product.categorySlug === "panjabi" || product.categorySlug === "attar" ? "সাইজ" : "ধরন";
+  const optionLabel = product.categorySlug === "watches" ? "Strap" : product.categorySlug === "panjabi" || product.categorySlug === "attar" ? "Size" : "Type";
 
   const stepper = (
     <div className="flex h-12 w-[148px] shrink-0 items-center justify-between rounded-full border border-[#e1e4ea] bg-white p-1">
-      <button type="button" aria-label="পরিমাণ কমান" disabled={quantity <= 1} onClick={() => setQuantity((q) => Math.max(1, q - 1))} className={stepBtn}>
+      <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1} onClick={() => setQuantity((q) => Math.max(1, q - 1))} className={stepBtn}>
         <Minus size={20} variant="Linear" color="currentColor" />
       </button>
       <span aria-live="polite" className="text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25]">
         {String(quantity).padStart(2, "0")}
       </span>
-      <button type="button" aria-label="পরিমাণ বাড়ান" disabled={quantity >= 20} onClick={() => setQuantity((q) => Math.min(20, q + 1))} className={stepBtn}>
+      <button type="button" aria-label="Increase quantity" disabled={quantity >= 20} onClick={() => setQuantity((q) => Math.min(20, q + 1))} className={stepBtn}>
         <Add size={20} variant="Linear" color="currentColor" />
       </button>
     </div>
@@ -114,7 +114,7 @@ export function ProductPurchasePanel({
               <a href="#reviews" className="flex items-center gap-2 text-sm tracking-[-0.1px]">
                 <StarRating value={rating.average} size={18} gap={2} />
                 <span className="leading-5 text-[#717784]">
-                  <span className="font-medium text-[#181b25]">{rating.average.toFixed(1)}</span> · {rating.count}টি রিভিউ
+                  <span className="font-medium text-[#181b25]">{rating.average.toFixed(1)}</span> · {rating.count} {rating.count === 1 ? "review" : "reviews"}
                 </span>
               </a>
             )}
@@ -126,7 +126,7 @@ export function ProductPurchasePanel({
               )}
             </div>
             {onSale && product.offerEndsAt && (
-              <p className="text-sm leading-5 text-[#525866]">অফার চলবে {offerEndLabel(product.offerEndsAt)} পর্যন্ত, তারপর আগের দাম।</p>
+              <p className="text-sm leading-5 text-[#525866]">Offer ends {offerEndLabel(product.offerEndsAt)}, then the regular price returns.</p>
             )}
           </div>
           {/* On mobile these float on the photo instead (see ProductGallery actions). */}
@@ -166,7 +166,7 @@ export function ProductPurchasePanel({
                         {on && <span className="size-2 rounded-full bg-[#89122e]" />}
                       </span>
                       {v.label}
-                      {!v.inStock && <span className="text-xs text-[#717784]">স্টক শেষ</span>}
+                      {!v.inStock && <span className="text-xs text-[#717784]">Sold out</span>}
                     </button>
                   );
                 })}
@@ -174,7 +174,7 @@ export function ProductPurchasePanel({
             </div>
           )}
           <div className="flex flex-col gap-2">
-            <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">পরিমাণ:</span>
+            <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">Quantity:</span>
             {stepper}
           </div>
         </div>
@@ -191,11 +191,11 @@ export function ProductPurchasePanel({
                 onClick={onBuyNow}
                 className="flex h-14 w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#89122e] px-4 text-[15px] sm:w-auto sm:flex-[1.4] sm:px-5 sm:text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
               >
-                ক্যাশ অন ডেলিভারিতে অর্ডার করুন
+                Order with cash on delivery
               </button>
             ) : (
               <span className="flex h-14 w-full shrink-0 items-center sm:w-auto sm:flex-[1.4] justify-center rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white opacity-40">
-                স্টক শেষ
+                Sold out
               </span>
             )}
             <button
@@ -205,7 +205,7 @@ export function ProductPurchasePanel({
               className="flex h-14 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#dc696e] bg-white px-4 text-[15px] sm:w-auto sm:flex-1 sm:px-5 sm:text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] transition-colors hover:bg-[#fff5f0] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Add size={20} variant="Linear" />
-              কার্টে যোগ করুন
+              Add to cart
             </button>
           </div>
           <a
@@ -215,7 +215,7 @@ export function ProductPurchasePanel({
             className="mx-auto flex items-center justify-center gap-2 whitespace-nowrap px-2 py-1.5 text-sm font-medium sm:text-base leading-6 tracking-[-0.1px] text-[#128c4a] underline-offset-4 transition-colors hover:text-[#0e7a40] hover:underline"
           >
             <WhatsAppLogo className="size-5 shrink-0" />
-            কোনো দ্বিধা? WhatsApp-এ কথা বলুন
+            Not sure? Chat with us on WhatsApp
           </a>
         </div>
 
@@ -243,7 +243,7 @@ export function ProductPurchasePanel({
             onClick={onBuyNow}
             className="flex h-12 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-[#89122e] px-3 text-sm font-medium text-white min-[400px]:text-[15px]"
           >
-            ক্যাশ অন ডেলিভারিতে অর্ডার করুন
+            Order with cash on delivery
           </button>
         </div>
       )}

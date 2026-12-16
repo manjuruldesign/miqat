@@ -92,22 +92,22 @@ export default async function ProductPage({ params }: Props) {
   // Admin-entered content wins; the hand-written PRODUCT_CONTENT map and
   // generic copy only fill gaps for products not yet edited in admin.
   const subtitle = product.subtitle ?? content.subtitle ?? product.description;
-  const returnsNote = product.returnsNote ?? content.returnsNote ?? "অব্যবহৃত পণ্য ফেরতযোগ্য";
+  const returnsNote = product.returnsNote ?? content.returnsNote ?? "Unused items can be returned";
   const headline = product.headline ?? content.headline ?? product.name;
   const paragraphs = product.details
     ? product.details.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
-    : content.paragraphs ?? [product.description ?? "যত্ন করে বাছাই করা, পাঠানোর আগে হাতে যাচাই করা।"];
+    : content.paragraphs ?? [product.description ?? "Chosen with care, checked by hand before it ships."];
   const howToUse = product.howToUse?.length
     ? product.howToUse
     : content.howToUse ?? HOW_TO_USE_BY_CATEGORY[product.categorySlug ?? ""] ?? DEFAULT_HOW_TO_USE;
 
   const specs = product.specs?.length ? product.specs : content.specs ?? [
-    ...(product.categoryName ? [{ label: "ক্যাটাগরি", value: product.categoryName }] : []),
+    ...(product.categoryName ? [{ label: "Category", value: product.categoryName }] : []),
     ...(product.variants.length
-      ? [{ label: "অপশন", value: product.variants.map((v) => v.label).join(", ") }]
+      ? [{ label: "Options", value: product.variants.map((v) => v.label).join(", ") }]
       : []),
-    { label: "ডেলিভারি", value: "সারা বাংলাদেশে ২–৪ দিন" },
-    { label: "পেমেন্ট", value: "ক্যাশ অন ডেলিভারি বা বিকাশ" },
+    { label: "Delivery", value: "2–4 days, all over Bangladesh" },
+    { label: "Payment", value: "Cash on delivery or bKash" },
   ];
 
   return (
@@ -116,9 +116,9 @@ export default async function ProductPage({ params }: Props) {
       <main className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-5 pb-28 pt-4 md:px-10 md:pt-5 lg:px-20 lg:pb-24">
         <div className="flex flex-col gap-4 md:gap-5">
           {SHOW_BREADCRUMB && (
-          <nav aria-label="ব্রেডক্রাম্ব" className="flex flex-wrap items-center gap-2 text-sm leading-5 tracking-[-0.1px] text-[#717784]">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm leading-5 tracking-[-0.1px] text-[#717784]">
             <Link href="/" className="hover:text-[#181b25]">
-              হোম
+              Home
             </Link>
             <span aria-hidden>/</span>
             {product.categoryName && product.categorySlug && (

@@ -6,7 +6,7 @@ import type { ShopProduct } from "@/lib/storefront/shop-catalog";
 const bdt = (v: number) => `৳${v.toLocaleString("en-US")}`;
 
 /**
- * Gift boxes and combos — every active product in the গিফট বক্স category plus any bundle
+ * Gift boxes and combos — every active product in the gift box category plus any bundle
  * (slug ending in "-bundle"). New combos added in Admin show up here on their own.
  */
 export function BundlesSection({ products }: { products: ShopProduct[] }) {
@@ -17,14 +17,14 @@ export function BundlesSection({ products }: { products: ShopProduct[] }) {
     <section id="bundles" className="w-full scroll-mt-28 px-4 py-10 sm:px-5 md:px-10 md:py-14 lg:px-20 lg:py-20">
       <div className="mb-8 flex flex-col items-start gap-4 md:mb-12 md:flex-row md:items-center md:justify-between">
         <div className="flex max-w-[560px] flex-col gap-2 tracking-[-0.1px]">
-          <h2 className="text-[26px] font-medium leading-[38px] text-[#181b25] md:text-[30px] md:leading-[44px]">গিফট বক্স ও কম্বো</h2>
-          <p className="text-base leading-7 text-[#525866]">একসাথে সাজানো, একসাথে প্যাক করা, আলাদা কেনার চেয়ে কম দামে।</p>
+          <h2 className="text-[26px] font-medium leading-[38px] text-[#181b25] md:text-[30px] md:leading-[44px]">Gift boxes & combos</h2>
+          <p className="text-base leading-7 text-[#525866]">Put together, packed together, for less than buying each on its own.</p>
         </div>
         <Link
           href="/category/gift-box"
           className="flex h-14 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
         >
-          সব গিফট বক্স
+          All gift boxes
           <ArrowRight data-motion="slide" size={20} variant="Linear" color="currentColor" />
         </Link>
       </div>
@@ -48,7 +48,7 @@ export function BundlesSection({ products }: { products: ShopProduct[] }) {
                     </Link>
                     {save > 0 && (
                       <span className="mt-1 whitespace-nowrap rounded-full bg-[#fdf1f4] px-2 py-0.5 text-xs font-medium leading-4 text-[#750d2e]">
-                        {bdt(save)} সাশ্রয়
+                        Save {bdt(save)}
                       </span>
                     )}
                   </div>
@@ -63,7 +63,7 @@ export function BundlesSection({ products }: { products: ShopProduct[] }) {
                     href={`/product/${p.slug}`}
                     className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#e1e4ea] bg-white px-4 py-3 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
                   >
-                    দেখুন
+                    View
                     <ArrowRight2 data-motion="slide" size={18} variant="Linear" color="currentColor" />
                   </Link>
                 </div>

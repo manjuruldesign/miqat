@@ -6,10 +6,10 @@ type Category = { id: string; name: string; slug: string };
 
 /** Short labels and artwork from the Figma "Categories Section" (4333:14008). */
 const TILE: Record<string, { label: string; image: string }> = {
-  panjabi: { label: "পাঞ্জাবি", image: "/home/categories/fashion.png" },
-  watches: { label: "ঘড়ি", image: "/home/categories/watches.png" },
-  attar: { label: "আতর", image: "/home/categories/fragrance.png" },
-  "gift-box": { label: "গিফট বক্স", image: "/home/categories/gifts.png" },
+  panjabi: { label: "Panjabi", image: "/home/categories/fashion.png" },
+  watches: { label: "Watches", image: "/home/categories/watches.png" },
+  attar: { label: "Attar", image: "/home/categories/fragrance.png" },
+  "gift-box": { label: "Gift box", image: "/home/categories/gifts.png" },
 };
 
 export function CategoriesSection({ categories }: { categories: Category[] }) {
@@ -19,10 +19,10 @@ export function CategoriesSection({ categories }: { categories: Category[] }) {
     <section className="flex w-full flex-col gap-6 bg-white px-5 pb-8 pt-12 md:gap-10 md:px-10 md:pb-10 md:pt-16 lg:gap-12 lg:px-20 lg:pb-12 lg:pt-20">
       <div className="flex items-center justify-between gap-4">
         <h2 className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:text-[28px]">
-          ক্যাটাগরি
+          Categories
         </h2>
         <Link href="/search" className="group flex items-center gap-3 text-base font-medium leading-[1.5] text-[#750d2f] md:text-lg">
-          সব দেখুন
+          See all
           <span className="flex size-6 items-center justify-center rounded-full bg-[#fff5f0] transition-transform group-hover:translate-x-0.5">
             <ArrowRight data-motion="slide" size={16} variant="Linear" />
           </span>

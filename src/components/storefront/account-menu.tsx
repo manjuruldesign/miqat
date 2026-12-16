@@ -34,10 +34,10 @@ export function AccountMenu({ viewer }: { viewer: Viewer }) {
   if (!viewer.signedIn) return <GuestMenu open={open} setOpen={setOpen} wrapRef={wrapRef} />;
 
   const items = [
-    { href: "/account", label: "আমার অ্যাকাউন্ট", icon: User },
-    { href: "/account/orders", label: "আমার অর্ডার", icon: Truck, badge: PENDING_ORDER_COUNT },
-    { href: "/checkout", label: "পেমেন্ট পদ্ধতি", icon: Card },
-    { href: "/account/help", label: "সাহায্য", icon: Headphone },
+    { href: "/account", label: "My account", icon: User },
+    { href: "/account/orders", label: "My orders", icon: Truck, badge: PENDING_ORDER_COUNT },
+    { href: "/checkout", label: "Payment methods", icon: Card },
+    { href: "/account/help", label: "Help", icon: Headphone },
   ];
 
   return (
@@ -53,7 +53,7 @@ export function AccountMenu({ viewer }: { viewer: Viewer }) {
       )}
       <button
         type="button"
-        aria-label="অ্যাকাউন্ট"
+        aria-label="Account"
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
@@ -105,7 +105,7 @@ export function AccountMenu({ viewer }: { viewer: Viewer }) {
               className="flex h-12 items-center gap-3 px-3 py-2 text-left text-sm font-medium leading-[1.5] text-[#d54033] transition-colors hover:bg-[#fef2f3]"
             >
               <Logout size={20} variant="Linear" />
-              লগআউট
+              Log out
             </button>
           </div>
         </div>
@@ -128,7 +128,7 @@ function GuestMenu({
     <div ref={wrapRef} className="relative hidden shrink-0 items-center sm:flex">
       <button
         type="button"
-        aria-label="অ্যাকাউন্ট"
+        aria-label="Account"
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
@@ -148,8 +148,8 @@ function GuestMenu({
             {/* eslint-disable-next-line @next/next/no-img-element -- exact supplied SVG */}
             <img src="/avatar-guest.svg" alt="" width={56} height={56} className="size-14 rounded-full" />
             <div className="flex flex-col gap-1 tracking-[-0.1px]">
-              <p className="text-lg font-medium leading-7 text-[#141414]">MIQAT-এ স্বাগতম</p>
-              <p className="text-sm leading-5 text-[#727272]">অর্ডার করতে আর ডেলিভারি ট্র্যাক করতে একটি অ্যাকাউন্ট খুলুন।</p>
+              <p className="text-lg font-medium leading-7 text-[#141414]">Welcome to MIQAT</p>
+              <p className="text-sm leading-5 text-[#727272]">Create an account to order and track your delivery.</p>
             </div>
             <div className="flex w-full flex-col gap-2 pt-1">
               <Link
@@ -158,7 +158,7 @@ function GuestMenu({
                 onClick={() => setOpen(false)}
                 className="flex h-11 whitespace-nowrap items-center justify-center rounded-full bg-[#89122e] text-sm font-medium text-white transition-colors hover:bg-[#750d2e]"
               >
-                অ্যাকাউন্ট খুলুন
+                Create account
               </Link>
               <Link
                 role="menuitem"
@@ -166,13 +166,13 @@ function GuestMenu({
                 onClick={() => setOpen(false)}
                 className="flex h-11 whitespace-nowrap items-center justify-center rounded-full border border-[#e1e4ea] bg-white text-sm font-medium text-[#181b25] transition-colors hover:bg-[#f5f7fa]"
               >
-                লগইন
+                Log in
               </Link>
             </div>
           </div>
           <div className="flex items-center gap-3 bg-white px-4 py-3 text-xs leading-4 text-[#555463]">
             <SparkleIcon className="shrink-0 text-[#b84050]" />
-            সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।
+            Cash on delivery all over Bangladesh.
           </div>
         </div>
       )}

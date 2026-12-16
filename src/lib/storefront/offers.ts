@@ -42,7 +42,7 @@ export function offerEnded(endsAt: string | null | undefined, now = Date.now()):
 
 export const LAUNCH_OFFER_LABEL = "Launch offer";
 
-/** "২০ ডিসেম্বর" in Dhaka time, for "অফার চলবে … পর্যন্ত". */
+/** "20 December" in Dhaka time, for "Offer ends …". */
 export function offerEndLabel(endsAt: string): string {
-  return new Intl.DateTimeFormat("bn-BD", { day: "numeric", month: "long", timeZone: "Asia/Dhaka" }).format(new Date(endsAt));
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "Asia/Dhaka" }).format(new Date(endsAt));
 }

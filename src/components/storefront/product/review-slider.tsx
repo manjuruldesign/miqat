@@ -46,7 +46,7 @@ export function ReviewSlider({
   if (!n) return null;
   return (
     <section
-      aria-label="গ্রাহকদের রিভিউ"
+      aria-label="Customer reviews"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -63,8 +63,8 @@ export function ReviewSlider({
         {n > 1 && (
           <div className="flex shrink-0 items-center gap-1">
             {[
-              { label: "আগের রিভিউ", Icon: ArrowLeft2, step: -1 },
-              { label: "পরের রিভিউ", Icon: ArrowRight2, step: 1 },
+              { label: "Previous review", Icon: ArrowLeft2, step: -1 },
+              { label: "Next review", Icon: ArrowRight2, step: 1 },
             ].map(({ label, Icon, step }) => (
               <button
                 key={label}

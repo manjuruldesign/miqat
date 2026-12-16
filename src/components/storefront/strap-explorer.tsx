@@ -108,7 +108,7 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
                           </span>
                         )}
                       </span>
-                      <span className="line-clamp-2 text-xs font-medium text-[#181b25] group-hover:underline md:text-sm">{p.name}</span>
+                      <span className="line-clamp-2 text-xs font-medium text-[#181b25] md:text-sm">{p.name}</span>
                       {p.price !== null && (
                         <span className="flex flex-wrap items-center gap-x-2">
                           <span className="text-xs font-medium text-[#d54033] md:text-sm">{formatBDT(p.price)}</span>
@@ -123,7 +123,7 @@ export function StrapExplorer({ products }: { products: ShopProduct[] }) {
               </ul>
             ) : (
               <p className="rounded-[16px] bg-[#f9f9f9] px-5 py-8 text-center text-sm text-[#6d6c79] md:text-base">
-                এই strap-এর কালেকশন শিগগিরই আসছে।
+                Watches with this strap are coming soon.
               </p>
             )}
           </div>

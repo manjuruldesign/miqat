@@ -7,19 +7,19 @@ import { Call, Location, Sms } from "@/lib/iconsax";
 
 /** Footer link targets for pages that exist; the rest stay as placeholders. */
 const FOOTER_HREFS: Record<string, string> = {
-  "সাধারণ জিজ্ঞাসা": "/faqs",
-  "অর্ডার ট্র্যাক করুন": "/account/orders",
-  "ডেলিভারি তথ্য": "/terms#delivery",
-  "যোগাযোগ": "/contact",
-  "আমাদের গল্প": "/our-story",
-  "হোলসেল অর্ডার": "/partner-with-us/wholesale",
-  "প্রাইভেসি পলিসি": "/privacy-policy",
-  "রিটার্ন ও এক্সচেঞ্জ": "/returns-exchanges",
-  "শর্তাবলি": "/terms",
+  "FAQs": "/faqs",
+  "Track your order": "/account/orders",
+  "Delivery info": "/terms#delivery",
+  "Contact": "/contact",
+  "Our story": "/our-story",
+  "Wholesale orders": "/partner-with-us/wholesale",
+  "Privacy policy": "/privacy-policy",
+  "Returns & exchanges": "/returns-exchanges",
+  "Terms": "/terms",
 };
 
 // Journal and most partner pages are left out until there is content and demand for them.
-const SHOP = "কেনাকাটা";
+const SHOP = "Shop";
 const LINK_COLUMNS = [
   {
     title: SHOP,
@@ -28,12 +28,12 @@ const LINK_COLUMNS = [
   {
     title: "MIQAT",
     // Wholesale link shows only while its page is live (see LIVE_PARTNER_KINDS).
-    links: ["আমাদের গল্প", ...(WHOLESALE_LIVE ? ["হোলসেল অর্ডার"] : []), "প্রাইভেসি পলিসি", "রিটার্ন ও এক্সচেঞ্জ", "শর্তাবলি"],
+    links: ["Our story", ...(WHOLESALE_LIVE ? ["Wholesale orders"] : []), "Privacy policy", "Returns & exchanges", "Terms"],
   },
   {
-    // Returns live under MIQAT (রিটার্ন ও এক্সচেঞ্জ), so it is not repeated here.
-    title: "গ্রাহক সেবা",
-    links: ["সাধারণ জিজ্ঞাসা", "অর্ডার ট্র্যাক করুন", "ডেলিভারি তথ্য", "যোগাযোগ"],
+    // Returns live under MIQAT (Returns & exchanges), so it is not repeated here.
+    title: "Customer care",
+    links: ["FAQs", "Track your order", "Delivery info", "Contact"],
   },
 ];
 
@@ -67,12 +67,12 @@ export async function Footer() {
         {/* Brand + link columns: brand on the left, three equal columns on the right, all top-aligned */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 pb-10 pt-12 md:grid-cols-3 md:pt-14 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))] lg:gap-x-12 lg:pb-12 lg:pt-16">
           <div className="col-span-2 flex flex-col gap-6 md:col-span-3 lg:col-span-1">
-            <Link href="/" aria-label="MIQAT হোম" className="block w-fit">
+            <Link href="/" aria-label="MIQAT home" className="block w-fit">
               {/* Official logo, shown in white on the dark footer */}
               <MiqatLogo height={48} className="brightness-0 invert" />
             </Link>
             <p className="max-w-[280px] text-balance text-base leading-7 text-white/70">
-              রুচি আর বিশ্বাসে গড়া, যত্নে বাছাই করা প্রতিটি সংগ্রহ।
+              Genuine watches, chosen with care and checked by hand.
             </p>
             <div className="mt-4 flex flex-col gap-3 text-base text-white/80">
               <a href={telHref(b.phone)} className="flex w-fit items-center gap-2.5 transition-colors hover:text-white">
@@ -106,7 +106,7 @@ export async function Footer() {
 
         {/* Copyright on the left (under the logo column), social icons on the right */}
         <div className="flex flex-col-reverse gap-5 border-t border-white/10 py-6 md:flex-row md:items-center md:justify-between">
-          <p className="text-sm text-white/60">© ২০২৬ {b.name}। সব অধিকার সংরক্ষিত।</p>
+          <p className="text-sm text-white/60">© 2026 {b.name}. All rights reserved.</p>
           <div className="flex gap-2">
             {SOCIAL_ICONS.filter((icon) => (socialHref[icon.label] ?? icon.href)).map((icon) => (
               <a
@@ -114,7 +114,7 @@ export async function Footer() {
                 href={socialHref[icon.label] || icon.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${icon.label}-এ MIQAT (নতুন ট্যাবে খুলবে)`}
+                aria-label={`${icon.label} (opens in a new tab)`}
                 className="flex size-10 items-center justify-center rounded-full border border-white/15 text-white/80 hover:border-white/40 hover:bg-white/10 hover:text-white"
               >
                 <SocialIcon path={icon.path} />

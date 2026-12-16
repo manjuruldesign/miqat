@@ -35,12 +35,12 @@ export function ProductCard({
           </span>
         )}
         {onSale && (
-          <span className="relative rounded-sm bg-[var(--color-primary-500,#89122e)] px-[6px] py-[2px] text-[10px] font-medium text-white">ছাড়</span>
+          <span className="relative rounded-sm bg-[var(--color-primary-500,#89122e)] px-[6px] py-[2px] text-[10px] font-medium text-white">Sale</span>
         )}
       </div>
 
       <div className="flex flex-col gap-1">
-        <p className="truncate text-sm font-medium text-[var(--color-text-primary,#181b25)] group-hover:underline">{name}</p>
+        <p className="truncate text-sm font-medium text-[var(--color-text-primary,#181b25)]">{name}</p>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-sm font-medium text-[#d54033]">{price !== null ? formatBDT(price) : "-"}</span>

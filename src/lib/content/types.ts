@@ -98,12 +98,12 @@ export const DEFAULT_CONTENT: ContentMap = {
     // Membership (points) stays hidden until it is real.
     sections: (Object.keys(HOME_SECTION_INFO) as HomeSectionKey[]).map((key) => ({ key, visible: key !== "membership" })),
     hero: {
-      heading: "জুম্মা থেকে ঈদ,\nআপনার পরিপাটি সাজ।",
-      subheading: "পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স। যত্ন করে বাছাই করা, হাতে যাচাই করে পাঠানো।",
-      cta_label: "কালেকশন দেখুন",
+      heading: "Time, chosen\nwith care.",
+      subheading: "A curated store of genuine watches, checked by hand before they ship.",
+      cta_label: "Shop the collection",
       cta_href: "/search",
       image_url: "/home/hero-model.png",
-      image_alt: "মেরুন MIQAT পাঞ্জাবি পরে চামড়ার চেয়ারে বসা একজন",
+      image_alt: "A man in a maroon MIQAT panjabi sitting in a leather chair",
     },
     category_slugs: ["panjabi", "watches", "attar", "gift-box"],
     picks_slugs: ["charcoal-everyday-panjabi", "miqat-classic-steel", "oud-al-layl-attar-6ml", "signature-gift-box", "cream-everyday-panjabi"],
@@ -120,8 +120,8 @@ export const DEFAULT_CONTENT: ContentMap = {
   },
   announcement: {
     enabled: true,
-    badge: "নতুন",
-    text: "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি",
+    badge: "New",
+    text: "Cash on delivery all over Bangladesh",
     link: "",
     starts_at: null,
     ends_at: null,
@@ -129,10 +129,10 @@ export const DEFAULT_CONTENT: ContentMap = {
   banners: {
     seasonal: {
       enabled: true,
-      eyebrow: "ঈদ কালেকশন ১৪৪৮",
-      heading: "ঈদের পাঞ্জাবি, আগেভাগেই বেছে নিন।",
-      body: "নতুন পাঞ্জাবি, মানানসই আতর আর ঘড়ি, ভিড়ের আগেই অর্ডার করুন, সময়মতো হাতে পান।",
-      cta_label: "ঈদ কালেকশন দেখুন",
+      eyebrow: "Eid collection 1448",
+      heading: "Pick your Eid watch early.",
+      body: "Order before the rush and get it in time for Eid.",
+      cta_label: "Shop the Eid collection",
       cta_href: "/search?moment=eid",
       image_url: "",
       image_alt: "",
@@ -142,13 +142,13 @@ export const DEFAULT_CONTENT: ContentMap = {
     },
     giftbox: {
       enabled: true,
-      eyebrow: "ভালোবাসায় মোড়ানো উপহার",
-      heading: "এমন উপহার দিন, যা মনে থাকে।",
-      body: "আতর, ঘড়ি আর পাঞ্জাবি দিয়ে সাজানো সেট। আমাদের সিগনেচার বক্সে হাতে প্যাক করা, দেওয়ার জন্য তৈরি। বিয়ের উপহারে নিকাহনামাও যোগ করা যায়।",
-      cta_label: "গিফট বক্স দেখুন",
+      eyebrow: "Gifts wrapped with love",
+      heading: "Give a gift they remember.",
+      body: "A watch in our signature box, packed by hand and ready to give.",
+      cta_label: "See gift boxes",
       cta_href: "/category/gift-box",
       image_url: "/home/gift-box-banner.jpg",
-      image_alt: "ক্রিম রঙের ফিতা বাঁধা একটি মেরুন MIQAT গিফট বক্স",
+      image_alt: "A maroon MIQAT gift box tied with a cream ribbon",
       starts_at: null,
       ends_at: null,
     },
@@ -159,15 +159,15 @@ export const DEFAULT_CONTENT: ContentMap = {
 
 /** Storefront pages whose search title/description can be set from Content → Pages & SEO. */
 export const SITE_PAGES: { path: string; name: string; type: string; defaultTitle: string; defaultDescription: string }[] = [
-  { path: "/", name: "Homepage", type: "Home", defaultTitle: "MIQAT | পাঞ্জাবি, ঘড়ি, আতর ও গিফট বক্স", defaultDescription: "পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স, সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।" },
-  { path: "/search", name: "Shop all", type: "Catalog", defaultTitle: "সব পণ্য | MIQAT", defaultDescription: "" },
-  { path: "/our-story", name: "Our story", type: "Brand page", defaultTitle: "আমাদের গল্প | MIQAT", defaultDescription: "MIQAT যত্ন করে বাছাই করা পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স পৌঁছে দেয় সারা বাংলাদেশে।" },
+  { path: "/", name: "Homepage", type: "Home", defaultTitle: "MIQAT | Genuine watches, chosen with care", defaultDescription: "A curated store of genuine watches. Cash on delivery all over Bangladesh." },
+  { path: "/search", name: "Shop all", type: "Catalog", defaultTitle: "Shop all | MIQAT", defaultDescription: "" },
+  { path: "/our-story", name: "Our story", type: "Brand page", defaultTitle: "Our story | MIQAT", defaultDescription: "MIQAT brings carefully chosen genuine watches to every part of Bangladesh." },
   { path: "/journal", name: "Journal", type: "Brand page", defaultTitle: "Journal | MIQAT", defaultDescription: "Reading lists, guides and gentle reminders for living your faith a little more fully, every day." },
-  { path: "/faqs", name: "FAQs", type: "Help", defaultTitle: "সাধারণ জিজ্ঞাসা | MIQAT", defaultDescription: "অর্ডার, ডেলিভারি, পেমেন্ট আর রিটার্ন নিয়ে দ্রুত উত্তর।" },
-  { path: "/contact", name: "Contact", type: "Help", defaultTitle: "যোগাযোগ | MIQAT", defaultDescription: "অর্ডার, পণ্য বা উপহার নিয়ে প্রশ্ন? কল, হোয়াটসঅ্যাপ, ইমেইল বা মেসেজ করুন।" },
-  { path: "/returns-exchanges", name: "Returns & exchanges", type: "Policy", defaultTitle: "রিটার্ন ও এক্সচেঞ্জ | MIQAT", defaultDescription: "" },
-  { path: "/privacy-policy", name: "Privacy policy", type: "Policy", defaultTitle: "প্রাইভেসি পলিসি | MIQAT", defaultDescription: "" },
-  { path: "/terms", name: "Terms & conditions", type: "Policy", defaultTitle: "শর্তাবলি | MIQAT", defaultDescription: "" },
+  { path: "/faqs", name: "FAQs", type: "Help", defaultTitle: "FAQs | MIQAT", defaultDescription: "Quick answers on orders, delivery, payment and returns." },
+  { path: "/contact", name: "Contact", type: "Help", defaultTitle: "Contact | MIQAT", defaultDescription: "Questions about an order, a product or a gift? Call, WhatsApp, email or message us." },
+  { path: "/returns-exchanges", name: "Returns & exchanges", type: "Policy", defaultTitle: "Returns & exchanges | MIQAT", defaultDescription: "" },
+  { path: "/privacy-policy", name: "Privacy policy", type: "Policy", defaultTitle: "Privacy policy | MIQAT", defaultDescription: "" },
+  { path: "/terms", name: "Terms & conditions", type: "Policy", defaultTitle: "Terms & conditions | MIQAT", defaultDescription: "" },
 ];
 
 export function contentWithDefaults<K extends ContentKey>(key: K, stored: unknown): ContentMap[K] {

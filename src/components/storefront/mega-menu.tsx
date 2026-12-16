@@ -26,37 +26,37 @@ type MegaMenuEntry = {
 const MEGA_MENU: Record<string, MegaMenuEntry> = {
   panjabi: {
     subItems: [
-      { label: "ঈদ কালেকশন", icon: Star1 },
-      { label: "প্রতিদিনের পাঞ্জাবি", icon: ShoppingBag },
-      { label: "প্রিমিয়াম পাঞ্জাবি", icon: Crown1 },
-      { label: "বিয়ের পাঞ্জাবি", icon: Diamonds },
-      { label: "বাচ্চাদের পাঞ্জাবি", icon: Bag2 },
+      { label: "Eid collection", icon: Star1 },
+      { label: "Everyday panjabi", icon: ShoppingBag },
+      { label: "Premium panjabi", icon: Crown1 },
+      { label: "Wedding panjabi", icon: Diamonds },
+      { label: "Kids' panjabi", icon: Bag2 },
     ],
   },
   watches: {
     subItems: [
-      { label: "স্টিল বেল্ট", icon: Watch },
-      { label: "লেদার বেল্ট", icon: ColorSwatch },
-      { label: "মিনিমাল ঘড়ি", icon: Diamonds },
-      { label: "ঘড়ির গিফট সেট", icon: Gift },
+      { label: "Steel strap", icon: Watch },
+      { label: "Leather strap", icon: ColorSwatch },
+      { label: "Minimal watches", icon: Diamonds },
+      { label: "Watch gift sets", icon: Gift },
     ],
   },
   attar: {
     subItems: [
-      { label: "উদ আতর", icon: Drop },
-      { label: "ফ্লোরাল আতর", icon: Candle },
-      { label: "মাস্ক আতর", icon: Moon },
-      { label: "আতর গিফট সেট", icon: Gift },
+      { label: "Oud attar", icon: Drop },
+      { label: "Floral attar", icon: Candle },
+      { label: "Musk attar", icon: Moon },
+      { label: "Attar gift sets", icon: Gift },
     ],
   },
   "gift-box": {
     subItems: [
       { label: CUSTOM_FRAME_LABEL, icon: Edit2, href: CUSTOM_FRAME_PATH },
       { label: NIKAHNAMA_LABEL, icon: DocumentText, href: NIKAHNAMA_PATH },
-      { label: "ঈদ গিফট বক্স", icon: Star1 },
-      { label: "বিয়ের গিফট বক্স", icon: Diamonds },
-      { label: "পাঞ্জাবি + ঘড়ি কম্বো", icon: Gift },
-      { label: "আতর কম্বো", icon: Drop },
+      { label: "Eid gift box", icon: Star1 },
+      { label: "Wedding gift box", icon: Diamonds },
+      { label: "Panjabi + watch combo", icon: Gift },
+      { label: "Attar combo", icon: Drop },
     ],
   },
 };

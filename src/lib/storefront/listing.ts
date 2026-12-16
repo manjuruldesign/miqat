@@ -3,6 +3,7 @@ import { COMPARE_AT } from "./compare-at";
 import { applyOffer, fetchOfferEnds, offerEnded, type OfferEnds } from "./offers";
 import { productImages } from "./product-content";
 import { CUSTOM_PRINT_CATEGORIES } from "./custom-frames-shared";
+import { enCategory } from "./category-name";
 
 export type ListingProduct = {
   id: string;
@@ -81,7 +82,7 @@ function mapRow(row: {
   const offer = applyOffer(activePrices.length > 0 ? Math.min(...activePrices) : null, compareAt(row.slug, row.compare_at_price), offerEnds[row.slug]);
   const price = offer.price;
   const category = row.categories;
-  const categoryName = Array.isArray(category) ? category[0]?.name ?? null : category?.name ?? null;
+  const categoryName = enCategory(Array.isArray(category) ? category[0]?.name ?? null : category?.name ?? null);
 
   return {
     id: row.id,
@@ -222,7 +223,7 @@ export async function getProductBySlug(
     slug: data.slug,
     description: data.description,
     categoryId: data.category_id,
-    categoryName: categoryObj?.name ?? null,
+    categoryName: enCategory(categoryObj?.name ?? null),
     categorySlug: categoryObj?.slug ?? null,
     ...(() => {
       const low = variants.filter((v) => v.inStock).map((v) => v.price);

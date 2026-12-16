@@ -183,12 +183,12 @@ export function DeliveryTimeline() {
       className="delivery-timeline flex w-full flex-col justify-center gap-10 bg-[#161616] px-5 py-12 text-white md:min-h-[520px] md:px-10 md:py-16 lg:min-h-[640px] lg:flex-row lg:items-center lg:gap-16 lg:px-20 lg:py-20"
     >
       <div className="flex flex-col gap-3 lg:w-[38%]">
-        <h2 className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-white md:text-[28px]">
+        <h2 className="font-display text-[36px] font-medium leading-[44px] text-white md:text-[48px] md:leading-[58px] lg:text-[60px] lg:leading-[72px]">
           Order today,
           <br />
           in your hands in days
         </h2>
-        <p className="max-w-[460px] text-base leading-[1.7] text-white/60">
+        <p className="max-w-[540px] text-base leading-7 text-white/60 md:text-lg">
           Your delivery dates, counted from today. Cash on delivery all over Bangladesh, delivery charge ৳{rules.flatFee.toLocaleString("en-US")}.
         </p>
       </div>

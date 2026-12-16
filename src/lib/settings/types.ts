@@ -154,10 +154,10 @@ export interface MenuCategory {
 }
 
 export const DEFAULT_MENU: MenuCategory[] = [
-  { slug: "panjabi", label: "পাঞ্জাবি" },
-  { slug: "watches", label: "ঘড়ি" },
-  { slug: "attar", label: "আতর" },
-  { slug: "gift-box", label: "গিফট বক্স" },
+  { slug: "panjabi", label: "Panjabi" },
+  { slug: "watches", label: "Watches" },
+  { slug: "attar", label: "Attar" },
+  { slug: "gift-box", label: "Gift box" },
 ];
 
 export interface StoreConfig {

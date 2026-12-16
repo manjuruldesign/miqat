@@ -166,7 +166,7 @@ function ProductTile({ p }: { p: ShopProduct }) {
           </button>
         </div>
         {!p.inStock && (
-          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-[#525866]">স্টকে নেই</span>
+          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-[#525866]">Out of stock</span>
         )}
       </div>
       <div className="flex flex-col gap-1 font-medium tracking-[-0.1px]">
@@ -188,17 +188,17 @@ function BundlesPromo({ onShop }: { onShop: () => void }) {
       <Image src="/home/gift-box-banner.jpg" alt="" fill sizes="336px" className="object-cover opacity-90" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(64,3,41,0.15)] to-[rgba(64,3,41,0.92)]" />
       <span className="relative w-fit rounded-full border border-white/30 bg-white/15 px-2.5 py-1 text-xs font-medium leading-4 text-white">
-        গিফট বক্স ও কম্বো
+        Gift boxes & combos
       </span>
       <div className="relative flex flex-col gap-3 tracking-[-0.1px]">
-        <p className="text-2xl font-medium leading-8 text-white">একসাথে নিলে কম দামে।</p>
-        <p className="text-sm leading-5 text-[#f9d4cc]">জুম্মা, ঈদ আর বিয়ের উপহারের জন্য সাজানো সেট।</p>
+        <p className="text-2xl font-medium leading-8 text-white">Less when you buy them together.</p>
+        <p className="text-sm leading-5 text-[#f9d4cc]">Sets put together for Jumu'ah, Eid and wedding gifts.</p>
         <button
           type="button"
           onClick={onShop}
           className="flex w-fit items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
         >
-          কম্বো দেখুন
+          See combos
           <ArrowRight2 data-motion="slide" size={20} variant="Linear" color="currentColor" />
         </button>
       </div>
@@ -508,11 +508,11 @@ export function ShopExplorer({
           )}
           {shown.length === 0 ? (
             <div className="flex flex-col items-center gap-3 rounded-[20px] border border-dashed border-[#e1e4ea] px-6 py-20 text-center">
-              <p className="text-xl font-medium leading-[30px] text-[#181b25]">এই ফিল্টারে কোনো পণ্য নেই</p>
-              <p className="max-w-[360px] text-sm leading-5 text-[#717784]">একটা ফিল্টার সরিয়ে দেখুন, অথবা অন্যভাবে খুঁজুন।</p>
+              <p className="text-xl font-medium leading-[30px] text-[#181b25]">No products match these filters</p>
+              <p className="max-w-[360px] text-sm leading-5 text-[#717784]">Try removing a filter, or search another way.</p>
               {activeCount > 0 && (
                 <button type="button" onClick={clearAll} className="mt-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-6 text-sm font-medium text-white hover:bg-[#750d2e]">
-                  সব ফিল্টার মুছুন
+                  Clear all filters
                 </button>
               )}
             </div>
@@ -538,7 +538,7 @@ export function ShopExplorer({
                 className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] disabled:opacity-40"
               >
                 <ArrowLeft2 size={20} variant="Linear" color="currentColor" className="sm:hidden" />
-                <span className="hidden sm:inline">আগের</span>
+                <span className="hidden sm:inline">Previous</span>
               </button>
               <ol className="flex items-center gap-1.5">
                 {pageList(current, pages).map((n, i) =>
@@ -566,7 +566,7 @@ export function ShopExplorer({
                 onClick={() => go(current + 1)}
                 className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] disabled:opacity-40"
               >
-                <span className="hidden sm:inline">পরের</span>
+                <span className="hidden sm:inline">Next</span>
                 <ArrowRight2 data-motion="slide" size={20} variant="Linear" color="currentColor" />
               </button>
             </nav>

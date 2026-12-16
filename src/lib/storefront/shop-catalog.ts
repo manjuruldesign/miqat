@@ -6,10 +6,10 @@ import { CUSTOM_PRINT_CATEGORIES } from "./custom-frames-shared";
 
 /** Short labels used across the navbar, footer and filters. */
 export const CATEGORY_LABEL: Record<string, string> = {
-  panjabi: "পাঞ্জাবি",
-  watches: "ঘড়ি",
-  attar: "আতর",
-  "gift-box": "গিফট বক্স",
+  panjabi: "Panjabi",
+  watches: "Watches",
+  attar: "Attar",
+  "gift-box": "Gift box",
 };
 
 export const CATEGORY_IMAGE: Record<string, string> = {
@@ -24,11 +24,11 @@ export const CATEGORY_IMAGE: Record<string, string> = {
 export const MOMENTS = ["jumuah", "eid", "wedding", "gifting", "everyday"] as const;
 export type Moment = (typeof MOMENTS)[number];
 export const MOMENT_LABEL: Record<Moment, string> = {
-  jumuah: "জুম্মা",
-  eid: "ঈদ",
-  wedding: "বিয়ে ও নিকাহ",
-  gifting: "উপহার",
-  everyday: "প্রতিদিন",
+  jumuah: "Jumu'ah",
+  eid: "Eid",
+  wedding: "Wedding & nikah",
+  gifting: "Gifting",
+  everyday: "Everyday",
 };
 
 function momentsFor(slug: string, cat: string | null): Moment[] {

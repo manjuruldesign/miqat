@@ -48,13 +48,13 @@ export function ProductGallery({
             onScroll={onScroll}
             className="flex size-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             aria-roledescription="carousel"
-            aria-label={`${name} এর ছবি`}
+            aria-label={`Photos of ${name}`}
           >
             {images.map((src, i) => (
               <div key={src + i} className="relative size-full shrink-0 snap-center" aria-roledescription="slide" aria-label={`${i + 1} / ${images.length}`}>
                 <Image
                   src={src}
-                  alt={alts[i] || (many ? `${name}, ছবি ${i + 1} / ${images.length}` : name)}
+                  alt={alts[i] || (many ? `${name}, photo ${i + 1} of ${images.length}` : name)}
                   fill
                   priority={i === 0}
                   sizes="(min-width: 1024px) 580px, 100vw"
@@ -71,15 +71,15 @@ export function ProductGallery({
         {actions && <div className="absolute right-3 top-3 z-10 lg:hidden">{actions}</div>}
         {savePct > 0 && (
           <span className="absolute left-4 top-4 rounded-full bg-[#89122e] px-3.5 py-1 text-base font-medium leading-6 tracking-[-0.1px] text-white">
-            {savePct}% ছাড়
+            {savePct}% off
           </span>
         )}
         {many && (
           <>
-            <button type="button" onClick={() => go(index - 1)} aria-label="আগের ছবি" className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] transition-colors hover:bg-white">
+            <button type="button" onClick={() => go(index - 1)} aria-label="Previous photo" className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] transition-colors hover:bg-white">
               <ArrowLeft2 size={18} variant="Linear" color="currentColor" />
             </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label="পরের ছবি" className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] transition-colors hover:bg-white">
+            <button type="button" onClick={() => go(index + 1)} aria-label="Next photo" className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] transition-colors hover:bg-white">
               <ArrowRight2 data-motion="slide" size={18} variant="Linear" color="currentColor" />
             </button>
           </>
@@ -93,7 +93,7 @@ export function ProductGallery({
               key={src + i}
               type="button"
               onClick={() => go(i)}
-              aria-label={`ছবি ${i + 1}`}
+              aria-label={`Photo ${i + 1}`}
               aria-current={i === index}
               className={`relative aspect-[135/131] w-full overflow-hidden rounded-[22px] bg-[#f9f9f9] transition-opacity ${
                 i === index ? "ring-2 ring-[#89122e] ring-offset-1" : "opacity-80 hover:opacity-100"

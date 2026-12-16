@@ -13,7 +13,7 @@ type Params = { q?: string; category?: string; moment?: string; sort?: string; p
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Params> }): Promise<Metadata> {
   const { q } = await searchParams;
   if (q) return { title: `“${q}” | MIQAT` };
-  return seoFor("/search", { title: "সব পণ্য | MIQAT" });
+  return seoFor("/search", { title: "Shop all | MIQAT" });
 }
 
 /** Figma "Search & Filter / Hi-Fi" (4370:12598). */
@@ -48,7 +48,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <ShopExplorer
             key={query}
             catalog={catalog}
-            title={query ? `“${query}”-এর ফলাফল` : "সব পণ্য"}
+            title={query ? `Results for “${query}”` : "Shop all"}
             initial={{ q: query, category: sp.category, moment: sp.moment, sort: sp.sort, offer: sp.offer, strap: sp.strap, page: Number(sp.page) || 1 }}
           />
         </div>

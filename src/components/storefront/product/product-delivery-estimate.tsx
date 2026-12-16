@@ -10,18 +10,18 @@ import { useDeliveryDates } from "@/components/storefront/delivery-timeline";
 export function ProductDeliveryEstimate() {
   const { today, packed, doorstep, flatFee } = useDeliveryDates();
   const steps = [
-    { Icon: ShoppingCart, title: "আজ অর্ডার করুন", date: today, text: "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।" },
-    { Icon: Box, title: "প্যাক করে courier-এ", date: packed, text: "যত্নে প্যাক করে পাঠানো হবে।" },
+    { Icon: ShoppingCart, title: "Order today", date: today, text: "Cash on delivery all over Bangladesh." },
+    { Icon: Box, title: "Handed to courier", date: packed, text: "Packed with care and sent out." },
     {
       Icon: Home,
-      title: "আপনার দরজায়",
+      title: "At your door",
       date: doorstep,
-      text: flatFee ? `সারা দেশে ডেলিভারি চার্জ ৳${flatFee}।` : "সারা বাংলাদেশে হোম ডেলিভারি।",
+      text: flatFee ? `Delivery ৳${flatFee} anywhere in Bangladesh.` : "Home delivery all over Bangladesh.",
     },
   ];
 
   return (
-    <section aria-label="ডেলিভারির আনুমানিক তারিখ" className="-mx-5 bg-[#f5f5f5] px-5 py-8 md:mx-0 md:rounded-2xl md:px-6 md:py-7">
+    <section aria-label="Estimated delivery dates" className="-mx-5 bg-[#f5f5f5] px-5 py-8 md:mx-0 md:rounded-2xl md:px-6 md:py-7">
       <ol className="flex flex-col">
         {steps.map(({ Icon, title, date, text }, i) => (
           <li key={title} className="relative flex gap-4 pb-7 last:pb-0">

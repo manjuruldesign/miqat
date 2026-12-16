@@ -21,15 +21,15 @@ export function AuthNotice({ mode }: { mode: "login" | "signup" }) {
     return (
       <p className="w-full rounded-xl bg-[#fdf1f4] px-4 py-3 text-center text-sm leading-5 text-[#750d2e]">
         {mode === "signup"
-          ? "অর্ডার করতে একটি ফ্রি অ্যাকাউন্ট খুলুন।"
-          : "অর্ডার করতে লগইন করুন।"}
+          ? "Create a free account to place your order."
+          : "Log in to place your order."}
       </p>
     );
   }
   if (next.startsWith("/account")) {
     return (
       <p className="w-full rounded-xl bg-[#fdf1f4] px-4 py-3 text-center text-sm leading-5 text-[#750d2e]">
-        অর্ডার আর সেভ করা তথ্য দেখতে লগইন করুন।
+        Log in to see your orders and saved details.
       </p>
     );
   }

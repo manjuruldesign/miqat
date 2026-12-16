@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { COMPARE_AT } from "@/lib/storefront/compare-at";
 import { applyOffer, fetchOfferEnds } from "@/lib/storefront/offers";
+import { enCategory } from "@/lib/storefront/category-name";
 
 export type SearchResultProduct = {
   id: string;
@@ -72,7 +73,7 @@ export async function GET(request: Request) {
       id: r.id,
       name: r.name,
       slug: r.slug,
-      categoryName: cat(r)?.name ?? null,
+      categoryName: enCategory(cat(r)?.name ?? null),
       description: r.description,
       price: offer.price,
       compareAtPrice: offer.compareAt,

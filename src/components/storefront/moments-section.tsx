@@ -9,32 +9,32 @@ import type { ShopProduct } from "@/lib/storefront/shop-catalog";
 const MOMENTS = [
   {
     key: "jumuah",
-    title: "জুম্মার জন্য",
+    title: "For Jumu'ah",
     watch: "miqat-heritage-leather",
     feature: true,
     gradient: "from-[#2a1620] via-[#4a2432] to-[#89122e]",
   },
   {
     key: "eid",
-    title: "ঈদের জন্য",
+    title: "For Eid",
     watch: "miqat-classic-steel",
     gradient: "from-[#1c1430] via-[#2c2040] to-[#1a144f]",
   },
   {
     key: "wedding",
-    title: "বিয়ে ও নিকাহ",
+    title: "Wedding & nikah",
     watch: "miqat-heritage-leather",
     gradient: "from-[#2a1818] via-[#4a2828] to-[#750d2f]",
   },
   {
     key: "gifting",
-    title: "উপহারের জন্য",
+    title: "For gifting",
     watch: "miqat-classic-steel",
     gradient: "from-[#181818] via-[#2a2420] to-[#403020]",
   },
   {
     key: "everyday",
-    title: "প্রতিদিনের জন্য",
+    title: "For every day",
     watch: "minimalist-field-watch",
     gradient: "from-[#201614] via-[#3a241a] to-[#5c3418]",
   },

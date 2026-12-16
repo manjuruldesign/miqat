@@ -29,7 +29,7 @@ export function TopCollectionSection({ products, title = "Top collections" }: { 
           {title}
         </h2>
         <Link href="/search" className="group flex items-center gap-3 text-base font-medium leading-[1.5] text-[#750d2f] md:text-lg">
-          সব দেখুন
+          See all
           <span className="flex size-6 items-center justify-center rounded-full bg-[#fff5f0] transition-transform group-hover:translate-x-0.5">
             <ArrowRight data-motion="slide" size={16} variant="Linear" />
           </span>
@@ -57,12 +57,12 @@ export function TopCollectionSection({ products, title = "Top collections" }: { 
                 )}
                 {onSale && (
                   <span className="absolute left-3 top-3 rounded-full bg-[var(--color-primary-500,#89122e)] px-3 py-1 text-xs font-medium text-white md:left-4 md:top-4">
-                    {p.offerEndsAt ? LAUNCH_OFFER_LABEL : "ছাড়"}
+                    {p.offerEndsAt ? LAUNCH_OFFER_LABEL : "Sale"}
                   </span>
                 )}
               </div>
               <div className="flex flex-col gap-1">
-                <p className="truncate text-sm font-medium text-[var(--color-text-primary,#181b25)] group-hover:underline md:text-lg">
+                <p className="truncate text-sm font-medium text-[var(--color-text-primary,#181b25)] md:text-lg">
                   {p.name}
                 </p>
                 <div className="flex items-center gap-2">
