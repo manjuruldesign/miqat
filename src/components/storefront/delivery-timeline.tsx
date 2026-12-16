@@ -72,6 +72,7 @@ function addDays(from: Date, days: number): Date {
 
 const fmt = new Intl.DateTimeFormat("bn-BD", { day: "numeric", month: "long", timeZone: "UTC" });
 const bnNumber = (n: number) => n.toLocaleString("bn-BD");
+const fmtEn = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
 
 /**
  * The same three dates as the homepage timeline (today, handed to the courier, at the door), for other
@@ -168,72 +169,57 @@ export function DeliveryTimeline() {
   const packed = today ? addDays(today, PACK_DAYS) : null;
   // One estimate for all of Bangladesh, from Admin.
   const etaMax = Math.max(...rules.zones.map((z) => z.eta_max));
-  const doorstep = today ? fmt.format(addDays(today, etaMax)) : null;
+  const doorstep = today ? addDays(today, etaMax) : null;
 
   const steps = [
-    {
-      icon: ShoppingCart,
-      title: "আজ অর্ডার করুন",
-      date: today ? fmt.format(today) : null,
-    },
-    {
-      icon: Box,
-      title: "প্যাক করে courier-এ",
-      date: packed ? fmt.format(packed) : null,
-    },
-    {
-      icon: Home,
-      title: "আপনার দরজায়",
-      date: doorstep,
-    },
+    { icon: ShoppingCart, title: "Order today", date: today ? fmtEn.format(today) : null },
+    { icon: Box, title: "Handed to courier", date: packed ? fmtEn.format(packed) : null },
+    { icon: Home, title: "At your door", date: doorstep ? fmtEn.format(doorstep) : null },
   ];
 
   return (
     <section
       ref={ref}
-      className="delivery-timeline relative flex w-full flex-col justify-center gap-10 overflow-hidden px-5 py-12 text-white md:min-h-[520px] md:px-10 md:py-16 lg:min-h-[640px] lg:flex-row lg:items-center lg:gap-16 lg:px-20 lg:py-20"
+      className="delivery-timeline flex w-full flex-col justify-center gap-10 bg-[#161616] px-5 py-12 text-white md:min-h-[520px] md:px-10 md:py-16 lg:min-h-[640px] lg:flex-row lg:items-center lg:gap-16 lg:px-20 lg:py-20"
     >
-      <div className="relative flex flex-col gap-4 lg:w-[36%]">
-        <span aria-hidden className="h-[2px] w-10 rounded-full bg-[#b08d57]" />
-        <h2 className="font-display text-[26px] font-medium leading-[1.45] text-white md:text-[34px]">
-          আজকের অর্ডার,
+      <div className="flex flex-col gap-3 lg:w-[38%]">
+        <h2 className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-white md:text-[28px]">
+          Order today,
           <br />
-          কয়েক দিনেই আপনার হাতে
+          in your hands in days
         </h2>
-        <p className="max-w-[440px] text-base leading-[1.7] text-white/60">
-          আজ অর্ডার করলে কবে হাতে পাবেন, নিচে আজকের তারিখ ধরে দেখানো হলো। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি, ডেলিভারি চার্জ ৳{bnNumber(rules.flatFee)}।
+        <p className="max-w-[460px] text-base leading-[1.7] text-white/60">
+          Your delivery dates, counted from today. Cash on delivery all over Bangladesh, delivery charge ৳{rules.flatFee.toLocaleString("en-US")}.
         </p>
       </div>
 
-      {/* The route card. The road runs through the three stop markers; the truck drives on it
-          (left to right on wide screens, top to bottom on phones) and rides on --p (0 to 1). */}
-      <div className="delivery-card relative flex-1 md:rounded-[28px] md:border md:border-white/10 md:px-8 md:py-10 lg:px-10 lg:py-12">
-        <ol className="relative grid grid-rows-[112px_112px_auto] pl-[76px] md:grid-cols-3 md:grid-rows-none md:pl-0 md:pt-[52px]">
-          <li aria-hidden className="delivery-road pointer-events-none absolute left-[27px] top-[28px] h-[224px] w-[2px] md:left-[calc(100%/6)] md:right-[calc(100%/6)] md:top-[59px] md:h-[2px] md:w-auto">
-            <span className="delivery-dash absolute inset-0" />
-            <span className="delivery-dash-done absolute inset-0" />
-            <span className="delivery-truck-rail absolute inset-0">
-              <span className="delivery-truck absolute">
-                <TruckMark />
-              </span>
+      <div className="relative flex-1">
+        {/* The road: a line from the first step to the last (across the top on wide screens, through the
+            circles on phones). The travelled part turns brand red; the truck rides on --p (0 to 1). */}
+        <div className="delivery-road pointer-events-none absolute bottom-[28px] left-[27px] top-[28px] w-[2px] md:bottom-auto md:left-[calc(100%/6)] md:right-[calc(100%/6)] md:top-[14px] md:h-[2px] md:w-auto" aria-hidden>
+          <div className="delivery-dash absolute inset-0" />
+          <div className="delivery-dash delivery-dash-done absolute inset-0" />
+          <div className="delivery-truck-rail absolute inset-0">
+            <span className="delivery-truck absolute">
+              <TruckMark />
             </span>
-          </li>
+          </div>
+        </div>
+
+        <ol className="relative grid gap-10 md:grid-cols-3 md:gap-6 md:pt-14">
           {steps.map((s, i) => {
             const Icon = s.icon;
-            const state = i < lit - 1 ? "past" : i === lit - 1 ? "current" : "future";
+            const on = i < lit;
             return (
-              <li key={s.title} data-state={state} className="delivery-step relative flex flex-col md:items-center md:text-center">
-                <span aria-hidden className="delivery-step-dot hidden size-4 rounded-full md:mb-7 md:block" />
-                <div className="flex min-h-14 items-center md:min-h-0 md:flex-col md:items-center md:gap-4">
-                  <span className="delivery-step-icon absolute -left-[76px] top-0 flex size-14 shrink-0 items-center justify-center rounded-full border md:static md:size-11 md:rounded-2xl">
-                    <Icon size={20} />
-                  </span>
-                  <div className="flex flex-col md:items-center">
-                    <p className="delivery-step-title text-[15px] font-medium leading-[1.5] md:text-sm">{s.title}</p>
-                    <p className="delivery-step-date mt-1 font-display text-[22px] font-medium leading-[1.35] md:text-[26px] lg:text-[30px]" aria-live="polite">
-                      {s.date ?? <span className="inline-block h-6 w-28 animate-pulse rounded bg-white/10" />}
-                    </p>
-                  </div>
+              <li key={s.title} data-lit={on ? "true" : "false"} className="delivery-step flex items-center gap-4 md:flex-col md:items-center md:text-center">
+                <span className="delivery-step-dot relative flex size-14 shrink-0 items-center justify-center rounded-full border md:size-12">
+                  <Icon size={20} />
+                </span>
+                <div className="flex flex-col md:items-center">
+                  <p className="delivery-step-title text-sm font-medium leading-[1.5]">{s.title}</p>
+                  <p className="delivery-step-date mt-1 text-[20px] font-medium leading-[1.4] md:text-[22px]" aria-live="polite">
+                    {s.date ?? <span className="inline-block h-5 w-28 animate-pulse rounded bg-white/10" />}
+                  </p>
                 </div>
               </li>
             );

@@ -565,137 +565,94 @@ body {
   }
 }
 
-/* Delivery timeline: a dark section with a soft maroon glow and a faint dot grid. Inside the route
-   card a truck drives along the road that joins the three stop markers; the stop it has reached turns
-   brass, the ones behind it stay white, the ones ahead stay dim. --p (0 to 1) is set on the section by
-   one requestAnimationFrame loop, so only transform and clip-path move. */
-.delivery-timeline {
-  --p: 0;
-  background:
-    radial-gradient(55% 75% at 82% 50%, rgba(107, 15, 42, 0.42) 0%, rgba(107, 15, 42, 0) 70%),
-    radial-gradient(40% 50% at 8% 100%, rgba(176, 141, 87, 0.1) 0%, rgba(176, 141, 87, 0) 70%),
-    #131113;
-}
-.delivery-timeline::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(70% 80% at 70% 50%, #000 0%, transparent 85%);
-}
-@media (min-width: 768px) {
-.delivery-timeline .delivery-card {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 60%);
-  box-shadow: inset 0 1px 0 rgba(176, 141, 87, 0.25), 0 30px 80px -40px rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(2px);
-}
-}
+/* Delivery timeline (the earlier, plain version): a dashed road joins the three steps; the travelled
+   part turns brand red and a truck rides on --p (0 to 1), set by one requestAnimationFrame loop.
+   Wide screens: road across the top of the steps. Phones: filled circles in a vertical list. */
+.delivery-timeline { --p: 0; }
 .delivery-timeline .delivery-dash {
-  background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 0 6px, transparent 6px 12px);
+  background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 0 8px, transparent 8px 16px);
 }
 .delivery-timeline .delivery-dash-done {
-  background: linear-gradient(to bottom, #6b0f2a, #b08d57);
+  background: #b84050;
   clip-path: inset(0 0 calc((1 - var(--p)) * 100%) 0);
 }
 .delivery-timeline .delivery-truck-rail {
   transform: translate3d(0, calc(var(--p) * 100%), 0);
   will-change: transform;
 }
-/* Phones: the truck faces down and drives on the line between the step circles (the circles sit on top). */
 .delivery-timeline .delivery-truck {
   left: 50%;
   top: 0;
   transform: translate(-50%, -50%) rotate(90deg);
 }
+/* A light bounce while it drives, like a real road. */
 .delivery-timeline .delivery-truck svg {
   display: block;
   animation: delivery-bump 0.5s ease-in-out infinite alternate;
-  transition: scale 0.3s ease;
 }
 @keyframes delivery-bump {
   to { transform: translateY(-1.5px); }
 }
-/* On the way back to step 1 the truck turns around. */
-.delivery-timeline[data-back="true"] .delivery-truck svg { scale: -1 1; }
-
-.delivery-timeline .delivery-step-dot {
-  background: #131113;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22);
-  transition: background-color 0.5s ease, box-shadow 0.5s ease;
+.delivery-timeline .delivery-step {
+  opacity: 0.35;
+  transform: translateY(8px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.delivery-timeline .delivery-step-icon {
-  border-color: rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.45);
+.delivery-timeline .delivery-step[data-lit="true"] {
+  opacity: 1;
+  transform: none;
+}
+.delivery-timeline .delivery-step-dot {
+  border-color: rgba(255, 255, 255, 0.18);
+  background-color: #1e1e1e;
+  color: #fff;
   transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
 }
-.delivery-timeline .delivery-step-title {
-  color: rgba(255, 255, 255, 0.4);
-  transition: color 0.5s ease;
+.delivery-timeline .delivery-step[data-lit="true"] .delivery-step-dot {
+  border-color: #89122e;
+  background-color: #89122e;
 }
-.delivery-timeline .delivery-step-date {
-  color: rgba(255, 255, 255, 0.35);
-  transition: color 0.5s ease;
-}
-.delivery-timeline .delivery-step[data-state="past"] .delivery-step-dot { background: #6b0f2a; box-shadow: 0 0 0 2px #6b0f2a; }
-.delivery-timeline .delivery-step[data-state="past"] .delivery-step-icon { border-color: rgba(107, 15, 42, 0.8); background: #6b0f2a; color: #fff; }
-.delivery-timeline .delivery-step[data-state="past"] .delivery-step-title { color: rgba(255, 255, 255, 0.6); }
-.delivery-timeline .delivery-step[data-state="past"] .delivery-step-date { color: #fff; }
-.delivery-timeline .delivery-step[data-state="current"] .delivery-step-dot {
-  background: #b08d57;
-  box-shadow: 0 0 0 2px #b08d57, 0 0 0 8px rgba(176, 141, 87, 0.18), 0 0 24px 4px rgba(176, 141, 87, 0.35);
-}
-.delivery-timeline .delivery-step[data-state="current"] .delivery-step-icon { border-color: #b08d57; background: #6b0f2a; color: #fff; }
-.delivery-timeline .delivery-step[data-state="current"] .delivery-step-title { color: rgba(255, 255, 255, 0.75); }
-.delivery-timeline .delivery-step[data-state="current"] .delivery-step-date { color: #c9a66b; }
-
-/* Phones: filled brand circles on a solid line, like a simple vertical list. */
+.delivery-timeline .delivery-step-title { color: rgba(255, 255, 255, 0.6); }
+.delivery-timeline .delivery-step-date { color: #fff; }
+/* On the way back to step 1 the truck turns around. */
+.delivery-timeline .delivery-truck svg { transition: scale 0.3s ease; }
+.delivery-timeline[data-back="true"] .delivery-truck svg { scale: -1 1; }
+/* Phones: solid line and filled brand circles; the circles sit over the truck at each stop. */
 @media (max-width: 767px) {
   .delivery-timeline .delivery-dash {
     background-image: none;
     background-color: rgba(255, 255, 255, 0.14);
   }
-  .delivery-timeline .delivery-step-icon {
+  .delivery-timeline .delivery-step { transform: none; opacity: 0.55; }
+  .delivery-timeline .delivery-step-dot {
     border-color: transparent;
-    background: #4a0c1f;
-    color: rgba(255, 255, 255, 0.7);
-    z-index: 1;
+    background-color: #4a0c1f;
   }
-  .delivery-timeline .delivery-step-icon svg { width: 24px; height: 24px; }
-  .delivery-timeline .delivery-step[data-state="past"] .delivery-step-icon { border-color: transparent; background: #6b0f2a; color: #fff; }
-  .delivery-timeline .delivery-step[data-state="current"] .delivery-step-icon {
+  .delivery-timeline .delivery-step[data-lit="true"] .delivery-step-dot {
     border-color: #b08d57;
-    background: #6b0f2a;
-    color: #fff;
-    box-shadow: 0 0 0 6px rgba(176, 141, 87, 0.16), 0 0 24px 4px rgba(176, 141, 87, 0.3);
+    background-color: #89122e;
   }
+  .delivery-timeline .delivery-step-dot svg { width: 24px; height: 24px; }
 }
 @media (min-width: 768px) {
   .delivery-timeline .delivery-dash {
-    background-image: repeating-linear-gradient(to right, rgba(255, 255, 255, 0.22) 0 6px, transparent 6px 12px);
+    background-image: repeating-linear-gradient(to right, rgba(255, 255, 255, 0.25) 0 8px, transparent 8px 16px);
   }
   .delivery-timeline .delivery-dash-done {
-    background: linear-gradient(to right, #6b0f2a, #b08d57);
     clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
   }
   .delivery-timeline .delivery-truck-rail {
     transform: translate3d(calc(var(--p) * 100%), 0, 0);
   }
-  /* Wide screens: the truck sits on the road, just above the stop markers. */
   .delivery-timeline .delivery-truck {
     left: 0;
-    top: 0;
-    transform: translate(-50%, calc(-100% - 8px));
+    top: 50%;
+    transform: translate(-50%, -78%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .delivery-timeline .delivery-step-dot,
-  .delivery-timeline .delivery-step-icon,
-  .delivery-timeline .delivery-step-title,
-  .delivery-timeline .delivery-step-date,
-  .delivery-timeline .delivery-truck svg {
+  .delivery-timeline .delivery-step,
+  .delivery-timeline .delivery-step-dot {
     transition: none;
   }
   .delivery-timeline .delivery-truck svg {
