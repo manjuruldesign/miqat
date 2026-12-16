@@ -13,7 +13,6 @@ import { BundlesSection } from "@/components/storefront/bundles-section";
 import { CustomerExperiences } from "@/components/storefront/customer-experiences";
 import { CUSTOMER_STORIES, STORIES_ARE_SAMPLES } from "@/lib/storefront/customer-stories";
 import { MembershipSection } from "@/components/storefront/membership-section";
-import { WhyMiqat } from "@/components/storefront/why-miqat";
 import { HomeFaq } from "@/components/storefront/home-faq";
 import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
 import { Footer } from "@/components/storefront/footer";
@@ -51,7 +50,8 @@ export default async function Home() {
     categories: () => (
       <TopCollectionSection title="Shop the watches" products={(bundles ?? []).filter((p) => p.categorySlug === "watches" && p.inStock).slice(0, 3)} />
     ),
-    why: () => <WhyMiqat />,
+    // Removed from the homepage (Manjurul, Dec 16). The component stays in why-miqat.tsx.
+    why: () => null,
     faq: () => <HomeFaq />,
     picks: () => <StrapExplorer products={(bundles ?? []).filter((p) => p.categorySlug === "watches")} />,
     moments: () => <MomentsSection products={(bundles ?? []).filter((p) => p.categorySlug === "watches" && p.inStock)} />,
