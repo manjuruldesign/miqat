@@ -223,11 +223,11 @@ function pageList(page: number, total: number): (number | "…")[] {
 export function ShopExplorer({
   catalog,
   title,
-  subtitle,
   initial,
 }: {
   catalog: ShopProduct[];
   title: string;
+  /** Not shown any more; kept so callers need no change. */
   subtitle?: string;
   initial: { q?: string; category?: string; moment?: string; sort?: string; page?: number; offer?: string; strap?: string };
 }) {
@@ -256,12 +256,11 @@ export function ShopExplorer({
   const [offers, setOffers] = useState<Set<Offer>>(new Set(OFFERS.filter((o) => o.key === initial.offer).map((o) => o.key)));
   const [straps, setStraps] = useState<Set<string>>(new Set(STRAP_TYPES.filter((s) => s.key === initial.strap).map((s) => s.key)));
   const [stock, setStock] = useState<Set<"in" | "out">>(new Set());
-  const [sort, setSort] = useState<SortKey>(SORTS.some((s) => s.key === initial.sort) ? (initial.sort as SortKey) : "featured");
+  // Sort is still read from ?sort=, but the page shows no sort control (Manjurul, Dec 16).
+  const [sort] = useState<SortKey>(SORTS.some((s) => s.key === initial.sort) ? (initial.sort as SortKey) : "featured");
   const [page, setPage] = useState(Math.max(1, initial.page ?? 1));
-  const [sortOpen, setSortOpen] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const top = useRef<HTMLDivElement>(null);
-  const sortRef = useRef<HTMLDivElement>(null);
 
   const toggle = <T,>(set: Set<T>, v: T, apply: (s: Set<T>) => void) => {
     const next = new Set(set);
@@ -325,13 +324,6 @@ export function ShopExplorer({
     const path = window.location.pathname;
     window.history.replaceState(null, "", qs ? `${path}?${qs}` : path);
   }, [initial.q, cats, moments, offers, straps, sort, current]);
-
-  useEffect(() => {
-    if (!sortOpen) return;
-    const close = (e: MouseEvent) => !sortRef.current?.contains(e.target as Node) && setSortOpen(false);
-    document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
-  }, [sortOpen]);
 
   useEffect(() => {
     document.body.style.overflow = drawer ? "hidden" : "";
@@ -424,64 +416,16 @@ export function ShopExplorer({
 
   return (
     <div ref={top} className="flex w-full scroll-mt-28 flex-col gap-10">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex min-w-0 flex-col gap-1.5">
-          <h1 className="text-2xl font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:text-[28px]">{title}</h1>
-          <p className="text-base leading-6 tracking-[-0.1px] text-[#525866]">
-            {subtitle ??
-              (q
-                ? `${results.length} ${results.length === 1 ? "piece matches" : "pieces match"} your search.`
-                : `${results.length} thoughtfully chosen ${results.length === 1 ? "piece" : "pieces"}: books, attar, wear, watches, food and gifts.`)}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setDrawer(true)}
-            className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] px-5 text-sm font-medium leading-5 text-[#181b25] lg:hidden"
-          >
-            <Filter size={16} variant="Linear" color="currentColor" />
-            Filters{activeCount > 0 && ` (${activeCount})`}
-          </button>
-          <div ref={sortRef} className="relative">
-            <button
-              type="button"
-              onClick={() => setSortOpen((o) => !o)}
-              aria-haspopup="listbox"
-              aria-expanded={sortOpen}
-              className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] pl-5 pr-4 text-sm leading-5 tracking-[-0.1px] transition-colors hover:border-[#cacfd8]"
-            >
-              <span className="text-[#717784]">Sort by:</span>
-              <span className="font-medium text-[#181b25]">{SORTS.find((s) => s.key === sort)!.label}</span>
-              <ArrowDown2 size={16} variant="Linear" color="#525866" className={`transition-transform ${sortOpen ? "rotate-180" : ""}`} />
-            </button>
-            {sortOpen && (
-              <ul role="listbox" aria-label="Sort products" className="absolute right-0 top-[calc(100%+6px)] z-30 w-56 overflow-hidden rounded-2xl border border-[#e1e4ea] bg-white p-1 shadow-[0px_16px_40px_-8px_rgba(88,92,95,0.2)]">
-                {SORTS.map((s) => (
-                  <li key={s.key}>
-                    <button
-                      type="button"
-                      role="option"
-                      aria-selected={s.key === sort}
-                      onClick={() => {
-                        setSort(s.key);
-                        setSortOpen(false);
-                        setPage(1);
-                      }}
-                      className={`w-full rounded-xl px-3 py-2.5 text-left text-sm leading-5 ${
-                        s.key === sort ? "bg-[#fdf1f4] font-medium text-[#750d2e]" : "text-[#525866] hover:bg-[#f5f7fa]"
-                      }`}
-                    >
-                      {s.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
-      </div>
+      {/* No title, subtitle or sort control here (Manjurul, Dec 16): filters and the grid only. */}
+      <h1 className="sr-only">{title}</h1>
+      <button
+        type="button"
+        onClick={() => setDrawer(true)}
+        className="flex h-14 items-center gap-2 self-start whitespace-nowrap rounded-full border border-[#e1e4ea] px-5 text-sm font-medium leading-5 text-[#181b25] lg:hidden"
+      >
+        <Filter size={16} variant="Linear" color="currentColor" />
+        Filters{activeCount > 0 && ` (${activeCount})`}
+      </button>
 
       <div className="flex w-full items-start gap-10">
         <aside aria-label="Filters" className="sticky top-24 hidden w-[280px] shrink-0 overflow-hidden rounded-[20px] border border-[#e1e4ea] bg-white shadow-[0px_2px_4px_0px_rgba(27,28,29,0.04)] lg:block">
