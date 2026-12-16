@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
 import Image from "next/image";
 import { ArrowLeft2, ArrowRight2, BagHappy } from "@/lib/iconsax";
 
@@ -24,15 +24,12 @@ export function ProductGallery({
   savePct: number;
 }) {
   const [index, setIndex] = useState(0);
-  const track = useRef<HTMLDivElement>(null);
+  const touchX = useRef<number | null>(null);
   const many = images.length > 1;
 
-  // Scroll the track to a slide; the track's scroll position drives the index (swipe works too).
+  // Crossfade to a slide (arrows, thumbnails, swipe and variant picks all come through here).
   function go(i: number) {
-    const n = (i + images.length) % images.length;
-    const el = track.current;
-    if (el) el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
-    setIndex(n);
+    setIndex((i + images.length) % images.length);
   }
   useEffect(() => {
     function onVariant(e: Event) {
@@ -42,11 +39,12 @@ export function ProductGallery({
     window.addEventListener("miqat:variant", onVariant);
     return () => window.removeEventListener("miqat:variant", onVariant);
   });
-  function onScroll() {
-    const el = track.current;
-    if (!el) return;
-    const n = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
-    if (n !== index) setIndex(n);
+  function onTouchEnd(e: TouchEvent) {
+    const start = touchX.current;
+    touchX.current = null;
+    if (start === null || !many) return;
+    const dx = e.changedTouches[0].clientX - start;
+    if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
   }
 
   return (
@@ -55,14 +53,22 @@ export function ProductGallery({
       <div className="relative aspect-square w-full overflow-hidden rounded-[32px] bg-[#f9f9f9] lg:aspect-[580/566]">
         {images.length ? (
           <div
-            ref={track}
-            onScroll={onScroll}
-            className="flex size-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+            onTouchEnd={onTouchEnd}
+            className="relative size-full"
             aria-roledescription="carousel"
             aria-label={`Photos of ${name}`}
           >
             {images.map((src, i) => (
-              <div key={src + i} className="relative size-full shrink-0 snap-center" aria-roledescription="slide" aria-label={`${i + 1} / ${images.length}`}>
+              <div
+                key={src + i}
+                className={`absolute inset-0 transition-[opacity,transform] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  i === index ? "z-[1] scale-100 opacity-100" : "pointer-events-none scale-[1.03] opacity-0"
+                }`}
+                aria-roledescription="slide"
+                aria-hidden={i !== index}
+                aria-label={`${i + 1} / ${images.length}`}
+              >
                 <Image
                   src={src}
                   alt={alts[i] || (many ? `${name}, photo ${i + 1} of ${images.length}` : name)}
@@ -87,11 +93,11 @@ export function ProductGallery({
         )}
         {many && (
           <>
-            <button type="button" onClick={() => go(index - 1)} aria-label="Previous photo" className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] transition-colors hover:bg-white">
+            <button type="button" onClick={() => go(index - 1)} aria-label="Previous photo" className="left-4 absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/5 bg-white text-[#181b25] shadow-[0_4px_16px_rgba(0,0,0,0.12)] outline-none transition-[transform,background-color] duration-200 hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-[#89122e] focus-visible:ring-offset-2">
               <ArrowLeft2 size={18} variant="Linear" color="currentColor" />
             </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label="Next photo" className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#181b25] transition-colors hover:bg-white">
-              <ArrowRight2 data-motion="slide" size={18} variant="Linear" color="currentColor" />
+            <button type="button" onClick={() => go(index + 1)} aria-label="Next photo" className="right-4 absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/5 bg-white text-[#181b25] shadow-[0_4px_16px_rgba(0,0,0,0.12)] outline-none transition-[transform,background-color] duration-200 hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-[#89122e] focus-visible:ring-offset-2">
+              <ArrowRight2 size={18} variant="Linear" color="currentColor" />
             </button>
           </>
         )}
@@ -106,7 +112,7 @@ export function ProductGallery({
               onClick={() => go(i)}
               aria-label={`Photo ${i + 1}`}
               aria-current={i === index}
-              className={`relative aspect-[135/131] w-full overflow-hidden rounded-[22px] bg-[#f9f9f9] transition-opacity ${
+              className={`relative aspect-[135/131] w-full overflow-hidden rounded-[22px] bg-[#f9f9f9] outline-none transition-[opacity,box-shadow] duration-300 focus-visible:ring-2 focus-visible:ring-[#89122e] ${
                 i === index ? "ring-2 ring-[#89122e] ring-offset-1" : "opacity-80 hover:opacity-100"
               }`}
             >
