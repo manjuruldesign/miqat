@@ -13,6 +13,8 @@ import { BundlesSection } from "@/components/storefront/bundles-section";
 import { CustomerExperiences } from "@/components/storefront/customer-experiences";
 import { CUSTOMER_STORIES, STORIES_ARE_SAMPLES } from "@/lib/storefront/customer-stories";
 import { MembershipSection } from "@/components/storefront/membership-section";
+import { WhyMiqat } from "@/components/storefront/why-miqat";
+import { HomeFaq } from "@/components/storefront/home-faq";
 import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
 import { Footer } from "@/components/storefront/footer";
 import type { Metadata } from "next";
@@ -46,7 +48,11 @@ export default async function Home() {
         <PromiseMarquee />
       </>
     ),
-    categories: () => <TopCollectionSection products={(bundles ?? []).filter((p) => p.inStock).slice(0, 3)} />,
+    categories: () => (
+      <TopCollectionSection title="Shop the watches" products={(bundles ?? []).filter((p) => p.categorySlug === "watches" && p.inStock).slice(0, 6)} />
+    ),
+    why: () => <WhyMiqat />,
+    faq: () => <HomeFaq />,
     picks: () => <StrapExplorer products={(bundles ?? []).filter((p) => p.categorySlug === "watches")} />,
     moments: () => <MomentsSection products={(bundles ?? []).filter((p) => p.categorySlug === "watches" && p.inStock)} />,
     seasonal: () => (isLive(content.banners.seasonal, now) ? <RamadanBanner banner={content.banners.seasonal} /> : null),

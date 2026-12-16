@@ -3,29 +3,37 @@
 export type HomeSectionKey =
   | "hero"
   | "categories"
-  | "picks"
+  | "why"
+  | "giftbox"
   | "moments"
-  | "seasonal"
-  | "curated"
   | "delivery"
   | "stories"
+  | "faq"
+  | "picks"
+  | "seasonal"
+  | "curated"
   | "membership"
-  | "bundles"
-  | "giftbox";
+  | "bundles";
 
+/** Listed in homepage order. */
 export const HOME_SECTION_INFO: Record<HomeSectionKey, { label: string; source: string; detail: string }> = {
   hero: { label: "Hero", source: "Homepage", detail: "Heading, intro, button and photo" },
-  categories: { label: "Featured categories", source: "Catalog", detail: "Category tiles" },
-  picks: { label: "This week's picks", source: "Catalog", detail: "Products picked by hand" },
-  moments: { label: "Shop by moment", source: "Built-in", detail: "Jumu'ah, Eid, wedding, gifting…" },
-  seasonal: { label: "Seasonal banner", source: "Banners", detail: "Countdown campaign (Eid)" },
-  curated: { label: "Curated for you", source: "Catalog", detail: "Products picked by hand" },
+  categories: { label: "Shop the watches", source: "Catalog", detail: "One grid of the watches in stock" },
+  why: { label: "Why Miqat", source: "Built-in", detail: "Genuine, checked by hand, pay at your door" },
+  giftbox: { label: "Gift box banner", source: "Banners", detail: "Full-width photo banner" },
+  moments: { label: "Gift occasions", source: "Built-in", detail: "Eid, wedding, every day, corporate gifts" },
   delivery: { label: "Delivery timeline", source: "Built-in", detail: "Order, pack, doorstep dates" },
   stories: { label: "Customer experiences", source: "Built-in", detail: "Customer stories" },
+  faq: { label: "Short FAQ", source: "Built-in", detail: "Four questions with a link to all FAQs" },
+  picks: { label: "Strap explorer", source: "Catalog", detail: "Watches by strap" },
+  seasonal: { label: "Seasonal banner", source: "Banners", detail: "Countdown campaign (Eid)" },
+  curated: { label: "Everyday picks", source: "Catalog", detail: "Products picked by hand" },
   membership: { label: "Membership", source: "Built-in", detail: "MIQAT points explainer" },
   bundles: { label: "Bundles", source: "Catalog", detail: "Bundle products" },
-  giftbox: { label: "Gift box banner", source: "Banners", detail: "Full-width photo banner" },
 };
+
+/** Sections that start hidden on the homepage (they can be turned on in Admin → Content). */
+const HIDDEN_BY_DEFAULT = new Set<HomeSectionKey>(["picks", "seasonal", "curated", "membership", "bundles"]);
 
 export interface HomepageContent {
   sections: { key: HomeSectionKey; visible: boolean }[];
@@ -95,13 +103,13 @@ export type ContentKey = keyof ContentMap;
 
 export const DEFAULT_CONTENT: ContentMap = {
   homepage: {
-    // Membership (points) stays hidden until it is real.
-    sections: (Object.keys(HOME_SECTION_INFO) as HomeSectionKey[]).map((key) => ({ key, visible: key !== "membership" })),
+    // Membership (points) stays hidden until it is real; the strap explorer, Eid banner and Everyday picks are off for now.
+    sections: (Object.keys(HOME_SECTION_INFO) as HomeSectionKey[]).map((key) => ({ key, visible: !HIDDEN_BY_DEFAULT.has(key) })),
     hero: {
-      heading: "Time, chosen\nwith care.",
-      subheading: "A curated store of genuine watches, checked by hand before they ship.",
-      cta_label: "Shop the collection",
-      cta_href: "/search",
+      heading: "Genuine watches,\nchecked by hand.",
+      subheading: "Pay at your door. Cash on delivery all over Bangladesh.",
+      cta_label: "Shop watches",
+      cta_href: "/category/watches",
       image_url: "/demo/hero-watch-1.png",
       image_alt: "A steel watch on a black leather strap",
     },
@@ -174,7 +182,7 @@ export function contentWithDefaults<K extends ContentKey>(key: K, stored: unknow
     const known = new Set(Object.keys(HOME_SECTION_INFO));
     const sections = (s.sections ?? []).filter((x) => known.has(x.key));
     // Any section added to the site later is appended so it never silently disappears.
-    for (const k of Object.keys(HOME_SECTION_INFO) as HomeSectionKey[]) if (!sections.some((x) => x.key === k)) sections.push({ key: k, visible: true });
+    for (const k of Object.keys(HOME_SECTION_INFO) as HomeSectionKey[]) if (!sections.some((x) => x.key === k)) sections.push({ key: k, visible: !HIDDEN_BY_DEFAULT.has(k) });
     const b = base as HomepageContent;
     return { ...b, ...s, sections, hero: { ...b.hero, ...(s.hero ?? {}) } } as ContentMap[K];
   }

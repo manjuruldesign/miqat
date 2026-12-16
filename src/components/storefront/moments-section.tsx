@@ -1,44 +1,50 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "@/lib/iconsax";
+import { ArrowRight, Briefcase } from "@/lib/iconsax";
 import type { ShopProduct } from "@/lib/storefront/shop-catalog";
 
 /**
- * Each occasion points at the one watch that suits it best. Change `watch` to a
- * product slug to re-pick; if that product is not live, the card opens the watches page.
+ * Gift occasions, shown under the gift box banner. Each occasion points at a different watch,
+ * so no watch shows twice. Change `watch` to a product slug to re-pick; if that product is not
+ * live, the card opens the watches page. `image` is a transparent PNG of that watch.
  */
 const MOMENTS = [
   {
-    key: "jumuah",
-    title: "For Jumu'ah",
-    watch: "miqat-heritage-leather",
-    feature: true,
-    gradient: "from-[#2a1620] via-[#4a2432] to-[#89122e]",
-  },
-  {
     key: "eid",
     title: "For Eid",
-    watch: "miqat-classic-steel",
-    gradient: "from-[#1c1430] via-[#2c2040] to-[#1a144f]",
+    watch: "miqat-heritage-leather",
+    image: "/demo/hero-watch-3.png",
+    gradient: "from-[#2a1620] via-[#4a2432] to-[#89122e]",
   },
   {
     key: "wedding",
     title: "Wedding & nikah",
-    watch: "miqat-heritage-leather",
-    gradient: "from-[#2a1818] via-[#4a2828] to-[#750d2f]",
-  },
-  {
-    key: "gifting",
-    title: "For gifting",
     watch: "miqat-classic-steel",
-    gradient: "from-[#181818] via-[#2a2420] to-[#403020]",
+    image: "/demo/hero-watch-1.png",
+    gradient: "from-[#1c1430] via-[#2c2040] to-[#1a144f]",
   },
   {
     key: "everyday",
     title: "For every day",
     watch: "minimalist-field-watch",
+    image: "/demo/hero-watch-2.png",
     gradient: "from-[#201614] via-[#3a241a] to-[#5c3418]",
   },
 ];
+
+function CardFooter({ title, sub, big }: { title: string; sub: string | null; big?: boolean }) {
+  return (
+    <div className="relative z-10 flex w-full items-end justify-between gap-2">
+      <div className="flex flex-col gap-1">
+        <p className={big ? "font-display text-[26px] font-medium leading-[34px] text-white md:text-[30px] md:leading-[38px]" : "text-lg font-medium leading-7 text-white md:text-xl md:leading-[30px]"}>{title}</p>
+        {sub && <p className="text-sm font-medium text-white">{sub}</p>}
+      </div>
+      <span className={`flex shrink-0 items-center justify-center rounded-full bg-white text-[var(--color-greyscale-900,#0c0a20)] ${big ? "size-12" : "size-10"}`}>
+        <ArrowRight data-motion="slide" size={big ? 20 : 18} variant="Linear" />
+      </span>
+    </div>
+  );
+}
 
 export function MomentsSection({ products }: { products: ShopProduct[] }) {
   const live = new Map(products.map((p) => [p.slug, p]));
@@ -55,35 +61,52 @@ export function MomentsSection({ products }: { products: ShopProduct[] }) {
           href={feature.href}
           className={`group relative flex h-[360px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-6 md:h-[420px] md:p-8 lg:h-[600px] lg:flex-1 ${feature.gradient}`}
         >
-          <div className="relative flex w-full items-end justify-between">
-            <div className="flex flex-col gap-[10px]">
-              <p className="font-display text-[26px] font-medium leading-[34px] md:text-[30px] md:leading-[38px] text-white">{feature.title}</p>
-              {feature.watchName && <p className="text-sm font-medium text-white">{feature.watchName}</p>}
-            </div>
-            <span className="flex size-12 items-center justify-center rounded-full bg-white text-[var(--color-greyscale-900,#0c0a20)]">
-              <ArrowRight data-motion="slide" size={20} variant="Linear" />
-            </span>
-          </div>
+          <Image
+            src={feature.image}
+            alt=""
+            aria-hidden
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-contain object-[50%_25%] p-6 transition-transform duration-500 group-hover:scale-[1.03] md:p-10 lg:object-[50%_30%] lg:pb-24"
+          />
+          <CardFooter title={feature.title} sub={feature.watchName} big />
         </Link>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:flex-1">
-          {rest.map((moment) => (
+          {rest.map((m) => (
             <Link
-              key={moment.key}
-              href={moment.href}
-              className={`group relative flex min-h-[180px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-5 md:min-h-[220px] md:p-6 lg:h-full ${moment.gradient}`}
+              key={m.key}
+              href={m.href}
+              className={`group relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-5 md:p-6 lg:h-full ${m.gradient}`}
             >
-              <div className="relative flex w-full items-end justify-between gap-2">
-                <div className="flex flex-col gap-1">
-                  <p className="text-lg font-medium leading-7 text-white md:text-xl md:leading-[30px]">{moment.title}</p>
-                  {moment.watchName && <p className="text-sm font-medium text-white">{moment.watchName}</p>}
-                </div>
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[var(--color-greyscale-900,#0c0a20)]">
-                  <ArrowRight data-motion="slide" size={18} variant="Linear" />
-                </span>
-              </div>
+              <Image
+                src={m.image}
+                alt=""
+                aria-hidden
+                fill
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                className="object-contain object-top p-4 pb-20 transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <CardFooter title={m.title} sub={m.watchName} />
             </Link>
           ))}
+          <Link
+            href="/corporate-gifts"
+            className="group relative flex min-h-[200px] flex-col justify-between gap-6 overflow-hidden rounded-[24px] bg-[#f5f2ec] p-5 sm:col-span-2 md:p-6"
+          >
+            <span className="flex size-12 items-center justify-center rounded-full bg-[#89122e] text-white">
+              <Briefcase size={24} variant="Linear" />
+            </span>
+            <div className="flex w-full items-end justify-between gap-2">
+              <div className="flex flex-col gap-1">
+                <p className="text-lg font-medium leading-7 text-[#181b25] md:text-xl md:leading-[30px]">Corporate gifts</p>
+                <p className="text-sm font-medium text-[#525866]">Watches for your team or clients, packed and delivered.</p>
+              </div>
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#89122e] text-white">
+                <ArrowRight data-motion="slide" size={18} variant="Linear" />
+              </span>
+            </div>
+          </Link>
         </div>
       </div>
     </section>
