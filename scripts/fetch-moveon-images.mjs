@@ -17,25 +17,25 @@ const D = (id) => `https://img.alicdn.com/img/ibank/O1CN${id}_!!2212877916564-0-
 // Every photo then gets the MIQAT logo in the bottom-right corner (logoStep below, so it can be swapped later).
 const JOBS = [
   // Poedagar P930 (black and white dials ordered)
-  { out: "poedagar-p930-steel-1-v3.jpg", src: D("01Xyb2M61yMMiAmhdQD"), blur: [0.66, 0.62, 0.34, 0.38] },
-  { out: "poedagar-p930-steel-2-v3.jpg", src: D("0171YClI1yMMiEtPHau"), blur: [0.66, 0.62, 0.34, 0.38] },
-  { out: "poedagar-p930-steel-3-v3.jpg", src: D("01HNzfV41yMMi9If8hp"), crop: [0.15, 0.3, 0.7] },
-  { out: "poedagar-p930-steel-4-v3.jpg", src: D("01KmoUjK1yMMi9IfPMC"), crop: [0.02, 0.5, 0.4] },
+  { out: "poedagar-p930-steel-1-v4.jpg", src: D("01Xyb2M61yMMiAmhdQD"), blur: [0.66, 0.62, 0.34, 0.38] },
+  { out: "poedagar-p930-steel-2-v4.jpg", src: D("0171YClI1yMMiEtPHau"), blur: [0.66, 0.62, 0.34, 0.38] },
+  { out: "poedagar-p930-steel-3-v4.jpg", src: D("01HNzfV41yMMi9If8hp"), crop: [0.15, 0.3, 0.7] },
+  { out: "poedagar-p930-steel-4-v4.jpg", src: D("01KmoUjK1yMMi9IfPMC"), crop: [0.02, 0.5, 0.4] },
   // Poedagar 821 (black dial ordered)
-  { out: "poedagar-821-steel-black-1-v3.jpg", src: B("01iKgaW21nV6c9SFHeY"), white: [0, 0, 0.25, 0.25], studio: true },
-  { out: "poedagar-821-steel-black-2-v3.jpg", src: B("01444zEF1nV6c98zlgF"), crop: [0.57, 0.5, 0.42] },
-  { out: "poedagar-821-steel-black-3-v3.jpg", src: B("018jNnp21nV6c6KdLEe"), crop: [0.15, 0.3, 0.7] },
-  { out: "poedagar-821-steel-black-4-v3.jpg", src: B("01444zEF1nV6c98zlgF"), crop: [0.58, 0.0, 0.4] },
+  { out: "poedagar-821-steel-black-1-v4.jpg", src: B("01iKgaW21nV6c9SFHeY"), white: [0, 0, 0.25, 0.25], studio: true },
+  { out: "poedagar-821-steel-black-2-v4.jpg", src: B("01444zEF1nV6c98zlgF"), crop: [0.57, 0.5, 0.42] },
+  { out: "poedagar-821-steel-black-3-v4.jpg", src: B("018jNnp21nV6c6KdLEe"), crop: [0.15, 0.3, 0.7] },
+  { out: "poedagar-821-steel-black-4-v4.jpg", src: B("01444zEF1nV6c98zlgF"), crop: [0.58, 0.0, 0.4] },
   // Poedagar 908 (rose gold and silver, white dial)
-  { out: "poedagar-908-leather-white-1-v3.jpg", src: B("01fEJfDG1nV6L8yjPal") },
-  { out: "poedagar-908-leather-white-2-v3.jpg", src: B("01RQ0jeV1nV6L74xrtH") },
-  { out: "poedagar-908-leather-white-3-v3.jpg", src: B("01GOoNDm1nV6IJKJs75"), studio: true },
-  { out: "poedagar-908-leather-white-4-v3.jpg", src: B("01O80tkB1nV6I5n7YAf"), crop: [0.1, 0.2, 0.8] },
+  { out: "poedagar-908-leather-white-1-v4.jpg", src: B("01fEJfDG1nV6L8yjPal") },
+  { out: "poedagar-908-leather-white-2-v4.jpg", src: B("01RQ0jeV1nV6L74xrtH") },
+  { out: "poedagar-908-leather-white-3-v4.jpg", src: B("01GOoNDm1nV6IJKJs75"), studio: true },
+  { out: "poedagar-908-leather-white-4-v4.jpg", src: B("01O80tkB1nV6I5n7YAf"), crop: [0.1, 0.2, 0.8] },
   // Laurette 9111 (grey dial, steel bracelet)
-  { out: "laurette-9111-steel-grey-1-v3.jpg", src: A("017OC9KV1taUxxtvy0M"), blur: [0, 0, 0.19, 0.19] },
-  { out: "laurette-9111-steel-grey-2-v3.jpg", src: A("011Tzlvm1taUxydUnEi"), studio: true },
-  { out: "laurette-9111-steel-grey-3-v3.jpg", src: A("01kOFRZX1taUxxgRnlq") },
-  { out: "laurette-9111-steel-grey-4-v3.jpg", src: A("01hjU0g61taUxyqpkec") },
+  { out: "laurette-9111-steel-grey-1-v4.jpg", src: A("017OC9KV1taUxxtvy0M"), blur: [0, 0, 0.19, 0.19] },
+  { out: "laurette-9111-steel-grey-2-v4.jpg", src: A("011Tzlvm1taUxydUnEi"), studio: true },
+  { out: "laurette-9111-steel-grey-3-v4.jpg", src: A("01kOFRZX1taUxxgRnlq") },
+  { out: "laurette-9111-steel-grey-4-v4.jpg", src: A("01hjU0g61taUxyqpkec") },
 ];
 
 const exists = (p) => access(p).then(() => true, () => false);
@@ -116,11 +116,13 @@ async function logoStep(sharp, buf) {
   try {
     logoSvg ??= await readFile(path.join(process.cwd(), "public", "miqat-logo.svg"), "utf8");
     const H = 56, W = Math.round((58 / 28) * H), M = 44;
-    const corner = await sharp(buf).extract({ left: SIZE - W - M, top: SIZE - H - M, width: W, height: H }).stats();
+    // Shop cards show these square photos cropped to portrait (about 9% off each side), so keep the logo inside that.
+    const X = SIZE - W - 150;
+    const corner = await sharp(buf).extract({ left: X, top: SIZE - H - M, width: W, height: H }).stats();
     const lum = corner.channels.slice(0, 3).reduce((a, c, i) => a + c.mean * [0.299, 0.587, 0.114][i], 0);
     const svg = lum < 110 ? logoSvg.replaceAll("#89122E", "#FFFFFF") : logoSvg;
     const logo = await sharp(Buffer.from(svg), { density: 600 }).resize({ height: H }).png().toBuffer();
-    return await sharp(buf).composite([{ input: logo, left: SIZE - W - M, top: SIZE - H - M }]).png().toBuffer();
+    return await sharp(buf).composite([{ input: logo, left: X, top: SIZE - H - M }]).png().toBuffer();
   } catch (err) {
     console.warn("[moveon] logo skipped:", err instanceof Error ? err.message : err);
     return buf;
