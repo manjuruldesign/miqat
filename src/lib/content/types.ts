@@ -106,8 +106,8 @@ export const DEFAULT_CONTENT: ContentMap = {
     // Membership (points) stays hidden until it is real; the strap explorer, Eid banner and Everyday picks are off for now.
     sections: (Object.keys(HOME_SECTION_INFO) as HomeSectionKey[]).map((key) => ({ key, visible: !HIDDEN_BY_DEFAULT.has(key) })),
     hero: {
-      heading: "Genuine watches,\nchecked by hand.",
-      subheading: "Pay at your door. Cash on delivery all over Bangladesh.",
+      heading: "Time, chosen\nwith care.",
+      subheading: "A curated store of genuine watches, checked by hand before they ship.",
       cta_label: "Shop watches",
       cta_href: "/category/watches",
       image_url: "/demo/hero-watch-1.png",

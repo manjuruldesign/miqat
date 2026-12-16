@@ -22,7 +22,7 @@ export const getSiteContentCached = unstable_cache(
       return DEFAULT_CONTENT;
     }
   },
-  ["site-content-demo-en-v3"],
+  ["site-content-demo-en-v4"],
   { revalidate: 300, tags: [CONTENT_TAG] }
 );
 
