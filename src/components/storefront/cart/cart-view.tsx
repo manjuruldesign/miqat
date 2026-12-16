@@ -70,7 +70,7 @@ export function CartView({
       subtitle="Every item is checked before it ships. Pay when it reaches you."
       chips={[
         { icon: Money, label: "Cash on delivery" },
-        { icon: Refresh2, label: "Easy returns in 7 days" },
+        { icon: Refresh2, label: "12-month warranty" },
         ...(cart.length && pointsEarned(total) > 0 ? [{ icon: Award, label: `${pointsEarned(total)} points on this order` }] : []),
       ]}
     />
@@ -239,7 +239,7 @@ export function CartView({
             </li>
             <li className="flex items-center gap-2">
               <Refresh2 size={16} variant="Linear" color="currentColor" className="shrink-0" />
-              7-day easy returns
+              12-month warranty
             </li>
           </ul>
         }

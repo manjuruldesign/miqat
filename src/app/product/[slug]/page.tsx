@@ -90,7 +90,7 @@ export default async function ProductPage({ params }: Props) {
   // Admin-entered content wins; the hand-written PRODUCT_CONTENT map and
   // generic copy only fill gaps for products not yet edited in admin.
   const subtitle = product.subtitle ?? content.subtitle ?? product.description;
-  const returnsNote = product.returnsNote ?? content.returnsNote ?? "Unused items can be returned";
+  const returnsNote = product.returnsNote ?? content.returnsNote ?? "Check it at the door before you pay";
   const headline = product.headline ?? content.headline ?? product.name;
   const paragraphs = product.details
     ? product.details.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)

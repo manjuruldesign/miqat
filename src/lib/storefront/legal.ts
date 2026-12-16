@@ -37,15 +37,16 @@ const p = (text: string): LegalBlock => ({ kind: "p", text });
 const li = (text: string, label?: string): LegalBlock => ({ kind: "li", text, label });
 
 export const RETURN_STEPS = [
-  { icon: "bag" as const, title: "Request it", text: "Within 7 days of delivery, from My orders, or by call or WhatsApp." },
-  { icon: "box" as const, title: "Pack it", text: "With the original packaging, tags, box and any free gifts." },
-  { icon: "truck" as const, title: "We collect it", text: "A courier picks it up from your address within 3 working days." },
-  { icon: "wallet" as const, title: "Refund or exchange", text: "We check it and refund or exchange within 7 working days." },
+  { icon: "box" as const, title: "Check it at the door", text: "Open the box in front of the rider. If it isn't right, hand it back and pay only the ৳120 delivery." },
+  { icon: "bag" as const, title: "Tell us within 7 days", text: "Faulty, wrong or damaged on the way? Message us on WhatsApp with your order number and a photo." },
+  { icon: "truck" as const, title: "We collect it", text: "A courier picks the watch up from your address. We pay the delivery both ways." },
+  { icon: "wallet" as const, title: "We replace it", text: "We check it and send you a replacement. If we can't, we refund you in full." },
 ];
 
 export const RETURNABLE_ITEMS: { item: string; status: "yes" | "partial" | "no"; label: string; condition: string }[] = [
-  { item: "Watches", status: "yes", label: "Yes", condition: "Unworn, with protective film and box" },
-  { item: "Gift box", status: "partial", label: "Unopened only", condition: "Unused, in its original wrap" },
+  { item: "Faulty, wrong or damaged watch", status: "yes", label: "Replaced", condition: "Tell us within 7 days of delivery" },
+  { item: "Fault after the first 7 days", status: "partial", label: "Warranty", condition: "Covered for 12 months from delivery" },
+  { item: "Change of mind after delivery", status: "no", label: "No", condition: "Check your watch at the door before you pay" },
 ];
 
 export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
@@ -157,14 +158,14 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
   "returns-exchanges": {
     slug: "returns-exchanges",
     title: "Returns & exchanges",
-    intro: "We check every order by hand before it ships. If something still isn't right, here's how we fix it.",
-    updated: "1 December 2026",
-    readTime: "5 min read",
+    intro: "Check your watch at the door before you pay. If something is still wrong after that, we replace it, and every watch has a 12-month warranty.",
+    updated: "16 December 2026",
+    readTime: "4 min read",
     shortVersion: [
-      { icon: "clock", text: "You can ask for a return or exchange within 7 days of delivery." },
-      { icon: "shield", text: "Damaged or wrong item? We pay for the return pickup." },
-      { icon: "wallet", text: "We process refunds within 7 working days of receiving the return." },
-      { icon: "box", text: "Watches must be unworn, with the protective film and box." },
+      { icon: "box", text: "Open the box in front of the rider. If it isn't right, hand it back and pay only the ৳120 delivery." },
+      { icon: "clock", text: "Faulty, wrong or damaged on the way? Tell us within 7 days and we replace it at our cost." },
+      { icon: "shield", text: "Every watch has a 12-month warranty. Claim it on WhatsApp, no box needed." },
+      { icon: "wallet", text: "We don't take change-of-mind returns once you've accepted the order." },
     ],
     extras: true,
     sections: [
@@ -172,60 +173,62 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
         id: "our-promise",
         title: "Our promise",
         blocks: [
-          p("If something isn't right with your order, we'll put it right. This policy explains how returns, exchanges and refunds work. It does not affect your rights under the Consumer Rights Protection Act, 2009."),
+          p("If something isn't right with your watch, we'll put it right. This policy explains how checking at the door, replacements, the warranty and refunds work. It does not affect your rights under the Consumer Rights Protection Act, 2009."),
         ],
       },
       {
-        id: "return-window",
-        title: "Return window",
+        id: "check-at-the-door",
+        title: "Check at the door",
         blocks: [
-          p("You can ask for a return or exchange within 7 days of delivery. If an item is damaged, faulty or wrong, tell us within 48 hours of delivery so we can fix it quickly."),
+          p("With cash on delivery you see your watch before you pay. Open the box in front of the rider and check the watch, the strap and the time. If anything isn't right, or you change your mind, hand it back to the rider and pay only the ৳120 delivery fee."),
         ],
       },
       {
         id: "damaged-faulty-or-wrong-items",
-        title: "Damaged, faulty or wrong items",
+        title: "Faulty, wrong or damaged watches",
         blocks: [
-          li("Send your order number and photos of the item and packaging. An unboxing video helps us sort it faster.", "Tell us within 48 hours"),
-          li("We collect the item at no cost to you.", "Free pickup"),
-          li("A replacement, or a full refund including delivery.", "Your choice"),
+          li("Message us on WhatsApp within 7 days of delivery with your order number and photos or a short video.", "Within 7 days"),
+          li("A fault, the wrong watch, or damage on the way to you.", "What's covered"),
+          li("We collect the watch and send you a replacement. We pay the delivery both ways.", "At our cost"),
+          li("If we can't replace it, we refund the full amount, delivery included.", "If we can't"),
+        ],
+      },
+      {
+        id: "warranty",
+        title: "12-month warranty",
+        blocks: [
+          p("Every watch comes with our own 12-month warranty from the day you receive it. It covers the movement and factory faults, not damage from drops, water or everyday wear."),
+          li("Message us on WhatsApp with your order number and a photo or video. You don't need the box or a warranty card.", "How to claim"),
+          li("We repair or replace the watch. If we can't, we refund you.", "What we do"),
         ],
       },
       {
         id: "change-of-mind",
         title: "Change of mind",
         blocks: [
-          p("You can return eligible items in their original condition within 7 days. The original delivery fee isn't refunded, and a ৳120 pickup fee comes off the refund."),
-        ],
-      },
-      {
-        id: "exchanges",
-        title: "Exchanges",
-        blocks: [
-          p("Subject to stock, you can exchange a watch for another strap or colour. The first exchange on each order is free. If the new item costs more, you pay the difference; if it costs less, we refund the difference."),
+          p("Because you can check your watch at the door before you pay, we don't take change-of-mind returns after you've accepted the order."),
         ],
       },
       {
         id: "refunds",
         title: "Refunds",
         blocks: [
-          li("Refunded to the bKash account you paid from.", "bKash"),
-          li("Refunded to your bKash account.", "Cash on delivery"),
-          li("We process refunds within 7 working days after we receive and check the return. It can take a few more days to show in bKash.", "Timing"),
+          li("Refunds go to your bKash account.", "How"),
+          li("Within 3 working days after we receive and check the watch.", "When"),
         ],
       },
       {
         id: "points-vouchers-and-offers",
         title: "Vouchers and offers",
         blocks: [
-          li("For combo and free gift offers, we refund what you actually paid for the item you return."),
-          li("If you return the whole order, we reactivate any voucher you used, if it hasn't expired."),
+          li("For combo and free gift offers, we refund what you actually paid for the watch you send back."),
+          li("If the whole order is refunded, we reactivate any voucher you used, if it hasn't expired."),
         ],
       },
       {
         id: "cancellations",
         title: "Cancellations",
-        blocks: [p("You can cancel for free until it ships, from My orders or by phone. After it ships, it counts as a return.")],
+        blocks: [p("You can cancel for free until your order ships, from My orders or by phone. After it ships, you can still refuse it at the door and pay only the ৳120 delivery.")],
       },
     ],
     stillQuestions: "Have your order number ready and call +880 1848-302978, or email hellomiqat@gmail.com. We'll sort it out together.",

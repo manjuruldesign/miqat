@@ -118,8 +118,8 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
   const toc = useMemo(() => {
     const extras = doc.extras
       ? [
-          { id: "how-a-return-works", label: "How a return works" },
-          { id: "what-can-be-returned", label: "What can be returned" },
+          { id: "how-a-return-works", label: "How a replacement works" },
+          { id: "what-can-be-returned", label: "What's covered" },
         ]
       : [];
     return [...extras, ...doc.sections.map((s, i) => ({ id: s.id, label: `${i + 1}. ${s.title}` }))];
@@ -272,7 +272,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
           {doc.extras && (
             <>
               <section id="how-a-return-works" className="flex w-full scroll-mt-32 flex-col gap-5">
-                <h2 className="text-2xl font-medium leading-8 tracking-[-0.1px] text-[#181b25]">How a return works</h2>
+                <h2 className="text-2xl font-medium leading-8 tracking-[-0.1px] text-[#181b25]">How a replacement works</h2>
                 <ol className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
                   {RETURN_STEPS.map((s, i) => {
                     const IconC = ICONS[s.icon];
@@ -293,13 +293,13 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
               </section>
               <Divider />
               <section id="what-can-be-returned" className="flex w-full scroll-mt-32 flex-col gap-5">
-                <h2 className="text-2xl font-medium leading-8 tracking-[-0.1px] text-[#181b25]">What can be returned</h2>
+                <h2 className="text-2xl font-medium leading-8 tracking-[-0.1px] text-[#181b25]">What's covered</h2>
                 <div className="w-full overflow-x-auto rounded-2xl border border-[#e1e4ea]">
                   <table className="w-full min-w-[560px] border-collapse text-left tracking-[-0.1px]">
                     <thead className="bg-[#f5f7fa] text-xs font-medium leading-4 text-[#717784]">
                       <tr>
                         <th scope="col" className="w-[240px] px-5 py-3 font-medium">Item</th>
-                        <th scope="col" className="w-[150px] px-2 py-3 font-medium">Returnable</th>
+                        <th scope="col" className="w-[150px] px-2 py-3 font-medium">Covered</th>
                         <th scope="col" className="px-5 py-3 pl-2 font-medium">Condition</th>
                       </tr>
                     </thead>

@@ -291,16 +291,24 @@ export const FAQ_GROUPS: { id: FaqTopicId; title: string; icon: string; items: F
     icon: "refresh",
     items: [
       {
-        q: "What if my watch arrives damaged or not working?",
-        a: "Tell us within 48 hours of delivery with photos of the watch and the packaging, and we'll sort it out with you.",
+        q: "Can I check my watch before I pay?",
+        a: "Yes. Open the box in front of the rider. If it isn't right, hand it back and pay only the ৳120 delivery.",
       },
       {
-        q: "What if I get the wrong watch?",
-        a: "Message us on WhatsApp with a photo. We'll arrange the right one for you.",
+        q: "What if my watch is faulty, wrong or damaged?",
+        a: "Message us on WhatsApp within 7 days of delivery with a photo. We collect it and send a replacement at our cost.",
+      },
+      {
+        q: "Do your watches have a warranty?",
+        a: "Yes, 12 months from delivery for the movement and factory faults. Claim it on WhatsApp, no box needed.",
+      },
+      {
+        q: "Can I return a watch if I change my mind?",
+        a: "Not after you've accepted it. That's why you can check it at the door before you pay.",
       },
       {
         q: "Where can I read the full policy?",
-        a: "See our Returns and exchanges page for the details.",
+        a: "See our Returns and exchanges page for the full details.",
       },
     ],
   },
