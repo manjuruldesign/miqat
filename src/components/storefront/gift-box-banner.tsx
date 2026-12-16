@@ -9,7 +9,7 @@ const LEGACY_EYEBROW = "MIQAT gift box";
 
 export function GiftBoxBanner({
   banner = DEFAULT_CONTENT.banners.giftbox,
-  showCombos = true,
+  showCombos = false,
 }: {
   banner?: BannerContent;
   /** The "See combos" link jumps to the homepage bundles section; hide it where that section isn't on the page. */

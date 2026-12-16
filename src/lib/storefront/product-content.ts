@@ -23,15 +23,15 @@ const CAT = {
 export const PRODUCT_CONTENT: Record<string, ProductContent> = {
   "minimalist-field-watch": {
     subtitle: "An easy-read field dial on leather.",
-    images: [CAT.watches],
+    images: ["/demo/watches/minimalist-field-watch-1.jpg", "/demo/watches/minimalist-field-watch-2.jpg", "/demo/watches/minimalist-field-watch-3.jpg", "/demo/watches/minimalist-field-watch-4.jpg"],
   },
   "miqat-classic-steel": {
     subtitle: "A clean steel case for every day.",
-    images: [CAT.watches],
+    images: ["/demo/watches/miqat-classic-steel-1.jpg", "/demo/watches/miqat-classic-steel-2.jpg", "/demo/watches/miqat-classic-steel-3.jpg", "/demo/watches/miqat-classic-steel-4.jpg"],
   },
   "miqat-heritage-leather": {
     subtitle: "A classic dial for dressed-up days.",
-    images: [CAT.watches],
+    images: ["/demo/watches/miqat-heritage-leather-1.jpg", "/demo/watches/miqat-heritage-leather-2.jpg", "/demo/watches/miqat-heritage-leather-3.jpg", "/demo/watches/miqat-heritage-leather-4.jpg"],
   },
   "signature-gift-box": {
     subtitle: "Our hand-packed box for any watch.",

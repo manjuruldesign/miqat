@@ -16,12 +16,12 @@ import { DEFAULT_CONTENT, type HomepageContent } from "@/lib/content/types";
  * Image 1 is the photo set in Admin → Content → Homepage; images 2 and 3 are
  * placeholders until the real ones arrive (transparent PNG, 1612 × 1212, subject on the bottom edge).
  */
-const HERO_EXTRA_IMAGES = ["/home/hero-slide-2.png", "/home/hero-slide-3.png"];
+const HERO_EXTRA_IMAGES = ["/demo/hero-watch-2.png", "/demo/hero-watch-3.png"];
 const HERO_SLIDE_MS = 5000;
 
 export function Hero({ content = DEFAULT_CONTENT.homepage.hero }: { content?: HomepageContent["hero"] }) {
   const lines = content.heading.split("\n");
-  const images = [content.image_url || "/home/hero-model.png", ...HERO_EXTRA_IMAGES];
+  const images = [content.image_url || "/demo/hero-watch-1.png", ...HERO_EXTRA_IMAGES];
   const [active, setActive] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
