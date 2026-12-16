@@ -23,8 +23,27 @@ import { ProductDetailsTabs } from "@/components/storefront/product/product-deta
 import { PairsWellWith } from "@/components/storefront/product/pairs-well-with";
 import { detailKeysFor } from "@/lib/storefront/reviews";
 import { CATEGORY_LABEL } from "@/lib/storefront/shop-catalog";
+import { JsonLd, productJsonLd } from "@/lib/seo/json-ld";
 
 type Props = { params: Promise<{ slug: string }> };
+
+/** "Poedagar P930 Steel watch price in Bangladesh | MIQAT": the way people in Bangladesh search for a watch. */
+function productTitle(name: string, categorySlug: string | null) {
+  const kind = categorySlug === "watches" && !/watch/i.test(name) ? " watch" : "";
+  return `${name}${kind} price in Bangladesh | MIQAT`;
+}
+
+/** Admin SEO text first, then the product's own short copy, with delivery terms added when there's room. */
+function productDescription(
+  product: { seoDescription: string | null; subtitle: string | null; description: string | null },
+  slug: string
+) {
+  if (product.seoDescription) return product.seoDescription;
+  const base = (product.subtitle ?? PRODUCT_CONTENT[slug]?.subtitle ?? product.description ?? "").trim();
+  if (!base) return undefined;
+  const withDelivery = `${base.replace(/[.\s]+$/, "")}. Genuine, checked by hand. Cash on delivery all over Bangladesh.`;
+  return withDelivery.length <= 170 ? withDelivery : base;
+}
 
 
 /** Breadcrumb is hidden to save space above the fold; set true to bring it back. */
@@ -34,9 +53,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductCached(slug);
   if (!product) return {};
-  const title = product.seoTitle ?? `${product.name} | MIQAT`;
-  const description =
-    product.seoDescription ?? product.subtitle ?? PRODUCT_CONTENT[slug]?.subtitle ?? product.description ?? undefined;
+  const title = product.seoTitle ?? productTitle(product.name, product.categorySlug);
+  const description = productDescription(product, slug);
   const ogImage = product.ogImageUrl ?? productImages(slug, product.images)[0] ?? (await sharingImageFor())?.image_url ?? null;
   return {
     // Admin titles are used as-is (they usually already end in "| MIQAT").
@@ -108,8 +126,11 @@ export default async function ProductPage({ params }: Props) {
     { label: "Payment", value: "Cash on delivery" },
   ];
 
+  const jsonLd = productJsonLd(product, images, productDescription(product, slug));
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <Navbar categories={categories} />
       <main className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-5 pb-28 pt-4 md:px-10 md:pt-5 lg:px-20 lg:pb-24">
         <div className="flex flex-col gap-4 md:gap-5">

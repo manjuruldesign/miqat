@@ -12,8 +12,9 @@ type Params = { q?: string; category?: string; moment?: string; sort?: string; p
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Params> }): Promise<Metadata> {
   const { q } = await searchParams;
-  if (q) return { title: `“${q}” | MIQAT` };
-  return seoFor("/search", { title: "Shop all | MIQAT" });
+  // Search result pages stay out of Google; their links are still followed.
+  if (q) return { title: `“${q}” | MIQAT`, robots: { index: false, follow: true } };
+  return seoFor("/search", { title: "Shop all watches | MIQAT" });
 }
 
 /** Figma "Search & Filter / Hi-Fi" (4370:12598). */

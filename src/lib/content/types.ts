@@ -163,8 +163,8 @@ export const DEFAULT_CONTENT: ContentMap = {
 
 /** Storefront pages whose search title/description can be set from Content → Pages & SEO. */
 export const SITE_PAGES: { path: string; name: string; type: string; defaultTitle: string; defaultDescription: string }[] = [
-  { path: "/", name: "Homepage", type: "Home", defaultTitle: "MIQAT | Genuine watches, chosen with care", defaultDescription: "A curated store of genuine watches. Cash on delivery all over Bangladesh." },
-  { path: "/search", name: "Shop all", type: "Catalog", defaultTitle: "Shop all | MIQAT", defaultDescription: "" },
+  { path: "/", name: "Homepage", type: "Home", defaultTitle: "MIQAT | Genuine watches in Bangladesh, chosen with care", defaultDescription: "A curated store of genuine brand watches, checked by hand. Cash on delivery all over Bangladesh." },
+  { path: "/search", name: "Shop all", type: "Catalog", defaultTitle: "Shop all watches | MIQAT", defaultDescription: "Every genuine watch in the MIQAT collection, with prices in Bangladesh. Cash on delivery all over the country." },
   { path: "/our-story", name: "Our story", type: "Brand page", defaultTitle: "Our story | MIQAT", defaultDescription: "MIQAT brings carefully chosen genuine watches to every part of Bangladesh." },
   { path: "/journal", name: "Journal", type: "Brand page", defaultTitle: "Journal | MIQAT", defaultDescription: "Reading lists, guides and gentle reminders for living your faith a little more fully, every day." },
   { path: "/faqs", name: "FAQs", type: "Help", defaultTitle: "FAQs | MIQAT", defaultDescription: "Quick answers on orders, delivery, payment and returns." },
