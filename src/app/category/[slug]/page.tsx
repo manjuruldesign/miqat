@@ -2,6 +2,7 @@ import { getCategoriesCached, getShopCatalogCached } from "@/lib/storefront/cach
 import { sharingImageFor, sharingMeta } from "@/lib/content/store";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { isHiddenCategory } from "@/lib/storefront/hidden-categories";
 import { createClient } from "@/lib/supabase/server";
 import { CATEGORY_LABEL } from "@/lib/storefront/shop-catalog";
 import { Navbar } from "@/components/storefront/navbar";
@@ -31,7 +32,7 @@ export default async function CategoryPage({
   const supabase = await createClient();
 
   const { data: category } = await supabase.from("categories").select("id, name, slug, description").eq("slug", slug).maybeSingle();
-  if (!category) notFound();
+  if (!category || isHiddenCategory(category.slug)) notFound();
 
   const [categories, catalog] = await Promise.all([getCategoriesCached(), getShopCatalogCached()]);
   const label = CATEGORY_LABEL[category.slug] ?? category.name;

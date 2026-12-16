@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COMPARE_AT } from "./compare-at";
+import { visibleRows } from "./hidden-categories";
 import { applyOffer, fetchOfferEnds } from "./offers";
 import { productImages } from "./product-content";
 import { CUSTOM_PRINT_CATEGORIES } from "./custom-frames-shared";
@@ -36,7 +37,7 @@ function momentsFor(slug: string, cat: string | null): Moment[] {
   const has = (...words: string[]) => words.some((w) => slug.includes(w));
   const gift = cat === "gift-box" || slug.endsWith("-bundle") || has("gift");
   if (cat === "panjabi" || cat === "attar" || cat === "watches") m.add("jumuah");
-  if (cat === "panjabi" || cat === "attar" || gift) m.add("eid");
+  if (cat === "panjabi" || cat === "attar" || cat === "watches" || gift) m.add("eid");
   if (gift || cat === "watches" || has("nikah", "wedding", "groom")) m.add("wedding");
   if (gift || cat === "watches" || cat === "attar") m.add("gifting");
   if (cat === "watches" || cat === "attar") m.add("everyday");
@@ -112,7 +113,7 @@ export async function getShopCatalog(supabase: SupabaseClient): Promise<ShopProd
 
   // Frame and nikahnama designs are ordered from their own pages with names or couple details, not added to the bag.
   const isPrint = (r: Row) => CUSTOM_PRINT_CATEGORIES.includes((Array.isArray(r.categories) ? r.categories[0] : r.categories)?.slug ?? "");
-  const rows = ((data ?? []) as Row[]).filter((r) => !isPrint(r)).sort((a, b) => rank(a.slug) - rank(b.slug));
+  const rows = visibleRows((data ?? []) as Row[]).filter((r) => !isPrint(r)).sort((a, b) => rank(a.slug) - rank(b.slug));
   const offerEnds = await offers;
   return rows.map((r) => {
     const c = Array.isArray(r.categories) ? r.categories[0] : r.categories;

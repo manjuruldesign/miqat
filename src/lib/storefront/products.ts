@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { CATEGORY_IMAGE } from "./shop-catalog";
+import { visibleRows } from "./hidden-categories";
 import { productImages } from "./product-content";
 import { applyOffer, fetchOfferEnds } from "./offers";
 
@@ -44,7 +45,7 @@ export async function getProductsBySlug(
 
   const offerEnds = await offers;
   const bySlug = new Map(
-    ((data ?? []) as Row[]).map((row) => {
+    visibleRows((data ?? []) as Row[]).map((row) => {
       const activePrices = (row.product_variants ?? []).filter((v) => v.is_active).map((v) => Number(v.selling_price));
       const offer = applyOffer(
         activePrices.length > 0 ? Math.min(...activePrices) : null,

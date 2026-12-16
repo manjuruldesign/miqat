@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { visibleRows } from "@/lib/storefront/hidden-categories";
 import { COMPARE_AT } from "@/lib/storefront/compare-at";
 import { applyOffer, fetchOfferEnds } from "@/lib/storefront/offers";
 import { enCategory } from "@/lib/storefront/category-name";
@@ -45,7 +46,7 @@ export async function GET(request: Request) {
     .eq("status", "active")
     .limit(60);
 
-  const rows = (data ?? []) as Row[];
+  const rows = visibleRows((data ?? []) as Row[]);
   // Name matches first, then description-only matches.
   const lower = safe.toLowerCase();
   rows.sort((a, b) => Number(!a.name.toLowerCase().includes(lower)) - Number(!b.name.toLowerCase().includes(lower)));

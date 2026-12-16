@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Add, Bag2, BagHappy, Candle, ColorSwatch, Crown1, Diamonds, DocumentText, Drop, Edit2, Gift, Heart, Moon, ShoppingBag, Star1, Watch, ArrowDown2 } from "@/lib/iconsax";
-import { CUSTOM_FRAME_LABEL, CUSTOM_FRAME_PATH, NIKAHNAMA_LABEL, NIKAHNAMA_PATH } from "@/lib/storefront/custom-frames-shared";
 import type { Icon } from "iconsax-react";
 import type { ListingCategory } from "@/lib/storefront/listing";
 import { useStoreConfig } from "@/components/storefront/store-config";
@@ -24,15 +23,6 @@ type MegaMenuEntry = {
  * category in Admin → Products → Store menu ("Dropdown"); otherwise the header shows a plain link.
  */
 const MEGA_MENU: Record<string, MegaMenuEntry> = {
-  panjabi: {
-    subItems: [
-      { label: "Eid collection", icon: Star1 },
-      { label: "Everyday panjabi", icon: ShoppingBag },
-      { label: "Premium panjabi", icon: Crown1 },
-      { label: "Wedding panjabi", icon: Diamonds },
-      { label: "Kids' panjabi", icon: Bag2 },
-    ],
-  },
   watches: {
     subItems: [
       { label: "Steel strap", icon: Watch },
@@ -41,22 +31,10 @@ const MEGA_MENU: Record<string, MegaMenuEntry> = {
       { label: "Watch gift sets", icon: Gift },
     ],
   },
-  attar: {
-    subItems: [
-      { label: "Oud attar", icon: Drop },
-      { label: "Floral attar", icon: Candle },
-      { label: "Musk attar", icon: Moon },
-      { label: "Attar gift sets", icon: Gift },
-    ],
-  },
   "gift-box": {
     subItems: [
-      { label: CUSTOM_FRAME_LABEL, icon: Edit2, href: CUSTOM_FRAME_PATH },
-      { label: NIKAHNAMA_LABEL, icon: DocumentText, href: NIKAHNAMA_PATH },
       { label: "Eid gift box", icon: Star1 },
       { label: "Wedding gift box", icon: Diamonds },
-      { label: "Panjabi + watch combo", icon: Gift },
-      { label: "Attar combo", icon: Drop },
     ],
   },
 };

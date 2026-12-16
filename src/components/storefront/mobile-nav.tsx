@@ -5,17 +5,14 @@ import { XClose } from "@/components/ui/x-close";
 
 import Link from "next/link";
 import { WHOLESALE_LIVE } from "@/lib/storefront/partners";
-import { CUSTOM_FRAME_LABEL, CUSTOM_FRAME_PATH, NIKAHNAMA_LABEL, NIKAHNAMA_PATH } from "@/lib/storefront/custom-frames-shared";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight2, Bag, HambergerMenu, Headphone, Heart, User} from "@/lib/iconsax";
 import type { ListingCategory } from "@/lib/storefront/listing";
 
-const GIFT_PRINT_LINKS = [
-  { href: CUSTOM_FRAME_PATH, label: CUSTOM_FRAME_LABEL },
-  { href: NIKAHNAMA_PATH, label: NIKAHNAMA_LABEL },
-];
+/** DEMO (watch-only store): frames and nikahnama moved to a separate business. */
+const GIFT_PRINT_LINKS: { href: string; label: string }[] = [];
 
 const ACCOUNT = [
   { href: "/account", label: "My account", icon: User },

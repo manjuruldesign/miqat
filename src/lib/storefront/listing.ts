@@ -4,6 +4,7 @@ import { applyOffer, fetchOfferEnds, offerEnded, type OfferEnds } from "./offers
 import { productImages } from "./product-content";
 import { CUSTOM_PRINT_CATEGORIES } from "./custom-frames-shared";
 import { enCategory } from "./category-name";
+import { isHiddenCategory, visibleRows } from "./hidden-categories";
 
 export type ListingProduct = {
   id: string;
@@ -46,7 +47,7 @@ export async function getCategoriesWithCounts(
   }
 
   // The custom frame category has its own page and is linked from the gift box menu.
-  return (categories ?? []).filter((c) => !CUSTOM_PRINT_CATEGORIES.includes(c.slug)).map((c) => ({
+  return (categories ?? []).filter((c) => !CUSTOM_PRINT_CATEGORIES.includes(c.slug) && !isHiddenCategory(c.slug)).map((c) => ({
     id: c.id,
     name: c.name,
     slug: c.slug,
@@ -55,7 +56,7 @@ export async function getCategoriesWithCounts(
 }
 
 const LIST_SELECT =
-  "id, name, slug, category_id, compare_at_price, categories(name), product_variants(selling_price, is_active), product_images(url, sort_order)";
+  "id, name, slug, category_id, compare_at_price, categories(name, slug), product_variants(selling_price, is_active), product_images(url, sort_order)";
 
 /** DB previous price wins; the hand-kept map covers products not yet edited in admin. */
 function compareAt(slug: string, db: number | null | undefined) {
@@ -72,7 +73,7 @@ function mapRow(row: {
   name: string;
   slug: string;
   category_id: string | null;
-  categories: { name: string } | { name: string }[] | null;
+  categories: { name: string; slug?: string } | { name: string; slug?: string }[] | null;
   product_variants: { selling_price: number; is_active: boolean }[] | null;
   compare_at_price?: number | null;
   product_images?: { url: string; sort_order: number | null }[] | null;
@@ -110,7 +111,7 @@ export async function getProductsByCategory(
     .eq("status", "active");
 
   const offerEnds = await fetchOfferEnds(supabase);
-  return (data ?? []).map((row) => mapRow(row, offerEnds));
+  return visibleRows(data ?? []).map((row) => mapRow(row, offerEnds));
 }
 
 /** Active products matching a free-text query (name match), for /search. */
@@ -130,7 +131,7 @@ export async function searchProducts(
   // Name matches first, matching the search panel's ordering.
   const lower = safe.toLowerCase();
   const offerEnds = await fetchOfferEnds(supabase);
-  return (data ?? [])
+  return visibleRows(data ?? [])
     .sort((a, b) => Number(!a.name.toLowerCase().includes(lower)) - Number(!b.name.toLowerCase().includes(lower)))
     .map((row) => mapRow(row, offerEnds));
 }
@@ -190,6 +191,7 @@ export async function getProductBySlug(
     .maybeSingle();
 
   if (!data) return null;
+  if (isHiddenCategory((Array.isArray(data.categories) ? data.categories[0] : data.categories as { slug?: string } | null)?.slug)) return null;
 
   const offerEnds = (await fetchOfferEnds(supabase, [data.slug]))[data.slug];
   const regular = compareAt(data.slug, data.compare_at_price);
@@ -270,8 +272,9 @@ export async function getRelatedProducts(
           .limit(limit)
       ).data ?? []
     : [];
+  const sameVisible = visibleRows(same);
   const offerEnds = await fetchOfferEnds(supabase);
-  if (same.length >= limit) return same.map((row) => mapRow(row, offerEnds));
+  if (sameVisible.length >= limit) return sameVisible.map((row) => mapRow(row, offerEnds));
 
   // Top up with other active products so the rail is never half-empty.
   const { data: others } = await supabase
@@ -281,21 +284,21 @@ export async function getRelatedProducts(
     .neq("id", excludeProductId)
     .order("created_at", { ascending: true })
     .limit(limit * 3);
-  const seen = new Set(same.map((p) => p.id));
-  const fill = (others ?? []).filter((p) => !seen.has(p.id) && !p.slug.endsWith("-bundle")).slice(0, limit - same.length);
-  return [...same, ...fill].map((row) => mapRow(row, offerEnds));
+  const seen = new Set(sameVisible.map((p) => p.id));
+  const fill = visibleRows(others ?? []).filter((p) => !seen.has(p.id) && !p.slug.endsWith("-bundle")).slice(0, limit - sameVisible.length);
+  return [...sameVisible, ...fill].map((row) => mapRow(row, offerEnds));
 }
 
 /** A slice of the active catalog (used for the account wishlist). */
 export async function getActiveProducts(supabase: SupabaseClient, limit = 9): Promise<ListingProduct[]> {
   const { data } = await supabase
     .from("products")
-    .select("id, name, slug, category_id, categories(name), product_variants(selling_price, is_active)")
+    .select("id, name, slug, category_id, categories(name, slug), product_variants(selling_price, is_active)")
     .eq("status", "active")
     .order("created_at", { ascending: true })
-    .limit(limit);
+    .limit(limit * 3);
   const offerEnds = await fetchOfferEnds(supabase);
-  return (data ?? []).map((row) => mapRow(row, offerEnds));
+  return visibleRows(data ?? []).slice(0, limit).map((row) => mapRow(row, offerEnds));
 }
 
 /** Clothing sizes in wearing order (S, M, L, XL, XXL…); other options keep price order. */

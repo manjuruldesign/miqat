@@ -4,7 +4,7 @@ import Image from "next/image";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight2, Moon } from "@/lib/iconsax";
+import { ArrowRight2 } from "@/lib/iconsax";
 
 /** When Ramadan early access opens (Bangladesh time). Change here to move the countdown. */
 export const RAMADAN_EARLY_ACCESS_AT = "2026-12-12T00:00:00+06:00";
@@ -98,17 +98,13 @@ export function ShopPromoBanner() {
 
       <div key={i} className="relative flex max-w-[640px] animate-[modalIn_250ms_ease-out] flex-col gap-5 tracking-[-0.1px]">
         <div className="flex flex-col items-start gap-2.5">
-          <span className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium leading-4 text-white">
-            <Moon size={14} variant="Linear" color="currentColor" />
-            {s.eyebrow}
-          </span>
           <h2 className="text-2xl font-medium leading-8 text-white md:text-[30px] md:leading-[38px]">{s.title}</h2>
           <p className="text-sm leading-5 text-[#cacfd8] md:text-base md:leading-6">{s.copy}</p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <Link
             href={s.href}
-            className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3)] transition-colors hover:bg-[#750d2e]"
+            className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white transition-colors hover:bg-[#750d2e]"
           >
             {s.cta}
             <ArrowRight2 data-motion="slide" size={20} variant="Linear" color="currentColor" />
