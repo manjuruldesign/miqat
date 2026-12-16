@@ -180,7 +180,7 @@ export function DeliveryTimeline() {
   return (
     <section
       ref={ref}
-      className="delivery-timeline flex w-full flex-col justify-center gap-10 bg-[#161616] px-5 py-12 text-white md:min-h-[520px] md:px-10 md:py-16 lg:min-h-[640px] lg:flex-row lg:items-center lg:gap-16 lg:px-20 lg:py-20"
+      className="delivery-timeline flex w-full flex-col justify-center gap-10 bg-[#161616] px-5 py-10 text-white md:px-10 md:py-12 lg:flex-row lg:items-center lg:gap-16 lg:px-20 lg:py-14"
     >
       <div className="flex flex-col gap-3 lg:w-[38%]">
         <h2 className="font-display text-[36px] font-medium leading-[44px] text-white md:text-[48px] md:leading-[58px] lg:text-[60px] lg:leading-[72px]">

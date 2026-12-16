@@ -56,10 +56,10 @@ export function MomentsSection({ products }: { products: ShopProduct[] }) {
 
   return (
     <section className="w-full px-5 py-10 md:px-10 md:py-14 lg:px-20 lg:py-16">
-      <div className="flex flex-col gap-4 md:gap-6 lg:flex-row">
+      <div className="flex flex-col gap-5 md:gap-8 lg:flex-row">
         <Link
           href={feature.href}
-          className={`group relative flex h-[360px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-6 md:h-[420px] md:p-8 lg:h-[600px] lg:flex-1 ${feature.gradient}`}
+          className={`group relative flex h-[400px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-6 md:h-[480px] md:p-8 lg:h-[700px] lg:flex-1 ${feature.gradient}`}
         >
           <Image
             src={feature.image}
@@ -72,12 +72,12 @@ export function MomentsSection({ products }: { products: ShopProduct[] }) {
           <CardFooter title={feature.title} sub={feature.watchName} big />
         </Link>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:flex-1">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:gap-8 lg:flex-1">
           {rest.map((m) => (
             <Link
               key={m.key}
               href={m.href}
-              className={`group relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-5 md:p-6 lg:h-full ${m.gradient}`}
+              className={`group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-5 md:p-6 lg:h-full ${m.gradient}`}
             >
               <Image
                 src={m.image}
@@ -92,7 +92,7 @@ export function MomentsSection({ products }: { products: ShopProduct[] }) {
           ))}
           <Link
             href="/corporate-gifts"
-            className="group relative flex min-h-[200px] flex-col justify-between gap-6 overflow-hidden rounded-[24px] bg-[#f5f2ec] p-5 sm:col-span-2 md:p-6"
+            className="group relative flex min-h-[220px] flex-col justify-between gap-6 overflow-hidden rounded-[24px] bg-[#f5f2ec] p-5 sm:col-span-2 md:p-6"
           >
             <span className="flex size-12 items-center justify-center rounded-full bg-[#89122e] text-white">
               <Briefcase size={24} variant="Linear" />
