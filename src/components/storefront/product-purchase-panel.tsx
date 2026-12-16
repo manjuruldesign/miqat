@@ -158,7 +158,11 @@ export function ProductPurchasePanel({
                       role="radio"
                       aria-checked={on}
                       disabled={!v.inStock}
-                      onClick={() => setActiveVariant(v.id)}
+                      onClick={() => {
+                        setActiveVariant(v.id);
+                        // The gallery shows this option's photo, when it has one.
+                        window.dispatchEvent(new CustomEvent("miqat:variant", { detail: v.id }));
+                      }}
                       className={`flex min-h-14 items-center gap-2 rounded-[20px] bg-white px-4 py-3 text-left text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                         on ? "border-[1.5px] border-[#89122e]" : "border border-[#e1e4ea] hover:border-[#cacfd8]"
                       }`}

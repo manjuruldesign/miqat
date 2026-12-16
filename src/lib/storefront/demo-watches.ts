@@ -24,7 +24,8 @@ type DemoWatch = {
   details: string;
   description: string;
   specs: Spec[];
-  variants: { id: string; label: string; price: number }[];
+  /** image: which photo (0-based) shows this variant, so picking it switches the gallery. */
+  variants: { id: string; label: string; price: number; image?: number }[];
   images: { file: string; alt: string }[];
   createdAt: string;
 };
@@ -56,8 +57,8 @@ const WATCHES: DemoWatch[] = [
       { label: "Features", value: "Day and date, glowing hands" },
     ],
     variants: [
-      { id: "d0d0d0d0-0000-4000-8000-000000093001", label: "Black dial", price: 1890 },
-      { id: "d0d0d0d0-0000-4000-8000-000000093002", label: "White dial", price: 1890 },
+      { id: "d0d0d0d0-0000-4000-8000-000000093001", label: "Black dial", price: 1890, image: 0 },
+      { id: "d0d0d0d0-0000-4000-8000-000000093002", label: "White dial", price: 1890, image: 1 },
     ],
     images: [
       { file: "poedagar-p930-steel-1-v2.jpg", alt: "Poedagar P930 with a black dial on a steel bracelet" },
@@ -120,8 +121,8 @@ const WATCHES: DemoWatch[] = [
       { label: "Features", value: "Date, glowing hands" },
     ],
     variants: [
-      { id: "d0d0d0d0-0000-4000-8000-000000090801", label: "Rose gold, brown leather", price: 1590 },
-      { id: "d0d0d0d0-0000-4000-8000-000000090802", label: "Silver, black leather", price: 1590 },
+      { id: "d0d0d0d0-0000-4000-8000-000000090801", label: "Rose gold, brown leather", price: 1590, image: 0 },
+      { id: "d0d0d0d0-0000-4000-8000-000000090802", label: "Silver, black leather", price: 1590, image: 1 },
     ],
     images: [
       { file: "poedagar-908-leather-white-1-v2.jpg", alt: "Poedagar 908 in rose gold with a white dial on brown leather" },
@@ -190,6 +191,11 @@ export const DEMO_WATCH_ROWS = WATCHES.map((w) => ({
 }));
 
 export type DemoWatchRow = (typeof DEMO_WATCH_ROWS)[number];
+
+/** Variant id to the index of the photo that shows it, for the demo watches with colour options. */
+export const DEMO_VARIANT_IMAGE: Record<string, number> = Object.fromEntries(
+  WATCHES.flatMap((w) => w.variants.filter((v) => v.image !== undefined).map((v) => [v.id, v.image as number])),
+);
 
 export const isPlaceholderWatch = (slug: string) => PLACEHOLDER_WATCH_SLUGS.includes(slug);
 export const demoWatchBySlug = (slug: string) => DEMO_WATCH_ROWS.find((r) => r.slug === slug) ?? null;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { ArrowLeft2, ArrowRight2, BagHappy } from "@/lib/iconsax";
 
@@ -11,7 +11,10 @@ export function ProductGallery({
   alts = [],
   savePct,
   actions,
+  variantImages = {},
 }: {
+  /** Variant id to the photo index that shows it; picking that option in the buy box jumps here. */
+  variantImages?: Record<string, number>;
   /** Share + wishlist, floated on the photo on mobile only. */
   actions?: ReactNode;
   name: string;
@@ -31,6 +34,14 @@ export function ProductGallery({
     if (el) el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
     setIndex(n);
   }
+  useEffect(() => {
+    function onVariant(e: Event) {
+      const i = variantImages[(e as CustomEvent<string>).detail];
+      if (i !== undefined && i < images.length) go(i);
+    }
+    window.addEventListener("miqat:variant", onVariant);
+    return () => window.removeEventListener("miqat:variant", onVariant);
+  });
   function onScroll() {
     const el = track.current;
     if (!el) return;

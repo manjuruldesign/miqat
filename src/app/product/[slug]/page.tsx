@@ -14,6 +14,7 @@ import { Navbar } from "@/components/storefront/navbar";
 import { Footer } from "@/components/storefront/footer";
 import { ProductPurchasePanel } from "@/components/storefront/product-purchase-panel";
 import { ProductGallery } from "@/components/storefront/product/product-gallery";
+import { DEMO_VARIANT_IMAGE } from "@/lib/storefront/demo-watches";
 import { ProductQuickActions } from "@/components/storefront/product/product-quick-actions";
 import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
 import { getSiteContentCached } from "@/lib/content/store";
@@ -139,6 +140,7 @@ export default async function ProductPage({ params }: Props) {
               images={images}
               alts={product.imageAlts}
               savePct={savePct}
+              variantImages={Object.fromEntries(product.variants.filter((v) => v.id in DEMO_VARIANT_IMAGE).map((v) => [v.id, DEMO_VARIANT_IMAGE[v.id]]))}
               actions={
                 <ProductQuickActions
                   variant="overlay"
