@@ -60,20 +60,22 @@ export function WhyMiqat() {
         </div>
 
         {/* Checked by hand: a real photo instead of an icon. */}
-        <div className="relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[28px] bg-[#e5e5e5] md:col-span-2 lg:col-span-1">
-          <Image
-            src="/demo/moveon/poedagar-821-steel-black-1-v4.jpg"
-            alt="A Poedagar 821 on a plain grey background"
-            fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-            className="object-cover"
-          />
-          <div className="relative m-3 flex flex-col gap-1 rounded-[20px] bg-white/90 p-4 backdrop-blur">
+        <div className="flex min-h-[320px] flex-col overflow-hidden rounded-[28px] bg-[#e5e5e5] md:col-span-2 lg:col-span-1">
+          <div className="relative min-h-[200px] flex-1">
+            <Image
+              src="/demo/moveon/poedagar-821-steel-black-1-v4.jpg"
+              alt="A Poedagar 821 on a plain grey background"
+              fill
+              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="m-3 mt-0 flex flex-col gap-1 rounded-[20px] bg-white p-4">
             <p className="flex items-center gap-2 text-base font-medium leading-6 text-[#181b25]">
               <TickCircle size={18} variant="Bold" color="#89122e" />
               Checked by hand
             </p>
-            <p className="text-sm leading-5 text-[#525866]">Genuine brands only, never copies. Each watch is started and checked before it's packed.</p>
+            <p className="text-sm leading-5 text-[#525866]">Genuine brands only, never copies.</p>
           </div>
         </div>
 
