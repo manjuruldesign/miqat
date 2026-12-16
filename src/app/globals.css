@@ -702,3 +702,11 @@ body {
     animation: none;
   }
 }
+
+/* DEMO (Unbounded font): page and section headings in Unbounded, Bangla in wide Anek Bangla. */
+h1,
+h2 {
+  font-family: var(--font-unbounded), var(--font-anek-bangla), var(--font-display);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}

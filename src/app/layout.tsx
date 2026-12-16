@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Baloo_Da_2 } from "next/font/google";
+import { Anek_Bangla, Baloo_Da_2, Unbounded } from "next/font/google";
 import "./globals.css";
 import { getStoreConfigCached } from "@/lib/settings/store";
 import { sharingImageFor } from "@/lib/content/store";
@@ -26,6 +26,11 @@ const balooDa = Baloo_Da_2({
   display: "swap",
 });
 
+// DEMO (Unbounded font): bold, wide headings in Latin. Unbounded has no Bangla, so Bangla headings use
+// Anek Bangla, set wide (its wdth axis) to sit beside it. Body text stays Google Sans Flex + Baloo Da 2.
+const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-unbounded", display: "swap" });
+const anekBangla = Anek_Bangla({ subsets: ["bengali"], axes: ["wdth"], variable: "--font-anek-bangla", display: "swap" });
+
 export async function generateMetadata(): Promise<Metadata> {
   const img = await sharingImageFor();
   return {
@@ -50,7 +55,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const online = cached.payments.online;
   const storeConfig = { ...cached, payments: { ...cached.payments, online: { ...online, enabled: !!online?.enabled && sslConfig().configured } } };
   return (
-    <html lang="bn" className={`h-full antialiased ${googleSansFlex.variable} ${balooDa.variable}`}>
+    <html lang="bn" className={`h-full antialiased ${googleSansFlex.variable} ${balooDa.variable} ${unbounded.variable} ${anekBangla.variable}`}>
       <body className="min-h-full flex flex-col font-sans">
         <StoreConfigProvider value={storeConfig}>{children}</StoreConfigProvider>
       </body>
