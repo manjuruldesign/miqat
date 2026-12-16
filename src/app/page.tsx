@@ -42,10 +42,10 @@ export default async function Home() {
   // Order and visibility come from Admin → Content → Homepage; banners also respect their schedule.
   const render: Record<HomeSectionKey, () => React.ReactNode> = {
     hero: () => (
-      <>
+      <div className="flex w-full flex-col">
         <Hero content={home.hero} />
         <PromiseMarquee />
-      </>
+      </div>
     ),
     categories: () => (
       <TopCollectionSection title="Top collections" products={(bundles ?? []).filter((p) => p.categorySlug === "watches" && p.inStock).slice(0, 3)} />
