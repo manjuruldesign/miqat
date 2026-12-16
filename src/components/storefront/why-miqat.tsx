@@ -32,22 +32,19 @@ function Stat({ icon: Icon, value, unit, title, text, tone }: { icon: Icon; valu
 export function WhyMiqat() {
   return (
     <section className="flex w-full flex-col gap-6 bg-white px-5 py-12 md:gap-10 md:px-10 md:py-16 lg:gap-12 lg:px-20 lg:py-20">
-      <div className="flex flex-col gap-2">
-        <h2 className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:text-[28px]">
-          Why buy from Miqat
-        </h2>
-        <p className="text-base leading-6 text-[#525866]">Five promises we keep on every order.</p>
-      </div>
-
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-4 lg:grid-rows-2">
         {/* Pay at your door: the biggest promise gets the biggest tile. */}
         <div className="relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[28px] bg-[#6b0f2a] p-6 text-white md:col-span-2 md:p-10 lg:row-span-2">
           <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-[360px] rounded-full border border-white/10" />
           <div aria-hidden className="pointer-events-none absolute -right-8 -top-8 size-[220px] rounded-full border border-white/10" />
+          <div className="relative flex flex-col gap-4">
+            {/* The section's heading lives inside this tile (Manjurul, Dec 16: no title above the cards). */}
+            <h2 className="font-display text-[20px] font-medium leading-[1.2] md:text-[24px]">The Miqat promise</h2>
           <span className="flex w-fit items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium leading-5">
             <Money size={18} variant="Linear" color="currentColor" />
             Cash on delivery all over Bangladesh
           </span>
+          </div>
           <div className="relative flex flex-col gap-4">
             <p className="font-display font-medium">
               <span className="block text-[88px] leading-none tracking-[-4px] text-[#d9c09a] md:text-[120px]">৳0</span>

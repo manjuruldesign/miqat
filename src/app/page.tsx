@@ -49,7 +49,7 @@ export default async function Home() {
       </>
     ),
     categories: () => (
-      <TopCollectionSection title="Shop the watches" products={(bundles ?? []).filter((p) => p.categorySlug === "watches" && p.inStock).slice(0, 6)} />
+      <TopCollectionSection title="Shop the watches" products={(bundles ?? []).filter((p) => p.categorySlug === "watches" && p.inStock).slice(0, 3)} />
     ),
     why: () => <WhyMiqat />,
     faq: () => <HomeFaq />,
