@@ -189,7 +189,9 @@ export function DeliveryTimeline() {
           here in days
         </h2>
         <p className="max-w-[540px] text-base leading-7 text-white/60 md:text-lg">
-          Cash on delivery all over Bangladesh. Delivery ৳{rules.flatFee.toLocaleString("en-US")}.
+          Cash on delivery all over Bangladesh.
+          <br />
+          Flat delivery charge ৳{rules.flatFee.toLocaleString("en-US")}.
         </p>
       </div>
 
