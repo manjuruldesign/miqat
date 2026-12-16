@@ -13,7 +13,7 @@ export const getCategoriesCached = unstable_cache(() => getCategoriesWithCounts(
   tags: [CATALOG_TAG],
 });
 
-export const getShopCatalogCached = unstable_cache(() => getShopCatalog(createPublicClient()), ["shop-catalog-v5"], {
+export const getShopCatalogCached = unstable_cache(() => getShopCatalog(createPublicClient()), ["shop-catalog-v6"], {
   revalidate: FIVE_MIN,
   tags: [CATALOG_TAG],
 });
@@ -22,20 +22,20 @@ export const REVIEWS_TAG = "reviews";
 
 export const getProductCached = unstable_cache(
   async (slug: string) => (await import("@/lib/storefront/listing")).getProductBySlug(createPublicClient(), slug),
-  ["product-by-slug-v5"],
+  ["product-by-slug-v6"],
   { revalidate: FIVE_MIN, tags: [CATALOG_TAG] }
 );
 
 export const getRelatedCached = unstable_cache(
   async (categoryId: string | null, productId: string) =>
     (await import("@/lib/storefront/listing")).getRelatedProducts(createPublicClient(), categoryId, productId),
-  ["related-products-v5"],
+  ["related-products-v6"],
   { revalidate: FIVE_MIN, tags: [CATALOG_TAG] }
 );
 
 export const getProductsBySlugCached = unstable_cache(
   async (slugs: string[]) => (await import("@/lib/storefront/products")).getProductsBySlug(createPublicClient(), slugs),
-  ["products-by-slug-v4"],
+  ["products-by-slug-v5"],
   { revalidate: FIVE_MIN, tags: [CATALOG_TAG] }
 );
 
