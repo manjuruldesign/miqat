@@ -14,6 +14,8 @@ export type ProductContent = {
   returnsNote?: string;
 };
 
+import { DEMO_WATCH_ROWS } from "./demo-watches";
+
 const CAT = {
   watches: "/home/categories/watches.png",
   gifts: "/home/categories/gifts.png",
@@ -33,6 +35,8 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     subtitle: "A classic dial for dressed-up days.",
     images: ["/demo/watches/miqat-heritage-leather-1.jpg", "/demo/watches/miqat-heritage-leather-2.jpg", "/demo/watches/miqat-heritage-leather-3.jpg", "/demo/watches/miqat-heritage-leather-4.jpg"],
   },
+  // The four ordered watches: their listing photos, so cart and wishlist lines show them too.
+  ...Object.fromEntries(DEMO_WATCH_ROWS.map((r) => [r.slug, { subtitle: r.subtitle, images: r.product_images.map((i) => i.url) }])),
   "signature-gift-box": {
     subtitle: "Our hand-packed box for any watch.",
     images: [CAT.gifts],

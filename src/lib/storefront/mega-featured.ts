@@ -11,7 +11,7 @@ export type MegaFeatured = {
 
 /** Featured product per menu, in the same order as NAV_LINKS. */
 export const MEGA_FEATURED_SLUGS: Record<string, string> = {
-  watches: "miqat-classic-steel",
+  watches: "poedagar-p930-steel",
   "gift-box": "signature-gift-box",
 };
 

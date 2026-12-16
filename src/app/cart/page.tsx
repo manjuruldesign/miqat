@@ -7,7 +7,7 @@ import { CartView } from "@/components/storefront/cart/cart-view";
 
 export const metadata: Metadata = { title: "Cart | MIQAT" };
 
-const SUGGEST = ["fresh-attar-daytime", "oud-al-layl-attar-6ml", "miqat-classic-steel", "the-fragrance-duo-bundle", "miqat-heritage-leather", "signature-gift-box"];
+const SUGGEST = ["fresh-attar-daytime", "oud-al-layl-attar-6ml", "poedagar-p930-steel", "the-fragrance-duo-bundle", "poedagar-908-leather-white", "signature-gift-box"];
 
 /** Figma "MIQAT / Account / 08 Cart" (4440:11759). */
 export default async function CartPage() {

@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COMPARE_AT } from "@/lib/storefront/compare-at";
 import { productImages } from "@/lib/storefront/product-content";
+import { withDemoWatches } from "@/lib/storefront/demo-watches";
 
 export type CartLine = {
   slug: string;
@@ -43,7 +44,7 @@ export const DEMO_CART = [
 ];
 
 /** Demo wishlist (Figma 4433:10635). */
-export const DEMO_WISHLIST = ["velvet-prayer-mat-maroon", "minimalist-field-watch", "signature-gift-box"];
+export const DEMO_WISHLIST = ["velvet-prayer-mat-maroon", "poedagar-821-steel-black", "signature-gift-box"];
 
 type Row = {
   name: string;
@@ -58,7 +59,7 @@ export async function getBagSeed(supabase: SupabaseClient): Promise<BagSeed> {
     .select("name, slug, product_variants(variant_label, selling_price, is_active)")
     .in("slug", slugs)
     .eq("status", "active");
-  const rows = new Map(((data ?? []) as Row[]).map((r) => [r.slug, r]));
+  const rows = new Map(withDemoWatches((data ?? []) as Row[], (r) => slugs.includes(r.slug)).map((r) => [r.slug, r]));
 
   const cart: CartLine[] = DEMO_CART.flatMap(({ slug, qty }) => {
     const r = rows.get(slug);

@@ -5,6 +5,7 @@ import { productImages } from "./product-content";
 import { CUSTOM_PRINT_CATEGORIES } from "./custom-frames-shared";
 import { enCategory } from "./category-name";
 import { isHiddenCategory, visibleRows } from "./hidden-categories";
+import { DEMO_WATCH_ROWS, WATCHES_CATEGORY, demoMatches, demoWatchBySlug, isPlaceholderWatch, withDemoWatches } from "./demo-watches";
 
 export type ListingProduct = {
   id: string;
@@ -41,6 +42,9 @@ export async function getCategoriesWithCounts(
   ]);
 
   const counts = new Map<string, number>();
+  // DEMO: the ordered watches replace the placeholder watches in the counts.
+  const placeholders = await supabase.from("products").select("slug").in("slug", ["miqat-classic-steel", "miqat-heritage-leather", "minimalist-field-watch"]).eq("status", "active");
+  counts.set(WATCHES_CATEGORY.id, DEMO_WATCH_ROWS.length - (placeholders.data?.filter((r) => isPlaceholderWatch(r.slug)).length ?? 0));
   for (const row of products ?? []) {
     if (!row.category_id) continue;
     counts.set(row.category_id, (counts.get(row.category_id) ?? 0) + 1);
@@ -111,7 +115,7 @@ export async function getProductsByCategory(
     .eq("status", "active");
 
   const offerEnds = await fetchOfferEnds(supabase);
-  return visibleRows(data ?? []).map((row) => mapRow(row, offerEnds));
+  return visibleRows(withDemoWatches(data ?? [], (r) => r.category_id === categoryId)).map((row) => mapRow(row, offerEnds));
 }
 
 /** Active products matching a free-text query (name match), for /search. */
@@ -131,7 +135,7 @@ export async function searchProducts(
   // Name matches first, matching the search panel's ordering.
   const lower = safe.toLowerCase();
   const offerEnds = await fetchOfferEnds(supabase);
-  return visibleRows(data ?? [])
+  return visibleRows(withDemoWatches(data ?? [], demoMatches(safe)))
     .sort((a, b) => Number(!a.name.toLowerCase().includes(lower)) - Number(!b.name.toLowerCase().includes(lower)))
     .map((row) => mapRow(row, offerEnds));
 }
@@ -177,7 +181,7 @@ export async function getProductBySlug(
   supabase: SupabaseClient,
   slug: string
 ): Promise<ProductDetail | null> {
-  const { data } = await supabase
+  const { data: found } = await supabase
     .from("products")
     .select(
       `id, name, slug, description, category_id, compare_at_price,
@@ -190,6 +194,9 @@ export async function getProductBySlug(
     .eq("status", "active")
     .maybeSingle();
 
+  // DEMO: the ordered watches are not in the database yet; the placeholders they replace are hidden.
+  if (isPlaceholderWatch(slug)) return null;
+  const data = demoWatchBySlug(slug) ?? found;
   if (!data) return null;
   if (isHiddenCategory((Array.isArray(data.categories) ? data.categories[0] : data.categories as { slug?: string } | null)?.slug)) return null;
 
@@ -272,7 +279,7 @@ export async function getRelatedProducts(
           .limit(limit)
       ).data ?? []
     : [];
-  const sameVisible = visibleRows(same);
+  const sameVisible = visibleRows(withDemoWatches(same, (r) => r.category_id === categoryId && r.id !== excludeProductId)).slice(0, limit);
   const offerEnds = await fetchOfferEnds(supabase);
   if (sameVisible.length >= limit) return sameVisible.map((row) => mapRow(row, offerEnds));
 
@@ -285,7 +292,7 @@ export async function getRelatedProducts(
     .order("created_at", { ascending: true })
     .limit(limit * 3);
   const seen = new Set(sameVisible.map((p) => p.id));
-  const fill = visibleRows(others ?? []).filter((p) => !seen.has(p.id) && !p.slug.endsWith("-bundle")).slice(0, limit - sameVisible.length);
+  const fill = visibleRows(withDemoWatches(others ?? [], (r) => r.id !== excludeProductId)).filter((p) => !seen.has(p.id) && !p.slug.endsWith("-bundle")).slice(0, limit - sameVisible.length);
   return [...sameVisible, ...fill].map((row) => mapRow(row, offerEnds));
 }
 
@@ -298,7 +305,7 @@ export async function getActiveProducts(supabase: SupabaseClient, limit = 9): Pr
     .order("created_at", { ascending: true })
     .limit(limit * 3);
   const offerEnds = await fetchOfferEnds(supabase);
-  return visibleRows(data ?? []).slice(0, limit).map((row) => mapRow(row, offerEnds));
+  return visibleRows(withDemoWatches(data ?? [])).slice(0, limit).map((row) => mapRow(row, offerEnds));
 }
 
 /** Clothing sizes in wearing order (S, M, L, XL, XXL…); other options keep price order. */

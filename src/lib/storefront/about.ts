@@ -123,7 +123,7 @@ export const FEATURED_ARTICLE: Article = {
     {
       type: "products",
       title: "Watches to start with",
-      slugs: ["miqat-classic-steel", "miqat-heritage-leather", "minimalist-field-watch"],
+      slugs: ["poedagar-p930-steel", "poedagar-908-leather-white", "poedagar-821-steel-black"],
     },
     {
       type: "p",

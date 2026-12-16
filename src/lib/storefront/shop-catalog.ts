@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COMPARE_AT } from "./compare-at";
 import { visibleRows } from "./hidden-categories";
+import { withDemoWatches } from "./demo-watches";
 import { applyOffer, fetchOfferEnds } from "./offers";
 import { productImages } from "./product-content";
 import { CUSTOM_PRINT_CATEGORIES } from "./custom-frames-shared";
@@ -46,6 +47,10 @@ function momentsFor(slug: string, cat: string | null): Moment[] {
 
 /** "Featured" order (Figma 4371:12721); anything not listed follows in catalog order. */
 const FEATURED = [
+  "poedagar-p930-steel",
+  "poedagar-821-steel-black",
+  "poedagar-908-leather-white",
+  "laurette-9111-steel-grey",
   "charcoal-everyday-panjabi",
   "miqat-classic-steel",
   "oud-al-layl-attar-6ml",
@@ -113,7 +118,7 @@ export async function getShopCatalog(supabase: SupabaseClient): Promise<ShopProd
 
   // Frame and nikahnama designs are ordered from their own pages with names or couple details, not added to the bag.
   const isPrint = (r: Row) => CUSTOM_PRINT_CATEGORIES.includes((Array.isArray(r.categories) ? r.categories[0] : r.categories)?.slug ?? "");
-  const rows = visibleRows((data ?? []) as Row[]).filter((r) => !isPrint(r)).sort((a, b) => rank(a.slug) - rank(b.slug));
+  const rows = visibleRows(withDemoWatches((data ?? []) as Row[])).filter((r) => !isPrint(r)).sort((a, b) => rank(a.slug) - rank(b.slug));
   const offerEnds = await offers;
   return rows.map((r) => {
     const c = Array.isArray(r.categories) ? r.categories[0] : r.categories;
