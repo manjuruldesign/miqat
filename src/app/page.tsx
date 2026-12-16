@@ -67,7 +67,7 @@ export default async function Home() {
   return (
     <>
       <Navbar categories={categoriesWithCounts} />
-      <main className="flex w-full flex-col">
+      <main className="flex w-full flex-col gap-8 md:gap-12 lg:gap-16">
         {home.sections.filter((s) => s.visible).map((s) => (
           <Fragment key={s.key}>{render[s.key]()}</Fragment>
         ))}
