@@ -41,7 +41,7 @@ export function TopCollectionSection({ products, title = "Top collections" }: { 
           const onSale = p.price !== null && p.compareAt !== null && p.compareAt > p.price;
           return (
             <Link key={p.id} href={`/product/${p.slug}`} className="group flex min-w-0 flex-col gap-3 md:gap-4">
-              <div className="relative aspect-square w-full overflow-hidden rounded-[20px] bg-[#f4f4f4]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-[#f4f4f4]">
                 {p.image ? (
                   <Image
                     src={p.image}
