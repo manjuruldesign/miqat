@@ -50,10 +50,6 @@ export function MomentsSection({ products }: { products: ShopProduct[] }) {
 
   return (
     <section className="w-full px-5 py-10 md:px-10 md:py-14 lg:px-20 lg:py-16">
-      <h2 className="mb-6 font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:mb-9 md:text-[28px]">
-        Shop by occasion
-      </h2>
-
       <div className="flex flex-col gap-4 md:gap-6 lg:flex-row">
         <Link
           href={feature.href}
