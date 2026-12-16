@@ -12,7 +12,7 @@ const JOURNAL_LIVE = false as boolean;
 export async function generateMetadata(): Promise<Metadata> {
   const base = {
   title: "Journal | MIQAT",
-  description: "Reading lists, guides and gentle reminders for living your faith a little more fully, every day.",
+  description: "Guides on choosing, wearing and caring for a good watch.",
 };
   return { ...base, ...(await seoFor("/journal", { title: base.title, description: base.description })) };
 }

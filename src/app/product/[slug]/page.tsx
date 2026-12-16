@@ -105,7 +105,7 @@ export default async function ProductPage({ params }: Props) {
       ? [{ label: "Options", value: product.variants.map((v) => v.label).join(", ") }]
       : []),
     { label: "Delivery", value: "2–4 days, all over Bangladesh" },
-    { label: "Payment", value: "Cash on delivery or bKash" },
+    { label: "Payment", value: "Cash on delivery" },
   ];
 
   return (

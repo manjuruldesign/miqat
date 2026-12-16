@@ -118,9 +118,9 @@ export function JournalView() {
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "About us", href: "/our-story" }, { label: "Journal" }]}
         title="The MIQAT journal"
-        description="Reading lists, guides and gentle reminders for living your faith a little more fully, every day."
+        description="Guides on choosing, wearing and caring for a good watch."
         image={ABOUT_IMAGES.journalHero}
-        imageAlt="An open book, a glass of tea and dates by a lantern"
+        imageAlt="A watch on a wooden desk"
       >
         <div className="flex flex-wrap items-center gap-4 text-sm font-medium leading-5 tracking-[-0.1px] text-white">
           <span className="flex items-center gap-1.5">

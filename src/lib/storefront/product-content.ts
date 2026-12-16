@@ -10,84 +10,51 @@ export type ProductContent = {
   specs?: ProductSpec[];
   howToUse?: string[];
   images?: string[];
-  /** Note under "7-day easy returns". */
+  /** Note under the returns row (not shown on the watch-only demo). */
   returnsNote?: string;
 };
 
 const CAT = {
-  books: "/home/categories/books.png",
   watches: "/home/categories/watches.png",
-  foods: "/home/categories/foods.png",
-  fashion: "/home/categories/fashion.png",
-  fragrance: "/home/categories/fragrance.png",
   gifts: "/home/categories/gifts.png",
 };
 
+/** DEMO (watch-only store): only watches and the gift box are on sale; the rest are hidden in code. */
 export const PRODUCT_CONTENT: Record<string, ProductContent> = {
-  "oud-al-layl-attar-6ml": {
-    subtitle: "Alcohol-free oud attar · 6ml roll-on",
-    headline: "A deep, calm oud for the evening",
-    paragraphs: [
-      "Oud Al Layl opens with warm saffron, moves into smoky agarwood and settles on soft amber and musk. Oil-based and alcohol-free, it stays close to the skin and lasts from Jumu'ah into the night.",
-      "Every bottle's seal and fill are checked before it ships, then packed in our signature sleeve, for you or as a gift.",
-    ],
-    specs: [
-      { label: "Top notes", value: "Saffron, bergamot" },
-      { label: "Heart notes", value: "Agarwood (oud), rose" },
-      { label: "Base notes", value: "Amber, white musk" },
-      { label: "Longevity", value: "8–10 hours on skin" },
-      { label: "Size", value: "6ml roll-on" },
-      { label: "Alcohol", value: "None, pure oil" },
-    ],
-    images: [CAT.fragrance],
-    returnsNote: "Unopened bottles can be returned",
+  "minimalist-field-watch": {
+    subtitle: "A clean field dial on a leather strap, easy to read at a glance.",
+    images: [CAT.watches],
   },
-  "fresh-attar-daytime": { images: [CAT.fragrance], returnsNote: "Unopened bottles can be returned" },
-  "the-fragrance-duo-bundle": { images: [CAT.fragrance], returnsNote: "Unopened bottles can be returned" },
-  "the-seekers-journal": { images: ["/home/picks/the-seekers-journal.png"] },
-  "raw-sundarbans-honey-500g": { images: ["/home/picks/raw-sundarbans-honey-500g.png"], returnsNote: "Sealed jars, full refund" },
-  "velvet-prayer-mat-maroon": { images: ["/home/picks/velvet-prayer-mat-maroon.png"] },
-  "medjool-dates-1kg": { images: [CAT.foods], returnsNote: "Sealed packs, full refund" },
-  "the-iftar-table-bundle": { images: [CAT.foods] },
-  "charcoal-everyday-panjabi": { images: [CAT.fashion], returnsNote: "Unworn items can be returned" },
-  "cream-everyday-panjabi": { images: [CAT.fashion], returnsNote: "Unworn items can be returned" },
-  "minimalist-field-watch": { images: [CAT.watches] },
-  "miqat-classic-steel": { images: [CAT.watches] },
-  "miqat-heritage-leather": { images: [CAT.watches] },
-  "classic-reading-set-3-books": { images: [CAT.books] },
-  "reflections-on-faith": { images: [CAT.books] },
-  "riyad-as-salihin-english": { images: [CAT.books] },
-  "the-seerah-companion": { images: [CAT.books] },
-  "the-ramadan-reset-bundle": { images: [CAT.books] },
-  "signature-gift-box": { images: [CAT.gifts] },
-  "the-gifting-edit-bundle": { images: [CAT.gifts] },
+  "miqat-classic-steel": {
+    subtitle: "A simple steel case and a clean dial that goes with everything.",
+    images: [CAT.watches],
+  },
+  "miqat-heritage-leather": {
+    subtitle: "A classic dial on a leather strap, for the days you dress up.",
+    images: [CAT.watches],
+  },
+  "signature-gift-box": {
+    subtitle: "Our gift box, packed by hand. Add it to any watch you give.",
+    images: [CAT.gifts],
+  },
 };
 
 /** "How to use" guidance by category, used when a product has none of its own. */
 export const HOW_TO_USE_BY_CATEGORY: Record<string, string[]> = {
-  "attar": [
-    "Apply a little to the wrists, behind the ears and at the base of the neck.",
-    "Don't rub it in, let it settle. A little goes a long way; reapply after a few hours if you like.",
-    "Store upright, away from heat and direct sun.",
+  watches: [
+    "Keep it away from water beyond light splashes, unless the watch says it is water resistant.",
+    "Wipe the case and strap with a soft, dry cloth.",
+    "Keep it away from strong magnets and hard knocks.",
   ],
-  foods: [
-    "Store in a cool, dry place and keep sealed after opening.",
-    "Raw honey can crystallise naturally, warm the jar gently in water to loosen it.",
-  ],
-  "panjabi": [
-    "Wash gently in cold water with similar colours.",
-    "Dry in the shade and iron inside out on medium heat.",
-  ],
-  watches: ["Keep away from water beyond light splashes.", "Wipe the case and strap with a soft, dry cloth."],
-  "islamic-books": ["Keep away from damp and direct sunlight.", "Store upright on a shelf to protect the spine."],
+  "gift-box": ["Keep the box dry and flat until you give it."],
 };
 export const DEFAULT_HOW_TO_USE = [
   "Every MIQAT order is checked by hand before it ships.",
-  "If something isn't right when it arrives, message us within 7 days and we'll make it right.",
+  "If something isn't right when it arrives, message us on WhatsApp and we'll sort it out.",
 ];
 
 /** Extra demo photos so the gallery slider shows while real product photos are not uploaded yet. */
-const DEMO_POOL = ["/home/hero-model.png", "/home/gift-box-banner.jpg", "/home/categories/fashion.png", "/home/categories/watches.png", "/home/categories/fragrance.png", "/home/categories/gifts.png"];
+const DEMO_POOL = ["/home/categories/watches.png", "/home/gift-box-banner.jpg", "/home/categories/gifts.png"];
 
 /** Uploaded photos win; until then a product shows its demo image plus demo extras (4 in all). */
 export function productImages(slug: string, dbImages: string[]): string[] {

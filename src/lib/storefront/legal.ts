@@ -1,5 +1,5 @@
 /**
- * Copy for the three legal pages, taken verbatim from the Figma "Other pages"
+ * Copy for the three legal pages, first taken from the Figma "Other pages"
  * section (node 4403:23357). Draft copy — see claude/legal-pages-copy.md in
  * the Miqat project: have it reviewed by a Bangladeshi lawyer before relying
  * on it.
@@ -44,11 +44,8 @@ export const RETURN_STEPS = [
 ];
 
 export const RETURNABLE_ITEMS: { item: string; status: "yes" | "partial" | "no"; label: string; condition: string }[] = [
-  { item: "Panjabi", status: "yes", label: "Yes", condition: "Unworn, unwashed, with tags" },
   { item: "Watches", status: "yes", label: "Yes", condition: "Unworn, with protective film and box" },
-  { item: "Attar", status: "partial", label: "Sealed only", condition: "Seal and box unopened" },
-  { item: "Gift box", status: "partial", label: "Unopened only", condition: "Everything inside unused" },
-  { item: "Named or custom items (e.g. nikahnama)", status: "no", label: "No", condition: "Unless faulty" },
+  { item: "Gift box", status: "partial", label: "Unopened only", condition: "Unused, in its original wrap" },
 ];
 
 export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
@@ -61,7 +58,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     readTime: "6 min read",
     shortVersion: [
       { icon: "lock", text: "We never sell your personal data." },
-      { icon: "card", text: "bKash payments happen on bKash's secure page. We never see your PIN or OTP." },
+      { icon: "card", text: "You pay cash on delivery, so we never ask for card or account details." },
       { icon: "truck", text: "Couriers only get what they need to deliver." },
       { icon: "sms", text: "You can stop offers by email or SMS at any time." },
     ],
@@ -70,7 +67,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
         id: "who-we-are",
         title: "Who we are",
         blocks: [
-          p("MIQAT is an Islamic lifestyle brand based in Shyamnagar, Satkhira. We sell panjabis, watches, attar and gift boxes online."),
+          p("MIQAT is a curated store for genuine brand watches, based in Shyamnagar, Satkhira. We sell watches and gift boxes online."),
           p("This policy explains how we use your personal data when you visit our website, create an account or place an order."),
         ],
       },
@@ -80,7 +77,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
         blocks: [
           li("Your name, email, phone number and password.", "Account details"),
           li("Delivery address, district, area, delivery notes and the products you buy.", "Order and delivery details"),
-          li("Payment method and transaction ID. You enter your bKash PIN or OTP on bKash's own page, so we never see it.", "Payment details"),
+          li("The payment method you choose at checkout.", "Payment details"),
           li("Reviews, uploaded photos and messages you send our team.", "Reviews and messages"),
           li("Browser type, the pages you visit and the products you view or add to your cart, through cookies.", "Device and usage data"),
         ],
@@ -104,7 +101,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
         blocks: [
           p("We never sell or rent your personal data. We only share what's needed:"),
           li("Your name, phone number and address, to deliver your order.", "Courier partners"),
-          li("bKash, to process payments.", "Payment providers"),
+          li("If you pay online in future, the payment provider, to process the payment.", "Payment providers"),
           li("The hosting, email, SMS and analytics tools we run the store with. They may use your data only to provide their service to us.", "Service providers"),
           li("When the law requires it.", "Authorities"),
         ],
@@ -167,7 +164,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
       { icon: "clock", text: "You can ask for a return or exchange within 7 days of delivery." },
       { icon: "shield", text: "Damaged or wrong item? We pay for the return pickup." },
       { icon: "wallet", text: "We process refunds within 7 working days of receiving the return." },
-      { icon: "box", text: "Opened attar and custom items can't be returned unless faulty." },
+      { icon: "box", text: "Watches must be unworn, with the protective film and box." },
     ],
     extras: true,
     sections: [
@@ -205,7 +202,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
         id: "exchanges",
         title: "Exchanges",
         blocks: [
-          p("Subject to stock, you can exchange panjabis and watches for another size or colour. The first exchange on each order is free. If the new item costs more, you pay the difference; if it costs less, we refund the difference."),
+          p("Subject to stock, you can exchange a watch for another strap or colour. The first exchange on each order is free. If the new item costs more, you pay the difference; if it costs less, we refund the difference."),
         ],
       },
       {
@@ -270,7 +267,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
         id: "products-and-prices",
         title: "Products and prices",
         blocks: [
-          li("We show products as accurately as we can, but colours or textures may look slightly different on your screen."),
+          li("We show every watch as accurately as we can, but colours may look slightly different on your screen."),
           li("All prices are in Bangladeshi taka (৳) and include applicable VAT unless stated otherwise."),
           li("If a product shows the wrong price by mistake, we'll contact you before shipping. You can buy it at the right price or cancel."),
           li("Stock is limited. Items in your cart aren't reserved until you order."),
@@ -288,7 +285,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
         id: "payment",
         title: "Payment",
         blocks: [
-          p("We accept cash on delivery and bKash. bKash payments happen on bKash's secure page. For cash on delivery, please pay the courier the exact order amount."),
+          p("We accept cash on delivery. Please pay the courier the exact order amount."),
         ],
       },
       {
@@ -296,7 +293,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
         title: "Delivery",
         blocks: [
           li("৳120, usually 2 to 4 working days. We ship from Khulna.", "All of Bangladesh"),
-          li("Delivery times are estimates and can be longer during Ramadan, Eid and public holidays."),
+          li("Delivery times are estimates and can be longer around Eid and public holidays."),
           li("Check your parcel when it arrives. If it's clearly damaged, you can refuse it or tell the courier."),
         ],
       },

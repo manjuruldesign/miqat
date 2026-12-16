@@ -176,7 +176,7 @@ export function ArticleView({
             <div className="flex min-w-0 flex-col gap-1 tracking-[-0.1px]">
               <span className="text-base font-medium leading-6 text-[#181b25]">Written by MIQAT editorial team</span>
               <span className="text-sm leading-5 text-[#525866]">
-                Reading lists, guides and gentle reminders from the MIQAT team.
+                Watch guides and buying tips from the MIQAT team.
               </span>
             </div>
           </div>

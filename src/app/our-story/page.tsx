@@ -8,7 +8,7 @@ import { OurStory } from "@/components/storefront/about/our-story";
 export async function generateMetadata(): Promise<Metadata> {
   const base = {
   title: "Our story | MIQAT",
-  description: "MIQAT delivers carefully chosen panjabis, watches, attar and gift boxes all over Bangladesh.",
+  description: "MIQAT is a curated store for genuine brand watches. Every piece is checked by hand and delivered all over Bangladesh.",
 };
   return { ...base, ...(await seoFor("/our-story", { title: base.title, description: base.description })) };
 }

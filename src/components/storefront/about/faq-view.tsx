@@ -79,7 +79,7 @@ export function FaqView() {
         title="FAQs"
         description="Quick answers on orders, delivery, payment and returns."
         image={ABOUT_IMAGES.faqHero}
-        imageAlt="A MIQAT gift box with attar beside a lantern"
+        imageAlt="A watch in the MIQAT gift box"
       >
         <form
           role="search"

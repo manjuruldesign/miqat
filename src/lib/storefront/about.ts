@@ -10,13 +10,11 @@
 
 export const ABOUT_IMAGES: Record<string, string | null> = {
   storyHero: null,
-  storyWhyMiqat: null, // wooden tasbih
-  storyWhyStarted: null, // stacked books
-  carryBooks: null,
-  carryWear: null,
+  storyWhyMiqat: null,
+  storyWhyStarted: null,
+  carryLeather: null,
+  carrySteel: null,
   carryWatches: null,
-  carryAttar: null,
-  carryHoney: null,
   carryGifts: null,
   journalHero: null,
   faqHero: null,
@@ -26,29 +24,29 @@ export const ABOUT_IMAGES: Record<string, string | null> = {
 /* ------------------------------ Our story ------------------------------ */
 
 export const STORY_VALUES = [
-  { icon: "heart", title: "Chosen with care", text: "We'd rather stock fewer products we trust than many we don't." },
-  { icon: "shield", title: "Honest about sources", text: "We tell you openly where a product comes from and what's in it." },
-  { icon: "star", title: "Halal and pure", text: "Alcohol-free attar and products we're proud to put our name on." },
-  { icon: "moon", title: "For every day", text: "Not just for Ramadan and Eid, but for everyday use." },
+  { icon: "shield", title: "Genuine only", text: "We sell real brand watches and say plainly which brand made each one." },
+  { icon: "heart", title: "A short list", text: "We'd rather stock a few watches we trust than a wall of ones we don't." },
+  { icon: "star", title: "Honest photos", text: "What you see on the page is what arrives at your door." },
+  { icon: "moon", title: "Made to wear", text: "Watches for every day, not just for a drawer." },
 ] as const;
 
 export const STORY_CARRY = [
-  { image: "carryWear", title: "Panjabi", text: "For Jumu'ah, Eid and every day", href: "/category/panjabi" },
-  { image: "carryWatches", title: "Watches", text: "Simple, for every day", href: "/category/watches" },
-  { image: "carryAttar", title: "Attar", text: "Alcohol-free oils", href: "/category/attar" },
-  { image: "carryGifts", title: "Gift box", text: "Sets and combos", href: "/category/gift-box" },
+  { image: "carryLeather", title: "Leather strap", text: "Warm, classic, easy to dress up", href: "/category/watches?strap=leather" },
+  { image: "carrySteel", title: "Steel strap", text: "Clean and sharp for every day", href: "/category/watches?strap=stainless" },
+  { image: "carryWatches", title: "All watches", text: "The full collection", href: "/category/watches" },
+  { image: "carryGifts", title: "Gift box", text: "Make any watch a gift", href: "/category/gift-box" },
 ] as const;
 
 export const STORY_STEPS = [
-  { icon: "book", title: "Sourced", text: "From makers and suppliers we know." },
-  { icon: "shield", title: "Checked by hand", text: "Every product, before it's packed." },
-  { icon: "box", title: "Packed with care", text: "In a safe pack, or a gift box if you like." },
-  { icon: "truck", title: "Delivered", text: "From Khulna to anywhere in the country in 2 to 4 days." },
+  { icon: "book", title: "Chosen", text: "From genuine brands we know and trust." },
+  { icon: "shield", title: "Checked by hand", text: "Every watch is started and checked before it's packed." },
+  { icon: "box", title: "Packed with care", text: "In a safe pack, or in our gift box if you like." },
+  { icon: "truck", title: "Delivered", text: "From Khulna to anywhere in Bangladesh in 2 to 4 days." },
 ] as const;
 
 /* ------------------------------- Journal ------------------------------- */
 
-export const JOURNAL_TOPICS = ["All", "Reading", "Ramadan", "Fragrance", "Food", "Gifting", "Everyday sunnah"] as const;
+export const JOURNAL_TOPICS = ["All", "Buying guide", "Care", "Style", "Gifting"] as const;
 export type JournalTopic = (typeof JOURNAL_TOPICS)[number];
 
 export type Article = {
@@ -79,132 +77,111 @@ export type ArticleBlock =
   | { type: "products"; title: string; slugs: string[] };
 
 export const FEATURED_ARTICLE: Article = {
-  slug: "ramadan-reading-habit",
-  topic: "Reading",
-  alsoIn: ["Ramadan"],
-  title: "How to build a Ramadan reading habit that lasts past Eid",
+  slug: "choosing-your-first-good-watch",
+  topic: "Buying guide",
+  alsoIn: ["Style"],
+  title: "How to choose your first good watch",
   excerpt:
-    "Most of us start Ramadan with a reading plan and drop it by the second week. Here’s a simpler approach: smaller goals, the right books, and a routine that fits around suhoor and taraweeh.",
-  minutes: 7,
-  date: "2026-11-24",
+    "Dial, case size, strap and movement. Four simple checks that help you pick a watch you'll still want to wear a year from now.",
+  minutes: 5,
+  date: "2026-12-16",
   image: null,
   tone: "#e9e4df",
-  dek: "Most of us start Ramadan with a reading plan and drop it by the second week. Here’s a simpler approach that fits around suhoor and taraweeh.",
-  tags: ["Ramadan", "Reading", "Habits"],
-  related: ["islamic-books-for-beginners", "sunnah-foods-for-suhoor", "beginners-guide-to-attar"],
+  dek: "Four simple checks that help you pick a watch you'll still want to wear a year from now.",
+  tags: ["Buying guide", "Style"],
+  related: ["leather-or-steel-strap", "caring-for-your-watch", "giving-a-watch-as-a-gift"],
   body: [
     {
       type: "p",
-      text: "Every Ramadan starts with good intentions. We plan to finish a book, read more Qur’an, maybe start a journal. By the second week, the late nights and long days catch up with us, and the plan quietly slips.",
+      text: "A first good watch is a small decision that you live with every day. It's on your wrist at work, at Jumu'ah and at every family event. So it's worth a few minutes of thought before you buy.",
     },
     {
       type: "p",
-      text: "The problem usually isn’t motivation. It’s that the plan was built for a perfect month, not a real one. Here are five small changes that make reading stick, during Ramadan and after it.",
+      text: "You don't need to know watch jargon. These four checks cover most of what matters.",
     },
-    { type: "h", id: "start-smaller", toc: "Start smaller than you think", text: "1. Start smaller than you think" },
+    { type: "h", id: "dial", toc: "Start with the dial", text: "1. Start with the dial" },
     {
       type: "p",
-      text: "Instead of a chapter a day, aim for ten pages. Ten pages takes about fifteen minutes, which fits even on the busiest days. On good days you’ll read more. On hard days, you’ll still keep the habit alive.",
+      text: "The dial is what you look at all day. A clean dial with clear hands is easy to read and goes with almost anything. Busy dials can look great in photos and feel loud on the wrist. If you're unsure, go simple.",
     },
-    { type: "h", id: "one-book", toc: "Choose one book, not five", text: "2. Choose one book, not five" },
+    { type: "h", id: "size", toc: "Check the case size", text: "2. Check the case size" },
     {
       type: "p",
-      text: "A pile of unread books feels like a to-do list. Pick one book for the month and keep it somewhere you’ll see it, like beside your prayer mat or on the iftar table. When you finish it, choose the next one.",
+      text: "Case size is the width of the watch in millimetres. Most wrists suit something between 38mm and 42mm. If your wrist is slim, stay at the smaller end. A watch that is too big hangs off the wrist and catches on sleeves.",
     },
-    {
-      type: "h",
-      id: "attach-reading",
-      toc: "Attach reading to something you already do",
-      text: "3. Attach reading to something you already do",
-    },
+    { type: "quote", text: "“The best watch is the one you actually wear.”" },
+    { type: "h", id: "strap", toc: "Pick the strap for your days", text: "3. Pick the strap for your days" },
     {
       type: "p",
-      text: "Habits stick when they follow an existing routine. Read for ten minutes after suhoor, before you sleep again. Or read while waiting for iftar, when the house is quiet and the dates are already on the table.",
+      text: "Leather feels warm and dressy. Steel is tougher, handles heat and sweat better and looks sharp with a shirt or a panjabi alike. Think about where you'll wear it most, then choose.",
     },
-    { type: "quote", text: "“Small, steady habits beat big plans that don’t survive the second week.”" },
-    { type: "h", id: "read-with-someone", toc: "Read with someone", text: "4. Read with someone" },
+    { type: "h", id: "movement", toc: "Know what moves the hands", text: "4. Know what moves the hands" },
     {
       type: "p",
-      text: "Share a book with a sibling, a friend or your spouse, and talk about one idea from it each evening. Reading together turns a private goal into a shared one, and you’re far less likely to skip a day when someone is waiting to talk about it.",
-    },
-    { type: "h", id: "after-eid", toc: "Plan for the week after Eid", text: "5. Plan for the week after Eid" },
-    {
-      type: "p",
-      text: "The week after Eid is when most habits disappear. Before Ramadan ends, decide what you’ll read next and when. Even three days a week keeps the momentum going into Shawwal.",
+      text: "Quartz watches run on a small battery. They keep accurate time and need little care. Automatic watches wind themselves as you move. Both are fine choices. What matters is that the listing tells you honestly which one you're buying.",
     },
     {
       type: "products",
-      title: "Books to start with",
-      slugs: ["classic-reading-set-3-books", "the-seekers-journal", "wooden-tasbih-33-beads"],
+      title: "Watches to start with",
+      slugs: ["miqat-classic-steel", "miqat-heritage-leather", "minimalist-field-watch"],
     },
     {
       type: "p",
-      text: "You don’t need a perfect plan. You need a small one you can keep. Start with ten pages tonight.",
+      text: "Keep it simple, buy genuine, and wear it every day. That's the whole secret.",
     },
   ],
 };
 
 export const ARTICLES: Article[] = [
   {
-    slug: "beginners-guide-to-attar",
-    topic: "Fragrance",
-    title: "A beginner’s guide to attar: oud, musk and rose explained",
-    excerpt: "What each note smells like, how long it lasts, and how to choose your first attar.",
-    minutes: 6,
-    date: "2026-11-20",
+    slug: "leather-or-steel-strap",
+    topic: "Style",
+    title: "Leather or steel: which strap suits you?",
+    excerpt: "How each strap looks, feels and lasts, and when to pick one over the other.",
+    minutes: 4,
+    date: "2026-12-12",
     image: null,
     tone: "#e8e1d8",
   },
   {
-    slug: "sunnah-foods-for-suhoor",
-    topic: "Food",
-    alsoIn: ["Ramadan"],
-    title: "Dates, honey and milk: sunnah foods for a better suhoor",
-    excerpt: "Simple, filling foods from the sunnah and how to fit them into a busy morning.",
-    minutes: 5,
-    date: "2026-11-17",
+    slug: "caring-for-your-watch",
+    topic: "Care",
+    title: "Simple ways to keep your watch looking new",
+    excerpt: "Cleaning, water, magnets and storage: the small habits that keep a watch going for years.",
+    minutes: 4,
+    date: "2026-12-08",
     image: null,
     tone: "#ebe3d6",
   },
   {
-    slug: "gifts-for-a-new-muslim",
+    slug: "giving-a-watch-as-a-gift",
     topic: "Gifting",
-    title: "Thoughtful gifts for a new Muslim in your family",
-    excerpt: "Gentle, useful gifts that welcome someone without overwhelming them.",
+    title: "Giving a watch as a gift: a short guide",
+    excerpt: "How to pick a style when you don't know their taste, and how to make the moment feel special.",
     minutes: 4,
-    date: "2026-11-12",
+    date: "2026-12-04",
     image: null,
     tone: "#ece2e2",
   },
   {
-    slug: "choosing-a-prayer-mat",
-    topic: "Everyday sunnah",
-    title: "Choosing a prayer mat: thickness, size and travel options",
-    excerpt: "What to look for if you pray at home, at work or on the move.",
-    minutes: 4,
-    date: "2026-11-08",
+    slug: "quartz-or-automatic",
+    topic: "Buying guide",
+    title: "Quartz or automatic: what's the difference?",
+    excerpt: "Two ways to keep time, explained in plain words, with what each one asks of you.",
+    minutes: 5,
+    date: "2026-11-30",
     image: null,
     tone: "#ebe1e3",
   },
   {
-    slug: "islamic-books-for-beginners",
-    topic: "Reading",
-    title: "10 Islamic books for readers who are just starting out",
-    excerpt: "Short, clear and well-translated books to begin with, in Bangla and English.",
-    minutes: 8,
-    date: "2026-11-03",
+    slug: "spotting-a-fake-watch",
+    topic: "Buying guide",
+    title: "Five signs a watch listing might not be genuine",
+    excerpt: "Prices that are too good, blurry photos and vague brand names. What to look for before you pay.",
+    minutes: 5,
+    date: "2026-11-26",
     image: null,
     tone: "#e6e1dc",
-  },
-  {
-    slug: "real-sundarbans-honey",
-    topic: "Food",
-    title: "How to tell real Sundarbans honey from the rest",
-    excerpt: "Colour, texture and taste: what pure honey looks like, and the myths to ignore.",
-    minutes: 6,
-    date: "2026-10-29",
-    image: null,
-    tone: "#f0e6d2",
   },
 ];
 
@@ -257,11 +234,11 @@ export const FAQ_GROUPS: { id: FaqTopicId; title: string; icon: string; items: F
     items: [
       {
         q: "How do I order?",
-        a: "Add products to your cart, enter your delivery details at checkout and choose how to pay. You'll get a confirmation by SMS. For cash on delivery, we may call to confirm before we ship.",
+        a: "Pick your watch and strap, add it to your cart and enter your delivery details at checkout. We may call to confirm your order before we ship.",
       },
       {
         q: "Can I change or cancel an order?",
-        a: "You can cancel for free until it ships, from My orders or by calling us. After it ships, it counts as a return. To change a product or address, call or WhatsApp us as soon as you can.",
+        a: "You can cancel for free until it ships, from My orders or by calling us. To change a watch, strap or address, call or WhatsApp us as soon as you can.",
       },
       {
         q: "Do I need an account to order?",
@@ -279,12 +256,16 @@ export const FAQ_GROUPS: { id: FaqTopicId; title: string; icon: string; items: F
         a: "One flat fee of ৳120 anywhere in Bangladesh. We ship from Khulna.",
       },
       {
+        q: "Is delivery ever free?",
+        a: "Yes. Order 2 or more watches together and delivery is free. The discount is applied at checkout.",
+      },
+      {
         q: "How long does delivery take?",
-        a: "Usually 2 to 4 working days anywhere in Bangladesh. It can take a little longer during Ramadan, Eid and public holidays.",
+        a: "Usually 2 to 4 working days anywhere in Bangladesh. It can take a little longer around Eid and public holidays.",
       },
       {
         q: "How do I track my order?",
-        a: "The My orders page in your account shows the latest status of every order. We also send SMS updates as it moves along.",
+        a: "The My orders page in your account shows the latest status of every order.",
       },
       {
         q: "Do you deliver outside Bangladesh?",
@@ -297,14 +278,10 @@ export const FAQ_GROUPS: { id: FaqTopicId; title: string; icon: string; items: F
     title: "Payment",
     icon: "wallet",
     items: [
-      { q: "How can I pay?", a: "Two ways: cash on delivery and bKash." },
-      {
-        q: "Is paying with bKash safe?",
-        a: "Yes. You pay on bKash's own secure page. We never see or ask for your PIN or OTP.",
-      },
+      { q: "How can I pay?", a: "Cash on delivery. You pay the courier when your watch arrives." },
       {
         q: "Is cash on delivery available everywhere?",
-        a: "Yes, cash on delivery is available all over Bangladesh. Please pay the courier the exact order amount. We may call to confirm before we ship.",
+        a: "Yes, all over Bangladesh. Please keep the exact order amount ready for the courier.",
       },
     ],
   },
@@ -314,40 +291,39 @@ export const FAQ_GROUPS: { id: FaqTopicId; title: string; icon: string; items: F
     icon: "refresh",
     items: [
       {
-        q: "What is the return policy?",
-        a: "You can ask for a return or exchange within 7 days of delivery. Panjabis must be unworn with tags on. Opened attar can't be returned unless it's faulty.",
+        q: "What if my watch arrives damaged or not working?",
+        a: "Tell us within 48 hours of delivery with photos of the watch and the packaging, and we'll sort it out with you.",
       },
       {
-        q: "What if my panjabi doesn't fit?",
-        a: "Tell us within 7 days. If it's in stock, we'll exchange it for another size. It must be unworn with tags on.",
+        q: "What if I get the wrong watch?",
+        a: "Message us on WhatsApp with a photo. We'll arrange the right one for you.",
       },
       {
-        q: "What if my product arrives damaged?",
-        a: "Tell us within 48 hours of delivery with photos of the product and packaging. We'll pick it up for free and replace it, or refund the full amount including delivery.",
-      },
-      {
-        q: "When will I get my refund?",
-        a: "We process refunds within 7 working days after we receive and check the return. It can take a few more days to show in bKash.",
+        q: "Where can I read the full policy?",
+        a: "See our Returns and exchanges page for the details.",
       },
     ],
   },
   {
     id: "products",
-    title: "Products",
+    title: "Watches",
     icon: "box",
     items: [
-      { q: "Is your attar alcohol-free?", a: "Yes. All our attar is oil-based and alcohol-free." },
       {
-        q: "How do I find my panjabi size?",
-        a: "Every panjabi page lists its size measurements. If you're not sure, WhatsApp us your height and chest size and we'll suggest a size.",
+        q: "Are your watches genuine?",
+        a: "Yes. We only sell genuine brand watches, and each listing names the brand that made it.",
       },
       {
-        q: "Do watches come with a warranty?",
-        a: "Every watch is started and checked before it ships. If there's a problem when it arrives, tell us within 7 days and we'll replace it.",
+        q: "Is every watch checked?",
+        a: "Yes. Every watch is started and checked by hand before it's packed.",
+      },
+      {
+        q: "Which strap should I choose?",
+        a: "Leather feels warm and dressy. Steel is tougher and easy to wear every day. If you're unsure, WhatsApp us and we'll help you choose.",
       },
       {
         q: "Do you gift wrap?",
-        a: "Yes. Add our signature gift box from the cart, or pick a ready gift box combo. For wedding gifts you can add a nikahnama too.",
+        a: "Yes. Add our gift box to any watch from the cart.",
       },
     ],
   },

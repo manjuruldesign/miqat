@@ -65,10 +65,10 @@ export function OurStory() {
     <div className="flex w-full flex-col gap-16 px-5 pb-16 pt-6 md:gap-20 md:px-10 md:pb-20 md:pt-8 lg:gap-[104px] lg:px-20 lg:pb-[104px] lg:pt-10">
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Our story" }]}
-        title="From Jumu'ah to Eid, neat every day"
-        description="MIQAT delivers carefully chosen panjabis, watches, attar and gift boxes all over Bangladesh."
+        title="Genuine watches, chosen with care"
+        description="MIQAT is a curated store for genuine brand watches. Every piece is checked by hand and delivered all over Bangladesh."
         image={ABOUT_IMAGES.storyHero}
-        imageAlt="A MIQAT panjabi, attar and a watch on a wooden table"
+        imageAlt="A watch from MIQAT on a wooden table"
       >
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <Link href="/search" className={btnPrimary}>
@@ -84,21 +84,21 @@ export function OurStory() {
         title="A place to pause and set your intention"
         paragraphs={[
           "Miqat is the set place where pilgrims stop before Hajj and Umrah. They put on ihram, slow down and renew their intention.",
-          "We chose the name because we want every product, in a small way, to do the same: a neat panjabi for Jumu'ah, a little attar, a watch that reminds you of the time.",
+          "A watch does the same job every day. It keeps your time, and it reminds you that time is worth keeping well. That is why we sell watches, and why we chose the name.",
         ]}
         image={ABOUT_IMAGES.storyWhyMiqat}
-        imageAlt="A folded panjabi ready for Jumu'ah"
+        imageAlt="A watch on a wrist"
       />
 
       <SplitSection
         eyebrow="Why we started"
-        title="One place you can trust"
+        title="No more guessing if it's real"
         paragraphs={[
-          "Finding a good panjabi, pure attar or a quality watch often meant visiting several shops, or trusting an unknown seller online. Fabric that didn't match the photo. Attar mixed with alcohol. Watches that stopped within days.",
-          "MIQAT started in Shyamnagar, Satkhira, with a simple idea: one place where every product is chosen with care, described honestly and checked by hand before it reaches you.",
+          "Buying a watch online in Bangladesh often means guessing. Is it the real brand? Does it look like the photo? Will it still run next month?",
+          "MIQAT started in Shyamnagar, Satkhira, with a simple idea: a short list of genuine watches, described honestly and checked by hand before they reach you.",
         ]}
         image={ABOUT_IMAGES.storyWhyStarted}
-        imageAlt="MIQAT gift box"
+        imageAlt="A watch in the MIQAT gift box"
       />
 
       {/* What we stand for */}
@@ -128,7 +128,7 @@ export function OurStory() {
         <div className="flex w-full items-end justify-between gap-4">
           <div className="flex flex-col items-start gap-3">
             <Eyebrow>Collection</Eyebrow>
-            <h2 className={h2}>Our products</h2>
+            <h2 className={h2}>What we sell</h2>
           </div>
           <Link
             href="/search"
@@ -194,7 +194,7 @@ export function OurStory() {
           Sahih al-Bukhari 6464
         </cite>
         <p className="text-base leading-7 tracking-[-0.1px] text-white md:text-lg">
-          That is the idea behind MIQAT too: small, steady habits.
+          We think about time the same way: small moments, kept well.
         </p>
       </section>
 
@@ -202,10 +202,10 @@ export function OurStory() {
       <section className="flex w-full flex-col items-start gap-6 rounded-[20px] border border-[#e1e4ea] p-6 md:rounded-[24px] md:p-10 lg:flex-row lg:items-center lg:justify-between lg:px-14 lg:py-12">
         <div className="flex max-w-[620px] flex-col gap-2 tracking-[-0.1px]">
           <h2 className="font-display text-[26px] font-medium leading-[34px] text-[#181b25] md:text-[30px] md:leading-[38px]">
-            Start with something small
+            Find your next watch
           </h2>
           <p className={lead}>
-            Browse the collection, or create an account to hear about new arrivals and offers.
+            Browse the collection, or create an account to hear about new arrivals first.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">

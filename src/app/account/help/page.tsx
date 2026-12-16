@@ -4,8 +4,8 @@ import { PageHeader } from "@/components/storefront/account/ui";
 
 const FAQ = [
   { q: "When will my order arrive?", a: "In 2 to 4 days anywhere in Bangladesh. We call to confirm before we ship." },
-  { q: "Can I pay when it arrives?", a: "Yes, cash on delivery is available all over Bangladesh. You can also pay with bKash." },
-  { q: "How do I return something?", a: "Tell us within 7 days of delivery. Unopened or unworn items can be returned or exchanged." },
+  { q: "Can I pay when it arrives?", a: "Yes, cash on delivery is available all over Bangladesh." },
+  { q: "What if my watch arrives damaged?", a: "Tell us within 48 hours of delivery with photos, and we'll sort it out with you." },
 ];
 
 export default function HelpPage() {

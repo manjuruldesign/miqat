@@ -105,10 +105,11 @@ export function ProductPurchasePanel({
   );
 
   return (
+    <>
     <div className="flex w-full min-w-0 flex-col gap-4 overflow-hidden rounded-[32px] border border-[#f2f5f8] bg-[linear-gradient(180deg,rgba(255,245,240,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] p-2">
       <div className="-mb-2 flex flex-col gap-4 px-3 pt-3 md:px-6 md:pt-6">
         <div className="flex items-start gap-4">
-          <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
             <div className="flex flex-col gap-1 tracking-[-0.1px]">
               <h1 className="text-2xl font-medium leading-8 text-[#181b25] md:text-[28px] md:leading-9">{product.name}</h1>
               {subtitle && <p className="text-sm leading-5 text-[#525866] md:text-base md:leading-6">{subtitle}</p>}
@@ -147,7 +148,7 @@ export function ProductPurchasePanel({
           {showSizes && (
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">{optionLabel}:</span>
-              <div role="radiogroup" aria-label={optionLabel} className="flex flex-wrap gap-2">
+              <div role="radiogroup" aria-label={optionLabel} className="grid grid-cols-2 gap-2">
                 {product.variants.map((v) => {
                   const on = v.id === variant?.id;
                   return (
@@ -158,8 +159,8 @@ export function ProductPurchasePanel({
                       aria-checked={on}
                       disabled={!v.inStock}
                       onClick={() => setActiveVariant(v.id)}
-                      className={`flex h-12 min-w-[76px] items-center gap-2 whitespace-nowrap rounded-full bg-white pl-3 pr-4 text-sm font-medium tracking-[-0.1px] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-                        on ? "border-[1.5px] border-[#89122e] text-[#750d2e]" : "border border-[#e1e4ea] text-[#181b25] hover:border-[#cacfd8]"
+                      className={`flex min-h-14 items-center gap-2 rounded-[20px] bg-white px-4 py-3 text-left text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+                        on ? "border-[1.5px] border-[#89122e]" : "border border-[#e1e4ea] hover:border-[#cacfd8]"
                       }`}
                     >
                       <span
@@ -169,7 +170,7 @@ export function ProductPurchasePanel({
                         {on && <span className="size-2 rounded-full bg-[#89122e]" />}
                       </span>
                       {v.label}
-                      {!v.inStock && <span className="text-xs text-[#717784]">Sold out</span>}
+                      {!v.inStock && <span className="ml-auto text-xs text-[#717784]">Sold out</span>}
                     </button>
                   );
                 })}
@@ -223,7 +224,6 @@ export function ProductPurchasePanel({
                 );
               })}
             </div>
-            <p className="text-xs leading-4 text-[#717784]">Mix any watches. Free delivery is applied at checkout.</p>
           </div>
         )}
       </div>
@@ -256,15 +256,6 @@ export function ProductPurchasePanel({
               Add to cart
             </button>
           </div>
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mx-auto flex items-center justify-center gap-2 whitespace-nowrap px-2 py-1.5 text-sm font-medium sm:text-base leading-6 tracking-[-0.1px] text-[#128c4a] underline-offset-4 transition-colors hover:text-[#0e7a40] hover:underline"
-          >
-            <WhatsAppLogo className="size-5 shrink-0" />
-            Not sure? Chat with us on WhatsApp
-          </a>
         </div>
 
         <ul className="grid overflow-hidden rounded-[24px] bg-[#f9f9f9] sm:grid-cols-2">
@@ -297,6 +288,24 @@ export function ProductPurchasePanel({
       )}
       {added && <AddedToCartModal item={added} onClose={() => setAdded(null)} />}
     </div>
+
+    {/* Help card: its own box below the buy card */}
+    <div className="flex flex-col gap-4 rounded-[24px] border border-[#e1e4ea] bg-white p-5 sm:flex-row sm:items-center sm:justify-between md:px-6">
+      <div className="flex min-w-0 flex-col gap-1 tracking-[-0.1px]">
+        <span className="text-base font-medium leading-6 text-[#181b25]">Not sure which one to pick?</span>
+        <span className="text-sm leading-5 text-[#717784]">Send us a message and we&apos;ll help you choose.</span>
+      </div>
+      <a
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25] transition-colors hover:border-[#25D366] hover:bg-[#f2fbf5]"
+      >
+        <WhatsAppLogo className="size-5 shrink-0" />
+        Chat on WhatsApp
+      </a>
+    </div>
+    </>
   );
 }
 

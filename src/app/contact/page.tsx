@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const base = {
   title: "Contact | MIQAT",
   description:
-    "Questions about an order, a product or a gift? Call, WhatsApp, email or message us. We usually reply within a few hours.",
+    "Questions about an order, a watch or a gift? Call, WhatsApp, email or message us. We usually reply within a few hours.",
 };
   return { ...base, ...(await seoFor("/contact", { title: base.title, description: base.description })) };
 }
