@@ -12,7 +12,7 @@ import { ArrowRight2, Bag, HambergerMenu, Headphone, Heart, User} from "@/lib/ic
 import type { ListingCategory } from "@/lib/storefront/listing";
 
 /** DEMO (watch-only store): frames and nikahnama moved to a separate business. */
-const GIFT_PRINT_LINKS: { href: string; label: string }[] = [];
+const GIFT_PRINT_LINKS: { href: string; label: string }[] = [{ href: "/corporate-gifts", label: "Corporate gifts" }];
 
 const ACCOUNT = [
   { href: "/account", label: "My account", icon: User },

@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Add, Bag2, BagHappy, Candle, ColorSwatch, Crown1, Diamonds, DocumentText, Drop, Edit2, Gift, Heart, Moon, ShoppingBag, Star1, Watch, ArrowDown2 } from "@/lib/iconsax";
+import { Add, Bag2, BagHappy, Briefcase, Cake, Candle, ColorSwatch, Crown1, Diamonds, DocumentText, Drop, Edit2, Gift, Heart, Moon, ShoppingBag, Star1, Teacher, Watch, ArrowDown2 } from "@/lib/iconsax";
 import type { Icon } from "iconsax-react";
 import type { ListingCategory } from "@/lib/storefront/listing";
 import { useStoreConfig } from "@/components/storefront/store-config";
@@ -33,8 +33,12 @@ const MEGA_MENU: Record<string, MegaMenuEntry> = {
   },
   "gift-box": {
     subItems: [
-      { label: "Eid gift box", icon: Star1 },
-      { label: "Wedding gift box", icon: Diamonds },
+      { label: "Birthday gift", icon: Cake },
+      { label: "Anniversary gift", icon: Heart },
+      { label: "Graduation gift", icon: Teacher },
+      { label: "Eid gift", icon: Star1 },
+      { label: "Wedding gift", icon: Diamonds },
+      { label: "Corporate gifts", icon: Briefcase, href: "/corporate-gifts" },
     ],
   },
 };
