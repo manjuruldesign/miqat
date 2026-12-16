@@ -37,7 +37,7 @@ const WATCHES: DemoWatch[] = [
   {
     id: "d0d0d0d0-0000-4000-8000-000000000930",
     slug: "poedagar-p930-steel",
-    name: "Poedagar P930 Steel",
+    name: "Poedagar P930",
     subtitle: "A flat steel case that flows into its bracelet.",
     headline: "Clean lines, all steel.",
     description: "Poedagar P930 quartz watch with a steel bracelet, day and date, and a black or white dial.",
@@ -71,7 +71,7 @@ const WATCHES: DemoWatch[] = [
   {
     id: "d0d0d0d0-0000-4000-8000-000000000821",
     slug: "poedagar-821-steel-black",
-    name: "Poedagar 821 Steel, Black dial",
+    name: "Poedagar 821",
     subtitle: "A textured black dial on a steel bracelet.",
     headline: "Black dial, bright hands.",
     description: "Poedagar 821 quartz watch with a textured black dial, day and date, on a steel bracelet.",
@@ -101,7 +101,7 @@ const WATCHES: DemoWatch[] = [
   {
     id: "d0d0d0d0-0000-4000-8000-000000000908",
     slug: "poedagar-908-leather-white",
-    name: "Poedagar 908 Leather, White dial",
+    name: "Poedagar 908",
     subtitle: "A layered white dial on a leather strap.",
     headline: "A dressed-up dial.",
     description: "Poedagar 908 quartz watch with a layered white dial on a leather strap, in rose gold or silver.",
@@ -135,7 +135,7 @@ const WATCHES: DemoWatch[] = [
   {
     id: "d0d0d0d0-0000-4000-8000-000000009111",
     slug: "laurette-9111-steel-grey",
-    name: "Laurette 9111 Steel, Grey dial",
+    name: "Laurette 9111",
     subtitle: "A faceted case with a soft grey dial.",
     headline: "Sharp lines, quiet grey.",
     description: "Laurette 9111 quartz watch with a faceted case, grey dial, day and date, on a silver-tone bracelet.",
