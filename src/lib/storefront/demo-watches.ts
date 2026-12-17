@@ -12,10 +12,13 @@
 export const WATCHES_CATEGORY = { id: "98cb36a4-58b5-4eb4-ae63-3030c5dee5d8", name: "ঘড়ি", slug: "watches" };
 
 /**
- * The demo watches show on previews and local dev only. On the live site (miqat.bd) they stay
- * hidden until the real watches are published in Admin (Manjurul, Dec 17).
+ * The demo watches show everywhere, the live site included (Manjurul, Dec 17). They are not in the
+ * database, so checkout cannot take them until the real watches are published in Admin.
  */
-export const SHOW_DEMO_WATCHES = process.env.VERCEL_ENV !== "production";
+export const SHOW_DEMO_WATCHES = true;
+
+/** The design's sample review cards: previews and local dev only, never on the live site. */
+export const SHOW_SAMPLE_REVIEWS = process.env.VERCEL_ENV !== "production";
 
 /** Placeholder watches these replace. Their rows stay in the database untouched. */
 export const PLACEHOLDER_WATCH_SLUGS = ["miqat-classic-steel", "miqat-heritage-leather", "minimalist-field-watch"];

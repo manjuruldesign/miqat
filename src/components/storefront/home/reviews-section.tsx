@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SHOW_DEMO_WATCHES } from "@/lib/storefront/demo-watches";
+import { SHOW_SAMPLE_REVIEWS } from "@/lib/storefront/demo-watches";
 
 export type HomeReview = { id: string; name: string; location: string | null; rating: number; body: string };
 
@@ -15,7 +15,7 @@ const STAMPS = [
  */
 export function ReviewsSection({ reviews }: { reviews: HomeReview[] }) {
   // Demo previews show the design's sample review cards (never on the live site).
-  const demo = SHOW_DEMO_WATCHES;
+  const demo = SHOW_SAMPLE_REVIEWS;
   if (!demo && reviews.length === 0) return null;
   const shown = reviews.slice(0, 9);
 
