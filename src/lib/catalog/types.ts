@@ -20,6 +20,8 @@ export interface ProductPageContent {
   how_to_use: string[];
   returns_note: string;
   compare_at_price: number | null;
+  /** Launch offer end (ISO time). Until then the selling price is the offer and the previous price is struck through; after it, the previous price is charged. */
+  offer_ends_at: string | null;
 }
 
 export interface ProductSeo {

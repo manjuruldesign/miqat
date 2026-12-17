@@ -64,15 +64,15 @@ export function OurStory() {
   return (
     <div className="flex w-full flex-col gap-16 px-5 pb-16 pt-6 md:gap-20 md:px-10 md:pb-20 md:pt-8 lg:gap-[104px] lg:px-20 lg:pb-[104px] lg:pt-10">
       <PageHero
-        crumbs={[{ label: "হোম", href: "/" }, { label: "আমাদের গল্প" }]}
-        title="জুম্মা থেকে ঈদ, প্রতিদিনের পরিপাটি সাজ"
-        description="MIQAT যত্ন করে বাছাই করা পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স পৌঁছে দেয় সারা বাংলাদেশে।"
+        crumbs={[{ label: "Home", href: "/" }, { label: "Our story" }]}
+        title="Genuine watches, chosen with care"
+        description="MIQAT is a curated store for genuine brand watches. Every piece is checked by hand and delivered all over Bangladesh."
         image={ABOUT_IMAGES.storyHero}
-        imageAlt="কাঠের টেবিলে MIQAT পাঞ্জাবি, আতর আর ঘড়ি"
+        imageAlt="A watch from MIQAT on a wooden table"
       >
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <Link href="/search" className={btnPrimary}>
-            কালেকশন দেখুন
+            Shop the collection
             <HappyEmoji size={20} variant="Linear" />
           </Link>
         </div>
@@ -80,32 +80,32 @@ export function OurStory() {
 
       <SplitSection
         imageFirst
-        eyebrow="কেন “MIQAT”"
-        title="থেমে নিয়ত ঠিক করার জায়গা"
+        eyebrow="Why “MIQAT”"
+        title="A place to pause and set your intention"
         paragraphs={[
-          "মীকাত হলো সেই নির্ধারিত স্থান, যেখানে হজ আর উমরাহর আগে হাজিরা থামেন। ইহরাম পরেন, ধীর হন, নিয়ত নতুন করেন।",
-          "নামটা বেছেছি কারণ আমরা চাই আমাদের প্রতিটি পণ্য ছোট করে হলেও এমন কিছু করুক: জুম্মার জন্য একটা পরিপাটি পাঞ্জাবি, একটু আতর, সময় মনে করিয়ে দেওয়া একটা ঘড়ি।",
+          "Miqat is the set place where pilgrims stop before Hajj and Umrah. They put on ihram, slow down and renew their intention.",
+          "A watch does the same job every day. It keeps your time, and it reminds you that time is worth keeping well. That is why we sell watches, and why we chose the name.",
         ]}
         image={ABOUT_IMAGES.storyWhyMiqat}
-        imageAlt="জুম্মার জন্য ভাঁজ করা একটি পাঞ্জাবি"
+        imageAlt="A watch on a wrist"
       />
 
       <SplitSection
-        eyebrow="কেন শুরু করলাম"
-        title="ভরসার এক জায়গা"
+        eyebrow="Why we started"
+        title="No more guessing if it's real"
         paragraphs={[
-          "ভালো পাঞ্জাবি, খাঁটি আতর আর মানসম্মত ঘড়ি খুঁজতে প্রায়ই কয়েকটা দোকান ঘুরতে হতো, নয়তো অনলাইনে অচেনা বিক্রেতার ওপর ভরসা করতে হতো। ছবির সাথে না মেলা কাপড়। অ্যালকোহল মেশানো আতর। কয়েক দিনেই বন্ধ হয়ে যাওয়া ঘড়ি।",
-          "MIQAT শুরু হয়েছে সাতক্ষীরার শ্যামনগর থেকে, একটা সহজ ভাবনা নিয়ে: এমন এক জায়গা, যেখানে প্রতিটি পণ্য যত্ন করে বাছাই করা, সৎভাবে বর্ণনা করা আর আপনার কাছে পৌঁছানোর আগে হাতে যাচাই করা।",
+          "Buying a watch online in Bangladesh often means guessing. Is it the real brand? Does it look like the photo? Will it still run next month?",
+          "MIQAT started in Shyamnagar, Satkhira, with a simple idea: a short list of genuine watches, described honestly and checked by hand before they reach you.",
         ]}
         image={ABOUT_IMAGES.storyWhyStarted}
-        imageAlt="MIQAT গিফট বক্স"
+        imageAlt="A watch in the MIQAT gift box"
       />
 
       {/* What we stand for */}
       <section className="flex w-full flex-col items-center gap-8 md:gap-10">
         <div className="flex flex-col items-center gap-3 text-center">
-          <Eyebrow>আমাদের মূল্যবোধ</Eyebrow>
-          <h2 className={h2}>আমরা যা মেনে চলি</h2>
+          <Eyebrow>Our values</Eyebrow>
+          <h2 className={h2}>What we stand by</h2>
         </div>
         <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {STORY_VALUES.map((v) => {
@@ -127,14 +127,14 @@ export function OurStory() {
       <section className="flex w-full flex-col gap-6 md:gap-8">
         <div className="flex w-full items-end justify-between gap-4">
           <div className="flex flex-col items-start gap-3">
-            <Eyebrow>কালেকশন</Eyebrow>
-            <h2 className={h2}>আমাদের পণ্য</h2>
+            <Eyebrow>Collection</Eyebrow>
+            <h2 className={h2}>What we sell</h2>
           </div>
           <Link
             href="/search"
             className="shrink-0 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] underline underline-offset-2 hover:text-[var(--color-brand-background,#89122e)]"
           >
-            সব দেখুন
+            See all
           </Link>
         </div>
         <div className="grid w-full grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-4 md:gap-4 lg:grid-cols-4">
@@ -158,8 +158,8 @@ export function OurStory() {
       {/* How an order reaches you */}
       <section className="flex w-full flex-col gap-8 rounded-[20px] bg-[#fdf1f4] p-6 md:gap-10 md:rounded-[24px] md:p-10 lg:p-14">
         <div className="flex flex-col items-start gap-3">
-          <Eyebrow>আমাদের থেকে আপনার কাছে</Eyebrow>
-          <h2 className={h2}>অর্ডার যেভাবে পৌঁছায়</h2>
+          <Eyebrow>From us to you</Eyebrow>
+          <h2 className={h2}>How your order reaches you</h2>
         </div>
         <ol className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {STORY_STEPS.map((s, i) => {
@@ -188,13 +188,13 @@ export function OurStory() {
       <section className="flex w-full flex-col items-center gap-5 rounded-[20px] bg-[linear-gradient(90deg,#210517_0%,#33081c_100%)] px-6 py-14 text-center md:rounded-[24px] md:px-16 md:py-20 lg:px-[120px]">
         <Moon size={32} variant="Linear" className="text-[#e7c15c]" />
         <blockquote className="font-display text-[24px] font-medium leading-8 tracking-[-0.1px] text-white md:text-[30px] md:leading-[38px] lg:text-[36px] lg:leading-[44px]">
-          “আল্লাহর কাছে সবচেয়ে প্রিয় আমল সেটাই, যা নিয়মিত করা হয়, যদিও তা অল্প হয়।”
+          “The deeds most loved by Allah are those done regularly, even if they are small.”
         </blockquote>
         <cite className="text-base font-medium not-italic leading-6 tracking-[-0.1px] text-[#e7c15c]">
-          সহিহ বুখারি ৬৪৬৪
+          Sahih al-Bukhari 6464
         </cite>
         <p className="text-base leading-7 tracking-[-0.1px] text-white md:text-lg">
-          MIQAT-এর পেছনের ভাবনাও এটাই: ছোট, নিয়মিত অভ্যাস।
+          We think about time the same way: small moments, kept well.
         </p>
       </section>
 
@@ -202,20 +202,20 @@ export function OurStory() {
       <section className="flex w-full flex-col items-start gap-6 rounded-[20px] border border-[#e1e4ea] p-6 md:rounded-[24px] md:p-10 lg:flex-row lg:items-center lg:justify-between lg:px-14 lg:py-12">
         <div className="flex max-w-[620px] flex-col gap-2 tracking-[-0.1px]">
           <h2 className="font-display text-[26px] font-medium leading-[34px] text-[#181b25] md:text-[30px] md:leading-[38px]">
-            ছোট কিছু দিয়ে শুরু করুন
+            Find your next watch
           </h2>
           <p className={lead}>
-            কালেকশন দেখুন, অথবা নতুন পণ্য আর অফারের খবর পেতে অ্যাকাউন্ট খুলুন।
+            Browse the collection, or create an account to hear about new arrivals first.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href="/signup" className={btnSecondary}>
-            অ্যাকাউন্ট খুলুন
+            Create account
             <ArrowRight2 data-motion="slide" size={20} variant="Linear" />
           </Link>
           <Link href="/search" className={btnPrimary}>
             <ShoppingCart size={20} variant="Linear" />
-            কালেকশন দেখুন
+            Shop the collection
           </Link>
         </div>
       </section>

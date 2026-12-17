@@ -3,8 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Add, Bag2, BagHappy, Candle, ColorSwatch, Crown1, Diamonds, DocumentText, Drop, Edit2, Gift, Heart, Moon, ShoppingBag, Star1, Watch, ArrowDown2 } from "@/lib/iconsax";
-import { CUSTOM_FRAME_LABEL, CUSTOM_FRAME_PATH, NIKAHNAMA_LABEL, NIKAHNAMA_PATH } from "@/lib/storefront/custom-frames-shared";
+import { Add, Bag2, BagHappy, Briefcase, Cake, Candle, ColorSwatch, Crown1, Diamonds, DocumentText, Drop, Edit2, Gift, Heart, Moon, ShoppingBag, Star1, Teacher, Watch, ArrowDown2 } from "@/lib/iconsax";
 import type { Icon } from "iconsax-react";
 import type { ListingCategory } from "@/lib/storefront/listing";
 import { useStoreConfig } from "@/components/storefront/store-config";
@@ -24,39 +23,22 @@ type MegaMenuEntry = {
  * category in Admin → Products → Store menu ("Dropdown"); otherwise the header shows a plain link.
  */
 const MEGA_MENU: Record<string, MegaMenuEntry> = {
-  panjabi: {
-    subItems: [
-      { label: "ঈদ কালেকশন", icon: Star1 },
-      { label: "প্রতিদিনের পাঞ্জাবি", icon: ShoppingBag },
-      { label: "প্রিমিয়াম পাঞ্জাবি", icon: Crown1 },
-      { label: "বিয়ের পাঞ্জাবি", icon: Diamonds },
-      { label: "বাচ্চাদের পাঞ্জাবি", icon: Bag2 },
-    ],
-  },
   watches: {
     subItems: [
-      { label: "স্টিল বেল্ট", icon: Watch },
-      { label: "লেদার বেল্ট", icon: ColorSwatch },
-      { label: "মিনিমাল ঘড়ি", icon: Diamonds },
-      { label: "ঘড়ির গিফট সেট", icon: Gift },
-    ],
-  },
-  attar: {
-    subItems: [
-      { label: "উদ আতর", icon: Drop },
-      { label: "ফ্লোরাল আতর", icon: Candle },
-      { label: "মাস্ক আতর", icon: Moon },
-      { label: "আতর গিফট সেট", icon: Gift },
+      { label: "Steel strap", icon: Watch },
+      { label: "Leather strap", icon: ColorSwatch },
+      { label: "Minimal watches", icon: Diamonds },
+      { label: "Watch gift sets", icon: Gift },
     ],
   },
   "gift-box": {
     subItems: [
-      { label: CUSTOM_FRAME_LABEL, icon: Edit2, href: CUSTOM_FRAME_PATH },
-      { label: NIKAHNAMA_LABEL, icon: DocumentText, href: NIKAHNAMA_PATH },
-      { label: "ঈদ গিফট বক্স", icon: Star1 },
-      { label: "বিয়ের গিফট বক্স", icon: Diamonds },
-      { label: "পাঞ্জাবি + ঘড়ি কম্বো", icon: Gift },
-      { label: "আতর কম্বো", icon: Drop },
+      { label: "Birthday gift", icon: Cake },
+      { label: "Anniversary gift", icon: Heart },
+      { label: "Graduation gift", icon: Teacher },
+      { label: "Eid gift", icon: Star1 },
+      { label: "Wedding gift", icon: Diamonds },
+      { label: "Corporate gifts", icon: Briefcase, href: "/corporate-gifts" },
     ],
   },
 };

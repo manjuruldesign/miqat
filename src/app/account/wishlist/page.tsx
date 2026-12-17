@@ -9,7 +9,7 @@ export default async function WishlistPage() {
   const products = await getActiveProducts(supabase, WISHLIST_COUNT);
   return (
     <>
-      <PageHeader title="উইশলিস্ট" subtitle="পরে কেনার জন্য সেভ করা পণ্য, ছাড় এলে জানাব।" />
+      <PageHeader title="Wishlist" subtitle="Saved for later. We'll let you know when the price drops." />
       <div className="grid w-full grid-cols-2 gap-4 md:grid-cols-3">
         {products.map((p) => (
           <Link
@@ -29,7 +29,7 @@ export default async function WishlistPage() {
                 )}
               </p>
               <p className={`text-xs ${p.inStock ? "text-[#1d4b03]" : "text-[#717784]"}`}>
-                {p.inStock ? "স্টকে আছে" : "স্টকে নেই"}
+                {p.inStock ? "In stock" : "Out of stock"}
               </p>
             </div>
           </Link>

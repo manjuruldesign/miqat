@@ -3,27 +3,43 @@
 export type HomeSectionKey =
   | "hero"
   | "categories"
-  | "picks"
+  | "why"
+  | "giftbox"
   | "moments"
+  | "delivery"
+  | "stories"
+  | "faq"
+  | "picks"
   | "seasonal"
   | "curated"
   | "membership"
   | "bundles"
-  | "stories"
-  | "giftbox";
+  | "more"
+  | "occasions"
+  | "corporate";
 
+/** Listed in homepage order. */
 export const HOME_SECTION_INFO: Record<HomeSectionKey, { label: string; source: string; detail: string }> = {
-  hero: { label: "Hero", source: "Homepage", detail: "Heading, intro, button and photo" },
-  categories: { label: "Featured categories", source: "Catalog", detail: "Category tiles" },
-  picks: { label: "This week's picks", source: "Catalog", detail: "Products picked by hand" },
-  moments: { label: "Shop by moment", source: "Built-in", detail: "Jumu'ah, Eid, wedding, gifting…" },
+  hero: { label: "Hero", source: "Built-in", detail: "Six banner slider and the promise strip" },
+  categories: { label: "Top collections", source: "Catalog", detail: "Three watches in stock" },
+  delivery: { label: "Delivery timeline", source: "Built-in", detail: "Order, courier and doorstep dates" },
+  more: { label: "See more watches", source: "Catalog", detail: "The next six watches in stock" },
+  occasions: { label: "Gift occasions", source: "Built-in", detail: "Graduation, Eid, wedding, anniversary, birthday" },
+  stories: { label: "Customer reviews", source: "Reviews", detail: "Approved watch reviews; hidden until there is one" },
+  faq: { label: "Short FAQ", source: "Built-in", detail: "Five questions and a WhatsApp card" },
+  corporate: { label: "Corporate gifting", source: "Built-in", detail: "Bulk quote banner" },
+  why: { label: "Why Miqat", source: "Built-in", detail: "Genuine, checked by hand, pay at your door" },
+  giftbox: { label: "Gift box banner", source: "Banners", detail: "Full-width photo banner" },
+  moments: { label: "Gift occasion cards", source: "Built-in", detail: "Eid, wedding, every day" },
+  picks: { label: "Strap explorer", source: "Catalog", detail: "Watches by strap" },
   seasonal: { label: "Seasonal banner", source: "Banners", detail: "Countdown campaign (Eid)" },
-  curated: { label: "Curated for you", source: "Catalog", detail: "Products picked by hand" },
+  curated: { label: "Everyday picks", source: "Catalog", detail: "Products picked by hand" },
   membership: { label: "Membership", source: "Built-in", detail: "MIQAT points explainer" },
   bundles: { label: "Bundles", source: "Catalog", detail: "Bundle products" },
-  stories: { label: "Customer experiences", source: "Built-in", detail: "Customer stories" },
-  giftbox: { label: "Gift box banner", source: "Banners", detail: "Full-width photo banner" },
 };
+
+/** Sections that start hidden on the homepage (they can be turned on in Admin → Content). */
+const HIDDEN_BY_DEFAULT = new Set<HomeSectionKey>(["why", "giftbox", "moments", "picks", "seasonal", "curated", "membership", "bundles"]);
 
 export interface HomepageContent {
   sections: { key: HomeSectionKey; visible: boolean }[];
@@ -93,33 +109,29 @@ export type ContentKey = keyof ContentMap;
 
 export const DEFAULT_CONTENT: ContentMap = {
   homepage: {
-    // Membership (points) and sample customer stories stay hidden until they are real.
-    sections: (Object.keys(HOME_SECTION_INFO) as HomeSectionKey[]).map((key) => ({ key, visible: key !== "membership" && key !== "stories" })),
+    // Membership (points) stays hidden until it is real; the strap explorer, Eid banner and Everyday picks are off for now.
+    sections: (Object.keys(HOME_SECTION_INFO) as HomeSectionKey[]).map((key) => ({ key, visible: !HIDDEN_BY_DEFAULT.has(key) })),
     hero: {
-      heading: "জুম্মা থেকে ঈদ,\nআপনার পরিপাটি সাজ।",
-      subheading: "পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স। যত্ন করে বাছাই করা, হাতে যাচাই করে পাঠানো।",
-      cta_label: "কালেকশন দেখুন",
-      cta_href: "/search",
-      image_url: "/home/hero-model.png",
-      image_alt: "মেরুন MIQAT পাঞ্জাবি পরে চামড়ার চেয়ারে বসা একজন",
+      heading: "Time, chosen\nwith care.",
+      subheading: "A curated store of genuine watches, checked by hand before they ship.",
+      cta_label: "Shop watches",
+      cta_href: "/category/watches",
+      image_url: "/demo/hero-watch-1.png",
+      image_alt: "A steel watch on a black leather strap",
     },
-    category_slugs: ["panjabi", "watches", "attar", "gift-box"],
-    picks_slugs: ["charcoal-everyday-panjabi", "miqat-classic-steel", "oud-al-layl-attar-6ml", "signature-gift-box", "cream-everyday-panjabi"],
+    category_slugs: ["watches", "gift-box"],
+    picks_slugs: ["poedagar-p930-steel", "poedagar-821-steel-black", "poedagar-908-leather-white", "signature-gift-box"],
     curated_slugs: [
-      "miqat-heritage-leather",
-      "fresh-attar-daytime",
-      "the-fragrance-duo-bundle",
-      "minimalist-field-watch",
-      "cream-everyday-panjabi",
-      "oud-al-layl-attar-6ml",
-      "charcoal-everyday-panjabi",
+      "poedagar-908-leather-white",
+      "poedagar-821-steel-black",
+      "poedagar-p930-steel",
       "signature-gift-box",
     ],
   },
   announcement: {
     enabled: true,
-    badge: "নতুন",
-    text: "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি",
+    badge: "New",
+    text: "Cash on delivery all over Bangladesh | Free delivery when you buy 2 watches | 12-month warranty on every watch",
     link: "",
     starts_at: null,
     ends_at: null,
@@ -127,26 +139,26 @@ export const DEFAULT_CONTENT: ContentMap = {
   banners: {
     seasonal: {
       enabled: true,
-      eyebrow: "ঈদ কালেকশন ১৪৪৮",
-      heading: "ঈদের পাঞ্জাবি, আগেভাগেই বেছে নিন।",
-      body: "নতুন পাঞ্জাবি, মানানসই আতর আর ঘড়ি, ভিড়ের আগেই অর্ডার করুন, সময়মতো হাতে পান।",
-      cta_label: "ঈদ কালেকশন দেখুন",
+      eyebrow: "Eid collection 1448",
+      heading: "Pick your Eid watch early.",
+      body: "Order before the rush and get it in time for Eid.",
+      cta_label: "Shop the Eid collection",
       cta_href: "/search?moment=eid",
-      image_url: "",
-      image_alt: "",
+      image_url: "/home/eid-watch-banner.jpg",
+      image_alt: "A brass watch under a crescent moon and Eid lanterns",
       starts_at: null,
       ends_at: null,
       countdown_to: null,
     },
     giftbox: {
       enabled: true,
-      eyebrow: "ভালোবাসায় মোড়ানো উপহার",
-      heading: "এমন উপহার দিন, যা মনে থাকে।",
-      body: "আতর, ঘড়ি আর পাঞ্জাবি দিয়ে সাজানো সেট। আমাদের সিগনেচার বক্সে হাতে প্যাক করা, দেওয়ার জন্য তৈরি। বিয়ের উপহারে নিকাহনামাও যোগ করা যায়।",
-      cta_label: "গিফট বক্স দেখুন",
+      eyebrow: "Gifts wrapped with love",
+      heading: "Give a gift they remember.",
+      body: "A watch in our signature box, packed by hand and ready to give.",
+      cta_label: "See gift boxes",
       cta_href: "/category/gift-box",
       image_url: "/home/gift-box-banner.jpg",
-      image_alt: "ক্রিম রঙের ফিতা বাঁধা একটি মেরুন MIQAT গিফট বক্স",
+      image_alt: "A maroon MIQAT gift box tied with a cream ribbon",
       starts_at: null,
       ends_at: null,
     },
@@ -157,15 +169,15 @@ export const DEFAULT_CONTENT: ContentMap = {
 
 /** Storefront pages whose search title/description can be set from Content → Pages & SEO. */
 export const SITE_PAGES: { path: string; name: string; type: string; defaultTitle: string; defaultDescription: string }[] = [
-  { path: "/", name: "Homepage", type: "Home", defaultTitle: "MIQAT | পাঞ্জাবি, ঘড়ি, আতর ও গিফট বক্স", defaultDescription: "পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স, সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।" },
-  { path: "/search", name: "Shop all", type: "Catalog", defaultTitle: "সব পণ্য | MIQAT", defaultDescription: "" },
-  { path: "/our-story", name: "Our story", type: "Brand page", defaultTitle: "আমাদের গল্প | MIQAT", defaultDescription: "MIQAT যত্ন করে বাছাই করা পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স পৌঁছে দেয় সারা বাংলাদেশে।" },
+  { path: "/", name: "Homepage", type: "Home", defaultTitle: "MIQAT | Genuine watches, chosen with care", defaultDescription: "A curated store of genuine watches. Cash on delivery all over Bangladesh." },
+  { path: "/search", name: "Shop all", type: "Catalog", defaultTitle: "Shop all | MIQAT", defaultDescription: "" },
+  { path: "/our-story", name: "Our story", type: "Brand page", defaultTitle: "Our story | MIQAT", defaultDescription: "MIQAT brings carefully chosen genuine watches to every part of Bangladesh." },
   { path: "/journal", name: "Journal", type: "Brand page", defaultTitle: "Journal | MIQAT", defaultDescription: "Reading lists, guides and gentle reminders for living your faith a little more fully, every day." },
-  { path: "/faqs", name: "FAQs", type: "Help", defaultTitle: "সাধারণ জিজ্ঞাসা | MIQAT", defaultDescription: "অর্ডার, ডেলিভারি, পেমেন্ট আর রিটার্ন নিয়ে দ্রুত উত্তর।" },
-  { path: "/contact", name: "Contact", type: "Help", defaultTitle: "যোগাযোগ | MIQAT", defaultDescription: "অর্ডার, পণ্য বা উপহার নিয়ে প্রশ্ন? কল, হোয়াটসঅ্যাপ, ইমেইল বা মেসেজ করুন।" },
-  { path: "/returns-exchanges", name: "Returns & exchanges", type: "Policy", defaultTitle: "রিটার্ন ও এক্সচেঞ্জ | MIQAT", defaultDescription: "" },
-  { path: "/privacy-policy", name: "Privacy policy", type: "Policy", defaultTitle: "প্রাইভেসি পলিসি | MIQAT", defaultDescription: "" },
-  { path: "/terms", name: "Terms & conditions", type: "Policy", defaultTitle: "শর্তাবলি | MIQAT", defaultDescription: "" },
+  { path: "/faqs", name: "FAQs", type: "Help", defaultTitle: "FAQs | MIQAT", defaultDescription: "Quick answers on orders, delivery, payment and returns." },
+  { path: "/contact", name: "Contact", type: "Help", defaultTitle: "Contact | MIQAT", defaultDescription: "Questions about an order, a product or a gift? Call, WhatsApp, email or message us." },
+  { path: "/returns-exchanges", name: "Returns & exchanges", type: "Policy", defaultTitle: "Returns & exchanges | MIQAT", defaultDescription: "" },
+  { path: "/privacy-policy", name: "Privacy policy", type: "Policy", defaultTitle: "Privacy policy | MIQAT", defaultDescription: "" },
+  { path: "/terms", name: "Terms & conditions", type: "Policy", defaultTitle: "Terms & conditions | MIQAT", defaultDescription: "" },
 ];
 
 export function contentWithDefaults<K extends ContentKey>(key: K, stored: unknown): ContentMap[K] {
@@ -176,7 +188,7 @@ export function contentWithDefaults<K extends ContentKey>(key: K, stored: unknow
     const known = new Set(Object.keys(HOME_SECTION_INFO));
     const sections = (s.sections ?? []).filter((x) => known.has(x.key));
     // Any section added to the site later is appended so it never silently disappears.
-    for (const k of Object.keys(HOME_SECTION_INFO) as HomeSectionKey[]) if (!sections.some((x) => x.key === k)) sections.push({ key: k, visible: true });
+    for (const k of Object.keys(HOME_SECTION_INFO) as HomeSectionKey[]) if (!sections.some((x) => x.key === k)) sections.push({ key: k, visible: !HIDDEN_BY_DEFAULT.has(k) });
     const b = base as HomepageContent;
     return { ...b, ...s, sections, hero: { ...b.hero, ...(s.hero ?? {}) } } as ContentMap[K];
   }

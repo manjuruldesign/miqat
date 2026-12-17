@@ -2,6 +2,7 @@
 
 import { createContext, useContext } from "react";
 import { DEFAULT_STORE_CONFIG, type StoreConfig } from "@/lib/settings/types";
+import { FREE_DELIVERY_WATCHES } from "@/lib/storefront/bag";
 
 const StoreConfigContext = createContext<StoreConfig>(DEFAULT_STORE_CONFIG);
 
@@ -12,17 +13,17 @@ export function StoreConfigProvider({ value, children }: { value: StoreConfig; c
 
 export const useStoreConfig = () => useContext(StoreConfigContext);
 
-const ZONE_LABEL_BN: Record<string, string> = { inside: "ঢাকার ভেতরে", outside: "ঢাকার বাইরে" };
+const ZONE_LABEL_BN: Record<string, string> = { inside: "Inside Dhaka", outside: "Outside Dhaka" };
 
 /** Delivery + points helpers driven by Admin → Settings. Mirrors the order function's maths. */
 export function useDeliveryRules() {
   const { delivery, loyalty, payments } = useContext(StoreConfigContext);
   const zones = delivery.zones.filter((z) => z.active);
-  // Zone names stay English in Admin (and on order notes); shoppers see them in Bangla.
+  // Zone names stay English in Admin (and on order notes); shoppers see them in plain words.
   const active = zones.length ? zones : DEFAULT_STORE_CONFIG.delivery.zones;
-  // One fee everywhere (MIQAT ships from Khulna): show a single "সারা বাংলাদেশ" zone instead of Dhaka / outside.
+  // One fee everywhere (MIQAT ships from Khulna): show a single "All of Bangladesh" zone instead of Dhaka / outside.
   const flat = active.every((z) => z.fee === active[0].fee && z.eta_min === active[0].eta_min && z.eta_max === active[0].eta_max);
-  const list = active.map((z) => ({ ...z, label: flat ? "সারা বাংলাদেশ" : ZONE_LABEL_BN[z.key] ?? z.label }));
+  const list = active.map((z) => ({ ...z, label: flat ? "All of Bangladesh" : ZONE_LABEL_BN[z.key] ?? z.label }));
   const zoneFor = (key: string) => list.find((z) => z.key === key) ?? list[0];
   const freeMin = delivery.free_delivery_min;
   const freeZones = list.filter((z) => z.free_eligible);
@@ -36,10 +37,13 @@ export function useDeliveryRules() {
     validZone: (key: string) => zoneFor(key).key,
     freeMin,
     /** e.g. "Inside Dhaka" — where free delivery applies. */
-    freeLabel: flat ? "সারা বাংলাদেশ" : freeZones.map((z) => z.label).join(" বা "),
+    freeLabel: flat ? "All of Bangladesh" : freeZones.map((z) => z.label).join(" or "),
     hasFreeDelivery: freeMin > 0 && freeZones.length > 0,
-    fee: (key: string, subtotal: number) => {
+    /** Watches needed for free delivery. */
+    freeWatches: FREE_DELIVERY_WATCHES,
+    fee: (key: string, subtotal: number, watches = 0) => {
       const z = zoneFor(key);
+      if (watches >= FREE_DELIVERY_WATCHES) return 0;
       return z.free_eligible && freeMin > 0 && subtotal >= freeMin ? 0 : z.fee;
     },
     eta: (key: string) => {

@@ -2,6 +2,7 @@ import { getCategoriesCached, getShopCatalogCached } from "@/lib/storefront/cach
 import { sharingImageFor, sharingMeta } from "@/lib/content/store";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { isHiddenCategory } from "@/lib/storefront/hidden-categories";
 import { createClient } from "@/lib/supabase/server";
 import { CATEGORY_LABEL } from "@/lib/storefront/shop-catalog";
 import { Navbar } from "@/components/storefront/navbar";
@@ -10,11 +11,11 @@ import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
 import { ShopPromoBanner } from "@/components/storefront/shop/shop-promo-banner";
 import { ShopExplorer } from "@/components/storefront/shop/shop-explorer";
 
-type Params = { sort?: string; page?: string; moment?: string; offer?: string };
+type Params = { sort?: string; page?: string; moment?: string; offer?: string; strap?: string };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const title = `${CATEGORY_LABEL[slug] ?? "পণ্য"} | MIQAT`;
+  const title = `${CATEGORY_LABEL[slug] ?? "Products"} | MIQAT`;
   return { title, ...(await sharingMeta(`/category/${slug}`, { title }, await sharingImageFor("/search"))) };
 }
 
@@ -31,7 +32,7 @@ export default async function CategoryPage({
   const supabase = await createClient();
 
   const { data: category } = await supabase.from("categories").select("id, name, slug, description").eq("slug", slug).maybeSingle();
-  if (!category) notFound();
+  if (!category || isHiddenCategory(category.slug)) notFound();
 
   const [categories, catalog] = await Promise.all([getCategoriesCached(), getShopCatalogCached()]);
   const label = CATEGORY_LABEL[category.slug] ?? category.name;
@@ -47,7 +48,7 @@ export default async function CategoryPage({
             catalog={catalog}
             title={label}
             subtitle={category.description ?? undefined}
-            initial={{ category: category.slug, sort: sp.sort, moment: sp.moment, offer: sp.offer, page: Number(sp.page) || 1 }}
+            initial={{ category: category.slug, sort: sp.sort, moment: sp.moment, offer: sp.offer, strap: sp.strap, page: Number(sp.page) || 1 }}
           />
         </div>
         <GiftBoxBanner />

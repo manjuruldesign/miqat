@@ -5,10 +5,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { addToCart } from "@/components/storefront/bag-store";
 import { ProductQuickActions } from "@/components/storefront/product/product-quick-actions";
-import { Add, Minus, Money, Refresh2, Truck } from "@/lib/iconsax";
+import { Add, Minus, Money, Truck } from "@/lib/iconsax";
 import { AddedToCartModal, type AddedItem } from "@/components/storefront/product/bag-modals";
 import type { ProductDetail } from "@/lib/storefront/listing";
 import { useDeliveryRules, useStoreConfig } from "@/components/storefront/store-config";
+import { LAUNCH_OFFER_LABEL, offerEndLabel } from "@/lib/storefront/offers";
 
 const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
@@ -24,7 +25,6 @@ const stepBtn =
 export function ProductPurchasePanel({
   product,
   subtitle,
-  returnsNote,
   image,
   rating,
 }: {
@@ -50,7 +50,7 @@ export function ProductPurchasePanel({
     if (!variant || price === null) return false;
     const [base] = product.name.split(" · ");
     const label = variant.label && variant.label !== "Default" ? variant.label : "";
-    addToCart({ slug: product.slug, name: base, variant: label, price, compareAt: product.compareAtPrice, image }, quantity);
+    addToCart({ slug: product.slug, name: base, variant: label, price, compareAt: product.compareAtPrice, image, category: product.categorySlug }, quantity);
     setAdded({ name: base, meta: label, qty: quantity, price, compareAt: product.compareAtPrice, image });
     return true;
   }
@@ -63,48 +63,53 @@ export function ProductPurchasePanel({
     if (!variant || price === null) return;
     const [base] = product.name.split(" · ");
     const label = variant.label && variant.label !== "Default" ? variant.label : "";
-    addToCart({ slug: product.slug, name: base, variant: label, price, compareAt: product.compareAtPrice, image }, quantity);
+    addToCart({ slug: product.slug, name: base, variant: label, price, compareAt: product.compareAtPrice, image, category: product.categorySlug }, quantity);
     router.push("/checkout");
   }
 
   const waNumber = (business.whatsapp || "+880 1848-302978").replace(/\D/g, "").replace(/^0/, "880");
   const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
-    `আসসালামু আলাইকুম, আমি ${product.name.split(" · ")[0]} সম্পর্কে জানতে চাই`
+    `Assalamu alaikum, I'd like to know about ${product.name.split(" · ")[0]}`
   )}`;
 
   const showSizes = product.variants.length > 1 || (product.variants[0] && product.variants[0].label !== "Default");
 
   const rules = useDeliveryRules();
   const deliveryText = rules.flat
-    ? `সারা বাংলাদেশে ${bdt(rules.flatFee)}`
+    ? `${bdt(rules.flatFee)} all over Bangladesh`
     : rules.zones.map((z) => `${z.label} ${bdt(z.fee)}`).join(" · ");
   const trust = [
-    { Icon: Truck, title: `${rules.eta(rules.zones[0]?.key ?? "inside")} দিনে ডেলিভারি`, text: deliveryText },
-    { Icon: Money, title: "ক্যাশ অন ডেলিভারি", text: "পণ্য হাতে পেয়ে টাকা দিন" },
-    { Icon: Refresh2, title: "৭ দিনে সহজ রিটার্ন", text: returnsNote },
+    { Icon: Truck, title: `Delivery in ${rules.eta(rules.zones[0]?.key ?? "inside")} days`, text: deliveryText },
+    { Icon: Money, title: "Cash on delivery", text: "Pay when it reaches you" },
+  ];
+  const isWatch = product.categorySlug === "watches";
+  const bundles = [
+    { qty: 1, label: "1 watch" },
+    { qty: rules.freeWatches, label: `${rules.freeWatches} watches` },
   ];
   // What the options are: strap for watches, size for panjabi and attar.
-  const optionLabel = product.categorySlug === "watches" ? "স্ট্র্যাপ" : product.categorySlug === "panjabi" || product.categorySlug === "attar" ? "সাইজ" : "ধরন";
+  const optionLabel = product.categorySlug === "watches" ? "Strap" : product.categorySlug === "panjabi" || product.categorySlug === "attar" ? "Size" : "Type";
 
   const stepper = (
     <div className="flex h-12 w-[148px] shrink-0 items-center justify-between rounded-full border border-[#e1e4ea] bg-white p-1">
-      <button type="button" aria-label="পরিমাণ কমান" disabled={quantity <= 1} onClick={() => setQuantity((q) => Math.max(1, q - 1))} className={stepBtn}>
+      <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1} onClick={() => setQuantity((q) => Math.max(1, q - 1))} className={stepBtn}>
         <Minus size={20} variant="Linear" color="currentColor" />
       </button>
       <span aria-live="polite" className="text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25]">
         {String(quantity).padStart(2, "0")}
       </span>
-      <button type="button" aria-label="পরিমাণ বাড়ান" disabled={quantity >= 20} onClick={() => setQuantity((q) => Math.min(20, q + 1))} className={stepBtn}>
+      <button type="button" aria-label="Increase quantity" disabled={quantity >= 20} onClick={() => setQuantity((q) => Math.min(20, q + 1))} className={stepBtn}>
         <Add size={20} variant="Linear" color="currentColor" />
       </button>
     </div>
   );
 
   return (
+    <>
     <div className="flex w-full min-w-0 flex-col gap-4 overflow-hidden rounded-[32px] border border-[#f2f5f8] bg-[linear-gradient(180deg,rgba(255,245,240,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] p-2">
-      <div className="flex flex-col gap-4 px-3 pt-3 md:px-6 md:pt-6">
+      <div className="-mb-2 flex flex-col gap-4 px-3 pt-3 md:px-6 md:pt-6">
         <div className="flex items-start gap-4">
-          <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
             <div className="flex flex-col gap-1 tracking-[-0.1px]">
               <h1 className="text-2xl font-medium leading-8 text-[#181b25] md:text-[28px] md:leading-9">{product.name}</h1>
               {subtitle && <p className="text-sm leading-5 text-[#525866] md:text-base md:leading-6">{subtitle}</p>}
@@ -113,14 +118,20 @@ export function ProductPurchasePanel({
               <a href="#reviews" className="flex items-center gap-2 text-sm tracking-[-0.1px]">
                 <StarRating value={rating.average} size={18} gap={2} />
                 <span className="leading-5 text-[#717784]">
-                  <span className="font-medium text-[#181b25]">{rating.average.toFixed(1)}</span> · {rating.count}টি রিভিউ
+                  <span className="font-medium text-[#181b25]">{rating.average.toFixed(1)}</span> · {rating.count} {rating.count === 1 ? "review" : "reviews"}
                 </span>
               </a>
             )}
             <div className="flex flex-wrap items-center gap-x-3 tracking-[-0.1px]">
               <span className="text-[28px] font-medium leading-9 text-[#d54033]">{price !== null ? bdt(price) : "-"}</span>
               {onSale && <s className="text-lg leading-7 text-[#99a0ae]">{bdt(product.compareAtPrice!)}</s>}
+              {onSale && product.offerEndsAt && (
+                <span className="rounded-full bg-[#89122e] px-3 py-1 text-xs font-medium text-white">{LAUNCH_OFFER_LABEL}</span>
+              )}
             </div>
+            {onSale && product.offerEndsAt && (
+              <p className="text-sm leading-5 text-[#525866]">Offer ends {offerEndLabel(product.offerEndsAt)}, then the regular price returns.</p>
+            )}
           </div>
           {/* On mobile these float on the photo instead (see ProductGallery actions). */}
           <div className="hidden lg:flex">
@@ -137,7 +148,7 @@ export function ProductPurchasePanel({
           {showSizes && (
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">{optionLabel}:</span>
-              <div role="radiogroup" aria-label={optionLabel} className="flex flex-wrap gap-2">
+              <div role="radiogroup" aria-label={optionLabel} className="grid grid-cols-2 gap-2">
                 {product.variants.map((v) => {
                   const on = v.id === variant?.id;
                   return (
@@ -147,9 +158,13 @@ export function ProductPurchasePanel({
                       role="radio"
                       aria-checked={on}
                       disabled={!v.inStock}
-                      onClick={() => setActiveVariant(v.id)}
-                      className={`flex h-12 min-w-[76px] items-center gap-2 whitespace-nowrap rounded-full bg-white pl-3 pr-4 text-sm font-medium tracking-[-0.1px] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-                        on ? "border-[1.5px] border-[#89122e] text-[#750d2e]" : "border border-[#e1e4ea] text-[#181b25] hover:border-[#cacfd8]"
+                      onClick={() => {
+                        setActiveVariant(v.id);
+                        // The gallery shows this option's photo, when it has one.
+                        window.dispatchEvent(new CustomEvent("miqat:variant", { detail: v.id }));
+                      }}
+                      className={`flex min-h-14 items-center gap-2 rounded-[20px] bg-white px-4 py-3 text-left text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+                        on ? "border-[1.5px] border-[#89122e]" : "border border-[#e1e4ea] hover:border-[#cacfd8]"
                       }`}
                     >
                       <span
@@ -159,18 +174,62 @@ export function ProductPurchasePanel({
                         {on && <span className="size-2 rounded-full bg-[#89122e]" />}
                       </span>
                       {v.label}
-                      {!v.inStock && <span className="text-xs text-[#717784]">স্টক শেষ</span>}
+                      {!v.inStock && <span className="ml-auto text-xs text-[#717784]">Sold out</span>}
                     </button>
                   );
                 })}
               </div>
             </div>
           )}
-          <div className="flex flex-col gap-2">
-            <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">পরিমাণ:</span>
-            {stepper}
-          </div>
+          {!isWatch && (
+            <div className="flex flex-col gap-2">
+              <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">Quantity:</span>
+              {stepper}
+            </div>
+          )}
         </div>
+
+        {/* Watches: bundle picker in place of the quantity stepper */}
+        {isWatch && (
+          <div className="flex flex-col gap-2">
+            <span className="text-sm leading-5 tracking-[-0.1px] text-[#717784]">Bundle and save:</span>
+            <div role="radiogroup" aria-label="Bundle and save" className="grid grid-cols-2 gap-2">
+              {bundles.map((b) => {
+                const on = quantity === b.qty;
+                return (
+                  <button
+                    key={b.qty}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    onClick={() => setQuantity(b.qty)}
+                    className={`flex min-h-[88px] flex-col items-start gap-2 rounded-[20px] bg-white p-4 text-left transition-colors ${
+                      on ? "border-[1.5px] border-[#89122e]" : "border border-[#e1e4ea] hover:border-[#cacfd8]"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2 text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25]">
+                      <span
+                        aria-hidden
+                        className={`flex size-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px] ${on ? "border-[#89122e]" : "border-[#cacfd8]"}`}
+                      >
+                        {on && <span className="size-2 rounded-full bg-[#89122e]" />}
+                      </span>
+                      {b.label}
+                    </span>
+                    {b.qty === 1 ? (
+                      <span className="text-sm leading-5 text-[#717784]">Standard price</span>
+                    ) : (
+                      <span className="flex items-center gap-1.5 rounded-full bg-[#e9f7ef] px-2.5 py-1 text-xs font-medium leading-4 text-[#128c4a]">
+                        <Truck size={14} variant="Linear" />
+                        Free delivery
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Actions + trust */}
@@ -184,11 +243,11 @@ export function ProductPurchasePanel({
                 onClick={onBuyNow}
                 className="flex h-14 w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#89122e] px-4 text-[15px] sm:w-auto sm:flex-[1.4] sm:px-5 sm:text-base font-medium leading-6 tracking-[-0.1px] text-white transition-colors hover:bg-[#750d2e]"
               >
-                ক্যাশ অন ডেলিভারিতে অর্ডার করুন
+                Order with cash on delivery
               </button>
             ) : (
               <span className="flex h-14 w-full shrink-0 items-center sm:w-auto sm:flex-[1.4] justify-center rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white opacity-40">
-                স্টক শেষ
+                Sold out
               </span>
             )}
             <button
@@ -198,21 +257,12 @@ export function ProductPurchasePanel({
               className="flex h-14 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#dc696e] bg-white px-4 text-[15px] sm:w-auto sm:flex-1 sm:px-5 sm:text-base font-medium leading-6 tracking-[-0.1px] text-[#181b25] transition-colors hover:bg-[#fff5f0] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Add size={20} variant="Linear" />
-              কার্টে যোগ করুন
+              Add to cart
             </button>
           </div>
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mx-auto flex items-center justify-center gap-2 whitespace-nowrap px-2 py-1.5 text-sm font-medium sm:text-base leading-6 tracking-[-0.1px] text-[#128c4a] underline-offset-4 transition-colors hover:text-[#0e7a40] hover:underline"
-          >
-            <WhatsAppLogo className="size-5 shrink-0" />
-            কোনো দ্বিধা? WhatsApp-এ কথা বলুন
-          </a>
         </div>
 
-        <ul className="grid overflow-hidden rounded-[24px] bg-[#f9f9f9] sm:grid-cols-3">
+        <ul className="grid overflow-hidden rounded-[24px] bg-[#f9f9f9] sm:grid-cols-2">
           {trust.map(({ Icon, title, text }, i) => (
             <li key={title} className={`flex items-center gap-3 px-4 py-3 ${i > 0 ? "border-t border-[#eceff3] sm:border-l sm:border-t-0" : ""}`}>
               <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-[#89122e]">
@@ -220,7 +270,7 @@ export function ProductPurchasePanel({
               </span>
               <span className="flex min-w-0 flex-col font-medium tracking-[-0.1px]">
                 <span className="text-sm leading-5 text-[#181b25]">{title}</span>
-                <span className="truncate text-xs leading-4 text-[#717784]">{text}</span>
+                <span className="text-xs leading-4 text-[#717784]">{text}</span>
               </span>
             </li>
           ))}
@@ -236,12 +286,30 @@ export function ProductPurchasePanel({
             onClick={onBuyNow}
             className="flex h-12 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-[#89122e] px-3 text-sm font-medium text-white min-[400px]:text-[15px]"
           >
-            ক্যাশ অন ডেলিভারিতে অর্ডার করুন
+            Order with cash on delivery
           </button>
         </div>
       )}
       {added && <AddedToCartModal item={added} onClose={() => setAdded(null)} />}
     </div>
+
+    {/* Help card: its own box below the buy card */}
+    <div className="flex flex-col gap-4 rounded-[24px] border border-[#e1e4ea] bg-white p-5 sm:flex-row sm:items-center sm:justify-between md:px-6">
+      <div className="flex min-w-0 flex-col gap-1 tracking-[-0.1px]">
+        <span className="text-base font-medium leading-6 text-[#181b25]">Not sure which one to pick?</span>
+        <span className="text-sm leading-5 text-[#717784]">Send us a message and we&apos;ll help you choose.</span>
+      </div>
+      <a
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-sm font-medium leading-5 tracking-[-0.1px] text-[#181b25] transition-colors hover:border-[#25D366] hover:bg-[#f2fbf5]"
+      >
+        <WhatsAppLogo className="size-5 shrink-0" />
+        Chat on WhatsApp
+      </a>
+    </div>
+    </>
   );
 }
 

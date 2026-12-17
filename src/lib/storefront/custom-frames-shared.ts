@@ -8,15 +8,15 @@ export type PrintKind = "frame" | "nikahnama";
 
 export const CUSTOM_FRAME_CATEGORY = "custom-frames";
 export const CUSTOM_FRAME_PATH = "/custom-frames";
-export const CUSTOM_FRAME_LABEL = "নামসহ হাদিয়া ফ্রেম";
+export const CUSTOM_FRAME_LABEL = "Named hadiya frames";
 
 export const NIKAHNAMA_CATEGORY = "nikahnama";
 export const NIKAHNAMA_PATH = "/nikahnama";
-export const NIKAHNAMA_LABEL = "নিকাহনামা";
+export const NIKAHNAMA_LABEL = "Nikahnama";
 
 export const PRINT_KINDS: Record<PrintKind, { category: string; path: string; label: string; unit: string }> = {
-  frame: { category: CUSTOM_FRAME_CATEGORY, path: CUSTOM_FRAME_PATH, label: CUSTOM_FRAME_LABEL, unit: "ফ্রেম" },
-  nikahnama: { category: NIKAHNAMA_CATEGORY, path: NIKAHNAMA_PATH, label: NIKAHNAMA_LABEL, unit: "কপি" },
+  frame: { category: CUSTOM_FRAME_CATEGORY, path: CUSTOM_FRAME_PATH, label: CUSTOM_FRAME_LABEL, unit: "frames" },
+  nikahnama: { category: NIKAHNAMA_CATEGORY, path: NIKAHNAMA_PATH, label: NIKAHNAMA_LABEL, unit: "copies" },
 };
 
 /** Categories whose products are made to order and kept out of the regular shop. */
@@ -34,13 +34,13 @@ export const MAX_DETAIL_LENGTH = 150;
 
 /** Couple details on a nikahnama. Keys match what the database accepts. */
 export const NIKAHNAMA_FIELDS = [
-  { key: "groom", label: "বরের নাম", required: true, placeholder: "বরের পুরো নাম" },
-  { key: "groom_father", label: "বরের বাবার নাম", required: false, placeholder: "বাবার নাম" },
-  { key: "bride", label: "কনের নাম", required: true, placeholder: "কনের পুরো নাম" },
-  { key: "bride_father", label: "কনের বাবার নাম", required: false, placeholder: "বাবার নাম" },
-  { key: "date", label: "বিয়ের তারিখ", required: true, placeholder: "যেমন: ১২ জানুয়ারি ২০২৭" },
-  { key: "venue", label: "স্থান", required: false, placeholder: "মসজিদ বা অনুষ্ঠানের স্থান" },
-  { key: "mahr", label: "মোহরানা", required: false, placeholder: "যেভাবে লেখা থাকবে" },
+  { key: "groom", label: "Groom's name", required: true, placeholder: "Groom's full name" },
+  { key: "groom_father", label: "Groom's father's name", required: false, placeholder: "Father's name" },
+  { key: "bride", label: "Bride's name", required: true, placeholder: "Bride's full name" },
+  { key: "bride_father", label: "Bride's father's name", required: false, placeholder: "Father's name" },
+  { key: "date", label: "Wedding date", required: true, placeholder: "e.g. 12 January 2027" },
+  { key: "venue", label: "Venue", required: false, placeholder: "Mosque or event venue" },
+  { key: "mahr", label: "Mahr", required: false, placeholder: "As it should be written" },
 ] as const;
 export type NikahnamaKey = (typeof NIKAHNAMA_FIELDS)[number]["key"];
 

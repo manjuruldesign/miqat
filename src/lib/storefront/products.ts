@@ -1,6 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { CATEGORY_IMAGE } from "./shop-catalog";
+import { visibleRows } from "./hidden-categories";
+import { withDemoWatches } from "./demo-watches";
 import { productImages } from "./product-content";
+import { applyOffer, fetchOfferEnds } from "./offers";
 
 export type StorefrontProduct = {
   id: string;
@@ -9,6 +12,8 @@ export type StorefrontProduct = {
   price: number | null;
   /** Struck-through price set in Admin (null when none). */
   compareAt: number | null;
+  /** Launch offer end time while the offer runs, else null. */
+  offerEndsAt: string | null;
   /** Cover photo; falls back to the category artwork until product photos are uploaded. */
   image: string | null;
 };
@@ -32,21 +37,26 @@ export async function getProductsBySlug(
   supabase: SupabaseClient,
   slugs: string[]
 ): Promise<StorefrontProduct[]> {
+  const offers = fetchOfferEnds(supabase, slugs);
   const { data } = await supabase
     .from("products")
     .select("id, name, slug, compare_at_price, categories(slug), product_variants(selling_price, is_active), product_images(url, sort_order)")
     .in("slug", slugs)
     .eq("status", "active");
 
+  const offerEnds = await offers;
   const bySlug = new Map(
-    ((data ?? []) as Row[]).map((row) => {
+    visibleRows(withDemoWatches((data ?? []) as Row[], (r) => slugs.includes(r.slug))).map((row) => {
       const activePrices = (row.product_variants ?? []).filter((v) => v.is_active).map((v) => Number(v.selling_price));
-      const price = activePrices.length > 0 ? Math.min(...activePrices) : null;
+      const offer = applyOffer(
+        activePrices.length > 0 ? Math.min(...activePrices) : null,
+        row.compare_at_price != null ? Number(row.compare_at_price) : null,
+        offerEnds[row.slug],
+      );
       const cat = Array.isArray(row.categories) ? row.categories[0]?.slug : row.categories?.slug;
       const photos = (row.product_images ?? []).slice().sort((a, b) => a.sort_order - b.sort_order).map((i) => i.url);
       const image = productImages(row.slug, photos)[0] ?? (cat ? CATEGORY_IMAGE[cat] ?? null : null);
-      const compareAt = row.compare_at_price != null ? Number(row.compare_at_price) : null;
-      const product: StorefrontProduct = { id: row.id, name: row.name, slug: row.slug, price, compareAt, image };
+      const product: StorefrontProduct = { id: row.id, name: row.name, slug: row.slug, price: offer.price, compareAt: offer.compareAt, offerEndsAt: offer.offerEndsAt, image };
       return [row.slug, product] as const;
     })
   );

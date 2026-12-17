@@ -226,6 +226,9 @@ export async function getProductDetail(id: string): Promise<{
   if (error) return { product: null, error: error.message };
   if (!data) return { product: null, error: null };
 
+  // Read on its own so the form still opens before the launch-offer database update is applied.
+  const { data: offer } = await supabase.from("products").select("offer_ends_at").eq("id", id).maybeSingle();
+
   return {
     product: {
       id: data.id,
@@ -255,6 +258,7 @@ export async function getProductDetail(id: string): Promise<{
         how_to_use: data.how_to_use ?? [],
         returns_note: data.returns_note ?? "",
         compare_at_price: data.compare_at_price == null ? null : Number(data.compare_at_price),
+        offer_ends_at: offer?.offer_ends_at ?? null,
       },
       seo: {
         seo_title: data.seo_title ?? "",

@@ -168,26 +168,26 @@ function WishlistPreview({ signedIn }: { signedIn: boolean }) {
 
   return (
     <div ref={ref} className="sm:relative">
-      <Trigger label="উইশলিস্ট" count={n} open={open} onClick={toggle}>
+      <Trigger label="Wishlist" count={n} open={open} onClick={toggle}>
         <HeartIcon />
       </Trigger>
       {open && (
-        <Panel label="উইশলিস্ট" top={top}>
+        <Panel label="Wishlist" top={top}>
           {!signedIn ? (
-            <Empty icon={<HeartIcon size={26} />} title="পছন্দের পণ্য সেভ করুন" text="উইশলিস্ট রাখতে লগইন করুন। সেভ করা পণ্যে ছাড় এলে আমরা জানাব।">
-              <Link href="/login?next=/account/wishlist" onClick={close} className={secondaryBtn}>লগইন</Link>
-              <Link href="/signup?next=/account/wishlist" onClick={close} className={primaryBtn}>অ্যাকাউন্ট খুলুন</Link>
+            <Empty icon={<HeartIcon size={26} />} title="Save what you like" text="Log in to keep a wishlist. We'll let you know when a saved item goes on sale.">
+              <Link href="/login?next=/account/wishlist" onClick={close} className={secondaryBtn}>Log in</Link>
+              <Link href="/signup?next=/account/wishlist" onClick={close} className={primaryBtn}>Create account</Link>
             </Empty>
           ) : n === 0 ? (
-            <Empty icon={<HeartIcon size={26} />} title="উইশলিস্ট খালি" text="যেকোনো পণ্যের হার্ট চাপুন, পরে দেখার জন্য এখানে থাকবে।">
-              <Link href="/search" onClick={close} className={primaryBtn}>পণ্য দেখুন</Link>
+            <Empty icon={<HeartIcon size={26} />} title="Your wishlist is empty" text="Tap the heart on any product and it stays here for later.">
+              <Link href="/search" onClick={close} className={primaryBtn}>Browse products</Link>
             </Empty>
           ) : (
             <>
               <Header
-                title="উইশলিস্ট"
-                sub={`${n}টি পণ্য সেভ করা`}
-                action={<Link href="/account/wishlist" onClick={close} className={linkCls}>সব দেখুন</Link>}
+                title="Wishlist"
+                sub={`${n} saved ${n === 1 ? "item" : "items"}`}
+                action={<Link href="/account/wishlist" onClick={close} className={linkCls}>See all</Link>}
               />
               <ul className={`${card} flex flex-col px-5 py-2`}>
                 {shown.map((w, i) => (
@@ -212,7 +212,7 @@ function WishlistPreview({ signedIn }: { signedIn: boolean }) {
                     </Link>
                     <button
                       type="button"
-                      aria-label={`${w.name} উইশলিস্ট থেকে সরান`}
+                      aria-label={`${w.name} from wishlist`}
                       onClick={() => removeFromWishlist(w.slug)}
                       className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#89122e] text-white transition-colors hover:bg-[#750d2e]"
                     >
@@ -222,8 +222,8 @@ function WishlistPreview({ signedIn }: { signedIn: boolean }) {
                 ))}
               </ul>
               <div className={`${card} flex gap-2.5 px-5 py-4`}>
-                <Link href="/account/wishlist" onClick={close} className={secondaryBtn}>উইশলিস্ট দেখুন</Link>
-                <button type="button" onClick={moveWishlistToCart} className={primaryBtn}>সব কার্টে যোগ করুন</button>
+                <Link href="/account/wishlist" onClick={close} className={secondaryBtn}>View wishlist</Link>
+                <button type="button" onClick={moveWishlistToCart} className={primaryBtn}>Add all to cart</button>
               </div>
             </>
           )}
@@ -255,21 +255,21 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
 
   return (
     <div ref={ref} className="sm:relative">
-      <Trigger label="কার্ট" count={count} open={open} onClick={toggle}>
+      <Trigger label="Cart" count={count} open={open} onClick={toggle}>
         <BagIcon />
       </Trigger>
       {open && (
-        <Panel label="কার্ট" top={top}>
+        <Panel label="Cart" top={top}>
           {cart.length === 0 ? (
-            <Empty icon={<BagIcon size={26} />} title="কার্ট খালি" text="পছন্দের পণ্য যোগ করুন, এখানে অপেক্ষা করবে।">
-              <Link href="/search" onClick={close} className={primaryBtn}>পণ্য দেখুন</Link>
+            <Empty icon={<BagIcon size={26} />} title="Your cart is empty" text="Add something you like and it waits here.">
+              <Link href="/search" onClick={close} className={primaryBtn}>Browse products</Link>
             </Empty>
           ) : (
             <>
               <Header
-                title="আপনার কার্ট"
-                sub={`${count}টি পণ্য`}
-                action={<Link href="/cart" onClick={close} className={linkCls}>কার্ট এডিট করুন</Link>}
+                title="Your cart"
+                sub={`${count} ${count === 1 ? "item" : "items"}`}
+                action={<Link href="/cart" onClick={close} className={linkCls}>Edit cart</Link>}
               />
               <ul className={`${card} flex max-h-[270px] flex-col overflow-y-auto px-5 py-2`}>
                 {cart.map((l, i) => (
@@ -288,10 +288,10 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
                       <button
                         type="button"
                         onClick={() => removeFromCart(l.slug, l.variant)}
-                        aria-label={`${l.name} কার্ট থেকে সরান`}
+                        aria-label={`${l.name} from cart`}
                         className="text-xs leading-4 tracking-[-0.1px] text-[#717784] underline underline-offset-2 hover:text-[#d54033]"
                       >
-                        সরান
+                        Remove
                       </button>
                     </div>
                   </li>
@@ -304,10 +304,10 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
                     <Truck size={16} variant="Linear" color="#750d2e" className="shrink-0" />
                     {remaining > 0 ? (
                       <span>
-                        আর <span className="font-medium text-[#d54033]">{formatBDT(remaining)}</span> কিনলে ডেলিভারি ফ্রি · {rules.freeLabel}
+                        Add <span className="font-medium text-[#d54033]">{formatBDT(remaining)}</span> more for free delivery · {rules.freeLabel}
                       </span>
                     ) : (
-                      <span>ডেলিভারি ফ্রি পাচ্ছেন · {rules.freeLabel}</span>
+                      <span>You get free delivery · {rules.freeLabel}</span>
                     )}
                   </p>
                   <div className="h-1 w-full overflow-hidden rounded-[2px] bg-white">
@@ -317,15 +317,15 @@ function CartPreview({ signedIn }: { signedIn: boolean }) {
                 )}
                 <div className="flex items-center justify-between gap-3 tracking-[-0.1px]">
                   <div className="flex flex-col gap-0.5">
-                    <p className="text-base font-medium leading-6 text-[#181b25]">সাবটোটাল</p>
-                    <p className="text-xs leading-4 text-[#717784]">ডেলিভারি চার্জ চেকআউটে যোগ হবে</p>
+                    <p className="text-base font-medium leading-6 text-[#181b25]">Subtotal</p>
+                    <p className="text-xs leading-4 text-[#717784]">Delivery charge is added at checkout</p>
                   </div>
                   <p className="text-lg font-medium leading-7 text-[#d54033]">{formatBDT(subtotal)}</p>
                 </div>
                 <div className="flex gap-2.5 border-t border-[#f2f5f8] pt-3.5">
-                  <Link href="/cart" onClick={close} className={secondaryBtn}>কার্ট দেখুন</Link>
+                  <Link href="/cart" onClick={close} className={secondaryBtn}>View cart</Link>
                   <Link href="/checkout" onClick={close} className={primaryBtn}>
-                    চেকআউট
+                    Checkout
                     <ArrowRight2 data-motion="slide" size={18} variant="Linear" color="currentColor" />
                   </Link>
                 </div>

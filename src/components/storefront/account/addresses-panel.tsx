@@ -21,7 +21,7 @@ export function AddressesPanel() {
     e.preventDefault();
     if (!editing) return;
     if (!editing.name.trim() || !editing.phone.trim() || !editing.line.trim() || !editing.area.trim()) {
-      toast("নাম, ফোন, এলাকা আর ঠিকানা লিখুন");
+      toast("Enter name, phone, area and address");
       return;
     }
     setAddresses((list) => {
@@ -31,13 +31,13 @@ export function AddressesPanel() {
       if (entry.isDefault) next = next.map((a) => ({ ...a, isDefault: a.id === entry.id }));
       return next;
     });
-    toast(editing.id ? "ঠিকানা আপডেট হয়েছে" : "ঠিকানা যোগ হয়েছে");
+    toast(editing.id ? "Address updated" : "Address added");
     setEditing(null);
   }
 
   function makeDefault(id: string) {
     setAddresses((list) => list.map((a) => ({ ...a, isDefault: a.id === id })));
-    toast("ডিফল্ট ঠিকানা আপডেট হয়েছে");
+    toast("Default address updated");
   }
 
   function remove() {
@@ -47,7 +47,7 @@ export function AddressesPanel() {
       if (removing.isDefault && next[0]) next[0] = { ...next[0], isDefault: true };
       return next;
     });
-    toast("ঠিকানা সরানো হয়েছে");
+    toast("Address removed");
     setRemoving(null);
   }
 
@@ -71,7 +71,7 @@ export function AddressesPanel() {
                   {a.label}
                 </span>
                 {a.isDefault && (
-                  <span className="rounded-full bg-[#89122e] px-2.5 py-1 text-xs font-medium leading-4 text-white">ডিফল্ট</span>
+                  <span className="rounded-full bg-[#89122e] px-2.5 py-1 text-xs font-medium leading-4 text-white">Default</span>
                 )}
               </div>
               <div className="flex flex-1 flex-col gap-1 tracking-[-0.1px]">
@@ -84,13 +84,13 @@ export function AddressesPanel() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 border-t border-[#f2f5f8] pt-4">
-                <Button onClick={() => setEditing(a)}>এডিট</Button>
-                {!a.isDefault && <Button onClick={() => makeDefault(a.id)}>ডিফল্ট করুন</Button>}
+                <Button onClick={() => setEditing(a)}>Edit</Button>
+                {!a.isDefault && <Button onClick={() => makeDefault(a.id)}>Make default</Button>}
                 <button
                   onClick={() => setRemoving(a)}
                   className="ml-auto px-2 text-sm font-medium text-[#710610] transition-opacity hover:opacity-75"
                 >
-                  সরান
+                  Remove
                 </button>
               </div>
             </article>
@@ -104,8 +104,8 @@ export function AddressesPanel() {
           <span className="flex size-11 items-center justify-center rounded-full bg-[#fdf1f4] text-[#89122e]">
             <Add size={22} variant="Linear" />
           </span>
-          <span className="text-base font-medium">নতুন ঠিকানা যোগ করুন</span>
-          <span className="text-sm text-[#717784]">বাসা, অফিস বা যাকে উপহার পাঠাবেন</span>
+          <span className="text-base font-medium">Add a new address</span>
+          <span className="text-sm text-[#717784]">Home, office, or someone you're sending a gift to</span>
         </button>
       </div>
 
@@ -113,7 +113,7 @@ export function AddressesPanel() {
         {editing && (
           <form onSubmit={save} className="flex flex-col gap-5 p-8">
             <h2 id="address-title" className="text-2xl font-medium leading-8 text-[#181b25]">
-              {editing.id ? "ঠিকানা এডিট করুন" : "নতুন ঠিকানা যোগ করুন"}
+              {editing.id ? "Edit address" : "Add a new address"}
             </h2>
             <div role="radiogroup" aria-label="Address label" className="flex gap-2">
               {LABELS.map((l) => (
@@ -133,36 +133,36 @@ export function AddressesPanel() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="flex flex-col gap-1.5">
-                <FieldLabel>পুরো নাম</FieldLabel>
+                <FieldLabel>Full name</FieldLabel>
                 <TextInput value={editing.name} onChange={(e) => set("name")(e.target.value)} autoComplete="name" />
               </label>
               <label className="flex flex-col gap-1.5">
-                <FieldLabel>ফোন নম্বর</FieldLabel>
+                <FieldLabel>Phone number</FieldLabel>
                 <TextInput value={editing.phone} onChange={(e) => set("phone")(e.target.value)} inputMode="tel" placeholder="+880 1XXX-XXXXXX" />
               </label>
               <div className="flex flex-col gap-1.5">
-                <FieldLabel>জেলা</FieldLabel>
+                <FieldLabel>District</FieldLabel>
                 <SelectInput ariaLabel="District" value={editing.district} onChange={(v) => set("district")(v)} options={DISTRICTS} />
               </div>
               <label className="flex flex-col gap-1.5">
-                <FieldLabel>এলাকা / থানা</FieldLabel>
-                <TextInput value={editing.area} onChange={(e) => set("area")(e.target.value)} placeholder="যেমন: ধানমন্ডি" />
+                <FieldLabel>Area / thana</FieldLabel>
+                <TextInput value={editing.area} onChange={(e) => set("area")(e.target.value)} placeholder="e.g. Dhanmondi" />
               </label>
             </div>
             <label className="flex flex-col gap-1.5">
-              <FieldLabel>পুরো ঠিকানা</FieldLabel>
-              <TextInput value={editing.line} onChange={(e) => set("line")(e.target.value)} placeholder="বাসা, রোড, ব্লক" />
+              <FieldLabel>Full address</FieldLabel>
+              <TextInput value={editing.line} onChange={(e) => set("line")(e.target.value)} placeholder="House, road, block" />
             </label>
             <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[#181b25]">
               <Checkbox checked={editing.isDefault} onChange={(e) => set("isDefault")(e.target.checked)} />
-              এটাকে ডিফল্ট ঠিকানা করুন
+              Make this my default address
             </label>
             <div className="flex gap-3 border-t border-[#f2f5f8] pt-5">
               <Button size="md" block onClick={() => setEditing(null)}>
-                বাতিল
+                Cancel
               </Button>
               <Button size="md" block variant="primary" type="submit">
-                ঠিকানা সেভ করুন
+                Save address
               </Button>
             </div>
           </form>
@@ -173,18 +173,18 @@ export function AddressesPanel() {
         {removing && (
           <div className="flex flex-col gap-5 p-8">
             <h2 id="remove-title" className="pr-8 text-2xl font-medium leading-8 text-[#181b25]">
-              ঠিকানাটি সরাবেন?
+              Remove this address?
             </h2>
             <p className="text-base leading-6 text-[#525866]">{removing.line}</p>
             <div className="flex gap-3">
               <Button size="md" block onClick={() => setRemoving(null)}>
-                রেখে দিন
+                Keep it
               </Button>
               <button
                 onClick={remove}
                 className="flex h-14 whitespace-nowrap flex-1 items-center justify-center rounded-full bg-[#c42c15] px-4 text-base font-medium text-white hover:bg-[#a92410]"
               >
-                সরান
+                Remove
               </button>
             </div>
           </div>

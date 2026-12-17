@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { visibleRows } from "@/lib/storefront/hidden-categories";
+import { demoMatches, withDemoWatches } from "@/lib/storefront/demo-watches";
 import { COMPARE_AT } from "@/lib/storefront/compare-at";
+import { applyOffer, fetchOfferEnds } from "@/lib/storefront/offers";
+import { enCategory } from "@/lib/storefront/category-name";
 
 export type SearchResultProduct = {
   id: string;
@@ -19,6 +23,7 @@ type Row = {
   name: string;
   slug: string;
   description: string | null;
+  compare_at_price: number | null;
   categories: { name: string; slug: string } | { name: string; slug: string }[] | null;
   product_variants: { selling_price: number; is_active: boolean }[] | null;
 };
@@ -37,12 +42,12 @@ export async function GET(request: Request) {
   const supabase = await createClient();
   const { data } = await supabase
     .from("products")
-    .select("id, name, slug, description, categories(name, slug), product_variants(selling_price, is_active)")
+    .select("id, name, slug, description, compare_at_price, categories(name, slug), product_variants(selling_price, is_active)")
     .or(`name.ilike.%${safe}%,description.ilike.%${safe}%`)
     .eq("status", "active")
     .limit(60);
 
-  const rows = (data ?? []) as Row[];
+  const rows = visibleRows(withDemoWatches((data ?? []) as Row[], demoMatches(safe)));
   // Name matches first, then description-only matches.
   const lower = safe.toLowerCase();
   rows.sort((a, b) => Number(!a.name.toLowerCase().includes(lower)) - Number(!b.name.toLowerCase().includes(lower)));
@@ -57,16 +62,23 @@ export async function GET(request: Request) {
     counts.set(c.slug, hit);
   }
 
-  const results: SearchResultProduct[] = rows.slice(0, 6).map((r) => {
+  const top = rows.slice(0, 6);
+  const offerEnds = await fetchOfferEnds(supabase, top.map((r) => r.slug));
+  const results: SearchResultProduct[] = top.map((r) => {
     const prices = (r.product_variants ?? []).filter((v) => v.is_active).map((v) => Number(v.selling_price));
+    const offer = applyOffer(
+      prices.length ? Math.min(...prices) : null,
+      r.compare_at_price != null ? Number(r.compare_at_price) : COMPARE_AT[r.slug] ?? null,
+      offerEnds[r.slug],
+    );
     return {
       id: r.id,
       name: r.name,
       slug: r.slug,
-      categoryName: cat(r)?.name ?? null,
+      categoryName: enCategory(cat(r)?.name ?? null),
       description: r.description,
-      price: prices.length ? Math.min(...prices) : null,
-      compareAtPrice: COMPARE_AT[r.slug] ?? null,
+      price: offer.price,
+      compareAtPrice: offer.compareAt,
     };
   });
 

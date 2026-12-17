@@ -38,7 +38,7 @@ function PickCard({ product, liked, onLike }: { product: StorefrontProduct; like
         </Link>
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3">
           {onSale ? (
-            <span className="flex h-7 items-center rounded-full bg-[#89122e] px-3 text-sm font-medium text-white">{save}% ছাড়</span>
+            <span className="flex h-7 items-center rounded-full bg-[#89122e] px-3 text-sm font-medium text-white">{save}% off</span>
           ) : (
             <span />
           )}
@@ -46,7 +46,7 @@ function PickCard({ product, liked, onLike }: { product: StorefrontProduct; like
             type="button"
             onClick={onLike}
             aria-pressed={liked}
-            aria-label={liked ? `${product.name} উইশলিস্ট থেকে সরান` : `${product.name} উইশলিস্টে রাখুন`}
+            aria-label={liked ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
             className="pointer-events-auto flex size-10 items-center justify-center rounded-full border border-[#e4e3e5] bg-white text-[#0c0a20] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1)] transition-colors hover:text-[#89122e]"
           >
             <Heart size={20} variant={liked ? "Bold" : "Linear"} className={liked ? "text-[#89122e]" : ""} />
@@ -67,7 +67,7 @@ function PickCard({ product, liked, onLike }: { product: StorefrontProduct; like
           </div>
           <Link
             href={href}
-            aria-label={`${product.name}, অপশন বেছে নিন`}
+            aria-label={`${product.name}, choose options`}
             className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#e4e3e5] bg-white text-[#0c0a20] hover:border-[#89122e] hover:bg-[#89122e] hover:text-white"
           >
             <Add data-motion="grow" size={20} variant="Linear" />
@@ -119,13 +119,13 @@ export function FlashDealsSection({ products }: { products: StorefrontProduct[] 
     >
       <div className="flex items-center justify-between gap-4">
         <h2 id="picks-title" className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:text-[28px]">
-          এই সপ্তাহের বাছাই
+          This week's picks
         </h2>
         <div className="flex items-center gap-3">
-          <button type="button" aria-label="আগের পণ্য" disabled={edge.start} onClick={() => scroll(-1)} className={arrow(!edge.start)}>
+          <button type="button" aria-label="Previous products" disabled={edge.start} onClick={() => scroll(-1)} className={arrow(!edge.start)}>
             <ArrowRight2 data-motion="slide" size={22} variant="Linear" className="rotate-180" />
           </button>
-          <button type="button" aria-label="পরের পণ্য" disabled={edge.end} onClick={() => scroll(1)} className={arrow(!edge.end)}>
+          <button type="button" aria-label="Next products" disabled={edge.end} onClick={() => scroll(1)} className={arrow(!edge.end)}>
             <ArrowRight2 data-motion="slide" size={22} variant="Linear" />
           </button>
         </div>

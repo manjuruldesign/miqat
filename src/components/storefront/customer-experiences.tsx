@@ -10,22 +10,24 @@ import type { CustomerStory } from "@/lib/storefront/customer-stories";
 
 
 function ProductChip({ story, dark }: { story: CustomerStory; dark?: boolean }) {
+  if (!story.product) return null;
+  const product = story.product;
   const body = (
     <>
       <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-[#f9f9f9]">
-        {story.product.thumb && <Image src={story.product.thumb} alt="" fill sizes="40px" className="object-cover" />}
+        {product.thumb && <Image src={product.thumb} alt="" fill sizes="40px" className="object-cover" />}
       </span>
       <span className="flex min-w-0 flex-col font-medium tracking-[-0.1px]">
         <span className={`text-xs leading-4 ${dark ? "text-[#cacfd8]" : "text-[#717784]"}`}>Purchased</span>
-        <span className={`truncate text-sm leading-5 ${dark ? "text-white" : "text-[#181b25]"}`}>{story.product.name}</span>
+        <span className={`truncate text-sm leading-5 ${dark ? "text-white" : "text-[#181b25]"}`}>{product.name}</span>
       </span>
     </>
   );
   const cls = `relative flex w-full items-center gap-[10px] rounded-xl py-2 pl-2 pr-3 ${
     dark ? "border border-white/10 bg-white/[0.14] backdrop-blur-sm" : "bg-[#fdf1f4]"
   }`;
-  return story.product.slug ? (
-    <Link href={`/product/${story.product.slug}`} className={`${cls} transition-opacity hover:opacity-90`}>
+  return product.slug ? (
+    <Link href={`/product/${product.slug}`} className={`${cls} transition-opacity hover:opacity-90`}>
       {body}
     </Link>
   ) : (
@@ -39,7 +41,7 @@ function Customer({ story, dark }: { story: CustomerStory; dark?: boolean }) {
       <UserAvatar size={40} />
       <span className="flex flex-col font-medium tracking-[-0.1px]">
         <span className={`text-sm leading-5 ${dark ? "text-white" : "text-[#181b25]"}`}>{story.name}</span>
-        <span className={`text-xs leading-4 ${dark ? "text-[#e1e4ea]" : "text-[#717784]"}`}>{story.city}</span>
+        {story.city && <span className={`text-xs leading-4 ${dark ? "text-[#e1e4ea]" : "text-[#717784]"}`}>{story.city}</span>}
       </span>
     </div>
   );
@@ -55,7 +57,7 @@ function TextCard({ story }: { story: Extract<CustomerStory, { kind: "text" }> }
       <QuoteUp size={72} variant="Bold" aria-hidden className="absolute right-4 top-[19px] rotate-180 text-[#f2a39e]/60" />
       <figure className="relative flex flex-col gap-5">
         <StarRating value={story.rating} size={18} gap={4} />
-        <blockquote className="text-base leading-6 tracking-[-0.1px] text-[#525866]">{story.quote}</blockquote>
+        <blockquote className="text-base leading-7 text-[#525866]">{story.quote}</blockquote>
       </figure>
       <div className="relative flex flex-col gap-4">
         <ProductChip story={story} />
@@ -83,7 +85,7 @@ function ReelCard({ story }: { story: Extract<CustomerStory, { kind: "reel" }> }
         <>
           <Image
             src={story.poster}
-            alt={`${story.name} talking about ${story.product.name}`}
+            alt={story.product ? `${story.name} talking about ${story.product.name}` : `${story.name}’s video review`}
             fill
             sizes="300px"
             className="object-cover"
@@ -93,11 +95,7 @@ function ReelCard({ story }: { story: Extract<CustomerStory, { kind: "reel" }> }
             aria-hidden
             className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,8,13,0.35)_0%,rgba(15,8,13,0)_25%,rgba(15,8,13,0)_55%,rgba(15,8,13,0.8)_100%)]"
           />
-          <div className="relative flex items-center justify-between">
-            <span className="flex items-center gap-1.5 rounded-full border border-white/[0.28] bg-white/[0.18] px-2 py-1 text-xs font-medium text-white">
-              <span className="size-1.5 rounded-full bg-[#f2a39e]" />
-              Customer feedback
-            </span>
+          <div className="relative flex items-center justify-end">
             <span className="rounded-full bg-black/40 px-2 py-1 text-xs font-medium text-white">{story.duration}</span>
           </div>
           <button
@@ -147,8 +145,8 @@ export function CustomerExperiences({ stories, samples = false }: { stories: Cus
 
   const go = (i: number) => track.current?.scrollTo({ left: i * track.current.clientWidth, behavior: "smooth" });
   const arrow = (active: boolean) =>
-    `flex size-10 items-center justify-center rounded-full transition-colors md:size-12 ${
-      active ? "bg-[#750d2f] text-white hover:bg-[#89122e]" : "bg-white text-[#0c0a20]"
+    `flex size-9 items-center justify-center rounded-full transition-colors md:size-10 ${
+      active ? "bg-[#750d2f] text-white hover:bg-[#89122e]" : "bg-[#f3f3f4] text-[#0c0a20]"
     }`;
 
   return (
@@ -156,28 +154,14 @@ export function CustomerExperiences({ stories, samples = false }: { stories: Cus
       aria-labelledby="experiences-title"
       className="flex w-full flex-col gap-8 bg-[linear-gradient(180deg,#fff5f0_42.25%,rgba(255,255,255,0)_100%),linear-gradient(90deg,#fff_0%,#fff_100%)] px-5 py-14 md:gap-12 md:px-10 md:py-16 lg:p-20"
     >
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-3">
-            <h2 id="experiences-title" className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#181b25] md:text-[28px]">
-              Customer experiences
-            </h2>
-            {samples && (
-              <span className="rounded-full border border-[#f2a39e] bg-white px-2.5 py-1 text-xs font-medium leading-4 text-[#750d2e]">
-                Sample reviews
-              </span>
-            )}
-          </div>
-          <p className="text-base leading-6 tracking-[-0.1px] text-[#525866]">
-            {samples
-              ? "A preview of how customer reviews and reels will appear. Real stories are on their way."
-              : "Real words and reels from people who ordered from MIQAT."}
-          </p>
-        </div>
-        {page.count > 1 && (
-          <div className="hidden shrink-0 items-center gap-3 sm:flex">
+      <div className="flex items-center justify-between gap-4">
+        <h2 id="experiences-title" className="font-display text-[24px] font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:text-[28px]">
+          Customer experiences
+        </h2>
+        {stories.length > 0 && (
+          <div className="flex shrink-0 items-center gap-2 md:gap-3">
             <button type="button" aria-label="Previous reviews" disabled={page.index === 0} onClick={() => go(page.index - 1)} className={arrow(page.index > 0)}>
-              <ArrowRight2 data-motion="slide" size={22} variant="Linear" className="rotate-180" />
+              <ArrowRight2 data-motion="slide" size={18} variant="Linear" className="rotate-180" />
             </button>
             <button
               type="button"
@@ -186,16 +170,17 @@ export function CustomerExperiences({ stories, samples = false }: { stories: Cus
               onClick={() => go(page.index + 1)}
               className={arrow(page.index < page.count - 1)}
             >
-              <ArrowRight2 data-motion="slide" size={22} variant="Linear" />
+              <ArrowRight2 data-motion="slide" size={18} variant="Linear" />
             </button>
           </div>
         )}
       </div>
 
+      {/* Extra padding inside the scroller (cancelled by negative margins) so card shadows are not cut off. */}
       <ul
         ref={track}
         onScroll={measure}
-        className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:gap-6 md:px-0 [&::-webkit-scrollbar]:hidden"
+        className="-mx-5 -my-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 py-8 [scrollbar-width:none] md:-mx-8 md:scroll-px-8 md:gap-6 md:px-8 [&::-webkit-scrollbar]:hidden"
       >
         {stories.map((s) => (s.kind === "text" ? <TextCard key={s.id} story={s} /> : <ReelCard key={s.id} story={s} />))}
       </ul>

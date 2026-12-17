@@ -3,16 +3,16 @@ import type { PrintKind } from "@/lib/storefront/custom-frames-shared";
 
 const STEPS: Record<PrintKind, { icon: typeof ImageIcon; title: string; body: string }[]> = {
   frame: [
-    { icon: ImageIcon, title: "ডিজাইন বেছে নিন", body: "গ্যালারি থেকে পছন্দের ডিজাইন" },
-    { icon: Edit2, title: "নামগুলো লিখুন", body: "একজন বা পুরো ক্লাস, একসাথে সব নাম" },
-    { icon: MessageText, title: "প্রিভিউ দেখে নিন", body: "প্রিন্টের আগে WhatsApp-এ প্রিভিউ পাঠাই" },
-    { icon: Truck, title: "ফ্রেমসহ ডেলিভারি", body: "সুন্দর বক্সে, সারা বাংলাদেশে" },
+    { icon: ImageIcon, title: "Choose a design", body: "Pick one you like from the gallery" },
+    { icon: Edit2, title: "Write the names", body: "One person or a whole class, all at once" },
+    { icon: MessageText, title: "Check the preview", body: "We send a preview on WhatsApp before printing" },
+    { icon: Truck, title: "Delivered framed", body: "In a neat box, all over Bangladesh" },
   ],
   nikahnama: [
-    { icon: ImageIcon, title: "ডিজাইন বেছে নিন", body: "গ্যালারি থেকে পছন্দের ডিজাইন" },
-    { icon: Edit2, title: "বর-কনের তথ্য দিন", body: "নাম, তারিখ, স্থান আর মোহরানা" },
-    { icon: MessageText, title: "প্রিভিউ দেখে নিন", body: "প্রিন্টের আগে WhatsApp-এ প্রিভিউ পাঠাই" },
-    { icon: Truck, title: "যত্নে ডেলিভারি", body: "সুন্দর প্যাকেটে, সারা বাংলাদেশে" },
+    { icon: ImageIcon, title: "Choose a design", body: "Pick one you like from the gallery" },
+    { icon: Edit2, title: "Add the couple's details", body: "Names, date, venue and mahr" },
+    { icon: MessageText, title: "Check the preview", body: "We send a preview on WhatsApp before printing" },
+    { icon: Truck, title: "Delivered with care", body: "In a neat pack, all over Bangladesh" },
   ],
 };
 

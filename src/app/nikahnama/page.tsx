@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { PrintGalleryPage, printGalleryMetadata, type PrintGalleryCopy } from "@/components/storefront/custom-frames/print-gallery-page";
 
 const COPY: PrintGalleryCopy = {
-  description: "বিয়ের দিনের স্মৃতি ধরে রাখুন: ডিজাইন বেছে নিন, বর-কনের নাম আর তারিখ লিখে দিন, আমরা প্রিন্ট করে পৌঁছে দেব।",
-  heading: "নতুন জীবনের শুরু, সুন্দর করে লেখা থাকুক",
+  description: "Keep the memory of your wedding day: choose a design, add the couple's names and date, and we'll print and deliver it.",
+  heading: "A new life together, beautifully written",
   intro:
-    "নিজেদের জন্য, কিংবা নবদম্পতিকে হাদিয়া দিতে। ডিজাইন বেছে নিন, বর-কনের নাম আর বিয়ের তারিখ লিখে দিন। প্রিন্টের আগে আমরা WhatsApp-এ প্রিভিউ পাঠাব, আপনি ঠিক বললে তবেই প্রিন্ট।",
-  gridHint: "প্রতিটি দাম এক কপির। চাইলে একাধিক কপি নিতে পারেন।",
-  note: "এটি স্মারক হিসেবে রাখার নিকাহনামা। সরকারি কাবিননামা কাজী অফিস থেকেই নিতে হয়।",
+    "For yourselves, or as hadiya for newlyweds. Choose a design and add the couple's names and wedding date. We send a preview on WhatsApp before printing, and print only once you approve.",
+  gridHint: "Each price is for one copy. You can order more than one.",
+  note: "This is a keepsake nikahnama. The official kabinnama must come from the Kazi office.",
 };
 
 export function generateMetadata(): Promise<Metadata> {

@@ -58,7 +58,7 @@ export async function PrintGalleryPage({ kind, copy }: { kind: PrintKind; copy: 
           <section aria-labelledby="designs-title" className="flex w-full flex-col gap-6">
             <div className="flex flex-col gap-1">
               <h2 id="designs-title" className="text-2xl font-medium leading-8 tracking-[-0.2px] text-[#181b25]">
-                ডিজাইন বেছে নিন
+                Choose a design
               </h2>
               <p className="text-sm leading-5 text-[#717784]">{copy.gridHint}</p>
             </div>
@@ -68,8 +68,8 @@ export async function PrintGalleryPage({ kind, copy }: { kind: PrintKind; copy: 
                 <span className="flex size-12 items-center justify-center rounded-full bg-[#fdf1f4] text-[#89122e]">
                   <ImageIcon size={24} variant="Linear" />
                 </span>
-                <p className="text-xl font-medium leading-[30px] text-[#181b25]">নতুন ডিজাইন শিগগিরই আসছে</p>
-                <p className="max-w-[420px] text-sm leading-5 text-[#717784]">এখনই অর্ডার করতে চাইলে আমাদের ফোন দিন, আপনার পছন্দমতো ডিজাইন করে দেব।</p>
+                <p className="text-xl font-medium leading-[30px] text-[#181b25]">New designs coming soon</p>
+                <p className="max-w-[420px] text-sm leading-5 text-[#717784]">Want to order now? Call us and we'll design one to your liking.</p>
                 <StorePhone className="text-base font-medium text-[#89122e]" />
               </div>
             ) : (
@@ -101,11 +101,11 @@ export async function PrintGalleryPage({ kind, copy }: { kind: PrintKind; copy: 
                           <span className="flex items-center gap-2">
                             {d.price != null && <span className="text-lg font-medium leading-7 text-[#d54033]">{bdt(d.price)}</span>}
                             {onSale && <s className="text-sm leading-5 text-[#99a0ae]">{bdt(d.compareAt!)}</s>}
-                            <span className="text-xs leading-4 text-[#717784]">প্রতি {unit}</span>
+                            <span className="text-xs leading-4 text-[#717784]">per {unit === "frames" ? "frame" : "copy"}</span>
                           </span>
                         </div>
                         <span className="inline-flex h-11 w-full items-center justify-center rounded-full border border-[#e1e4ea] text-sm font-medium text-[#181b25] transition-colors group-hover:border-[#89122e] group-hover:bg-[#89122e] group-hover:text-white">
-                          এই ডিজাইনে অর্ডার
+                          Order this design
                         </span>
                       </Link>
                     </li>

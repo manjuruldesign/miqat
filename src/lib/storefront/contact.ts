@@ -11,12 +11,12 @@ export const CONTACT = {
 } as const;
 
 export const CONTACT_TOPICS = [
-  { value: "order", label: "অর্ডার নিয়ে" },
-  { value: "product", label: "পণ্য নিয়ে প্রশ্ন" },
-  { value: "returns", label: "রিটার্ন ও এক্সচেঞ্জ" },
-  { value: "payment", label: "পেমেন্ট" },
-  { value: "wholesale", label: "হোলসেল অর্ডার" },
-  { value: "other", label: "অন্য কিছু" },
+  { value: "order", label: "An order" },
+  { value: "product", label: "A product question" },
+  { value: "returns", label: "Returns and exchanges" },
+  { value: "payment", label: "Payment" },
+  { value: "wholesale", label: "Wholesale orders" },
+  { value: "other", label: "Something else" },
 ] as const;
 
 export type ContactTopic = (typeof CONTACT_TOPICS)[number]["value"];

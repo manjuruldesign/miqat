@@ -109,6 +109,13 @@ export function ProductForm({
   const [compareAt, setCompareAt] = React.useState<string>(
     content?.compare_at_price != null ? String(content.compare_at_price) : ""
   );
+  // datetime-local works in the admin's own clock; it is stored as an exact time.
+  const [offerEnds, setOfferEnds] = React.useState<string>(() => {
+    const iso = content?.offer_ends_at;
+    if (!iso) return "";
+    const d = new Date(iso);
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+  });
   const [seo, setSeo] = React.useState<ProductSeo>(
     product?.seo ?? { seo_title: "", seo_description: "", seo_keywords: [], og_image_url: null }
   );
@@ -157,6 +164,7 @@ export function ProductForm({
         how_to_use: steps.map((st) => st.text),
         returns_note: returnsNote,
         compare_at_price: compareAt.trim() ? Number(compareAt) : null,
+        offer_ends_at: offerEnds ? new Date(offerEnds).toISOString() : null,
       } satisfies ProductPageContent,
       seo: {
         ...seo,
@@ -378,6 +386,14 @@ export function ProductForm({
           hint="Shown struck through next to the selling price. Only use a price you actually charged before."
           onChange={(e) => setCompareAt(e.target.value)}
           error={fieldErrors.compare_at_price}
+        />
+        <Input
+          label="Launch offer ends"
+          type="datetime-local"
+          value={offerEnds}
+          hint="Optional. Until this time the selling price shows as a launch offer with the previous price struck through. After it, the previous price is charged and the offer badge goes away."
+          onChange={(e) => setOfferEnds(e.target.value)}
+          error={fieldErrors.offer_ends_at}
         />
         <Input
           label="Details headline"

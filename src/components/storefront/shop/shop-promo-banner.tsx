@@ -4,7 +4,7 @@ import Image from "next/image";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight2, Moon } from "@/lib/iconsax";
+import { ArrowRight2 } from "@/lib/iconsax";
 
 /** When Ramadan early access opens (Bangladesh time). Change here to move the countdown. */
 export const RAMADAN_EARLY_ACCESS_AT = "2026-12-12T00:00:00+06:00";
@@ -21,24 +21,24 @@ type Slide = {
 
 const SLIDES: Slide[] = [
   {
-    eyebrow: "ঈদ কালেকশন",
-    title: "ঈদের পাঞ্জাবি, আগেভাগেই বেছে নিন।",
-    copy: "নতুন পাঞ্জাবি, মানানসই আতর আর ঘড়ি, ভিড়ের আগেই অর্ডার করুন।",
-    cta: "ঈদ কালেকশন দেখুন",
+    eyebrow: "Eid collection",
+    title: "Pick your Eid watch early.",
+    copy: "Order before the rush and get it in time for Eid.",
+    cta: "Shop the Eid collection",
     href: "/search?moment=eid",
   },
   {
-    eyebrow: "জুম্মার জন্য",
-    title: "পাঞ্জাবি, আতর আর একটা ঘড়ি।",
-    copy: "জুম্মার দিনের জন্য পরিপাটি, একসাথে বেছে নিন।",
-    cta: "জুম্মা কালেকশন",
+    eyebrow: "For Jumu'ah",
+    title: "A watch for the week's best day.",
+    copy: "Neat, simple pieces to wear on Jumu'ah.",
+    cta: "Jumu'ah collection",
     href: "/search?moment=jumuah",
   },
   {
-    eyebrow: "MIQAT গিফট বক্স",
-    title: "এমন উপহার দিন, যা মনে থাকে।",
-    copy: "আতর, ঘড়ি আর পাঞ্জাবি। সিগনেচার বক্সে হাতে প্যাক করা, দেওয়ার জন্য তৈরি।",
-    cta: "গিফট বক্স দেখুন",
+    eyebrow: "MIQAT gift box",
+    title: "Give a gift they remember.",
+    copy: "A watch in our signature box, packed by hand and ready to give.",
+    cta: "See gift boxes",
     href: "/category/gift-box",
     image: "/home/gift-box-banner.jpg",
   },
@@ -80,7 +80,7 @@ export function ShopPromoBanner() {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="অফার"
+      aria-label="Offers"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -98,28 +98,24 @@ export function ShopPromoBanner() {
 
       <div key={i} className="relative flex max-w-[640px] animate-[modalIn_250ms_ease-out] flex-col gap-5 tracking-[-0.1px]">
         <div className="flex flex-col items-start gap-2.5">
-          <span className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium leading-4 text-white">
-            <Moon size={14} variant="Linear" color="currentColor" />
-            {s.eyebrow}
-          </span>
           <h2 className="text-2xl font-medium leading-8 text-white md:text-[30px] md:leading-[38px]">{s.title}</h2>
           <p className="text-sm leading-5 text-[#cacfd8] md:text-base md:leading-6">{s.copy}</p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <Link
             href={s.href}
-            className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white shadow-[0px_2px_6px_0px_rgba(183,183,183,0.3)] transition-colors hover:bg-[#750d2e]"
+            className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-5 text-base font-medium leading-6 text-white transition-colors hover:bg-[#750d2e]"
           >
             {s.cta}
             <ArrowRight2 data-motion="slide" size={20} variant="Linear" color="currentColor" />
           </Link>
           {s.countdown && left && !left.done && (
-            <div className="flex items-center gap-1.5 font-medium" aria-label="কাউন্টডাউন">
-              <span className="text-sm leading-5 text-[#cacfd8]">শুরু হতে বাকি</span>
+            <div className="flex items-center gap-1.5 font-medium" aria-label="Countdown">
+              <span className="text-sm leading-5 text-[#cacfd8]">Starts in</span>
               {[
-                [pad(left.days), "দিন"],
-                [pad(left.hrs), "ঘণ্টা"],
-                [pad(left.min), "মিনিট"],
+                [pad(left.days), "days"],
+                [pad(left.hrs), "hrs"],
+                [pad(left.min), "min"],
               ].map(([v, l]) => (
                 <span key={l} className="flex items-baseline gap-1 rounded-[10px] border border-white/15 bg-white/[0.08] px-2.5 py-1.5">
                   <span className="text-base leading-6 text-white">{v}</span>
@@ -136,7 +132,7 @@ export function ShopPromoBanner() {
           <button
             key={sl.title}
             type="button"
-            aria-label={`স্লাইড ${n + 1}: ${sl.eyebrow}`}
+            aria-label={`Slide ${n + 1}: ${sl.eyebrow}`}
             aria-current={n === i}
             onClick={() => setI(n)}
             className={`h-1.5 rounded-[3px] transition-all ${n === i ? "w-6 bg-white" : "w-2 bg-white/35 hover:bg-white/60"}`}

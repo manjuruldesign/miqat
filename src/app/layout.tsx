@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Baloo_Da_2 } from "next/font/google";
+import { Anek_Bangla, Baloo_Da_2, Unbounded } from "next/font/google";
 import "./globals.css";
 import { getStoreConfigCached } from "@/lib/settings/store";
 import { sharingImageFor } from "@/lib/content/store";
@@ -26,12 +26,17 @@ const balooDa = Baloo_Da_2({
   display: "swap",
 });
 
+// DEMO (Unbounded font): bold, wide headings in Latin. Unbounded has no Bangla, so Bangla headings use
+// Anek Bangla, set wide (its wdth axis) to sit beside it. Body text stays Google Sans Flex + Baloo Da 2.
+const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-unbounded", display: "swap" });
+const anekBangla = Anek_Bangla({ subsets: ["bengali"], axes: ["wdth"], variable: "--font-anek-bangla", display: "swap" });
+
 export async function generateMetadata(): Promise<Metadata> {
   const img = await sharingImageFor();
   return {
     metadataBase: new URL("https://miqat.bd"),
-    title: "MIQAT | পাঞ্জাবি, ঘড়ি, আতর ও গিফট বক্স",
-    description: "পাঞ্জাবি, ঘড়ি, আতর আর গিফট বক্স। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।",
+    title: "MIQAT | Genuine watches, chosen with care",
+    description: "A curated store of genuine watches. Cash on delivery all over Bangladesh.",
     // Default link-preview image from Content → Social sharing. No og:title here, so pages
     // without their own sharing tags fall back to their <title>.
     openGraph: {
@@ -50,7 +55,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const online = cached.payments.online;
   const storeConfig = { ...cached, payments: { ...cached.payments, online: { ...online, enabled: !!online?.enabled && sslConfig().configured } } };
   return (
-    <html lang="bn" className={`h-full antialiased ${googleSansFlex.variable} ${balooDa.variable}`}>
+    <html lang="en" className={`h-full antialiased ${googleSansFlex.variable} ${balooDa.variable} ${unbounded.variable} ${anekBangla.variable}`}>
       <body className="min-h-full flex flex-col font-sans">
         <StoreConfigProvider value={storeConfig}>{children}</StoreConfigProvider>
       </body>

@@ -1,87 +1,112 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "@/lib/iconsax";
+import { ArrowRight, Briefcase } from "@/lib/iconsax";
+import type { ShopProduct } from "@/lib/storefront/shop-catalog";
 
+/**
+ * Gift occasions, shown under the gift box banner. Each occasion points at a different watch,
+ * so no watch shows twice. Change `watch` to a product slug to re-pick; if that product is not
+ * live, the card opens the watches page. `image` is a transparent PNG of that watch.
+ */
 const MOMENTS = [
   {
-    key: "jumuah",
-    tag: "সবচেয়ে জনপ্রিয়",
-    title: "জুম্মার জন্য",
-    copy: "পাঞ্জাবি, আতর আর একটা ঘড়ি, জুম্মার দিনের জন্য পরিপাটি।",
-    feature: true,
+    key: "eid",
+    title: "For Eid",
+    watch: "poedagar-908-leather-white",
+    image: "/demo/hero-watch-3.png",
     gradient: "from-[#2a1620] via-[#4a2432] to-[#89122e]",
   },
   {
-    key: "eid",
-    title: "ঈদের জন্য",
-    copy: "নতুন পাঞ্জাবি আর পছন্দের আতর",
+    key: "wedding",
+    title: "Wedding & nikah",
+    watch: "poedagar-p930-steel",
+    image: "/demo/hero-watch-1.png",
     gradient: "from-[#1c1430] via-[#2c2040] to-[#1a144f]",
   },
   {
-    key: "wedding",
-    title: "বিয়ে ও নিকাহ",
-    copy: "বরের সেট আর বিয়ের উপহার",
-    gradient: "from-[#2a1818] via-[#4a2828] to-[#750d2f]",
-  },
-  {
-    key: "gifting",
-    title: "উপহারের জন্য",
-    copy: "গিফট বক্সে সাজানো, দেওয়ার জন্য তৈরি",
-    gradient: "from-[#181818] via-[#2a2420] to-[#403020]",
-  },
-  {
     key: "everyday",
-    title: "প্রতিদিনের জন্য",
-    copy: "প্রতিদিন পরার ঘড়ি আর আতর",
+    title: "For every day",
+    watch: "poedagar-821-steel-black",
+    image: "/demo/hero-watch-2.png",
     gradient: "from-[#201614] via-[#3a241a] to-[#5c3418]",
   },
 ];
 
-export function MomentsSection() {
-  const [feature, ...rest] = MOMENTS;
+function CardFooter({ title, sub, big }: { title: string; sub: string | null; big?: boolean }) {
+  return (
+    <div className="relative z-10 flex w-full items-end justify-between gap-2">
+      <div className="flex flex-col gap-1">
+        <p className={big ? "font-display text-[26px] font-medium leading-[34px] text-white md:text-[30px] md:leading-[38px]" : "text-lg font-medium leading-7 text-white md:text-xl md:leading-[30px]"}>{title}</p>
+        {sub && <p className="text-sm font-medium text-white">{sub}</p>}
+      </div>
+      <span className={`flex shrink-0 items-center justify-center rounded-full bg-white text-[var(--color-greyscale-900,#0c0a20)] ${big ? "size-12" : "size-10"}`}>
+        <ArrowRight data-motion="slide" size={big ? 20 : 18} variant="Linear" />
+      </span>
+    </div>
+  );
+}
+
+export function MomentsSection({ products }: { products: ShopProduct[] }) {
+  const live = new Map(products.map((p) => [p.slug, p]));
+  const cards = MOMENTS.map((m) => {
+    const watch = live.get(m.watch);
+    return { ...m, href: watch ? `/product/${watch.slug}` : "/category/watches", watchName: watch?.name ?? null };
+  });
+  const [feature, ...rest] = cards;
 
   return (
     <section className="w-full px-5 py-10 md:px-10 md:py-14 lg:px-20 lg:py-16">
-      <h2 className="mb-6 font-display text-[24px] md:mb-9 md:text-[28px] font-medium tracking-[-0.28px] text-[var(--color-text-primary,#181b25)]">
-        উপলক্ষ অনুযায়ী কিনুন
-      </h2>
-
-      <div className="flex flex-col gap-4 md:gap-6 lg:flex-row">
+      <div className="flex flex-col gap-5 md:gap-8 lg:flex-row">
         <Link
-          href={`/search?moment=${feature.key}`}
-          className={`group relative flex h-[360px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-6 md:h-[420px] md:p-8 lg:h-[600px] lg:flex-1 ${feature.gradient}`}
+          href={feature.href}
+          className={`group relative flex h-[400px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-6 md:h-[480px] md:p-8 lg:h-[700px] lg:flex-1 ${feature.gradient}`}
         >
-          <div className="relative flex w-full items-end justify-between">
-            <div className="flex flex-col gap-[10px]">
-              <span className="w-fit rounded-full border border-white/24 bg-white/16 px-[10px] py-1 text-xs font-medium text-white">
-                {feature.tag}
-              </span>
-              <p className="font-display text-[26px] font-medium leading-[34px] md:text-[30px] md:leading-[38px] text-white">{feature.title}</p>
-              <p className="max-w-[280px] text-sm text-[var(--color-neutral-200,#e1e4ea)]">{feature.copy}</p>
-            </div>
-            <span className="flex size-12 items-center justify-center rounded-full bg-white text-[var(--color-greyscale-900,#0c0a20)]">
-              <ArrowRight data-motion="slide" size={20} variant="Linear" />
-            </span>
-          </div>
+          <Image
+            src={feature.image}
+            alt=""
+            aria-hidden
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-contain object-[50%_25%] p-6 transition-transform duration-500 group-hover:scale-[1.03] md:p-10 lg:object-[50%_30%] lg:pb-24"
+          />
+          <CardFooter title={feature.title} sub={feature.watchName} big />
         </Link>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:flex-1">
-          {rest.map((moment) => (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:gap-8 lg:flex-1">
+          {rest.map((m) => (
             <Link
-              key={moment.key}
-              href={`/search?moment=${moment.key}`}
-              className={`group relative flex min-h-[180px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-5 md:min-h-[220px] md:p-6 lg:h-full ${moment.gradient}`}
+              key={m.key}
+              href={m.href}
+              className={`group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[24px] bg-gradient-to-br p-5 md:p-6 lg:h-full ${m.gradient}`}
             >
-              <div className="relative flex w-full items-end justify-between gap-2">
-                <div className="flex flex-col gap-1">
-                  <p className="text-lg font-medium leading-7 text-white md:text-xl md:leading-[30px]">{moment.title}</p>
-                  <p className="text-sm text-[var(--color-neutral-200,#e1e4ea)]">{moment.copy}</p>
-                </div>
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[var(--color-greyscale-900,#0c0a20)]">
-                  <ArrowRight data-motion="slide" size={18} variant="Linear" />
-                </span>
-              </div>
+              <Image
+                src={m.image}
+                alt=""
+                aria-hidden
+                fill
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                className="object-contain object-top p-4 pb-20 transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <CardFooter title={m.title} sub={m.watchName} />
             </Link>
           ))}
+          <Link
+            href="/corporate-gifts"
+            className="group relative flex min-h-[220px] flex-col justify-between gap-6 overflow-hidden rounded-[24px] bg-[#f5f2ec] p-5 sm:col-span-2 md:p-6"
+          >
+            <span className="flex size-12 items-center justify-center rounded-full bg-[#89122e] text-white">
+              <Briefcase size={24} variant="Linear" />
+            </span>
+            <div className="flex w-full items-end justify-between gap-2">
+              <div className="flex flex-col gap-1">
+                <p className="text-lg font-medium leading-7 text-[#181b25] md:text-xl md:leading-[30px]">Corporate gifts</p>
+                <p className="text-sm font-medium text-[#525866]">Watches for your team or clients, packed and delivered.</p>
+              </div>
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#89122e] text-white">
+                <ArrowRight data-motion="slide" size={18} variant="Linear" />
+              </span>
+            </div>
+          </Link>
         </div>
       </div>
     </section>

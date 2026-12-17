@@ -899,6 +899,7 @@ export type Database = {
           currency: string
           description: string | null
           compare_at_price: number | null
+          offer_ends_at: string | null
           details: string | null
           headline: string | null
           how_to_use: string[]
@@ -922,6 +923,7 @@ export type Database = {
           currency?: string
           description?: string | null
           compare_at_price?: number | null
+          offer_ends_at?: string | null
           details?: string | null
           headline?: string | null
           how_to_use?: string[]
@@ -944,6 +946,7 @@ export type Database = {
           currency?: string
           description?: string | null
           compare_at_price?: number | null
+          offer_ends_at?: string | null
           details?: string | null
           headline?: string | null
           how_to_use?: string[]

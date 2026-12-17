@@ -43,7 +43,7 @@ const short = (name: string | null) => (name ? SHORT[name] ?? name : null);
 /** Short descriptor under a result name, e.g. "Fragrance · 6ml" or "Bundle · Gift items". */
 function descriptor(r: SearchResultProduct) {
   const size = r.name.includes("·") ? r.name.split("·").pop()!.trim() : null;
-  if (r.slug.endsWith("-bundle")) return ["কম্বো", short(r.categoryName)].filter(Boolean).join(" · ");
+  if (r.slug.endsWith("-bundle")) return ["Combo", short(r.categoryName)].filter(Boolean).join(" · ");
   return [short(r.categoryName), size].filter(Boolean).join(" · ");
 }
 
@@ -78,7 +78,7 @@ export function SearchTrigger() {
   return (
     <button
       type="button"
-      aria-label="খুঁজুন"
+      aria-label="Search"
       aria-keyshortcuts="/"
       onClick={() => setOpen(true)}
       className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#f9f9f9] text-[#0c0a20] transition-colors hover:bg-[#f2f2f3]"
@@ -238,13 +238,13 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
           aria-expanded={showPanel}
           aria-controls="navbar-search-panel"
           aria-activedescendant={showPanel && results[active] ? `search-result-${results[active].id}` : undefined}
-          aria-label="পণ্য খুঁজুন"
+          aria-label="Search products"
           enterKeyHint="search"
           autoComplete="off"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={onKeyDown}
-          placeholder="পণ্য খুঁজুন..."
+          placeholder="Search products..."
           className="min-w-0 flex-1 bg-transparent text-[15px] leading-6 tracking-[-0.1px] text-[#181b25] caret-[#89122e] placeholder:text-[#99a0ae] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         <XClose
@@ -254,7 +254,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
               inputRef.current?.focus();
             } else close();
           }}
-          label={query ? "মুছে ফেলুন" : "বন্ধ করুন"}
+          label={query ? "Clear" : "Close"}
           className="size-8 rounded-full"
         />
       </div>
@@ -269,7 +269,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
           <div className="order-2 flex w-full shrink-0 flex-col gap-6 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,#fff5f0_57.75%),linear-gradient(90deg,#fff_0%,#fff_100%)] p-6 lg:order-none lg:w-[320px] lg:overflow-y-auto">
             {suggestions.length > 0 && (
               <div className="flex flex-col gap-1">
-                <p className="text-sm font-medium leading-5 tracking-[-0.1px] text-[#717784]">সাজেশন</p>
+                <p className="text-sm font-medium leading-5 tracking-[-0.1px] text-[#717784]">Suggestions</p>
                 {suggestions.map((s, i) => (
                   <button
                     key={s}
@@ -289,7 +289,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
 
             {chips.length > 0 && (
               <div className="flex flex-col gap-2.5">
-                <p className="text-sm font-medium leading-5 tracking-[-0.1px] text-[#717784]">ক্যাটাগরিতে</p>
+                <p className="text-sm font-medium leading-5 tracking-[-0.1px] text-[#717784]">In categories</p>
                 <div className="flex flex-wrap gap-2">
                   {chips.map((c) => (
                     <Link
@@ -309,7 +309,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
             {recent.length > 0 && (
               <div className="flex flex-col gap-2.5">
                 <div className="flex items-center justify-between font-medium tracking-[-0.1px]">
-                  <p className="text-sm leading-5 text-[#717784]">সাম্প্রতিক খোঁজ</p>
+                  <p className="text-sm leading-5 text-[#717784]">Recent searches</p>
                   <button
                     type="button"
                     onClick={() => {
@@ -318,7 +318,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                     }}
                     className="text-xs leading-4 text-[#750d2e] hover:underline"
                   >
-                    মুছুন
+                    Clear
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -335,7 +335,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                       <button
                         type="button"
                         onClick={() => removeRecent(term)}
-                        aria-label={`${term} মুছুন`}
+                        aria-label={`Remove ${term}`}
                         className="text-[#99a0ae] hover:text-[#525866]"
                       >
                         <CloseCircle size={14} variant="Linear" />
@@ -370,7 +370,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
 
             {results.length === 0 ? (
               <p className="py-6 text-sm leading-5 text-[#717784]">
-                {loading ? "খুঁজছি…" : <>&ldquo;{q}&rdquo; নামে কোনো পণ্য পাওয়া যায়নি। অন্য শব্দ বা ক্যাটাগরি দিয়ে চেষ্টা করুন।</>}
+                {loading ? "Searching…" : <>No products found for &ldquo;{q}&rdquo;. Try another word or category.</>}
               </p>
             ) : (
               <ul role="listbox" aria-label="Products" className="grid flex-1 grid-cols-1 content-start gap-x-3 gap-y-1 sm:grid-cols-2">
@@ -411,7 +411,7 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
                           saveRecent(q);
                           close();
                         }}
-                        aria-label={`${r.name}, অপশন বেছে নিন`}
+                        aria-label={`${r.name}, choose options`}
                         className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#e1e4ea] bg-white text-[#181b25] transition-colors hover:border-[#89122e] hover:text-[#89122e]"
                       >
                         <Add size={16} variant="Linear" />
@@ -423,8 +423,8 @@ export function SearchBar({ categories }: { categories: ListingCategory[] }) {
             )}
 
             <div className="mt-auto hidden items-center justify-between gap-4 border-t border-[#f2f5f8] pt-4 text-xs font-medium leading-4 tracking-[-0.1px] text-[#717784] sm:flex">
-              <p className="whitespace-pre">সব ফলাফল দেখতে Enter চাপুন  ·  ↑ ↓ দিয়ে বাছাই করুন</p>
-              <p>সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p>
+              <p className="whitespace-pre">Press Enter for all results  ·  ↑ ↓ to choose</p>
+              <p>Cash on delivery all over Bangladesh</p>
             </div>
           </div>
         </div>

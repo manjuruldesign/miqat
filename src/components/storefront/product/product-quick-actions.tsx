@@ -38,7 +38,7 @@ export function ProductQuickActions({ product, variant = "inline" }: { product: 
 
   return (
     <div className="flex shrink-0 gap-2">
-      <button type="button" onClick={() => setSharing(true)} aria-label="শেয়ার করুন" className={`flex ${size} items-center justify-center rounded-full ${idle}`}>
+      <button type="button" onClick={() => setSharing(true)} aria-label="Share" className={`flex ${size} items-center justify-center rounded-full ${idle}`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- exact supplied SVG (Figma 4455:21098) */}
         <img src="/icons/share.svg" alt="" width={20} height={20} className="size-5" />
       </button>
@@ -46,7 +46,7 @@ export function ProductQuickActions({ product, variant = "inline" }: { product: 
         type="button"
         onClick={onLike}
         aria-pressed={liked}
-        aria-label={liked ? "উইশলিস্ট থেকে সরান" : "উইশলিস্টে রাখুন"}
+        aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
         className={`flex ${size} items-center justify-center rounded-full ${liked ? "bg-[#89122e] text-white hover:bg-[#750d2e]" : `${idle} hover:text-[#89122e]`}`}
       >
         <Heart size={20} variant={liked ? "Bold" : "Linear"} color="currentColor" />

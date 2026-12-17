@@ -43,7 +43,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     const row = (Array.isArray(data) ? data[0] : data) as
       | { order_id: string; order_no: number | null; subtotal: number; shipping_fee: number; discount: number; total: number }
       | undefined;
-    if (!row) return { ok: false, error: "অর্ডার করা যায়নি। আবার চেষ্টা করুন।" };
+    if (!row) return { ok: false, error: "Couldn't place the order. Please try again." };
     return {
       ok: true,
       id: row.order_id,
@@ -54,18 +54,18 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
       total: Number(row.total),
     };
   } catch {
-    return { ok: false, error: "অর্ডার করা যায়নি। আবার চেষ্টা করুন।" };
+    return { ok: false, error: "Couldn't place the order. Please try again." };
   }
 }
 
 const ERRORS: [string, string][] = [
-  ["Your bag is empty", "আপনার কার্ট খালি।"],
-  ["Name, phone and address are required", "নাম, ফোন নম্বর আর ঠিকানা দিন।"],
-  ["Some details are too long", "কিছু তথ্য অনেক লম্বা হয়ে গেছে।"],
-  ["Too many orders from this number", "এই নম্বর থেকে অনেকগুলো অর্ডার হয়েছে। অর্ডার করতে আমাদের ফোন দিন।"],
-  ["That payment method isn't available", "এই পেমেন্ট পদ্ধতি এখন চালু নেই।"],
-  ["Please sign in to pay online", "অনলাইনে পেমেন্টের জন্য লগইন করুন, অথবা ক্যাশ অন ডেলিভারি বেছে নিন।"],
-  ["We don't deliver to that area", "এই এলাকায় এখন ডেলিভারি দিচ্ছি না।"],
-  ["An item in your bag is no longer available", "কার্টের একটি পণ্য আর পাওয়া যাচ্ছে না।"],
+  ["Your bag is empty", "Your cart is empty."],
+  ["Name, phone and address are required", "Please add your name, phone number and address."],
+  ["Some details are too long", "Some details are too long."],
+  ["Too many orders from this number", "Too many orders from this number. Please call us to order."],
+  ["That payment method isn't available", "That payment method isn't available right now."],
+  ["Please sign in to pay online", "Log in to pay online, or choose cash on delivery."],
+  ["We don't deliver to that area", "We don't deliver to that area right now."],
+  ["An item in your bag is no longer available", "An item in your cart is no longer available."],
 ];
-const friendly = (m: string) => ERRORS.find(([k]) => m.includes(k))?.[1] ?? "অর্ডার করা যায়নি। আবার চেষ্টা করুন।";
+const friendly = (m: string) => ERRORS.find(([k]) => m.includes(k))?.[1] ?? "Couldn't place the order. Please try again.";

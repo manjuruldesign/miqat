@@ -517,7 +517,7 @@ body {
     }
   }
   /* Wishlist heart pops when it is switched on. */
-  [aria-pressed="true"][aria-label*="উইশলিস্ট"] svg {
+  [aria-pressed="true"][aria-label*="wishlist"] svg {
     animation: heartPop 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   @media (prefers-reduced-motion: reduce) {
@@ -549,4 +549,129 @@ body {
 @keyframes badgeShine {
   0%, 55% { transform: translateX(0) skewX(-20deg); }
   100% { transform: translateX(450%) skewX(-20deg); }
+}
+
+/* Homepage promise strip under the hero: scrolls right to left without stopping. */
+@keyframes promiseMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.promise-marquee-track {
+  animation: promiseMarquee 60s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .promise-marquee-track {
+    animation-name: none;
+  }
+}
+
+/* Delivery timeline (the earlier, plain version): a dashed road joins the three steps; the travelled
+   part turns brand red and a truck rides on --p (0 to 1), set by one requestAnimationFrame loop.
+   Wide screens: road across the top of the steps. Phones: filled circles in a vertical list. */
+.delivery-timeline { --p: 0; }
+.delivery-timeline .delivery-dash {
+  background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 0 8px, transparent 8px 16px);
+}
+.delivery-timeline .delivery-dash-done {
+  background: #cdf545;
+  clip-path: inset(0 0 calc((1 - var(--p)) * 100%) 0);
+}
+.delivery-timeline .delivery-truck-rail {
+  transform: translate3d(0, calc(var(--p) * 100%), 0);
+  will-change: transform;
+}
+.delivery-timeline .delivery-truck {
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+/* A light bounce while it drives, like a real road. */
+.delivery-timeline .delivery-truck svg {
+  display: block;
+  animation: delivery-bump 0.5s ease-in-out infinite alternate;
+}
+@keyframes delivery-bump {
+  to { transform: translateY(-1.5px); }
+}
+.delivery-timeline .delivery-step {
+  opacity: 0.35;
+  transform: translateY(8px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.delivery-timeline .delivery-step[data-lit="true"] {
+  opacity: 1;
+  transform: none;
+}
+.delivery-timeline .delivery-step-dot {
+  border-color: rgba(255, 255, 255, 0.18);
+  background-color: #1e1e1e;
+  color: #fff;
+  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+}
+.delivery-timeline .delivery-step[data-lit="true"] .delivery-step-dot {
+  border-color: #cdf545;
+  background-color: #cdf545;
+  color: #1e1d19;
+}
+.delivery-timeline .delivery-step-title { color: #fff; }
+.delivery-timeline .delivery-step-date { color: rgba(255, 255, 255, 0.6); }
+/* On the way back to step 1 the truck turns around. */
+.delivery-timeline .delivery-truck svg { transition: scale 0.3s ease; }
+.delivery-timeline[data-back="true"] .delivery-truck svg { scale: -1 1; }
+/* Phones: solid line and filled brand circles; the circles sit over the truck at each stop. */
+@media (max-width: 767px) {
+  .delivery-timeline .delivery-dash {
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.18);
+  }
+  .delivery-timeline .delivery-step { transform: none; opacity: 0.55; }
+  .delivery-timeline .delivery-step-dot {
+    border-color: transparent;
+    background-color: #4a0c1f;
+  }
+  .delivery-timeline .delivery-step[data-lit="true"] .delivery-step-dot {
+    border-color: #b08d57;
+    background-color: #89122e;
+  }
+  .delivery-timeline .delivery-step-dot svg { width: 24px; height: 24px; }
+}
+@media (min-width: 768px) {
+  .delivery-timeline .delivery-dash {
+    background-image: repeating-linear-gradient(to right, rgba(255, 255, 255, 0.25) 0 8px, transparent 8px 16px);
+  }
+  .delivery-timeline .delivery-dash-done {
+    clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
+  }
+  .delivery-timeline .delivery-truck-rail {
+    transform: translate3d(calc(var(--p) * 100%), 0, 0);
+  }
+  .delivery-timeline .delivery-truck {
+    left: 0;
+    top: 50%;
+    transform: translate(-50%, -78%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .delivery-timeline .delivery-step,
+  .delivery-timeline .delivery-step-dot {
+    transition: none;
+  }
+  .delivery-timeline .delivery-truck svg {
+    animation: none;
+  }
+}
+
+/* DEMO (Unbounded font): all storefront text in Unbounded; any Bangla left (from the database) falls back
+   to wide Anek Bangla. Admin keeps the original font. */
+body:not(:has(.admin-ui)) {
+  --font-display: var(--font-unbounded), var(--font-anek-bangla), var(--font-google-sans-flex), var(--font-bangla),
+    ui-sans-serif, system-ui, sans-serif;
+}
+
+/* DEMO: headings keep the wider cut and tighter spacing. */
+body:not(:has(.admin-ui)) h1,
+body:not(:has(.admin-ui)) h2 {
+  font-family: var(--font-unbounded), var(--font-anek-bangla), var(--font-display);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
 }

@@ -28,7 +28,7 @@ export function AccountBanner({ fullName }: { fullName: string }) {
 
   return (
     <section
-      aria-label="অ্যাকাউন্ট"
+      aria-label="Account"
       className="relative flex w-full flex-col justify-center overflow-hidden rounded-3xl bg-[linear-gradient(90deg,#210517_0%,#33081c_100%)] px-6 py-8 md:px-12 md:py-10"
     >
       {/* Soft lantern glow standing in for the Ramadan still-life until the photo is supplied */}
@@ -39,9 +39,9 @@ export function AccountBanner({ fullName }: { fullName: string }) {
       {pathname.startsWith("/account/settings") ? (
         /* Figma "Your account, your way" (4476:136569) */
         <div className="relative flex flex-col gap-2 tracking-[-0.1px]">
-          <p className="text-2xl font-medium leading-8 text-white md:text-[30px] md:leading-[38px]">আপনার অ্যাকাউন্ট, আপনার মতো</p>
+          <p className="text-2xl font-medium leading-8 text-white md:text-[30px] md:leading-[38px]">Your account, your way</p>
           <p className="text-sm leading-5 text-[#cacfd8] md:text-base md:leading-6">
-            কীভাবে যোগাযোগ করব বেছে নিন, অ্যাকাউন্ট নিরাপদ রাখুন।
+            Choose how we reach you and keep your account safe.
           </p>
           <ul className="flex flex-wrap gap-2 pt-2">
             <li className={`${chip} border-white/20 bg-white/[0.08] text-white`}>
@@ -50,21 +50,21 @@ export function AccountBanner({ fullName }: { fullName: string }) {
             </li>
             <li className={`${chip} border-white/20 bg-white/[0.08] text-white`}>
               <Lock size={14} variant="Linear" color="currentColor" />
-              পাসওয়ার্ড দিয়ে সুরক্ষিত লগইন
+              Secure password login
             </li>
             <li className={`${chip} border-white/20 bg-white/[0.08] text-white`}>
               <ShieldTick size={14} variant="Linear" color="currentColor" />
-              আপনার তথ্য আমরা কখনো বিক্রি করি না
+              We never sell your data
             </li>
           </ul>
         </div>
       ) : (
         <div className="relative flex flex-col gap-2 tracking-[-0.1px]">
           <p className="text-2xl font-medium leading-8 text-white md:text-[30px] md:leading-[38px]">
-            আসসালামু আলাইকুম, {first}
+            Assalamu alaikum, {first}
           </p>
           <p className="text-sm leading-5 text-[#cacfd8] md:text-base md:leading-6">
-            আপনার অর্ডার আর ঠিকানা, সব এক জায়গায়।
+            Your orders and addresses, all in one place.
           </p>
           <ul className="flex flex-wrap gap-2 pt-2">
             {POINTS_ENABLED && (
@@ -76,12 +76,12 @@ export function AccountBanner({ fullName }: { fullName: string }) {
             {inFlight > 0 && (
               <li className={`${chip} border-white/20 bg-white/[0.08] text-white`}>
                 <Truck size={14} variant="Linear" color="currentColor" />
-                {inFlight}টি অর্ডার পথে
+                {inFlight} on the way
               </li>
             )}
             <li className={`${chip} border-white/20 bg-white/[0.08] text-white`}>
               <Heart size={14} variant="Linear" color="currentColor" />
-              উইশলিস্টে {wishlist.length}টি
+              {wishlist.length} in wishlist
             </li>
           </ul>
         </div>

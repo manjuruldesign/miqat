@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COMPARE_AT } from "@/lib/storefront/compare-at";
 import { productImages } from "@/lib/storefront/product-content";
+import { withDemoWatches } from "@/lib/storefront/demo-watches";
 
 export type CartLine = {
   slug: string;
@@ -11,6 +12,8 @@ export type CartLine = {
   compareAt?: number | null;
   image: string | null;
   qty: number;
+  /** Category slug, e.g. "watches"; used for the 2-watch free-delivery rule. Older bag lines may lack it. */
+  category?: string | null;
 };
 
 export type WishItem = {
@@ -27,6 +30,12 @@ export type BagSeed = { cart: CartLine[]; wishlist: WishItem[] };
 /** 0 = no standing free-delivery threshold (free delivery runs as occasional campaigns). */
 export const FREE_DELIVERY_MIN = 0;
 
+/** Delivery is free when the order has at least this many watches (same rule as the order function). */
+export const FREE_DELIVERY_WATCHES = 2;
+/** Watches in the bag, counted by quantity. */
+export const watchCount = (lines: { category?: string | null; qty: number }[]) =>
+  lines.reduce((n, l) => n + (l.category === "watches" ? l.qty : 0), 0);
+
 /** Demo bag — same three items as the checkout page. */
 export const DEMO_CART = [
   { slug: "oud-al-layl-attar-6ml", qty: 1 },
@@ -35,7 +44,7 @@ export const DEMO_CART = [
 ];
 
 /** Demo wishlist (Figma 4433:10635). */
-export const DEMO_WISHLIST = ["velvet-prayer-mat-maroon", "minimalist-field-watch", "signature-gift-box"];
+export const DEMO_WISHLIST = ["velvet-prayer-mat-maroon", "poedagar-821-steel-black", "signature-gift-box"];
 
 type Row = {
   name: string;
@@ -50,7 +59,7 @@ export async function getBagSeed(supabase: SupabaseClient): Promise<BagSeed> {
     .select("name, slug, product_variants(variant_label, selling_price, is_active)")
     .in("slug", slugs)
     .eq("status", "active");
-  const rows = new Map(((data ?? []) as Row[]).map((r) => [r.slug, r]));
+  const rows = new Map(withDemoWatches((data ?? []) as Row[], (r) => slugs.includes(r.slug)).map((r) => [r.slug, r]));
 
   const cart: CartLine[] = DEMO_CART.flatMap(({ slug, qty }) => {
     const r = rows.get(slug);
@@ -80,8 +89,8 @@ export async function getBagSeed(supabase: SupabaseClient): Promise<BagSeed> {
 }
 
 export const DELIVERY_ZONES = {
-  inside: { label: "সারা বাংলাদেশ", eta: "২–৪ দিনে পৌঁছাবে", fee: 120 },
-  outside: { label: "সারা বাংলাদেশ", eta: "২–৪ দিনে পৌঁছাবে", fee: 120 },
+  inside: { label: "All of Bangladesh", eta: "Arrives in 2–4 days", fee: 120 },
+  outside: { label: "All of Bangladesh", eta: "Arrives in 2–4 days", fee: 120 },
 } as const;
 export type DeliveryZone = keyof typeof DELIVERY_ZONES;
 

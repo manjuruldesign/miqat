@@ -59,14 +59,14 @@ export function ProfileForm({
     e.preventDefault();
     const fullName = draft.fullName.trim().replace(/\s+/g, " ");
     if (!fullName) {
-      toast("আপনার পুরো নাম লিখুন");
+      toast("Enter your full name");
       return;
     }
     const next = { ...draft, fullName, phone: draft.phone.trim() };
     if (!signedIn) {
       setSaved(next);
       setEdits(null);
-      toast("আপনার তথ্য সেভ হয়েছে");
+      toast("Your details are saved");
       return;
     }
     setBusy(true);
@@ -90,22 +90,22 @@ export function ProfileForm({
     }
     setSaved(next);
     setEdits(null);
-    toast("আপনার তথ্য সেভ হয়েছে");
+    toast("Your details are saved");
     // Re-render the server parts (sidebar, banner greeting, navbar menu) with the new name.
     router.refresh();
   }
 
   return (
     <form onSubmit={save} className="flex w-full flex-col gap-5 rounded-[20px] border border-[#e1e4ea] p-6">
-      <h2 className="text-lg font-medium leading-7 tracking-[-0.1px] text-[#181b25]">ব্যক্তিগত তথ্য</h2>
+      <h2 className="text-lg font-medium leading-7 tracking-[-0.1px] text-[#181b25]">Personal details</h2>
 
       <div className="grid w-full gap-4 md:grid-cols-2">
         <label className="flex flex-col gap-1.5">
-          <FieldLabel>পুরো নাম</FieldLabel>
+          <FieldLabel>Full name</FieldLabel>
           <TextInput value={draft.fullName} onChange={(e) => set("fullName")(e.target.value)} autoComplete="name" />
         </label>
         <label className="flex flex-col gap-1.5">
-          <FieldLabel>ফোন নম্বর</FieldLabel>
+          <FieldLabel>Phone number</FieldLabel>
           <TextInput
             phone
             value={draft.phone}
@@ -114,25 +114,25 @@ export function ProfileForm({
           />
         </label>
         <label className="flex flex-col gap-1.5">
-          <FieldLabel>ইমেইল</FieldLabel>
+          <FieldLabel>Email</FieldLabel>
           <TextInput
             type="email"
             value={draft.email}
             onChange={(e) => set("email")(e.target.value)}
             autoComplete="email"
             readOnly={signedIn}
-            title={signedIn ? "এই ইমেইল দিয়ে আপনি লগইন করেন" : undefined}
+            title={signedIn ? "You log in with this email" : undefined}
             className={signedIn ? "cursor-default text-[#717784]" : undefined}
           />
         </label>
         <div className="flex flex-col gap-1.5">
-          <FieldLabel>লিঙ্গ</FieldLabel>
+          <FieldLabel>Gender</FieldLabel>
           <SelectInput ariaLabel="Gender" value={draft.gender} onChange={set("gender")} options={["Female", "Male", "Prefer not to say"]} />
         </div>
       </div>
 
       <div className="flex w-full flex-col gap-1.5">
-        <FieldLabel>জন্মতারিখ</FieldLabel>
+        <FieldLabel>Date of birth</FieldLabel>
         <div className="grid w-full grid-cols-3 gap-3">
           <SelectInput ariaLabel="Day" value={draft.birthDay} onChange={set("birthDay")} options={DAYS} />
           <SelectInput ariaLabel="Month" value={draft.birthMonth} onChange={set("birthMonth")} options={MONTHS} />
@@ -142,10 +142,10 @@ export function ProfileForm({
 
       <div className="flex w-full justify-end gap-3 border-t border-[#f2f5f8] pt-5">
         <Button size="md" onClick={() => setEdits(null)} disabled={!dirty}>
-          বাতিল
+          Cancel
         </Button>
         <Button size="md" variant="primary" type="submit" disabled={busy}>
-          {busy ? "সেভ হচ্ছে…" : "সেভ করুন"}
+          {busy ? "Saving…" : "Save"}
         </Button>
       </div>
     </form>

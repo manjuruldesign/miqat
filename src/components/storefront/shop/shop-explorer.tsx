@@ -9,6 +9,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowDown2, ArrowLeft2, ArrowRight2, Bag, Filter, Heart} from "@/lib/iconsax";
 import { CATEGORY_LABEL, MOMENTS, MOMENT_LABEL, type Moment, type ShopProduct } from "@/lib/storefront/shop-catalog";
 import { isViewerSignedIn, toggleWishlist, useBag } from "@/components/storefront/bag-store";
+import { LAUNCH_OFFER_LABEL } from "@/lib/storefront/offers";
+import { STRAP_TYPES, hasStrap } from "@/lib/storefront/straps";
 
 const PAGE_SIZE = 12;
 const bdt = (n: number) => `৳${n.toLocaleString("en-US")}`;
@@ -152,7 +154,7 @@ function ProductTile({ p }: { p: ShopProduct }) {
           )}
         </Link>
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3">
-          {onSale ? <span className="flex h-7 items-center rounded-full bg-[#89122e] px-3 text-sm font-medium text-white">{off}% off</span> : <span />}
+          {onSale ? <span className="flex h-7 items-center rounded-full bg-[#89122e] px-3 text-sm font-medium text-white">{p.offerEndsAt ? LAUNCH_OFFER_LABEL : `${off}% off`}</span> : <span />}
           <button
             type="button"
             onClick={like}
@@ -164,7 +166,7 @@ function ProductTile({ p }: { p: ShopProduct }) {
           </button>
         </div>
         {!p.inStock && (
-          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-[#525866]">স্টকে নেই</span>
+          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-[#525866]">Out of stock</span>
         )}
       </div>
       <div className="flex flex-col gap-1 font-medium tracking-[-0.1px]">
@@ -186,17 +188,17 @@ function BundlesPromo({ onShop }: { onShop: () => void }) {
       <Image src="/home/gift-box-banner.jpg" alt="" fill sizes="336px" className="object-cover opacity-90" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(64,3,41,0.15)] to-[rgba(64,3,41,0.92)]" />
       <span className="relative w-fit rounded-full border border-white/30 bg-white/15 px-2.5 py-1 text-xs font-medium leading-4 text-white">
-        গিফট বক্স ও কম্বো
+        Gift boxes & combos
       </span>
       <div className="relative flex flex-col gap-3 tracking-[-0.1px]">
-        <p className="text-2xl font-medium leading-8 text-white">একসাথে নিলে কম দামে।</p>
-        <p className="text-sm leading-5 text-[#f9d4cc]">জুম্মা, ঈদ আর বিয়ের উপহারের জন্য সাজানো সেট।</p>
+        <p className="text-2xl font-medium leading-8 text-white">Less when you buy them together.</p>
+        <p className="text-sm leading-5 text-[#f9d4cc]">Sets put together for Jumu'ah, Eid and wedding gifts.</p>
         <button
           type="button"
           onClick={onShop}
           className="flex w-fit items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f5f7fa]"
         >
-          কম্বো দেখুন
+          See combos
           <ArrowRight2 data-motion="slide" size={20} variant="Linear" color="currentColor" />
         </button>
       </div>
@@ -221,13 +223,13 @@ function pageList(page: number, total: number): (number | "…")[] {
 export function ShopExplorer({
   catalog,
   title,
-  subtitle,
   initial,
 }: {
   catalog: ShopProduct[];
   title: string;
+  /** Not shown any more; kept so callers need no change. */
   subtitle?: string;
-  initial: { q?: string; category?: string; moment?: string; sort?: string; page?: number; offer?: string };
+  initial: { q?: string; category?: string; moment?: string; sort?: string; page?: number; offer?: string; strap?: string };
 }) {
   const q = (initial.q ?? "").trim().toLowerCase();
   const scope = useMemo(
@@ -252,13 +254,13 @@ export function ShopExplorer({
     new Set(MOMENTS.filter((m) => m === initial.moment?.toLowerCase()))
   );
   const [offers, setOffers] = useState<Set<Offer>>(new Set(OFFERS.filter((o) => o.key === initial.offer).map((o) => o.key)));
+  const [straps, setStraps] = useState<Set<string>>(new Set(STRAP_TYPES.filter((s) => s.key === initial.strap).map((s) => s.key)));
   const [stock, setStock] = useState<Set<"in" | "out">>(new Set());
-  const [sort, setSort] = useState<SortKey>(SORTS.some((s) => s.key === initial.sort) ? (initial.sort as SortKey) : "featured");
+  // Sort is still read from ?sort=, but the page shows no sort control (Manjurul, Dec 16).
+  const [sort] = useState<SortKey>(SORTS.some((s) => s.key === initial.sort) ? (initial.sort as SortKey) : "featured");
   const [page, setPage] = useState(Math.max(1, initial.page ?? 1));
-  const [sortOpen, setSortOpen] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const top = useRef<HTMLDivElement>(null);
-  const sortRef = useRef<HTMLDivElement>(null);
 
   const toggle = <T,>(set: Set<T>, v: T, apply: (s: Set<T>) => void) => {
     const next = new Set(set);
@@ -269,13 +271,14 @@ export function ShopExplorer({
   };
 
   const priceActive = price[0] !== bounds[0] || price[1] !== bounds[1];
-  const activeCount = cats.size + moments.size + offers.size + stock.size + (priceActive ? 1 : 0);
+  const activeCount = cats.size + moments.size + offers.size + straps.size + stock.size + (priceActive ? 1 : 0);
 
   function clearAll() {
     setCats(new Set());
     setPrice(bounds);
     setMoments(new Set());
     setOffers(new Set());
+    setStraps(new Set());
     setStock(new Set());
     setPage(1);
   }
@@ -286,6 +289,7 @@ export function ShopExplorer({
       if (priceActive && p.price !== null && (p.price < price[0] || p.price > price[1])) return false;
       if (moments.size && !p.moments.some((m) => moments.has(m))) return false;
       for (const o of OFFERS) if (offers.has(o.key) && !o.test(p)) return false;
+      if (straps.size && ![...straps].some((k) => hasStrap(p, k))) return false;
       if (stock.size && !((stock.has("in") && p.inStock) || (stock.has("out") && !p.inStock))) return false;
       return true;
     });
@@ -295,7 +299,7 @@ export function ShopExplorer({
     if (sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     if (sort === "newest") list = [...list].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     return list;
-  }, [scope, cats, price, priceActive, moments, offers, stock, sort]);
+  }, [scope, cats, price, priceActive, moments, offers, straps, stock, sort]);
 
   // The bundles promo takes one slot on page 1, so page 1 holds one product fewer.
   const promoOn = results.length >= 5 && !offers.has("bundles");
@@ -313,19 +317,13 @@ export function ShopExplorer({
     if (cats.size === 1) sp.set("category", [...cats][0]);
     if (moments.size === 1) sp.set("moment", [...moments][0]);
     if (offers.size === 1) sp.set("offer", [...offers][0]);
+    if (straps.size === 1) sp.set("strap", [...straps][0]);
     if (sort !== "featured") sp.set("sort", sort);
     if (current > 1) sp.set("page", String(current));
     const qs = sp.toString();
     const path = window.location.pathname;
     window.history.replaceState(null, "", qs ? `${path}?${qs}` : path);
-  }, [initial.q, cats, moments, offers, sort, current]);
-
-  useEffect(() => {
-    if (!sortOpen) return;
-    const close = (e: MouseEvent) => !sortRef.current?.contains(e.target as Node) && setSortOpen(false);
-    document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
-  }, [sortOpen]);
+  }, [initial.q, cats, moments, offers, straps, sort, current]);
 
   useEffect(() => {
     document.body.style.overflow = drawer ? "hidden" : "";
@@ -344,6 +342,10 @@ export function ShopExplorer({
     (c) => c.n > 0
   );
   const outCount = count((p) => !p.inStock);
+  // Strap shows when some products here have one, or when the link asked for one.
+  const strapOptions = STRAP_TYPES.map((s) => ({ key: s.key, label: s.label, n: count((p) => hasStrap(p, s.key)) })).filter(
+    (s) => s.n > 0 || straps.has(s.key)
+  );
 
   const filters = (
     <>
@@ -384,6 +386,13 @@ export function ShopExplorer({
           })}
         </div>
       </Group>
+      {strapOptions.length > 0 && (
+        <Group title="Strap">
+          {strapOptions.map((s) => (
+            <CheckRow key={s.key} label={s.label} count={s.n} checked={straps.has(s.key)} onChange={() => toggle(straps, s.key, setStraps)} />
+          ))}
+        </Group>
+      )}
       <Group title="Offers">
         {OFFERS.map((o) => (
           <CheckRow key={o.key} label={o.label} count={count(o.test)} checked={offers.has(o.key)} onChange={() => toggle(offers, o.key, setOffers)} />
@@ -407,64 +416,16 @@ export function ShopExplorer({
 
   return (
     <div ref={top} className="flex w-full scroll-mt-28 flex-col gap-10">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex min-w-0 flex-col gap-1.5">
-          <h1 className="text-2xl font-medium leading-[1.2] tracking-[-0.28px] text-[#0c0a20] md:text-[28px]">{title}</h1>
-          <p className="text-base leading-6 tracking-[-0.1px] text-[#525866]">
-            {subtitle ??
-              (q
-                ? `${results.length} ${results.length === 1 ? "piece matches" : "pieces match"} your search.`
-                : `${results.length} thoughtfully chosen ${results.length === 1 ? "piece" : "pieces"}: books, attar, wear, watches, food and gifts.`)}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setDrawer(true)}
-            className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] px-5 text-sm font-medium leading-5 text-[#181b25] lg:hidden"
-          >
-            <Filter size={16} variant="Linear" color="currentColor" />
-            Filters{activeCount > 0 && ` (${activeCount})`}
-          </button>
-          <div ref={sortRef} className="relative">
-            <button
-              type="button"
-              onClick={() => setSortOpen((o) => !o)}
-              aria-haspopup="listbox"
-              aria-expanded={sortOpen}
-              className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] pl-5 pr-4 text-sm leading-5 tracking-[-0.1px] transition-colors hover:border-[#cacfd8]"
-            >
-              <span className="text-[#717784]">Sort by:</span>
-              <span className="font-medium text-[#181b25]">{SORTS.find((s) => s.key === sort)!.label}</span>
-              <ArrowDown2 size={16} variant="Linear" color="#525866" className={`transition-transform ${sortOpen ? "rotate-180" : ""}`} />
-            </button>
-            {sortOpen && (
-              <ul role="listbox" aria-label="Sort products" className="absolute right-0 top-[calc(100%+6px)] z-30 w-56 overflow-hidden rounded-2xl border border-[#e1e4ea] bg-white p-1 shadow-[0px_16px_40px_-8px_rgba(88,92,95,0.2)]">
-                {SORTS.map((s) => (
-                  <li key={s.key}>
-                    <button
-                      type="button"
-                      role="option"
-                      aria-selected={s.key === sort}
-                      onClick={() => {
-                        setSort(s.key);
-                        setSortOpen(false);
-                        setPage(1);
-                      }}
-                      className={`w-full rounded-xl px-3 py-2.5 text-left text-sm leading-5 ${
-                        s.key === sort ? "bg-[#fdf1f4] font-medium text-[#750d2e]" : "text-[#525866] hover:bg-[#f5f7fa]"
-                      }`}
-                    >
-                      {s.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
-      </div>
+      {/* No title, subtitle or sort control here (Manjurul, Dec 16): filters and the grid only. */}
+      <h1 className="sr-only">{title}</h1>
+      <button
+        type="button"
+        onClick={() => setDrawer(true)}
+        className="flex h-14 items-center gap-2 self-start whitespace-nowrap rounded-full border border-[#e1e4ea] px-5 text-sm font-medium leading-5 text-[#181b25] lg:hidden"
+      >
+        <Filter size={16} variant="Linear" color="currentColor" />
+        Filters{activeCount > 0 && ` (${activeCount})`}
+      </button>
 
       <div className="flex w-full items-start gap-10">
         <aside aria-label="Filters" className="sticky top-24 hidden w-[280px] shrink-0 overflow-hidden rounded-[20px] border border-[#e1e4ea] bg-white shadow-[0px_2px_4px_0px_rgba(27,28,29,0.04)] lg:block">
@@ -473,13 +434,29 @@ export function ShopExplorer({
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col gap-6">
+          {straps.size > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              {[...straps].map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => toggle(straps, k, setStraps)}
+                  aria-label={`Remove strap filter ${STRAP_TYPES.find((s) => s.key === k)?.label}`}
+                  className="flex items-center gap-2 rounded-full border border-[#89122e] bg-[#fdf1f4] py-1.5 pl-3 pr-2 text-sm font-medium leading-5 text-[#750d2e]"
+                >
+                  Strap: {STRAP_TYPES.find((s) => s.key === k)?.label}
+                  <span aria-hidden className="text-base leading-none">×</span>
+                </button>
+              ))}
+            </div>
+          )}
           {shown.length === 0 ? (
             <div className="flex flex-col items-center gap-3 rounded-[20px] border border-dashed border-[#e1e4ea] px-6 py-20 text-center">
-              <p className="text-xl font-medium leading-[30px] text-[#181b25]">এই ফিল্টারে কোনো পণ্য নেই</p>
-              <p className="max-w-[360px] text-sm leading-5 text-[#717784]">একটা ফিল্টার সরিয়ে দেখুন, অথবা অন্যভাবে খুঁজুন।</p>
+              <p className="text-xl font-medium leading-[30px] text-[#181b25]">No products match these filters</p>
+              <p className="max-w-[360px] text-sm leading-5 text-[#717784]">Try removing a filter, or search another way.</p>
               {activeCount > 0 && (
                 <button type="button" onClick={clearAll} className="mt-2 h-14 whitespace-nowrap rounded-full bg-[#89122e] px-6 text-sm font-medium text-white hover:bg-[#750d2e]">
-                  সব ফিল্টার মুছুন
+                  Clear all filters
                 </button>
               )}
             </div>
@@ -505,7 +482,7 @@ export function ShopExplorer({
                 className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] disabled:opacity-40"
               >
                 <ArrowLeft2 size={20} variant="Linear" color="currentColor" className="sm:hidden" />
-                <span className="hidden sm:inline">আগের</span>
+                <span className="hidden sm:inline">Previous</span>
               </button>
               <ol className="flex items-center gap-1.5">
                 {pageList(current, pages).map((n, i) =>
@@ -533,7 +510,7 @@ export function ShopExplorer({
                 onClick={() => go(current + 1)}
                 className="flex items-center gap-2 h-14 whitespace-nowrap rounded-full border border-[#e1e4ea] bg-white px-5 text-base font-medium leading-6 text-[#181b25] shadow-[inset_0px_-2px_0px_0px_rgba(0,0,0,0.05)] disabled:opacity-40"
               >
-                <span className="hidden sm:inline">পরের</span>
+                <span className="hidden sm:inline">Next</span>
                 <ArrowRight2 data-motion="slide" size={20} variant="Linear" color="currentColor" />
               </button>
             </nav>
