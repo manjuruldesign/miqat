@@ -221,7 +221,7 @@ export function DeliveryTimeline() {
                 </span>
                 <div className="flex flex-col md:items-center">
                   <p className="delivery-step-title text-[15px] font-medium leading-[1.5]">{s.title}</p>
-                  <p className="delivery-step-date mt-1 text-[13px] font-medium leading-[1.5]" aria-live="polite">
+                  <p className="delivery-step-date mt-1 text-[13px] font-normal leading-[1.5]" aria-live="polite">
                     {s.date ?? <span className="inline-block h-5 w-28 animate-pulse rounded bg-white/10" />}
                   </p>
                 </div>
