@@ -90,17 +90,35 @@ export function AnnouncementBanner({ badge, text, link }: { badge: string; text:
       <div className="min-h-0 overflow-hidden">
         <div className="relative flex w-full items-center justify-center gap-3 bg-[#1e1d19] py-[10px] pl-4 pr-11 text-center sm:px-12">
           {badge && (
-            <span className="rounded-full bg-[#cdf545] px-2 py-[2px] text-[10px] font-medium tracking-[-0.1px] text-[#1e1d19]">
+            <span className="shrink-0 rounded-full bg-[#cdf545] px-2 py-[2px] text-[10px] font-medium tracking-[-0.1px] text-[#1e1d19]">
               {badge}
             </span>
           )}
-          {link ? (
-            <Link href={link} className="text-xs tracking-[-0.1px] text-white underline-offset-2 hover:underline sm:text-sm">
-              {text}
-            </Link>
-          ) : (
-            <p className="text-xs tracking-[-0.1px] text-white sm:text-sm">{text}</p>
-          )}
+          {/* Phones: one line that scrolls right to left. Wider screens: the full text, centred. */}
+          <div className="relative min-w-0 flex-1 overflow-hidden sm:hidden">
+            <div className="announcement-marquee-track flex w-max">
+              {[0, 1].map((copy) => (
+                <span key={copy} aria-hidden={copy === 1 || undefined} className="shrink-0 whitespace-nowrap pr-12">
+                  {link ? (
+                    <Link href={link} tabIndex={copy === 1 ? -1 : undefined} className="text-xs tracking-[-0.1px] text-white">
+                      {text}
+                    </Link>
+                  ) : (
+                    <span className="text-xs tracking-[-0.1px] text-white">{text}</span>
+                  )}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="hidden sm:block">
+            {link ? (
+              <Link href={link} className="text-sm tracking-[-0.1px] text-white underline-offset-2 hover:underline">
+                {text}
+              </Link>
+            ) : (
+              <p className="text-sm tracking-[-0.1px] text-white">{text}</p>
+            )}
+          </div>
           <XClose tone="inverse" label="Dismiss announcement" onClick={handleDismiss} className="absolute right-2" />
         </div>
       </div>
