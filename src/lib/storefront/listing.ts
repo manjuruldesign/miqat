@@ -5,7 +5,7 @@ import { productImages } from "./product-content";
 import { CUSTOM_PRINT_CATEGORIES } from "./custom-frames-shared";
 import { enCategory } from "./category-name";
 import { isHiddenCategory, visibleRows } from "./hidden-categories";
-import { DEMO_WATCH_ROWS, WATCHES_CATEGORY, demoMatches, demoWatchBySlug, isPlaceholderWatch, withDemoWatches } from "./demo-watches";
+import { DEMO_WATCH_ROWS, SHOW_DEMO_WATCHES, WATCHES_CATEGORY, demoMatches, demoWatchBySlug, isPlaceholderWatch, withDemoWatches } from "./demo-watches";
 
 export type ListingProduct = {
   id: string;
@@ -44,7 +44,7 @@ export async function getCategoriesWithCounts(
   const counts = new Map<string, number>();
   // DEMO: the ordered watches replace the placeholder watches in the counts.
   const placeholders = await supabase.from("products").select("slug").in("slug", ["miqat-classic-steel", "miqat-heritage-leather", "minimalist-field-watch"]).eq("status", "active");
-  counts.set(WATCHES_CATEGORY.id, DEMO_WATCH_ROWS.length - (placeholders.data?.filter((r) => isPlaceholderWatch(r.slug)).length ?? 0));
+  counts.set(WATCHES_CATEGORY.id, (SHOW_DEMO_WATCHES ? DEMO_WATCH_ROWS.length : 0) - (placeholders.data?.filter((r) => isPlaceholderWatch(r.slug)).length ?? 0));
   for (const row of products ?? []) {
     if (!row.category_id) continue;
     counts.set(row.category_id, (counts.get(row.category_id) ?? 0) + 1);
