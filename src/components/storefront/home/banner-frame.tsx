@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 /**
  * Full-width photo banner from the Figma homepage (node 4778:36129).
  * Desktop: the photo fills a 1440-wide stage and the white card sits on the left.
- * Wider screens: the stage stays 1440 wide and mirrored side bands stretch to the edges.
+ * Wider screens: the whole photo scales up to the full width (same crop as 1440) and the card stays inside a centred 1440 column.
  * Tablet and mobile: the photo sits on top and the card follows below it.
- * `name` is the file stem in /public/home/banners (name.webp, name-left.webp, name-right.webp, name-sky.webp).
+ * `name` is the file stem in /public/home/banners (name.webp, name-sky.webp).
  */
 export function BannerFrame({
   name,
@@ -26,14 +26,13 @@ export function BannerFrame({
   const src = `/home/banners/${name}`;
   return (
     <div className="relative w-full overflow-hidden">
-      {/* Side bands for screens wider than 1440 */}
-      <div aria-hidden className="absolute inset-y-0 left-0 hidden w-1/2 bg-cover bg-right min-[1441px]:block" style={{ backgroundImage: `url(${src}-left.webp)` }} />
-      <div aria-hidden className="absolute inset-y-0 right-0 hidden w-1/2 bg-cover bg-left min-[1441px]:block" style={{ backgroundImage: `url(${src}-right.webp)` }} />
-
-      {/* Desktop stage */}
-      <div className="relative mx-auto hidden w-full max-w-[1440px] lg:block" style={{ height }}>
-        <Image src={`${src}.webp`} alt={alt} fill priority={priority} sizes="(min-width: 1440px) 1440px, 100vw" className="object-cover" />
-        <div className="absolute inset-y-0 left-0 flex items-center pl-10 xl:pl-20">{children}</div>
+      {/* Desktop stage: 1440 by `height`, and above 1440 the photo keeps that shape and scales to the full width */}
+      <div
+        className="relative hidden w-full lg:block min-[1441px]:!h-auto min-[1441px]:[aspect-ratio:var(--stage-ratio)]"
+        style={{ height, ["--stage-ratio" as string]: `1440 / ${height}` }}
+      >
+        <Image src={`${src}.webp`} alt={alt} fill priority={priority} sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 mx-auto flex max-w-[1440px] items-center pl-10 xl:pl-20">{children}</div>
         {overlay}
       </div>
 

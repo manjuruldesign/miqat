@@ -21,13 +21,6 @@ type Slide = {
 
 const SLIDES: Slide[] = [
   {
-    eyebrow: "Eid collection",
-    title: "Pick your Eid watch early.",
-    copy: "Order before the rush and get it in time for Eid.",
-    cta: "Shop the Eid collection",
-    href: "/search?moment=eid",
-  },
-  {
     eyebrow: "For Jumu'ah",
     title: "A watch for the week's best day.",
     copy: "Neat, simple pieces to wear on Jumu'ah.",
