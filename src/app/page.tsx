@@ -1,7 +1,10 @@
 import { Fragment } from "react";
-import { getCategoriesCached, getProductsBySlugCached, getShopCatalogCached } from "@/lib/storefront/cached";
+import { getCategoriesCached, getHomeReviewsCached, getProductsBySlugCached, getShopCatalogCached } from "@/lib/storefront/cached";
 import { Navbar } from "@/components/storefront/navbar";
-import { Hero } from "@/components/storefront/hero";
+import { HeroSlider } from "@/components/storefront/home/hero-slider";
+import { OccasionSlider } from "@/components/storefront/home/occasion-slider";
+import { CorporateBanner } from "@/components/storefront/home/corporate-banner";
+import { ReviewsSection } from "@/components/storefront/home/reviews-section";
 import { PromiseMarquee } from "@/components/storefront/promise-marquee";
 import { TopCollectionSection } from "@/components/storefront/top-collection-section";
 import { StrapExplorer } from "@/components/storefront/strap-explorer";
@@ -10,8 +13,6 @@ import { RamadanBanner } from "@/components/storefront/ramadan-banner";
 import { CuratedSection } from "@/components/storefront/curated-section";
 import { DeliveryTimeline } from "@/components/storefront/delivery-timeline";
 import { BundlesSection } from "@/components/storefront/bundles-section";
-import { CustomerExperiences } from "@/components/storefront/customer-experiences";
-import { CUSTOMER_STORIES, STORIES_ARE_SAMPLES } from "@/lib/storefront/customer-stories";
 import { MembershipSection } from "@/components/storefront/membership-section";
 import { HomeFaq } from "@/components/storefront/home-faq";
 import { GiftBoxBanner } from "@/components/storefront/gift-box-banner";
@@ -31,11 +32,18 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const content = await getSiteContentCached();
   const home = content.homepage;
-  const [curated, bundles, categoriesWithCounts] = await Promise.all([
+  const [curated, bundles, categoriesWithCounts, reviewRows] = await Promise.all([
     getProductsBySlugCached(home.curated_slugs),
     getShopCatalogCached(),
     getCategoriesCached(),
+    getHomeReviewsCached(),
   ]);
+  const watches = (bundles ?? []).filter((p) => p.categorySlug === "watches" && p.inStock);
+  // Only real, approved reviews of watches on sale; the section stays hidden until there is one.
+  const watchIds = new Set((bundles ?? []).filter((p) => p.categorySlug === "watches").map((p) => p.id));
+  const reviews = reviewRows
+    .filter((r) => watchIds.has(r.product_id))
+    .map((r) => ({ id: r.id, name: r.display_name, location: r.location, rating: r.rating, body: r.body }));
 
   const now = requestTime();
 
@@ -43,12 +51,12 @@ export default async function Home() {
   const render: Record<HomeSectionKey, () => React.ReactNode> = {
     hero: () => (
       <div className="flex w-full flex-col">
-        <Hero content={home.hero} />
+        <HeroSlider />
         <PromiseMarquee />
       </div>
     ),
     categories: () => (
-      <TopCollectionSection title="Top collections" products={(bundles ?? []).filter((p) => p.categorySlug === "watches" && p.inStock).slice(0, 3)} />
+      <TopCollectionSection title="Top collections" products={watches.slice(0, 3)} />
     ),
     // Removed from the homepage (Manjurul, Dec 16). The component stays in why-miqat.tsx.
     why: () => null,
@@ -60,14 +68,17 @@ export default async function Home() {
     delivery: () => <DeliveryTimeline />,
     membership: () => <MembershipSection />,
     bundles: () => (SHOW_BUNDLES ? <BundlesSection products={bundles} /> : null),
-    stories: () => <CustomerExperiences stories={CUSTOMER_STORIES} samples={STORIES_ARE_SAMPLES} />,
+    stories: () => <ReviewsSection reviews={reviews} />,
+    more: () => <TopCollectionSection title="See more watches" products={watches.slice(3, 9)} />,
+    occasions: () => <OccasionSlider />,
+    corporate: () => <CorporateBanner />,
     giftbox: () => (isLive(content.banners.giftbox, now) ? <GiftBoxBanner banner={content.banners.giftbox} /> : null),
   };
 
   return (
     <>
       <Navbar categories={categoriesWithCounts} />
-      <main className="flex w-full flex-col gap-8 md:gap-12 lg:gap-16">
+      <main className="flex w-full flex-col">
         {home.sections.filter((s) => s.visible).map((s) => (
           <Fragment key={s.key}>{render[s.key]()}</Fragment>
         ))}

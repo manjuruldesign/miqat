@@ -88,9 +88,9 @@ export function AnnouncementBanner({ badge, text, link }: { badge: string; text:
       inert={scrolledAway || undefined}
     >
       <div className="min-h-0 overflow-hidden">
-        <div className="relative flex w-full items-center justify-center gap-3 bg-[var(--color-greyscale-900,#0c0a20)] py-[10px] pl-4 pr-11 text-center sm:px-12">
+        <div className="relative flex w-full items-center justify-center gap-3 bg-[#1e1d19] py-[10px] pl-4 pr-11 text-center sm:px-12">
           {badge && (
-            <span className="rounded-full bg-gradient-to-r from-[#f9d65c] to-[#e8a93a] px-2 py-[2px] text-[10px] font-medium tracking-[-0.1px] text-[#3a2a06]">
+            <span className="rounded-full bg-[#cdf545] px-2 py-[2px] text-[10px] font-medium tracking-[-0.1px] text-[#1e1d19]">
               {badge}
             </span>
           )}

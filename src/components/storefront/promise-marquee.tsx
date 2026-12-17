@@ -30,9 +30,9 @@ export function PromiseMarquee() {
         <li key={i} className="flex shrink-0 items-center">
           <span className="flex items-center gap-3 px-6 lg:px-8">
             <Icon size={20} variant="Linear" className="shrink-0 text-white/70" />
-            <span className="whitespace-nowrap text-sm font-medium uppercase tracking-[0.04em] text-white lg:text-base">{text}</span>
+            <span className="whitespace-nowrap text-[13px] font-medium uppercase tracking-[0.06em] text-white lg:text-sm">{text}</span>
           </span>
-          <svg width="18" height="18" viewBox="0 0 10 10" aria-hidden className="shrink-0 text-[var(--color-primary-400,#b84050)]">
+          <svg width="18" height="18" viewBox="0 0 10 10" aria-hidden className="shrink-0 text-[#ff7000]">
             <path d="M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z" fill="currentColor" />
           </svg>
         </li>
@@ -41,7 +41,7 @@ export function PromiseMarquee() {
   );
 
   return (
-    <section aria-label="MIQAT promises" className="w-full overflow-hidden bg-[#161616] py-4 lg:py-5">
+    <section aria-label="MIQAT promises" className="w-full overflow-hidden flex h-14 items-center bg-[#1e1d19] lg:h-16">
       <div className="promise-marquee-track flex w-max">
         {row(0)}
         {row(1)}

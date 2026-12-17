@@ -43,12 +43,12 @@ function truckAt(ms: number): { p: number; back: boolean } {
 /** Small delivery truck, drawn for MIQAT: brand-red box, white cab, facing right. */
 function TruckMark() {
   return (
-    <svg width="44" height="26" viewBox="0 0 44 26" fill="none" aria-hidden>
-      <rect x="1" y="2" width="26" height="16" rx="2" fill="#89122e" />
-      <path d="M28 6h7.5a2 2 0 0 1 1.6.8l4.4 5.9a2 2 0 0 1 .5 1.3V18H28V6Z" fill="#fff" />
-      <path d="M31 8.5h4l2.6 3.5H31V8.5Z" fill="#161616" />
-      <circle cx="8" cy="20" r="3.6" fill="#161616" stroke="#fff" strokeWidth="2" />
-      <circle cx="35" cy="20" r="3.6" fill="#161616" stroke="#fff" strokeWidth="2" />
+    <svg width="52" height="30" viewBox="0 0 44 26" fill="none" aria-hidden>
+      <rect x="1" y="2" width="26" height="16" rx="3" fill="#ff7000" />
+      <path d="M28 6h7.5a2 2 0 0 1 1.6.8l4.4 5.9a2 2 0 0 1 .5 1.3V18H28V6Z" fill="#ff7000" />
+      <path d="M31 8.5h4l2.6 3.5H31V8.5Z" fill="#1e1d19" />
+      <circle cx="8" cy="20" r="3.6" fill="#1e1d19" stroke="#fff" strokeWidth="2" />
+      <circle cx="35" cy="20" r="3.6" fill="#1e1d19" stroke="#fff" strokeWidth="2" />
     </svg>
   );
 }
@@ -91,6 +91,7 @@ export function useDeliveryDates() {
     return () => window.clearInterval(id);
   }, []);
   const etaMax = Math.max(...rules.zones.map((z) => z.eta_max));
+  const etaMin = Math.min(...rules.zones.map((z) => z.eta_min));
   return {
     today: today ? fmt.format(today) : null,
     packed: today ? fmt.format(addDays(today, PACK_DAYS)) : null,
@@ -169,6 +170,7 @@ export function DeliveryTimeline() {
   const packed = today ? addDays(today, PACK_DAYS) : null;
   // One estimate for all of Bangladesh, from Admin.
   const etaMax = Math.max(...rules.zones.map((z) => z.eta_max));
+  const etaMin = Math.min(...rules.zones.map((z) => z.eta_min));
   const doorstep = today ? addDays(today, etaMax) : null;
 
   const steps = [
@@ -180,22 +182,22 @@ export function DeliveryTimeline() {
   return (
     <section
       ref={ref}
-      className="delivery-timeline flex w-full flex-col justify-center gap-10 bg-[#161616] px-5 py-10 text-white md:px-10 md:py-12 lg:flex-row lg:items-center lg:gap-16 lg:px-20 lg:py-14"
+      className="delivery-timeline flex w-full flex-col gap-12 bg-[#1e1d19] bg-[url(/home/icons/pattern.svg)] bg-[length:360px_auto] bg-repeat px-5 py-12 text-white md:px-10 md:py-16 lg:gap-16 lg:px-20 lg:py-20"
     >
-      <div className="flex flex-col gap-3 lg:w-[38%]">
-        <h2 className="font-display text-[36px] font-medium leading-[44px] text-white md:text-[48px] md:leading-[58px] lg:text-[60px] lg:leading-[72px]">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
+        <h2 className="font-display text-[28px] font-medium leading-[36px] tracking-[-0.02em] text-white md:text-[36px] md:leading-[46px]">
           Order today,
           <br />
-          here in days
+          at your door in {etaMin === etaMax ? etaMax : `${etaMin} to ${etaMax}`} days
         </h2>
-        <p className="max-w-[540px] text-base leading-7 text-white/60 md:text-lg">
+        <p className="max-w-[400px] text-base leading-7 text-white/70 md:text-right">
           Cash on delivery all over Bangladesh.
           <br />
           Flat delivery charge ৳{rules.flatFee.toLocaleString("en-US")}.
         </p>
       </div>
 
-      <div className="relative flex-1">
+      <div className="relative w-full">
         {/* The road: a line from the first step to the last (across the top on wide screens, through the
             circles on phones). The travelled part turns brand red; the truck rides on --p (0 to 1). */}
         <div className="delivery-road pointer-events-none absolute bottom-[28px] left-[27px] top-[28px] w-[2px] md:bottom-auto md:left-[calc(100%/6)] md:right-[calc(100%/6)] md:top-[14px] md:h-[2px] md:w-auto" aria-hidden>
@@ -218,8 +220,8 @@ export function DeliveryTimeline() {
                   <Icon size={20} />
                 </span>
                 <div className="flex flex-col md:items-center">
-                  <p className="delivery-step-title text-sm font-medium leading-[1.5]">{s.title}</p>
-                  <p className="delivery-step-date mt-1 text-[20px] font-medium leading-[1.4] md:text-[22px]" aria-live="polite">
+                  <p className="delivery-step-title text-[15px] font-medium leading-[1.5]">{s.title}</p>
+                  <p className="delivery-step-date mt-1 text-[13px] font-medium leading-[1.5]" aria-live="polite">
                     {s.date ?? <span className="inline-block h-5 w-28 animate-pulse rounded bg-white/10" />}
                   </p>
                 </div>

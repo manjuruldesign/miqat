@@ -13,18 +13,24 @@ export type HomeSectionKey =
   | "seasonal"
   | "curated"
   | "membership"
-  | "bundles";
+  | "bundles"
+  | "more"
+  | "occasions"
+  | "corporate";
 
 /** Listed in homepage order. */
 export const HOME_SECTION_INFO: Record<HomeSectionKey, { label: string; source: string; detail: string }> = {
-  hero: { label: "Hero", source: "Homepage", detail: "Heading, intro, button and photo" },
-  categories: { label: "Shop the watches", source: "Catalog", detail: "One grid of the watches in stock" },
+  hero: { label: "Hero", source: "Built-in", detail: "Six banner slider and the promise strip" },
+  categories: { label: "Top collections", source: "Catalog", detail: "Three watches in stock" },
+  delivery: { label: "Delivery timeline", source: "Built-in", detail: "Order, courier and doorstep dates" },
+  more: { label: "See more watches", source: "Catalog", detail: "The next six watches in stock" },
+  occasions: { label: "Gift occasions", source: "Built-in", detail: "Graduation, Eid, wedding, anniversary, birthday" },
+  stories: { label: "Customer reviews", source: "Reviews", detail: "Approved watch reviews; hidden until there is one" },
+  faq: { label: "Short FAQ", source: "Built-in", detail: "Five questions and a WhatsApp card" },
+  corporate: { label: "Corporate gifting", source: "Built-in", detail: "Bulk quote banner" },
   why: { label: "Why Miqat", source: "Built-in", detail: "Genuine, checked by hand, pay at your door" },
   giftbox: { label: "Gift box banner", source: "Banners", detail: "Full-width photo banner" },
-  moments: { label: "Gift occasions", source: "Built-in", detail: "Eid, wedding, every day, corporate gifts" },
-  delivery: { label: "Delivery timeline", source: "Built-in", detail: "Order, pack, doorstep dates" },
-  stories: { label: "Customer experiences", source: "Built-in", detail: "Customer stories" },
-  faq: { label: "Short FAQ", source: "Built-in", detail: "Four questions with a link to all FAQs" },
+  moments: { label: "Gift occasion cards", source: "Built-in", detail: "Eid, wedding, every day" },
   picks: { label: "Strap explorer", source: "Catalog", detail: "Watches by strap" },
   seasonal: { label: "Seasonal banner", source: "Banners", detail: "Countdown campaign (Eid)" },
   curated: { label: "Everyday picks", source: "Catalog", detail: "Products picked by hand" },
@@ -33,7 +39,7 @@ export const HOME_SECTION_INFO: Record<HomeSectionKey, { label: string; source: 
 };
 
 /** Sections that start hidden on the homepage (they can be turned on in Admin → Content). */
-const HIDDEN_BY_DEFAULT = new Set<HomeSectionKey>(["picks", "seasonal", "curated", "membership", "bundles"]);
+const HIDDEN_BY_DEFAULT = new Set<HomeSectionKey>(["why", "giftbox", "moments", "picks", "seasonal", "curated", "membership", "bundles"]);
 
 export interface HomepageContent {
   sections: { key: HomeSectionKey; visible: boolean }[];
@@ -125,7 +131,7 @@ export const DEFAULT_CONTENT: ContentMap = {
   announcement: {
     enabled: true,
     badge: "New",
-    text: "Cash on delivery all over Bangladesh | Free Delivery when you buy 2 Watches | Easy Returns & Exchanges",
+    text: "Cash on delivery all over Bangladesh | Free delivery when you buy 2 watches | 12-month warranty on every watch",
     link: "",
     starts_at: null,
     ends_at: null,

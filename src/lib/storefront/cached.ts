@@ -45,3 +45,22 @@ export const getReviewsCached = unstable_cache(
   ["product-reviews-v2"],
   { revalidate: FIVE_MIN, tags: [REVIEWS_TAG] }
 );
+
+/** Newest approved reviews for the homepage. The page keeps only reviews of watches. */
+export const getHomeReviewsCached = unstable_cache(
+  async () => {
+    try {
+      const { data } = await createPublicClient()
+        .from("product_reviews")
+        .select("id, product_id, display_name, location, rating, body, created_at")
+        .eq("status", "approved")
+        .order("created_at", { ascending: false })
+        .limit(24);
+      return (data ?? []) as { id: string; product_id: string; display_name: string; location: string | null; rating: number; body: string; created_at: string }[];
+    } catch {
+      return [];
+    }
+  },
+  ["home-reviews-v1"],
+  { revalidate: FIVE_MIN, tags: [REVIEWS_TAG] }
+);
