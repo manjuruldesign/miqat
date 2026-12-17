@@ -11,6 +11,12 @@
 /** The live "watches" category (Bangla name in the database; shown in English). */
 export const WATCHES_CATEGORY = { id: "98cb36a4-58b5-4eb4-ae63-3030c5dee5d8", name: "ঘড়ি", slug: "watches" };
 
+/**
+ * The demo watches show on previews and local dev only. On the live site (miqat.bd) they stay
+ * hidden until the real watches are published in Admin (Manjurul, Dec 17).
+ */
+export const SHOW_DEMO_WATCHES = process.env.VERCEL_ENV !== "production";
+
 /** Placeholder watches these replace. Their rows stay in the database untouched. */
 export const PLACEHOLDER_WATCH_SLUGS = ["miqat-classic-steel", "miqat-heritage-leather", "minimalist-field-watch"];
 
@@ -198,7 +204,7 @@ export const DEMO_VARIANT_IMAGE: Record<string, number> = Object.fromEntries(
 );
 
 export const isPlaceholderWatch = (slug: string) => PLACEHOLDER_WATCH_SLUGS.includes(slug);
-export const demoWatchBySlug = (slug: string) => DEMO_WATCH_ROWS.find((r) => r.slug === slug) ?? null;
+export const demoWatchBySlug = (slug: string) => (SHOW_DEMO_WATCHES ? DEMO_WATCH_ROWS.find((r) => r.slug === slug) ?? null : null);
 
 /**
  * Drops the placeholder watches from database rows and adds the demo watches that pass `keep`.
@@ -206,6 +212,7 @@ export const demoWatchBySlug = (slug: string) => DEMO_WATCH_ROWS.find((r) => r.s
  */
 export function withDemoWatches<T extends { slug: string }>(rows: T[], keep: (r: DemoWatchRow) => boolean = () => true): T[] {
   const real = rows.filter((r) => !isPlaceholderWatch(r.slug));
+  if (!SHOW_DEMO_WATCHES) return real;
   const seen = new Set(real.map((r) => r.slug));
   const extra = DEMO_WATCH_ROWS.filter((r) => !seen.has(r.slug) && keep(r)) as unknown as T[];
   return [...real, ...extra];
