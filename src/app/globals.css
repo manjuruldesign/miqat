@@ -435,6 +435,22 @@ body {
   color: var(--foreground);
 }
 
+/* The page never scrolls sideways. html carries the cut (it passes to the
+   window, so the sticky header keeps working); body adds clip for iOS Safari,
+   which ignores the html rule on touch. overscroll-behavior-x stops the
+   sideways rubber-band and swipe drift on trackpads and phones. */
+html {
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+body {
+  max-width: 100%;
+  overscroll-behavior-x: none;
+}
+@supports (overflow: clip) {
+  body { overflow-x: clip; }
+}
+
 /* Dual-handle price range slider (two overlapping <input type="range">
    elements) used on the category/search filter page. */
 .price-range-thumb {
