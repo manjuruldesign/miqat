@@ -50,7 +50,7 @@ const FEATURED = [
   "poedagar-p930-steel",
   "poedagar-821-steel-black",
   "poedagar-908-leather-white",
-  "laurette-9111-steel-grey",
+  "lauriet-9111-steel-grey",
   "charcoal-everyday-panjabi",
   "miqat-classic-steel",
   "oud-al-layl-attar-6ml",

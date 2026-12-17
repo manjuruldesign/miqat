@@ -31,7 +31,7 @@ const JOBS = [
   { out: "poedagar-908-leather-white-2-v4.jpg", src: B("01RQ0jeV1nV6L74xrtH") },
   { out: "poedagar-908-leather-white-3-v4.jpg", src: B("01GOoNDm1nV6IJKJs75"), studio: true },
   { out: "poedagar-908-leather-white-4-v4.jpg", src: B("01O80tkB1nV6I5n7YAf"), crop: [0.1, 0.2, 0.8] },
-  // Laurette 9111 (grey dial, steel bracelet)
+  // Lauriet 9111 (grey dial, steel bracelet)
   { out: "laurette-9111-steel-grey-1-v4.jpg", src: A("017OC9KV1taUxxtvy0M"), blur: [0, 0, 0.19, 0.19] },
   { out: "laurette-9111-steel-grey-2-v4.jpg", src: A("011Tzlvm1taUxydUnEi"), studio: true },
   { out: "laurette-9111-steel-grey-3-v4.jpg", src: A("01kOFRZX1taUxxgRnlq") },
