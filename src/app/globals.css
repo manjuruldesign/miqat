@@ -565,6 +565,16 @@ body {
   }
 }
 
+/* Top announcement bar on phones: one line scrolling right to left. */
+.announcement-marquee-track {
+  animation: promiseMarquee 22s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .announcement-marquee-track {
+    animation-name: none;
+  }
+}
+
 /* Delivery timeline (the earlier, plain version): a dashed road joins the three steps; the travelled
    part turns brand red and a truck rides on --p (0 to 1), set by one requestAnimationFrame loop.
    Wide screens: road across the top of the steps. Phones: filled circles in a vertical list. */
